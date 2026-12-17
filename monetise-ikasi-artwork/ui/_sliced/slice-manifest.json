@@ -1,0 +1,1654 @@
+{
+  "buttons": {
+    "sheet": "ui/buttons/Create_a_complete_illustrated_2D_10664441.png",
+    "size": [
+      2720,
+      1530
+    ],
+    "count": 30,
+    "items": [
+      {
+        "name": "orange_normal",
+        "file": "ui/_sliced/buttons/orange_normal.png",
+        "row": 1,
+        "col": 1,
+        "sheet_box": {
+          "x": 266,
+          "y": 55,
+          "w": 559,
+          "h": 138
+        }
+      },
+      {
+        "name": "orange_pressed",
+        "file": "ui/_sliced/buttons/orange_pressed.png",
+        "row": 1,
+        "col": 2,
+        "sheet_box": {
+          "x": 1081,
+          "y": 60,
+          "w": 558,
+          "h": 125
+        }
+      },
+      {
+        "name": "orange_disabled",
+        "file": "ui/_sliced/buttons/orange_disabled.png",
+        "row": 1,
+        "col": 3,
+        "sheet_box": {
+          "x": 1895,
+          "y": 55,
+          "w": 559,
+          "h": 130
+        }
+      },
+      {
+        "name": "green_normal",
+        "file": "ui/_sliced/buttons/green_normal.png",
+        "row": 2,
+        "col": 1,
+        "sheet_box": {
+          "x": 266,
+          "y": 199,
+          "w": 559,
+          "h": 138
+        }
+      },
+      {
+        "name": "green_pressed",
+        "file": "ui/_sliced/buttons/green_pressed.png",
+        "row": 2,
+        "col": 2,
+        "sheet_box": {
+          "x": 1081,
+          "y": 204,
+          "w": 558,
+          "h": 125
+        }
+      },
+      {
+        "name": "green_disabled",
+        "file": "ui/_sliced/buttons/green_disabled.png",
+        "row": 2,
+        "col": 3,
+        "sheet_box": {
+          "x": 1895,
+          "y": 199,
+          "w": 559,
+          "h": 130
+        }
+      },
+      {
+        "name": "blue_normal",
+        "file": "ui/_sliced/buttons/blue_normal.png",
+        "row": 3,
+        "col": 1,
+        "sheet_box": {
+          "x": 266,
+          "y": 342,
+          "w": 559,
+          "h": 139
+        }
+      },
+      {
+        "name": "blue_pressed",
+        "file": "ui/_sliced/buttons/blue_pressed.png",
+        "row": 3,
+        "col": 2,
+        "sheet_box": {
+          "x": 1081,
+          "y": 347,
+          "w": 558,
+          "h": 125
+        }
+      },
+      {
+        "name": "blue_disabled",
+        "file": "ui/_sliced/buttons/blue_disabled.png",
+        "row": 3,
+        "col": 3,
+        "sheet_box": {
+          "x": 1895,
+          "y": 342,
+          "w": 559,
+          "h": 130
+        }
+      },
+      {
+        "name": "gold_normal",
+        "file": "ui/_sliced/buttons/gold_normal.png",
+        "row": 4,
+        "col": 1,
+        "sheet_box": {
+          "x": 266,
+          "y": 486,
+          "w": 559,
+          "h": 138
+        }
+      },
+      {
+        "name": "gold_pressed",
+        "file": "ui/_sliced/buttons/gold_pressed.png",
+        "row": 4,
+        "col": 2,
+        "sheet_box": {
+          "x": 1081,
+          "y": 491,
+          "w": 558,
+          "h": 125
+        }
+      },
+      {
+        "name": "gold_disabled",
+        "file": "ui/_sliced/buttons/gold_disabled.png",
+        "row": 4,
+        "col": 3,
+        "sheet_box": {
+          "x": 1895,
+          "y": 486,
+          "w": 559,
+          "h": 130
+        }
+      },
+      {
+        "name": "red_normal",
+        "file": "ui/_sliced/buttons/red_normal.png",
+        "row": 5,
+        "col": 1,
+        "sheet_box": {
+          "x": 266,
+          "y": 629,
+          "w": 559,
+          "h": 138
+        }
+      },
+      {
+        "name": "red_pressed",
+        "file": "ui/_sliced/buttons/red_pressed.png",
+        "row": 5,
+        "col": 2,
+        "sheet_box": {
+          "x": 1081,
+          "y": 634,
+          "w": 558,
+          "h": 126
+        }
+      },
+      {
+        "name": "red_disabled",
+        "file": "ui/_sliced/buttons/red_disabled.png",
+        "row": 5,
+        "col": 3,
+        "sheet_box": {
+          "x": 1895,
+          "y": 629,
+          "w": 559,
+          "h": 131
+        }
+      },
+      {
+        "name": "cream_normal",
+        "file": "ui/_sliced/buttons/cream_normal.png",
+        "row": 6,
+        "col": 1,
+        "sheet_box": {
+          "x": 266,
+          "y": 773,
+          "w": 559,
+          "h": 138
+        }
+      },
+      {
+        "name": "cream_pressed",
+        "file": "ui/_sliced/buttons/cream_pressed.png",
+        "row": 6,
+        "col": 2,
+        "sheet_box": {
+          "x": 1081,
+          "y": 778,
+          "w": 558,
+          "h": 125
+        }
+      },
+      {
+        "name": "cream_disabled",
+        "file": "ui/_sliced/buttons/cream_disabled.png",
+        "row": 6,
+        "col": 3,
+        "sheet_box": {
+          "x": 1895,
+          "y": 773,
+          "w": 559,
+          "h": 130
+        }
+      },
+      {
+        "name": "teal_square_normal",
+        "file": "ui/_sliced/buttons/teal_square_normal.png",
+        "row": 7,
+        "col": 1,
+        "sheet_box": {
+          "x": 479,
+          "y": 917,
+          "w": 133,
+          "h": 137
+        }
+      },
+      {
+        "name": "teal_square_pressed",
+        "file": "ui/_sliced/buttons/teal_square_pressed.png",
+        "row": 7,
+        "col": 2,
+        "sheet_box": {
+          "x": 1294,
+          "y": 917,
+          "w": 132,
+          "h": 130
+        }
+      },
+      {
+        "name": "teal_square_disabled",
+        "file": "ui/_sliced/buttons/teal_square_disabled.png",
+        "row": 7,
+        "col": 3,
+        "sheet_box": {
+          "x": 2108,
+          "y": 916,
+          "w": 133,
+          "h": 131
+        }
+      },
+      {
+        "name": "purple_round_normal",
+        "file": "ui/_sliced/buttons/purple_round_normal.png",
+        "row": 8,
+        "col": 1,
+        "sheet_box": {
+          "x": 475,
+          "y": 1060,
+          "w": 141,
+          "h": 156
+        }
+      },
+      {
+        "name": "purple_round_pressed",
+        "file": "ui/_sliced/buttons/purple_round_pressed.png",
+        "row": 8,
+        "col": 2,
+        "sheet_box": {
+          "x": 1290,
+          "y": 1060,
+          "w": 140,
+          "h": 148
+        }
+      },
+      {
+        "name": "purple_round_disabled",
+        "file": "ui/_sliced/buttons/purple_round_disabled.png",
+        "row": 8,
+        "col": 3,
+        "sheet_box": {
+          "x": 2104,
+          "y": 1060,
+          "w": 141,
+          "h": 148
+        }
+      },
+      {
+        "name": "cyan_wide_normal",
+        "file": "ui/_sliced/buttons/cyan_wide_normal.png",
+        "row": 9,
+        "col": 1,
+        "sheet_box": {
+          "x": 212,
+          "y": 1222,
+          "w": 666,
+          "h": 137
+        }
+      },
+      {
+        "name": "cyan_wide_pressed",
+        "file": "ui/_sliced/buttons/cyan_wide_pressed.png",
+        "row": 9,
+        "col": 2,
+        "sheet_box": {
+          "x": 1027,
+          "y": 1227,
+          "w": 666,
+          "h": 124
+        }
+      },
+      {
+        "name": "cyan_wide_disabled",
+        "file": "ui/_sliced/buttons/cyan_wide_disabled.png",
+        "row": 9,
+        "col": 3,
+        "sheet_box": {
+          "x": 1841,
+          "y": 1222,
+          "w": 666,
+          "h": 130
+        }
+      },
+      {
+        "name": "orange_small_normal",
+        "file": "ui/_sliced/buttons/orange_small_normal.png",
+        "row": 10,
+        "col": 1,
+        "sheet_box": {
+          "x": 360,
+          "y": 1365,
+          "w": 371,
+          "h": 126
+        }
+      },
+      {
+        "name": "orange_small_pressed",
+        "file": "ui/_sliced/buttons/orange_small_pressed.png",
+        "row": 10,
+        "col": 2,
+        "sheet_box": {
+          "x": 1175,
+          "y": 1370,
+          "w": 370,
+          "h": 113
+        }
+      },
+      {
+        "name": "orange_small_disabled",
+        "file": "ui/_sliced/buttons/orange_small_disabled.png",
+        "row": 10,
+        "col": 3,
+        "sheet_box": {
+          "x": 1989,
+          "y": 1365,
+          "w": 371,
+          "h": 118
+        }
+      }
+    ]
+  },
+  "controls": {
+    "sheet": "ui/buttons/Create_mobile_game_interface_icons_13b0da4c.png",
+    "size": [
+      2720,
+      1530
+    ],
+    "count": 14,
+    "items": [
+      {
+        "name": "close",
+        "file": "ui/_sliced/controls/close.png",
+        "row": 1,
+        "col": 1,
+        "sheet_box": {
+          "x": 66,
+          "y": 394,
+          "w": 330,
+          "h": 332
+        }
+      },
+      {
+        "name": "back",
+        "file": "ui/_sliced/controls/back.png",
+        "row": 1,
+        "col": 2,
+        "sheet_box": {
+          "x": 442,
+          "y": 395,
+          "w": 331,
+          "h": 331
+        }
+      },
+      {
+        "name": "forward",
+        "file": "ui/_sliced/controls/forward.png",
+        "row": 1,
+        "col": 3,
+        "sheet_box": {
+          "x": 818,
+          "y": 395,
+          "w": 331,
+          "h": 331
+        }
+      },
+      {
+        "name": "plus",
+        "file": "ui/_sliced/controls/plus.png",
+        "row": 1,
+        "col": 4,
+        "sheet_box": {
+          "x": 1195,
+          "y": 395,
+          "w": 330,
+          "h": 331
+        }
+      },
+      {
+        "name": "minus",
+        "file": "ui/_sliced/controls/minus.png",
+        "row": 1,
+        "col": 5,
+        "sheet_box": {
+          "x": 1571,
+          "y": 395,
+          "w": 331,
+          "h": 332
+        }
+      },
+      {
+        "name": "tick",
+        "file": "ui/_sliced/controls/tick.png",
+        "row": 1,
+        "col": 6,
+        "sheet_box": {
+          "x": 1947,
+          "y": 395,
+          "w": 331,
+          "h": 331
+        }
+      },
+      {
+        "name": "lock",
+        "file": "ui/_sliced/controls/lock.png",
+        "row": 1,
+        "col": 7,
+        "sheet_box": {
+          "x": 2323,
+          "y": 395,
+          "w": 331,
+          "h": 331
+        }
+      },
+      {
+        "name": "unlock",
+        "file": "ui/_sliced/controls/unlock.png",
+        "row": 2,
+        "col": 1,
+        "sheet_box": {
+          "x": 66,
+          "y": 804,
+          "w": 330,
+          "h": 332
+        }
+      },
+      {
+        "name": "expand",
+        "file": "ui/_sliced/controls/expand.png",
+        "row": 2,
+        "col": 2,
+        "sheet_box": {
+          "x": 442,
+          "y": 804,
+          "w": 331,
+          "h": 332
+        }
+      },
+      {
+        "name": "collapse",
+        "file": "ui/_sliced/controls/collapse.png",
+        "row": 2,
+        "col": 3,
+        "sheet_box": {
+          "x": 818,
+          "y": 804,
+          "w": 331,
+          "h": 332
+        }
+      },
+      {
+        "name": "info",
+        "file": "ui/_sliced/controls/info.png",
+        "row": 2,
+        "col": 4,
+        "sheet_box": {
+          "x": 1195,
+          "y": 804,
+          "w": 330,
+          "h": 332
+        }
+      },
+      {
+        "name": "alert",
+        "file": "ui/_sliced/controls/alert.png",
+        "row": 2,
+        "col": 5,
+        "sheet_box": {
+          "x": 1571,
+          "y": 804,
+          "w": 331,
+          "h": 332
+        }
+      },
+      {
+        "name": "help",
+        "file": "ui/_sliced/controls/help.png",
+        "row": 2,
+        "col": 6,
+        "sheet_box": {
+          "x": 1947,
+          "y": 804,
+          "w": 331,
+          "h": 332
+        }
+      },
+      {
+        "name": "bell",
+        "file": "ui/_sliced/controls/bell.png",
+        "row": 2,
+        "col": 7,
+        "sheet_box": {
+          "x": 2323,
+          "y": 804,
+          "w": 331,
+          "h": 332
+        }
+      }
+    ]
+  },
+  "nav": {
+    "sheet": "ui/icons/Create_game_navigation_icons_col\u2026_5ea2b124.png",
+    "size": [
+      2720,
+      1530
+    ],
+    "count": 8,
+    "items": [
+      {
+        "name": "business",
+        "file": "ui/_sliced/nav/business.png",
+        "row": 1,
+        "col": 1,
+        "sheet_box": {
+          "x": 112,
+          "y": 143,
+          "w": 553,
+          "h": 579
+        }
+      },
+      {
+        "name": "tools",
+        "file": "ui/_sliced/nav/tools.png",
+        "row": 1,
+        "col": 2,
+        "sheet_box": {
+          "x": 759,
+          "y": 143,
+          "w": 553,
+          "h": 578
+        }
+      },
+      {
+        "name": "build",
+        "file": "ui/_sliced/nav/build.png",
+        "row": 1,
+        "col": 3,
+        "sheet_box": {
+          "x": 1406,
+          "y": 143,
+          "w": 554,
+          "h": 578
+        }
+      },
+      {
+        "name": "tasks",
+        "file": "ui/_sliced/nav/tasks.png",
+        "row": 1,
+        "col": 4,
+        "sheet_box": {
+          "x": 2053,
+          "y": 143,
+          "w": 555,
+          "h": 578
+        }
+      },
+      {
+        "name": "staff",
+        "file": "ui/_sliced/nav/staff.png",
+        "row": 2,
+        "col": 1,
+        "sheet_box": {
+          "x": 111,
+          "y": 841,
+          "w": 555,
+          "h": 586
+        }
+      },
+      {
+        "name": "property",
+        "file": "ui/_sliced/nav/property.png",
+        "row": 2,
+        "col": 2,
+        "sheet_box": {
+          "x": 759,
+          "y": 841,
+          "w": 554,
+          "h": 586
+        }
+      },
+      {
+        "name": "shop",
+        "file": "ui/_sliced/nav/shop.png",
+        "row": 2,
+        "col": 3,
+        "sheet_box": {
+          "x": 1406,
+          "y": 841,
+          "w": 554,
+          "h": 587
+        }
+      },
+      {
+        "name": "settings",
+        "file": "ui/_sliced/nav/settings.png",
+        "row": 2,
+        "col": 4,
+        "sheet_box": {
+          "x": 2052,
+          "y": 841,
+          "w": 556,
+          "h": 586
+        }
+      }
+    ]
+  },
+  "rewards": {
+    "sheet": "ui/icons/rewards/Creating_illustrated_game_reward\u2026_465f46f2.png",
+    "size": [
+      2720,
+      1530
+    ],
+    "count": 8,
+    "items": [
+      {
+        "name": "springbok_coin",
+        "file": "ui/_sliced/rewards/springbok_coin.png",
+        "row": 1,
+        "col": 1,
+        "sheet_box": {
+          "x": 106,
+          "y": 158,
+          "w": 508,
+          "h": 510
+        }
+      },
+      {
+        "name": "coin_stack",
+        "file": "ui/_sliced/rewards/coin_stack.png",
+        "row": 1,
+        "col": 2,
+        "sheet_box": {
+          "x": 759,
+          "y": 159,
+          "w": 529,
+          "h": 523
+        }
+      },
+      {
+        "name": "cash",
+        "file": "ui/_sliced/rewards/cash.png",
+        "row": 1,
+        "col": 3,
+        "sheet_box": {
+          "x": 1424,
+          "y": 174,
+          "w": 553,
+          "h": 487
+        }
+      },
+      {
+        "name": "xp_star",
+        "file": "ui/_sliced/rewards/xp_star.png",
+        "row": 1,
+        "col": 4,
+        "sheet_box": {
+          "x": 2106,
+          "y": 163,
+          "w": 512,
+          "h": 517
+        }
+      },
+      {
+        "name": "trophy",
+        "file": "ui/_sliced/rewards/trophy.png",
+        "row": 2,
+        "col": 1,
+        "sheet_box": {
+          "x": 125,
+          "y": 855,
+          "w": 476,
+          "h": 543
+        }
+      },
+      {
+        "name": "medal",
+        "file": "ui/_sliced/rewards/medal.png",
+        "row": 2,
+        "col": 2,
+        "sheet_box": {
+          "x": 844,
+          "y": 855,
+          "w": 387,
+          "h": 542
+        }
+      },
+      {
+        "name": "chest",
+        "file": "ui/_sliced/rewards/chest.png",
+        "row": 2,
+        "col": 3,
+        "sheet_box": {
+          "x": 1435,
+          "y": 865,
+          "w": 533,
+          "h": 533
+        }
+      },
+      {
+        "name": "gift",
+        "file": "ui/_sliced/rewards/gift.png",
+        "row": 2,
+        "col": 4,
+        "sheet_box": {
+          "x": 2091,
+          "y": 847,
+          "w": 548,
+          "h": 550
+        }
+      }
+    ]
+  },
+  "hud_bars": {
+    "sheet": "ui/hud/Create_2D_UI_game_assets_76071c0e.png",
+    "size": [
+      2720,
+      1530
+    ],
+    "count": 12,
+    "items": [
+      {
+        "name": "coins",
+        "file": "ui/_sliced/hud_bars/coins.png",
+        "row": 1,
+        "col": 1,
+        "sheet_box": {
+          "x": 129,
+          "y": 113,
+          "w": 1073,
+          "h": 302
+        }
+      },
+      {
+        "name": "gems",
+        "file": "ui/_sliced/hud_bars/gems.png",
+        "row": 1,
+        "col": 2,
+        "sheet_box": {
+          "x": 1309,
+          "y": 115,
+          "w": 588,
+          "h": 295
+        }
+      },
+      {
+        "name": "level",
+        "file": "ui/_sliced/hud_bars/level.png",
+        "row": 1,
+        "col": 3,
+        "sheet_box": {
+          "x": 2004,
+          "y": 115,
+          "w": 586,
+          "h": 296
+        }
+      },
+      {
+        "name": "xp",
+        "file": "ui/_sliced/hud_bars/xp.png",
+        "row": 2,
+        "col": 1,
+        "sheet_box": {
+          "x": 129,
+          "y": 457,
+          "w": 1072,
+          "h": 302
+        }
+      },
+      {
+        "name": "date",
+        "file": "ui/_sliced/hud_bars/date.png",
+        "row": 2,
+        "col": 2,
+        "sheet_box": {
+          "x": 1296,
+          "y": 457,
+          "w": 590,
+          "h": 301
+        }
+      },
+      {
+        "name": "time",
+        "file": "ui/_sliced/hud_bars/time.png",
+        "row": 2,
+        "col": 3,
+        "sheet_box": {
+          "x": 1989,
+          "y": 459,
+          "w": 601,
+          "h": 294
+        }
+      },
+      {
+        "name": "sales",
+        "file": "ui/_sliced/hud_bars/sales.png",
+        "row": 3,
+        "col": 1,
+        "sheet_box": {
+          "x": 130,
+          "y": 800,
+          "w": 765,
+          "h": 302
+        }
+      },
+      {
+        "name": "growth",
+        "file": "ui/_sliced/hud_bars/growth.png",
+        "row": 3,
+        "col": 2,
+        "sheet_box": {
+          "x": 986,
+          "y": 800,
+          "w": 754,
+          "h": 302
+        }
+      },
+      {
+        "name": "customers",
+        "file": "ui/_sliced/hud_bars/customers.png",
+        "row": 3,
+        "col": 3,
+        "sheet_box": {
+          "x": 1837,
+          "y": 800,
+          "w": 752,
+          "h": 301
+        }
+      },
+      {
+        "name": "notification",
+        "file": "ui/_sliced/hud_bars/notification.png",
+        "row": 4,
+        "col": 1,
+        "sheet_box": {
+          "x": 136,
+          "y": 1146,
+          "w": 615,
+          "h": 293
+        }
+      },
+      {
+        "name": "reputation",
+        "file": "ui/_sliced/hud_bars/reputation.png",
+        "row": 4,
+        "col": 2,
+        "sheet_box": {
+          "x": 959,
+          "y": 1144,
+          "w": 789,
+          "h": 302
+        }
+      },
+      {
+        "name": "gift",
+        "file": "ui/_sliced/hud_bars/gift.png",
+        "row": 4,
+        "col": 3,
+        "sheet_box": {
+          "x": 1969,
+          "y": 1127,
+          "w": 621,
+          "h": 318
+        }
+      }
+    ]
+  },
+  "progress_bars": {
+    "sheet": "ui/hud/Create_UI_progress_bar_assets_bc11274a.png",
+    "size": [
+      2720,
+      1530
+    ],
+    "count": 16,
+    "items": [
+      {
+        "name": "frame_xp_star",
+        "file": "ui/_sliced/progress_bars/frame_xp_star.png",
+        "row": 1,
+        "col": 1,
+        "sheet_box": {
+          "x": 244,
+          "y": 71,
+          "w": 1032,
+          "h": 181
+        }
+      },
+      {
+        "name": "fill_orange",
+        "file": "ui/_sliced/progress_bars/fill_orange.png",
+        "row": 1,
+        "col": 2,
+        "sheet_box": {
+          "x": 1451,
+          "y": 97,
+          "w": 1002,
+          "h": 122
+        }
+      },
+      {
+        "name": "frame_shop_upgrade",
+        "file": "ui/_sliced/progress_bars/frame_shop_upgrade.png",
+        "row": 2,
+        "col": 1,
+        "sheet_box": {
+          "x": 259,
+          "y": 258,
+          "w": 1017,
+          "h": 154
+        }
+      },
+      {
+        "name": "fill_yellow_sparkle",
+        "file": "ui/_sliced/progress_bars/fill_yellow_sparkle.png",
+        "row": 2,
+        "col": 2,
+        "sheet_box": {
+          "x": 1451,
+          "y": 270,
+          "w": 1002,
+          "h": 123
+        }
+      },
+      {
+        "name": "frame_stock",
+        "file": "ui/_sliced/progress_bars/frame_stock.png",
+        "row": 3,
+        "col": 1,
+        "sheet_box": {
+          "x": 260,
+          "y": 428,
+          "w": 1016,
+          "h": 159
+        }
+      },
+      {
+        "name": "fill_blue",
+        "file": "ui/_sliced/progress_bars/fill_blue.png",
+        "row": 3,
+        "col": 2,
+        "sheet_box": {
+          "x": 1451,
+          "y": 444,
+          "w": 1002,
+          "h": 122
+        }
+      },
+      {
+        "name": "frame_happiness",
+        "file": "ui/_sliced/progress_bars/frame_happiness.png",
+        "row": 4,
+        "col": 1,
+        "sheet_box": {
+          "x": 258,
+          "y": 604,
+          "w": 1018,
+          "h": 151
+        }
+      },
+      {
+        "name": "fill_green",
+        "file": "ui/_sliced/progress_bars/fill_green.png",
+        "row": 4,
+        "col": 2,
+        "sheet_box": {
+          "x": 1451,
+          "y": 617,
+          "w": 1002,
+          "h": 123
+        }
+      },
+      {
+        "name": "frame_medal",
+        "file": "ui/_sliced/progress_bars/frame_medal.png",
+        "row": 5,
+        "col": 1,
+        "sheet_box": {
+          "x": 268,
+          "y": 768,
+          "w": 1008,
+          "h": 171
+        }
+      },
+      {
+        "name": "fill_yellow",
+        "file": "ui/_sliced/progress_bars/fill_yellow.png",
+        "row": 5,
+        "col": 2,
+        "sheet_box": {
+          "x": 1451,
+          "y": 791,
+          "w": 1002,
+          "h": 122
+        }
+      },
+      {
+        "name": "frame_target",
+        "file": "ui/_sliced/progress_bars/frame_target.png",
+        "row": 6,
+        "col": 1,
+        "sheet_box": {
+          "x": 257,
+          "y": 943,
+          "w": 1019,
+          "h": 162
+        }
+      },
+      {
+        "name": "fill_green_check",
+        "file": "ui/_sliced/progress_bars/fill_green_check.png",
+        "row": 6,
+        "col": 2,
+        "sheet_box": {
+          "x": 1451,
+          "y": 964,
+          "w": 1002,
+          "h": 123
+        }
+      },
+      {
+        "name": "frame_build",
+        "file": "ui/_sliced/progress_bars/frame_build.png",
+        "row": 7,
+        "col": 1,
+        "sheet_box": {
+          "x": 257,
+          "y": 1127,
+          "w": 1019,
+          "h": 146
+        }
+      },
+      {
+        "name": "fill_cyan",
+        "file": "ui/_sliced/progress_bars/fill_cyan.png",
+        "row": 7,
+        "col": 2,
+        "sheet_box": {
+          "x": 1451,
+          "y": 1138,
+          "w": 1002,
+          "h": 122
+        }
+      },
+      {
+        "name": "frame_timer",
+        "file": "ui/_sliced/progress_bars/frame_timer.png",
+        "row": 8,
+        "col": 1,
+        "sheet_box": {
+          "x": 258,
+          "y": 1297,
+          "w": 1018,
+          "h": 156
+        }
+      },
+      {
+        "name": "fill_orange_deep",
+        "file": "ui/_sliced/progress_bars/fill_orange_deep.png",
+        "row": 8,
+        "col": 2,
+        "sheet_box": {
+          "x": 1451,
+          "y": 1311,
+          "w": 1002,
+          "h": 122
+        }
+      }
+    ]
+  },
+  "popups": {
+    "sheet": "ui/panels/Create_2D_game_popup_frames_56bc97c8.png",
+    "size": [
+      2720,
+      1530
+    ],
+    "count": 14,
+    "items": [
+      {
+        "name": "popup_info_large",
+        "file": "ui/_sliced/popups/popup_info_large.png",
+        "row": 1,
+        "col": 1,
+        "sheet_box": {
+          "x": 92,
+          "y": 74,
+          "w": 687,
+          "h": 521
+        }
+      },
+      {
+        "name": "popup_small",
+        "file": "ui/_sliced/popups/popup_small.png",
+        "row": 1,
+        "col": 2,
+        "sheet_box": {
+          "x": 824,
+          "y": 112,
+          "w": 536,
+          "h": 384
+        }
+      },
+      {
+        "name": "popup_warning",
+        "file": "ui/_sliced/popups/popup_warning.png",
+        "row": 1,
+        "col": 3,
+        "sheet_box": {
+          "x": 1402,
+          "y": 85,
+          "w": 583,
+          "h": 427
+        }
+      },
+      {
+        "name": "popup_success",
+        "file": "ui/_sliced/popups/popup_success.png",
+        "row": 1,
+        "col": 4,
+        "sheet_box": {
+          "x": 2043,
+          "y": 80,
+          "w": 584,
+          "h": 439
+        }
+      },
+      {
+        "name": "popup_shop",
+        "file": "ui/_sliced/popups/popup_shop.png",
+        "row": 2,
+        "col": 1,
+        "sheet_box": {
+          "x": 815,
+          "y": 524,
+          "w": 560,
+          "h": 448
+        }
+      },
+      {
+        "name": "popup_reward",
+        "file": "ui/_sliced/popups/popup_reward.png",
+        "row": 2,
+        "col": 2,
+        "sheet_box": {
+          "x": 1445,
+          "y": 496,
+          "w": 545,
+          "h": 469
+        }
+      },
+      {
+        "name": "toast_success",
+        "file": "ui/_sliced/popups/toast_success.png",
+        "row": 3,
+        "col": 1,
+        "sheet_box": {
+          "x": 94,
+          "y": 991,
+          "w": 608,
+          "h": 207
+        }
+      },
+      {
+        "name": "toast_warning",
+        "file": "ui/_sliced/popups/toast_warning.png",
+        "row": 3,
+        "col": 2,
+        "sheet_box": {
+          "x": 735,
+          "y": 1001,
+          "w": 608,
+          "h": 178
+        }
+      },
+      {
+        "name": "toast_danger",
+        "file": "ui/_sliced/popups/toast_danger.png",
+        "row": 3,
+        "col": 3,
+        "sheet_box": {
+          "x": 1377,
+          "y": 1001,
+          "w": 608,
+          "h": 178
+        }
+      },
+      {
+        "name": "toast_info",
+        "file": "ui/_sliced/popups/toast_info.png",
+        "row": 3,
+        "col": 4,
+        "sheet_box": {
+          "x": 2018,
+          "y": 1001,
+          "w": 608,
+          "h": 178
+        }
+      },
+      {
+        "name": "tooltip_plain",
+        "file": "ui/_sliced/popups/tooltip_plain.png",
+        "row": 4,
+        "col": 1,
+        "sheet_box": {
+          "x": 245,
+          "y": 1241,
+          "w": 416,
+          "h": 184
+        }
+      },
+      {
+        "name": "tooltip_speech",
+        "file": "ui/_sliced/popups/tooltip_speech.png",
+        "row": 4,
+        "col": 2,
+        "sheet_box": {
+          "x": 841,
+          "y": 1232,
+          "w": 433,
+          "h": 228
+        }
+      },
+      {
+        "name": "tooltip_arrow_down",
+        "file": "ui/_sliced/popups/tooltip_arrow_down.png",
+        "row": 4,
+        "col": 3,
+        "sheet_box": {
+          "x": 1451,
+          "y": 1232,
+          "w": 462,
+          "h": 239
+        }
+      },
+      {
+        "name": "tooltip_arrow_up",
+        "file": "ui/_sliced/popups/tooltip_arrow_up.png",
+        "row": 4,
+        "col": 4,
+        "sheet_box": {
+          "x": 2076,
+          "y": 1199,
+          "w": 462,
+          "h": 239
+        }
+      }
+    ]
+  },
+  "panels": {
+    "sheet": "ui/panels/Create_mobile_game_UI_assets_26f103e4.png",
+    "size": [
+      2720,
+      1530
+    ],
+    "count": 29,
+    "items": [
+      {
+        "name": "panel_medium_tab",
+        "file": "ui/_sliced/panels/panel_medium_tab.png",
+        "row": 1,
+        "col": 1,
+        "sheet_box": {
+          "x": 896,
+          "y": 92,
+          "w": 511,
+          "h": 376
+        }
+      },
+      {
+        "name": "panel_small_tab",
+        "file": "ui/_sliced/panels/panel_small_tab.png",
+        "row": 1,
+        "col": 2,
+        "sheet_box": {
+          "x": 1538,
+          "y": 92,
+          "w": 415,
+          "h": 280
+        }
+      },
+      {
+        "name": "panel_large_tab",
+        "file": "ui/_sliced/panels/panel_large_tab.png",
+        "row": 2,
+        "col": 1,
+        "sheet_box": {
+          "x": 143,
+          "y": 80,
+          "w": 651,
+          "h": 557
+        }
+      },
+      {
+        "name": "frame_awning_tabs",
+        "file": "ui/_sliced/panels/frame_awning_tabs.png",
+        "row": 2,
+        "col": 2,
+        "sheet_box": {
+          "x": 2077,
+          "y": 80,
+          "w": 560,
+          "h": 474
+        }
+      },
+      {
+        "name": "frame_shop_awning",
+        "file": "ui/_sliced/panels/frame_shop_awning.png",
+        "row": 3,
+        "col": 1,
+        "sheet_box": {
+          "x": 883,
+          "y": 515,
+          "w": 537,
+          "h": 456
+        }
+      },
+      {
+        "name": "frame_house",
+        "file": "ui/_sliced/panels/frame_house.png",
+        "row": 3,
+        "col": 2,
+        "sheet_box": {
+          "x": 1491,
+          "y": 494,
+          "w": 520,
+          "h": 477
+        }
+      },
+      {
+        "name": "panel_profile",
+        "file": "ui/_sliced/panels/panel_profile.png",
+        "row": 4,
+        "col": 1,
+        "sheet_box": {
+          "x": 2081,
+          "y": 604,
+          "w": 539,
+          "h": 410
+        }
+      },
+      {
+        "name": "panel_large_ribbon",
+        "file": "ui/_sliced/panels/panel_large_ribbon.png",
+        "row": 5,
+        "col": 1,
+        "sheet_box": {
+          "x": 143,
+          "y": 687,
+          "w": 651,
+          "h": 560
+        }
+      },
+      {
+        "name": "header_orange_tab",
+        "file": "ui/_sliced/panels/header_orange_tab.png",
+        "row": 6,
+        "col": 1,
+        "sheet_box": {
+          "x": 896,
+          "y": 1024,
+          "w": 511,
+          "h": 102
+        }
+      },
+      {
+        "name": "header_gold_1",
+        "file": "ui/_sliced/panels/header_gold_1.png",
+        "row": 6,
+        "col": 2,
+        "sheet_box": {
+          "x": 1497,
+          "y": 1035,
+          "w": 508,
+          "h": 90
+        }
+      },
+      {
+        "name": "ornament_01",
+        "file": "ui/_sliced/panels/ornament_01.png",
+        "row": 6,
+        "col": 3,
+        "sheet_box": {
+          "x": 2102,
+          "y": 1081,
+          "w": 113,
+          "h": 112
+        }
+      },
+      {
+        "name": "ornament_02",
+        "file": "ui/_sliced/panels/ornament_02.png",
+        "row": 6,
+        "col": 4,
+        "sheet_box": {
+          "x": 2228,
+          "y": 1078,
+          "w": 121,
+          "h": 118
+        }
+      },
+      {
+        "name": "ornament_03",
+        "file": "ui/_sliced/panels/ornament_03.png",
+        "row": 6,
+        "col": 5,
+        "sheet_box": {
+          "x": 2367,
+          "y": 1078,
+          "w": 121,
+          "h": 118
+        }
+      },
+      {
+        "name": "ornament_04",
+        "file": "ui/_sliced/panels/ornament_04.png",
+        "row": 6,
+        "col": 6,
+        "sheet_box": {
+          "x": 2498,
+          "y": 1078,
+          "w": 121,
+          "h": 119
+        }
+      },
+      {
+        "name": "header_ribbon_scroll",
+        "file": "ui/_sliced/panels/header_ribbon_scroll.png",
+        "row": 7,
+        "col": 1,
+        "sheet_box": {
+          "x": 896,
+          "y": 1138,
+          "w": 511,
+          "h": 102
+        }
+      },
+      {
+        "name": "header_gold_2",
+        "file": "ui/_sliced/panels/header_gold_2.png",
+        "row": 7,
+        "col": 2,
+        "sheet_box": {
+          "x": 1497,
+          "y": 1143,
+          "w": 508,
+          "h": 89
+        }
+      },
+      {
+        "name": "header_orange_dip",
+        "file": "ui/_sliced/panels/header_orange_dip.png",
+        "row": 8,
+        "col": 1,
+        "sheet_box": {
+          "x": 896,
+          "y": 1256,
+          "w": 511,
+          "h": 79
+        }
+      },
+      {
+        "name": "header_gold_3",
+        "file": "ui/_sliced/panels/header_gold_3.png",
+        "row": 8,
+        "col": 2,
+        "sheet_box": {
+          "x": 1497,
+          "y": 1246,
+          "w": 509,
+          "h": 90
+        }
+      },
+      {
+        "name": "ornament_05",
+        "file": "ui/_sliced/panels/ornament_05.png",
+        "row": 8,
+        "col": 3,
+        "sheet_box": {
+          "x": 2103,
+          "y": 1214,
+          "w": 104,
+          "h": 99
+        }
+      },
+      {
+        "name": "star_a",
+        "file": "ui/_sliced/panels/star_a.png",
+        "row": 8,
+        "col": 4,
+        "sheet_box": {
+          "x": 2249,
+          "y": 1220,
+          "w": 91,
+          "h": 88
+        }
+      },
+      {
+        "name": "star_b",
+        "file": "ui/_sliced/panels/star_b.png",
+        "row": 8,
+        "col": 5,
+        "sheet_box": {
+          "x": 2381,
+          "y": 1224,
+          "w": 82,
+          "h": 80
+        }
+      },
+      {
+        "name": "ornament_06",
+        "file": "ui/_sliced/panels/ornament_06.png",
+        "row": 8,
+        "col": 6,
+        "sheet_box": {
+          "x": 2509,
+          "y": 1214,
+          "w": 103,
+          "h": 99
+        }
+      },
+      {
+        "name": "bar_flag",
+        "file": "ui/_sliced/panels/bar_flag.png",
+        "row": 9,
+        "col": 1,
+        "sheet_box": {
+          "x": 143,
+          "y": 1289,
+          "w": 651,
+          "h": 165
+        }
+      },
+      {
+        "name": "header_cream_notch",
+        "file": "ui/_sliced/panels/header_cream_notch.png",
+        "row": 9,
+        "col": 2,
+        "sheet_box": {
+          "x": 896,
+          "y": 1356,
+          "w": 511,
+          "h": 91
+        }
+      },
+      {
+        "name": "header_gold_4",
+        "file": "ui/_sliced/panels/header_gold_4.png",
+        "row": 9,
+        "col": 3,
+        "sheet_box": {
+          "x": 1497,
+          "y": 1351,
+          "w": 508,
+          "h": 97
+        }
+      },
+      {
+        "name": "ornament_07",
+        "file": "ui/_sliced/panels/ornament_07.png",
+        "row": 9,
+        "col": 4,
+        "sheet_box": {
+          "x": 2102,
+          "y": 1334,
+          "w": 112,
+          "h": 110
+        }
+      },
+      {
+        "name": "ornament_08",
+        "file": "ui/_sliced/panels/ornament_08.png",
+        "row": 9,
+        "col": 5,
+        "sheet_box": {
+          "x": 2235,
+          "y": 1334,
+          "w": 111,
+          "h": 110
+        }
+      },
+      {
+        "name": "ornament_09",
+        "file": "ui/_sliced/panels/ornament_09.png",
+        "row": 9,
+        "col": 6,
+        "sheet_box": {
+          "x": 2373,
+          "y": 1337,
+          "w": 106,
+          "h": 105
+        }
+      },
+      {
+        "name": "ornament_10",
+        "file": "ui/_sliced/panels/ornament_10.png",
+        "row": 9,
+        "col": 7,
+        "sheet_box": {
+          "x": 2498,
+          "y": 1329,
+          "w": 121,
+          "h": 119
+        }
+      }
+    ]
+  }
+}

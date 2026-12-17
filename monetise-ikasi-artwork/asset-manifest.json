@@ -1,0 +1,2523 @@
+{
+  "manifest_version": 1,
+  "status": "AUDIT_ONLY — not connected to the game; no runtime exports exist yet",
+  "generated_by": "tools/asset-audit/build-asset-manifest.py",
+  "conventions": {
+    "units": "pixels in the ORIGINAL file (2720x1530 canvas for most sheets)",
+    "region_origin": "top-left of the source image",
+    "anchor": "provisional bottom-centre of the trimmed region; includes any baked shadow, to be calibrated",
+    "alpha_noise_threshold": 24,
+    "domains": {
+      "world": "drawn on the isometric map",
+      "ui": "DOM/canvas interface",
+      "branding": "app shell / store listing",
+      "reference": "concept scenes, not game-ready"
+    },
+    "status_values": [
+      "ready",
+      "needs-work",
+      "blocked-ip",
+      "reference-only",
+      "provisional"
+    ]
+  },
+  "duplicates": [],
+  "assets": [
+    {
+      "source": "monetise-ikasi-artwork/branding/logo/Monetise_iKasi_logo.png",
+      "format": "png",
+      "width": 2720,
+      "height": 1530,
+      "mode": "RGBA",
+      "bytes": 6391883,
+      "sha256": "08ab4fdd33930e28ceb0579b34ef71acc7178e9a354dae4dd5a104e00363aaf3",
+      "alpha": {
+        "transparent_pct": 70.6,
+        "semi_pct": 0.4,
+        "opaque_pct": 29.0,
+        "faint_noise_px": 9855,
+        "trimmed_bbox": {
+          "x": 724,
+          "y": 142,
+          "w": 1271,
+          "h": 1270
+        },
+        "lowest_point": {
+          "x": 1112,
+          "y": 1411
+        }
+      },
+      "id": "branding.logo",
+      "domain": "branding",
+      "kind": "single",
+      "status": "ready",
+      "runtime_target": null,
+      "notes": "Wide canvas, logo occupies centre ~47%; trim before use."
+    },
+    {
+      "source": "monetise-ikasi-artwork/branding/app-icon/Monetise_iKasi_mobile_game_icon.jpg",
+      "format": "jpeg",
+      "width": 2048,
+      "height": 2048,
+      "mode": "RGB",
+      "bytes": 2141128,
+      "sha256": "8c00453397b8a73ffbf4b1f09b015e6bf7e0d05f9d498d9101fcf59a3f6a1566",
+      "alpha": null,
+      "id": "branding.app_icon",
+      "domain": "branding",
+      "kind": "single",
+      "status": "needs-work",
+      "runtime_target": null,
+      "notes": "Opaque JPG with white margin and baked rounded-square; cannot be used directly as a maskable PWA/Android icon."
+    },
+    {
+      "source": "monetise-ikasi-artwork/buildings/spaza/level-1/Spaza Shop 1.png",
+      "format": "png",
+      "width": 2720,
+      "height": 1530,
+      "mode": "RGBA",
+      "bytes": 6415527,
+      "sha256": "53e64eea1768f67e015f388a8caf36962c50ff2f9a8c64991bbc2b89c039c405",
+      "alpha": {
+        "transparent_pct": 71.3,
+        "semi_pct": 0.3,
+        "opaque_pct": 28.5,
+        "faint_noise_px": 2840,
+        "trimmed_bbox": {
+          "x": 645,
+          "y": 159,
+          "w": 1445,
+          "h": 1225
+        },
+        "lowest_point": {
+          "x": 1355,
+          "y": 1383
+        }
+      },
+      "id": "building.spaza.l1",
+      "domain": "world",
+      "kind": "single",
+      "status": "ready",
+      "ip_note": null,
+      "runtime_target": null
+    },
+    {
+      "source": "monetise-ikasi-artwork/buildings/spaza/level-2/Spaza Shop 2.png",
+      "format": "png",
+      "width": 2720,
+      "height": 1530,
+      "mode": "RGBA",
+      "bytes": 6993734,
+      "sha256": "3dbf5a577727718d14fb77a3453384c285f586595c61ed0277d5a5fe6caa905f",
+      "alpha": {
+        "transparent_pct": 68.9,
+        "semi_pct": 0.6,
+        "opaque_pct": 30.5,
+        "faint_noise_px": 5459,
+        "trimmed_bbox": {
+          "x": 645,
+          "y": 159,
+          "w": 1463,
+          "h": 1225
+        },
+        "lowest_point": {
+          "x": 1355,
+          "y": 1383
+        }
+      },
+      "id": "building.spaza.l2",
+      "domain": "world",
+      "kind": "single",
+      "status": "blocked-ip",
+      "ip_note": "ice-cream freezer carries a Wall's/Heart-style logo",
+      "runtime_target": null
+    },
+    {
+      "source": "monetise-ikasi-artwork/buildings/spaza/level-3/Spaza Shop 3.png",
+      "format": "png",
+      "width": 2720,
+      "height": 1530,
+      "mode": "RGBA",
+      "bytes": 6835948,
+      "sha256": "3d673c445dc8c9626cae9d3cd97094f7f6e2aff5f2ac5355e59e2731f3a4bc0c",
+      "alpha": {
+        "transparent_pct": 68.5,
+        "semi_pct": 0.3,
+        "opaque_pct": 31.2,
+        "faint_noise_px": 3026,
+        "trimmed_bbox": {
+          "x": 645,
+          "y": 159,
+          "w": 1493,
+          "h": 1225
+        },
+        "lowest_point": {
+          "x": 1355,
+          "y": 1383
+        }
+      },
+      "id": "building.spaza.l3",
+      "domain": "world",
+      "kind": "single",
+      "status": "blocked-ip",
+      "ip_note": "Coca-Cola fridge, ice-cream freezer logo",
+      "runtime_target": null
+    },
+    {
+      "source": "monetise-ikasi-artwork/buildings/spaza/level-4/Spaza Shop 4.png",
+      "format": "png",
+      "width": 2720,
+      "height": 1530,
+      "mode": "RGBA",
+      "bytes": 7132103,
+      "sha256": "553987824494a0ae2ad070c92c0b979f589a520d466649581f365a03ae30c50e",
+      "alpha": {
+        "transparent_pct": 67.6,
+        "semi_pct": 0.3,
+        "opaque_pct": 32.1,
+        "faint_noise_px": 3065,
+        "trimmed_bbox": {
+          "x": 628,
+          "y": 144,
+          "w": 1542,
+          "h": 1233
+        },
+        "lowest_point": {
+          "x": 1348,
+          "y": 1376
+        }
+      },
+      "id": "building.spaza.l4",
+      "domain": "world",
+      "kind": "single",
+      "status": "blocked-ip",
+      "ip_note": "two Coca-Cola signs, Coca-Cola fridge, ice-cream freezer logo",
+      "runtime_target": null
+    },
+    {
+      "source": "monetise-ikasi-artwork/buildings/kota-shop/Kota Shop.png",
+      "format": "png",
+      "width": 2720,
+      "height": 1530,
+      "mode": "RGBA",
+      "bytes": 7713253,
+      "sha256": "0885a93569fe56b91f3f0869a1f91abd3fff58122214feb8552782978d18eed5",
+      "alpha": {
+        "transparent_pct": 60.3,
+        "semi_pct": 1.2,
+        "opaque_pct": 38.6,
+        "faint_noise_px": 19509,
+        "trimmed_bbox": {
+          "x": 442,
+          "y": 165,
+          "w": 1876,
+          "h": 1223
+        },
+        "lowest_point": {
+          "x": 1335,
+          "y": 1387
+        }
+      },
+      "id": "building.kota_shop",
+      "domain": "world",
+      "kind": "single",
+      "status": "ready",
+      "ip_note": null,
+      "runtime_target": null
+    },
+    {
+      "source": "monetise-ikasi-artwork/buildings/barber-shop/Barber Shop.png",
+      "format": "png",
+      "width": 2720,
+      "height": 1530,
+      "mode": "RGBA",
+      "bytes": 7302355,
+      "sha256": "203b5a484a0e6c1f9373063c5e9500eae385f36da2f4fff6a3aae1c71fbbb09c",
+      "alpha": {
+        "transparent_pct": 63.7,
+        "semi_pct": 0.5,
+        "opaque_pct": 35.8,
+        "faint_noise_px": 8099,
+        "trimmed_bbox": {
+          "x": 594,
+          "y": 82,
+          "w": 1599,
+          "h": 1363
+        },
+        "lowest_point": {
+          "x": 1403,
+          "y": 1444
+        }
+      },
+      "id": "building.barber_shop",
+      "domain": "world",
+      "kind": "single",
+      "status": "ready",
+      "ip_note": null,
+      "runtime_target": null
+    },
+    {
+      "source": "monetise-ikasi-artwork/buildings/car-wash/Car Wash.png",
+      "format": "png",
+      "width": 2720,
+      "height": 1530,
+      "mode": "RGBA",
+      "bytes": 10759125,
+      "sha256": "6b8c20dec02a29c59b50bee6449eaadf8b4d4cbeb5c9d4ce182a88303a99a4da",
+      "alpha": {
+        "transparent_pct": 52.9,
+        "semi_pct": 2.0,
+        "opaque_pct": 45.1,
+        "faint_noise_px": 20231,
+        "trimmed_bbox": {
+          "x": 124,
+          "y": 85,
+          "w": 2470,
+          "h": 1403
+        },
+        "lowest_point": {
+          "x": 1370,
+          "y": 1487
+        }
+      },
+      "id": "building.car_wash",
+      "domain": "world",
+      "kind": "single",
+      "status": "blocked-ip",
+      "ip_note": "JoJo-branded water tanks",
+      "runtime_target": null
+    },
+    {
+      "source": "monetise-ikasi-artwork/buildings/salon/Hair_salon_storefront.png",
+      "format": "png",
+      "width": 2720,
+      "height": 1530,
+      "mode": "RGBA",
+      "bytes": 7363531,
+      "sha256": "d39c9f11e42840fe2cb95e54adfba3bf05dfbeb3debc265bca017b7ef1046649",
+      "alpha": {
+        "transparent_pct": 68.2,
+        "semi_pct": 0.4,
+        "opaque_pct": 31.3,
+        "faint_noise_px": 6737,
+        "trimmed_bbox": {
+          "x": 467,
+          "y": 250,
+          "w": 1786,
+          "h": 1174
+        },
+        "lowest_point": {
+          "x": 1400,
+          "y": 1423
+        }
+      },
+      "id": "building.salon",
+      "domain": "world",
+      "kind": "single",
+      "status": "blocked-ip",
+      "ip_note": "DStv dish logo",
+      "runtime_target": null
+    },
+    {
+      "source": "monetise-ikasi-artwork/environment/pavements/Game_environment_tileset_design.png",
+      "format": "png",
+      "width": 2720,
+      "height": 1530,
+      "mode": "RGBA",
+      "bytes": 8599446,
+      "sha256": "13ab9b49668709bb350365da738c4f031d272333cb47889d2b613d9c5d566ea4",
+      "alpha": {
+        "transparent_pct": 35.2,
+        "semi_pct": 1.3,
+        "opaque_pct": 63.6,
+        "faint_noise_px": 13751,
+        "trimmed_bbox": {
+          "x": 51,
+          "y": 51,
+          "w": 2618,
+          "h": 1429
+        },
+        "lowest_point": {
+          "x": 1325,
+          "y": 1479
+        }
+      },
+      "id": "env.tileset_roads",
+      "domain": "world",
+      "kind": "sheet",
+      "status": "needs-work",
+      "runtime_target": null,
+      "notes": "28 top-down SQUARE tiles (road/dirt/pavement). Engine is 2:1 isometric — needs affine draw or re-render.",
+      "regions": [
+        {
+          "x": 51,
+          "y": 51,
+          "w": 309,
+          "h": 309,
+          "id": "env.tile.01",
+          "anchor": {
+            "x": 205,
+            "y": 360
+          },
+          "kind": "tile"
+        },
+        {
+          "x": 422,
+          "y": 51,
+          "w": 310,
+          "h": 309,
+          "id": "env.tile.02",
+          "anchor": {
+            "x": 577,
+            "y": 360
+          },
+          "kind": "tile"
+        },
+        {
+          "x": 827,
+          "y": 51,
+          "w": 310,
+          "h": 309,
+          "id": "env.tile.03",
+          "anchor": {
+            "x": 982,
+            "y": 360
+          },
+          "kind": "tile"
+        },
+        {
+          "x": 1205,
+          "y": 51,
+          "w": 310,
+          "h": 309,
+          "id": "env.tile.04",
+          "anchor": {
+            "x": 1360,
+            "y": 360
+          },
+          "kind": "tile"
+        },
+        {
+          "x": 1583,
+          "y": 51,
+          "w": 310,
+          "h": 309,
+          "id": "env.tile.05",
+          "anchor": {
+            "x": 1738,
+            "y": 360
+          },
+          "kind": "tile"
+        },
+        {
+          "x": 1988,
+          "y": 51,
+          "w": 310,
+          "h": 309,
+          "id": "env.tile.06",
+          "anchor": {
+            "x": 2143,
+            "y": 360
+          },
+          "kind": "tile"
+        },
+        {
+          "x": 2360,
+          "y": 51,
+          "w": 309,
+          "h": 309,
+          "id": "env.tile.07",
+          "anchor": {
+            "x": 2514,
+            "y": 360
+          },
+          "kind": "tile"
+        },
+        {
+          "x": 51,
+          "y": 428,
+          "w": 309,
+          "h": 310,
+          "id": "env.tile.08",
+          "anchor": {
+            "x": 205,
+            "y": 738
+          },
+          "kind": "tile"
+        },
+        {
+          "x": 422,
+          "y": 428,
+          "w": 310,
+          "h": 310,
+          "id": "env.tile.09",
+          "anchor": {
+            "x": 577,
+            "y": 738
+          },
+          "kind": "tile"
+        },
+        {
+          "x": 827,
+          "y": 428,
+          "w": 310,
+          "h": 310,
+          "id": "env.tile.10",
+          "anchor": {
+            "x": 982,
+            "y": 738
+          },
+          "kind": "tile"
+        },
+        {
+          "x": 1205,
+          "y": 428,
+          "w": 310,
+          "h": 310,
+          "id": "env.tile.11",
+          "anchor": {
+            "x": 1360,
+            "y": 738
+          },
+          "kind": "tile"
+        },
+        {
+          "x": 1583,
+          "y": 428,
+          "w": 310,
+          "h": 310,
+          "id": "env.tile.12",
+          "anchor": {
+            "x": 1738,
+            "y": 738
+          },
+          "kind": "tile"
+        },
+        {
+          "x": 1988,
+          "y": 428,
+          "w": 310,
+          "h": 310,
+          "id": "env.tile.13",
+          "anchor": {
+            "x": 2143,
+            "y": 738
+          },
+          "kind": "tile"
+        },
+        {
+          "x": 2360,
+          "y": 428,
+          "w": 309,
+          "h": 310,
+          "id": "env.tile.14",
+          "anchor": {
+            "x": 2514,
+            "y": 738
+          },
+          "kind": "tile"
+        },
+        {
+          "x": 51,
+          "y": 796,
+          "w": 309,
+          "h": 310,
+          "id": "env.tile.15",
+          "anchor": {
+            "x": 205,
+            "y": 1106
+          },
+          "kind": "tile"
+        },
+        {
+          "x": 51,
+          "y": 1170,
+          "w": 309,
+          "h": 310,
+          "id": "env.tile.16",
+          "anchor": {
+            "x": 205,
+            "y": 1480
+          },
+          "kind": "tile"
+        },
+        {
+          "x": 422,
+          "y": 796,
+          "w": 310,
+          "h": 310,
+          "id": "env.tile.17",
+          "anchor": {
+            "x": 577,
+            "y": 1106
+          },
+          "kind": "tile"
+        },
+        {
+          "x": 422,
+          "y": 1170,
+          "w": 310,
+          "h": 310,
+          "id": "env.tile.18",
+          "anchor": {
+            "x": 577,
+            "y": 1480
+          },
+          "kind": "tile"
+        },
+        {
+          "x": 827,
+          "y": 796,
+          "w": 310,
+          "h": 310,
+          "id": "env.tile.19",
+          "anchor": {
+            "x": 982,
+            "y": 1106
+          },
+          "kind": "tile"
+        },
+        {
+          "x": 827,
+          "y": 1170,
+          "w": 310,
+          "h": 309,
+          "id": "env.tile.20",
+          "anchor": {
+            "x": 982,
+            "y": 1479
+          },
+          "kind": "tile"
+        },
+        {
+          "x": 1205,
+          "y": 796,
+          "w": 310,
+          "h": 310,
+          "id": "env.tile.21",
+          "anchor": {
+            "x": 1360,
+            "y": 1106
+          },
+          "kind": "tile"
+        },
+        {
+          "x": 1205,
+          "y": 1170,
+          "w": 310,
+          "h": 310,
+          "id": "env.tile.22",
+          "anchor": {
+            "x": 1360,
+            "y": 1480
+          },
+          "kind": "tile"
+        },
+        {
+          "x": 1583,
+          "y": 796,
+          "w": 310,
+          "h": 310,
+          "id": "env.tile.23",
+          "anchor": {
+            "x": 1738,
+            "y": 1106
+          },
+          "kind": "tile"
+        },
+        {
+          "x": 1583,
+          "y": 1170,
+          "w": 310,
+          "h": 310,
+          "id": "env.tile.24",
+          "anchor": {
+            "x": 1738,
+            "y": 1480
+          },
+          "kind": "tile"
+        },
+        {
+          "x": 1988,
+          "y": 796,
+          "w": 310,
+          "h": 310,
+          "id": "env.tile.25",
+          "anchor": {
+            "x": 2143,
+            "y": 1106
+          },
+          "kind": "tile"
+        },
+        {
+          "x": 1988,
+          "y": 1170,
+          "w": 310,
+          "h": 310,
+          "id": "env.tile.26",
+          "anchor": {
+            "x": 2143,
+            "y": 1480
+          },
+          "kind": "tile"
+        },
+        {
+          "x": 2360,
+          "y": 796,
+          "w": 309,
+          "h": 310,
+          "id": "env.tile.27",
+          "anchor": {
+            "x": 2514,
+            "y": 1106
+          },
+          "kind": "tile"
+        },
+        {
+          "x": 2360,
+          "y": 1170,
+          "w": 309,
+          "h": 310,
+          "id": "env.tile.28",
+          "anchor": {
+            "x": 2514,
+            "y": 1480
+          },
+          "kind": "tile"
+        }
+      ]
+    },
+    {
+      "source": "monetise-ikasi-artwork/environment/props/Game_props_for_business_tycoon_4dea4a96.png",
+      "format": "png",
+      "width": 2720,
+      "height": 1530,
+      "mode": "RGBA",
+      "bytes": 11549996,
+      "sha256": "1cef5931cc6e4a9ffd4b537dfd0d78ca4578962357b291fda852a58ac377cf42",
+      "alpha": {
+        "transparent_pct": 61.3,
+        "semi_pct": 10.5,
+        "opaque_pct": 28.2,
+        "faint_noise_px": 86409,
+        "trimmed_bbox": {
+          "x": 39,
+          "y": 78,
+          "w": 2631,
+          "h": 1405
+        },
+        "lowest_point": {
+          "x": 1827,
+          "y": 1482
+        }
+      },
+      "id": "env.props",
+      "domain": "world",
+      "kind": "sheet",
+      "status": "provisional",
+      "runtime_target": null,
+      "notes": "~58 visually distinct props; 45 auto-detected regions because many touch/overlap. Needs manual slicing.",
+      "regions": [
+        {
+          "x": 39,
+          "y": 114,
+          "w": 261,
+          "h": 426,
+          "id": "env.prop.01",
+          "anchor": {
+            "x": 169,
+            "y": 540
+          },
+          "kind": "prop",
+          "status": "provisional"
+        },
+        {
+          "x": 327,
+          "y": 80,
+          "w": 355,
+          "h": 462,
+          "id": "env.prop.02",
+          "anchor": {
+            "x": 504,
+            "y": 542
+          },
+          "kind": "prop",
+          "status": "provisional"
+        },
+        {
+          "x": 729,
+          "y": 83,
+          "w": 208,
+          "h": 458,
+          "id": "env.prop.03",
+          "anchor": {
+            "x": 833,
+            "y": 541
+          },
+          "kind": "prop",
+          "status": "provisional",
+          "overlaps": [
+            "env.prop.04"
+          ]
+        },
+        {
+          "x": 926,
+          "y": 85,
+          "w": 218,
+          "h": 460,
+          "id": "env.prop.04",
+          "anchor": {
+            "x": 1035,
+            "y": 545
+          },
+          "kind": "prop",
+          "status": "provisional",
+          "overlaps": [
+            "env.prop.03",
+            "env.prop.05",
+            "env.prop.09"
+          ]
+        },
+        {
+          "x": 1131,
+          "y": 125,
+          "w": 229,
+          "h": 237,
+          "id": "env.prop.05",
+          "anchor": {
+            "x": 1245,
+            "y": 362
+          },
+          "kind": "prop",
+          "status": "provisional",
+          "overlaps": [
+            "env.prop.04"
+          ]
+        },
+        {
+          "x": 1374,
+          "y": 94,
+          "w": 578,
+          "h": 351,
+          "id": "env.prop.06",
+          "anchor": {
+            "x": 1663,
+            "y": 445
+          },
+          "kind": "prop",
+          "status": "provisional",
+          "overlaps": [
+            "env.prop.07"
+          ]
+        },
+        {
+          "x": 1942,
+          "y": 88,
+          "w": 402,
+          "h": 362,
+          "id": "env.prop.07",
+          "anchor": {
+            "x": 2143,
+            "y": 450
+          },
+          "kind": "prop",
+          "status": "provisional",
+          "overlaps": [
+            "env.prop.06"
+          ]
+        },
+        {
+          "x": 2346,
+          "y": 78,
+          "w": 312,
+          "h": 378,
+          "id": "env.prop.08",
+          "anchor": {
+            "x": 2502,
+            "y": 456
+          },
+          "kind": "prop",
+          "status": "provisional"
+        },
+        {
+          "x": 1130,
+          "y": 375,
+          "w": 230,
+          "h": 237,
+          "id": "env.prop.09",
+          "anchor": {
+            "x": 1245,
+            "y": 612
+          },
+          "kind": "prop",
+          "status": "provisional",
+          "overlaps": [
+            "env.prop.04",
+            "env.prop.13"
+          ]
+        },
+        {
+          "x": 67,
+          "y": 628,
+          "w": 314,
+          "h": 252,
+          "id": "env.prop.10",
+          "anchor": {
+            "x": 224,
+            "y": 880
+          },
+          "kind": "prop",
+          "status": "provisional",
+          "overlaps": [
+            "env.prop.17"
+          ]
+        },
+        {
+          "x": 417,
+          "y": 551,
+          "w": 282,
+          "h": 334,
+          "id": "env.prop.11",
+          "anchor": {
+            "x": 558,
+            "y": 885
+          },
+          "kind": "prop",
+          "status": "provisional",
+          "overlaps": [
+            "env.prop.18"
+          ]
+        },
+        {
+          "x": 746,
+          "y": 564,
+          "w": 304,
+          "h": 281,
+          "id": "env.prop.12",
+          "anchor": {
+            "x": 898,
+            "y": 845
+          },
+          "kind": "prop",
+          "status": "provisional",
+          "overlaps": [
+            "env.prop.18"
+          ]
+        },
+        {
+          "x": 1083,
+          "y": 597,
+          "w": 417,
+          "h": 228,
+          "id": "env.prop.13",
+          "anchor": {
+            "x": 1291,
+            "y": 825
+          },
+          "kind": "prop",
+          "status": "provisional",
+          "overlaps": [
+            "env.prop.09"
+          ]
+        },
+        {
+          "x": 1523,
+          "y": 503,
+          "w": 313,
+          "h": 259,
+          "id": "env.prop.14",
+          "anchor": {
+            "x": 1679,
+            "y": 762
+          },
+          "kind": "prop",
+          "status": "provisional",
+          "overlaps": [
+            "env.prop.15"
+          ]
+        },
+        {
+          "x": 1755,
+          "y": 487,
+          "w": 591,
+          "h": 445,
+          "id": "env.prop.15",
+          "anchor": {
+            "x": 2050,
+            "y": 932
+          },
+          "kind": "prop",
+          "status": "provisional",
+          "overlaps": [
+            "env.prop.14",
+            "env.prop.16",
+            "env.prop.21",
+            "env.prop.23",
+            "env.prop.24"
+          ]
+        },
+        {
+          "x": 2338,
+          "y": 493,
+          "w": 326,
+          "h": 376,
+          "id": "env.prop.16",
+          "anchor": {
+            "x": 2501,
+            "y": 869
+          },
+          "kind": "prop",
+          "status": "provisional",
+          "overlaps": [
+            "env.prop.15"
+          ]
+        },
+        {
+          "x": 40,
+          "y": 862,
+          "w": 320,
+          "h": 334,
+          "id": "env.prop.17",
+          "anchor": {
+            "x": 200,
+            "y": 1196
+          },
+          "kind": "prop",
+          "status": "provisional",
+          "overlaps": [
+            "env.prop.10",
+            "env.prop.29"
+          ]
+        },
+        {
+          "x": 682,
+          "y": 841,
+          "w": 356,
+          "h": 341,
+          "id": "env.prop.18",
+          "anchor": {
+            "x": 860,
+            "y": 1182
+          },
+          "kind": "prop",
+          "status": "provisional",
+          "overlaps": [
+            "env.prop.11",
+            "env.prop.12",
+            "env.prop.27"
+          ]
+        },
+        {
+          "x": 1067,
+          "y": 876,
+          "w": 256,
+          "h": 171,
+          "id": "env.prop.19",
+          "anchor": {
+            "x": 1195,
+            "y": 1047
+          },
+          "kind": "prop",
+          "status": "provisional",
+          "overlaps": [
+            "env.prop.28"
+          ]
+        },
+        {
+          "x": 1431,
+          "y": 871,
+          "w": 167,
+          "h": 207,
+          "id": "env.prop.20",
+          "anchor": {
+            "x": 1514,
+            "y": 1078
+          },
+          "kind": "prop",
+          "status": "provisional",
+          "overlaps": [
+            "env.prop.21"
+          ]
+        },
+        {
+          "x": 1593,
+          "y": 827,
+          "w": 176,
+          "h": 313,
+          "id": "env.prop.21",
+          "anchor": {
+            "x": 1681,
+            "y": 1140
+          },
+          "kind": "prop",
+          "status": "provisional",
+          "overlaps": [
+            "env.prop.15",
+            "env.prop.20"
+          ]
+        },
+        {
+          "x": 1779,
+          "y": 940,
+          "w": 147,
+          "h": 174,
+          "id": "env.prop.22",
+          "anchor": {
+            "x": 1852,
+            "y": 1114
+          },
+          "kind": "prop",
+          "status": "provisional"
+        },
+        {
+          "x": 2039,
+          "y": 886,
+          "w": 187,
+          "h": 232,
+          "id": "env.prop.23",
+          "anchor": {
+            "x": 2132,
+            "y": 1118
+          },
+          "kind": "prop",
+          "status": "provisional",
+          "overlaps": [
+            "env.prop.15",
+            "env.prop.32"
+          ]
+        },
+        {
+          "x": 2239,
+          "y": 891,
+          "w": 212,
+          "h": 238,
+          "id": "env.prop.24",
+          "anchor": {
+            "x": 2345,
+            "y": 1129
+          },
+          "kind": "prop",
+          "status": "provisional",
+          "overlaps": [
+            "env.prop.15"
+          ]
+        },
+        {
+          "x": 2460,
+          "y": 900,
+          "w": 199,
+          "h": 227,
+          "id": "env.prop.25",
+          "anchor": {
+            "x": 2559,
+            "y": 1127
+          },
+          "kind": "prop",
+          "status": "provisional"
+        },
+        {
+          "x": 372,
+          "y": 886,
+          "w": 305,
+          "h": 337,
+          "id": "env.prop.26",
+          "anchor": {
+            "x": 524,
+            "y": 1223
+          },
+          "kind": "prop",
+          "status": "provisional"
+        },
+        {
+          "x": 820,
+          "y": 1088,
+          "w": 268,
+          "h": 191,
+          "id": "env.prop.27",
+          "anchor": {
+            "x": 954,
+            "y": 1279
+          },
+          "kind": "prop",
+          "status": "provisional",
+          "overlaps": [
+            "env.prop.18"
+          ]
+        },
+        {
+          "x": 1141,
+          "y": 964,
+          "w": 261,
+          "h": 187,
+          "id": "env.prop.28",
+          "anchor": {
+            "x": 1271,
+            "y": 1151
+          },
+          "kind": "prop",
+          "status": "provisional",
+          "overlaps": [
+            "env.prop.19"
+          ]
+        },
+        {
+          "x": 42,
+          "y": 1122,
+          "w": 322,
+          "h": 348,
+          "id": "env.prop.29",
+          "anchor": {
+            "x": 203,
+            "y": 1470
+          },
+          "kind": "prop",
+          "status": "provisional",
+          "overlaps": [
+            "env.prop.17"
+          ]
+        },
+        {
+          "x": 1302,
+          "y": 1177,
+          "w": 123,
+          "h": 294,
+          "id": "env.prop.30",
+          "anchor": {
+            "x": 1363,
+            "y": 1471
+          },
+          "kind": "prop",
+          "status": "provisional"
+        },
+        {
+          "x": 1766,
+          "y": 1155,
+          "w": 154,
+          "h": 165,
+          "id": "env.prop.31",
+          "anchor": {
+            "x": 1843,
+            "y": 1320
+          },
+          "kind": "prop",
+          "status": "provisional",
+          "overlaps": [
+            "env.prop.42"
+          ]
+        },
+        {
+          "x": 1949,
+          "y": 1116,
+          "w": 157,
+          "h": 172,
+          "id": "env.prop.32",
+          "anchor": {
+            "x": 2027,
+            "y": 1288
+          },
+          "kind": "prop",
+          "status": "provisional",
+          "overlaps": [
+            "env.prop.23"
+          ]
+        },
+        {
+          "x": 2133,
+          "y": 1158,
+          "w": 157,
+          "h": 130,
+          "id": "env.prop.33",
+          "anchor": {
+            "x": 2211,
+            "y": 1288
+          },
+          "kind": "prop",
+          "status": "provisional"
+        },
+        {
+          "x": 2315,
+          "y": 1150,
+          "w": 155,
+          "h": 162,
+          "id": "env.prop.34",
+          "anchor": {
+            "x": 2392,
+            "y": 1312
+          },
+          "kind": "prop",
+          "status": "provisional"
+        },
+        {
+          "x": 2512,
+          "y": 1147,
+          "w": 112,
+          "h": 141,
+          "id": "env.prop.35",
+          "anchor": {
+            "x": 2568,
+            "y": 1288
+          },
+          "kind": "prop",
+          "status": "provisional"
+        },
+        {
+          "x": 412,
+          "y": 1232,
+          "w": 280,
+          "h": 238,
+          "id": "env.prop.36",
+          "anchor": {
+            "x": 552,
+            "y": 1470
+          },
+          "kind": "prop",
+          "status": "provisional"
+        },
+        {
+          "x": 709,
+          "y": 1291,
+          "w": 289,
+          "h": 180,
+          "id": "env.prop.37",
+          "anchor": {
+            "x": 853,
+            "y": 1471
+          },
+          "kind": "prop",
+          "status": "provisional"
+        },
+        {
+          "x": 1005,
+          "y": 1291,
+          "w": 137,
+          "h": 180,
+          "id": "env.prop.38",
+          "anchor": {
+            "x": 1073,
+            "y": 1471
+          },
+          "kind": "prop",
+          "status": "provisional"
+        },
+        {
+          "x": 1151,
+          "y": 1196,
+          "w": 124,
+          "h": 274,
+          "id": "env.prop.39",
+          "anchor": {
+            "x": 1213,
+            "y": 1470
+          },
+          "kind": "prop",
+          "status": "provisional"
+        },
+        {
+          "x": 1456,
+          "y": 1196,
+          "w": 74,
+          "h": 275,
+          "id": "env.prop.40",
+          "anchor": {
+            "x": 1493,
+            "y": 1471
+          },
+          "kind": "prop",
+          "status": "provisional"
+        },
+        {
+          "x": 1565,
+          "y": 1196,
+          "w": 73,
+          "h": 274,
+          "id": "env.prop.41",
+          "anchor": {
+            "x": 1601,
+            "y": 1470
+          },
+          "kind": "prop",
+          "status": "provisional"
+        },
+        {
+          "x": 1650,
+          "y": 1317,
+          "w": 249,
+          "h": 166,
+          "id": "env.prop.42",
+          "anchor": {
+            "x": 1774,
+            "y": 1483
+          },
+          "kind": "prop",
+          "status": "provisional",
+          "overlaps": [
+            "env.prop.31"
+          ]
+        },
+        {
+          "x": 1925,
+          "y": 1319,
+          "w": 221,
+          "h": 159,
+          "id": "env.prop.43",
+          "anchor": {
+            "x": 2035,
+            "y": 1478
+          },
+          "kind": "prop",
+          "status": "provisional"
+        },
+        {
+          "x": 2161,
+          "y": 1319,
+          "w": 225,
+          "h": 159,
+          "id": "env.prop.44",
+          "anchor": {
+            "x": 2273,
+            "y": 1478
+          },
+          "kind": "prop",
+          "status": "provisional"
+        },
+        {
+          "x": 2400,
+          "y": 1315,
+          "w": 270,
+          "h": 161,
+          "id": "env.prop.45",
+          "anchor": {
+            "x": 2535,
+            "y": 1476
+          },
+          "kind": "prop",
+          "status": "provisional"
+        }
+      ]
+    },
+    {
+      "source": "monetise-ikasi-artwork/environment/township/Mobile_business_tycoon_game_art_023489ad.jpg",
+      "format": "jpeg",
+      "width": 2720,
+      "height": 1530,
+      "mode": "RGB",
+      "bytes": 3625712,
+      "sha256": "70cc3911f9427901b584cf01e4ee984a2d9c6b630bb84c3beaabe4f7b78657a3",
+      "alpha": null,
+      "id": "ref.township_businesses",
+      "domain": "reference",
+      "kind": "scene",
+      "status": "reference-only",
+      "runtime_target": null,
+      "notes": "Opaque concept scene. Shows businesses (Fresh Cuts container barber, Shisha Nyama, repairs kiosk) that have no sprite yet."
+    },
+    {
+      "source": "monetise-ikasi-artwork/environment/roads/Township_environment_for_mobile_…_7f1ba31c.jpg",
+      "format": "jpeg",
+      "width": 2720,
+      "height": 1530,
+      "mode": "RGB",
+      "bytes": 3727342,
+      "sha256": "b8b612245045a28823dbb5d5ac6ebe289a9c4a44a383e73ab746664ef7e1c4b3",
+      "alpha": null,
+      "id": "ref.township_residential",
+      "domain": "reference",
+      "kind": "scene",
+      "status": "reference-only",
+      "runtime_target": null,
+      "notes": "Opaque concept scene of a residential block + taxi rank. Filename contains a Unicode ellipsis. Not a road asset."
+    },
+    {
+      "source": "monetise-ikasi-artwork/characters/customers/A_character_sprite_collection.png",
+      "format": "png",
+      "width": 2720,
+      "height": 1530,
+      "mode": "RGBA",
+      "bytes": 9745949,
+      "sha256": "19dc54f66acb3bf037f40e3d1be567578d8e20aaaf85bc0bbda6011991dff368",
+      "alpha": {
+        "transparent_pct": 72.3,
+        "semi_pct": 3.5,
+        "opaque_pct": 24.1,
+        "faint_noise_px": 19383,
+        "trimmed_bbox": {
+          "x": 44,
+          "y": 370,
+          "w": 2637,
+          "h": 815
+        },
+        "lowest_point": {
+          "x": 1726,
+          "y": 1184
+        }
+      },
+      "id": "char.customers",
+      "domain": "world",
+      "kind": "sheet",
+      "status": "needs-work",
+      "runtime_target": null,
+      "notes": "Single static pose each, front 3/4. 9 people, 8 regions (mother+child merged). Rect bounds overlap -> extract by alpha mask.",
+      "regions": [
+        {
+          "x": 44,
+          "y": 431,
+          "w": 280,
+          "h": 753,
+          "id": "char.customer.student",
+          "anchor": {
+            "x": 184,
+            "y": 1184
+          },
+          "kind": "sprite"
+        },
+        {
+          "x": 335,
+          "y": 397,
+          "w": 321,
+          "h": 787,
+          "id": "char.customer.businesswoman",
+          "anchor": {
+            "x": 495,
+            "y": 1184
+          },
+          "kind": "sprite",
+          "overlaps": [
+            "char.customer.mother_and_child_GROUP"
+          ]
+        },
+        {
+          "x": 626,
+          "y": 436,
+          "w": 454,
+          "h": 749,
+          "id": "char.customer.mother_and_child_GROUP",
+          "anchor": {
+            "x": 853,
+            "y": 1185
+          },
+          "kind": "sprite",
+          "overlaps": [
+            "char.customer.businesswoman",
+            "char.customer.man_in_bucket_hat"
+          ]
+        },
+        {
+          "x": 1062,
+          "y": 388,
+          "w": 312,
+          "h": 796,
+          "id": "char.customer.man_in_bucket_hat",
+          "anchor": {
+            "x": 1218,
+            "y": 1184
+          },
+          "kind": "sprite",
+          "overlaps": [
+            "char.customer.mother_and_child_GROUP",
+            "char.customer.young_man_cap_tablet"
+          ]
+        },
+        {
+          "x": 1341,
+          "y": 391,
+          "w": 341,
+          "h": 793,
+          "id": "char.customer.young_man_cap_tablet",
+          "anchor": {
+            "x": 1511,
+            "y": 1184
+          },
+          "kind": "sprite",
+          "overlaps": [
+            "char.customer.man_in_bucket_hat",
+            "char.customer.construction_worker"
+          ]
+        },
+        {
+          "x": 1667,
+          "y": 370,
+          "w": 332,
+          "h": 815,
+          "id": "char.customer.construction_worker",
+          "anchor": {
+            "x": 1833,
+            "y": 1185
+          },
+          "kind": "sprite",
+          "overlaps": [
+            "char.customer.young_man_cap_tablet"
+          ]
+        },
+        {
+          "x": 2032,
+          "y": 457,
+          "w": 307,
+          "h": 727,
+          "id": "char.customer.gogo_elder",
+          "anchor": {
+            "x": 2185,
+            "y": 1184
+          },
+          "kind": "sprite"
+        },
+        {
+          "x": 2353,
+          "y": 391,
+          "w": 328,
+          "h": 794,
+          "id": "char.customer.teen_shopper",
+          "anchor": {
+            "x": 2517,
+            "y": 1185
+          },
+          "kind": "sprite"
+        }
+      ]
+    },
+    {
+      "source": "monetise-ikasi-artwork/characters/employees/Business_employee_character_sprite.png",
+      "format": "png",
+      "width": 2720,
+      "height": 1530,
+      "mode": "RGBA",
+      "bytes": 9866032,
+      "sha256": "37f12bfe31a8ce6614ce94109a560df8ddcccb9b291080eec34a8a1be12447a3",
+      "alpha": {
+        "transparent_pct": 72.0,
+        "semi_pct": 1.2,
+        "opaque_pct": 26.8,
+        "faint_noise_px": 12899,
+        "trimmed_bbox": {
+          "x": 89,
+          "y": 273,
+          "w": 2566,
+          "h": 1059
+        },
+        "lowest_point": {
+          "x": 870,
+          "y": 1331
+        }
+      },
+      "id": "char.employees",
+      "domain": "world",
+      "kind": "sheet",
+      "status": "needs-work",
+      "runtime_target": null,
+      "notes": "5 employees, static front pose. ~40% taller than customers on their sheet.",
+      "regions": [
+        {
+          "x": 89,
+          "y": 296,
+          "w": 463,
+          "h": 1036,
+          "id": "char.employee.shop_attendant_woman",
+          "anchor": {
+            "x": 320,
+            "y": 1332
+          },
+          "kind": "sprite",
+          "overlaps": [
+            "char.employee.kota_cook"
+          ]
+        },
+        {
+          "x": 529,
+          "y": 281,
+          "w": 496,
+          "h": 1050,
+          "id": "char.employee.kota_cook",
+          "anchor": {
+            "x": 777,
+            "y": 1331
+          },
+          "kind": "sprite",
+          "overlaps": [
+            "char.employee.shop_attendant_woman"
+          ]
+        },
+        {
+          "x": 1108,
+          "y": 273,
+          "w": 504,
+          "h": 1059,
+          "id": "char.employee.barber",
+          "anchor": {
+            "x": 1360,
+            "y": 1332
+          },
+          "kind": "sprite"
+        },
+        {
+          "x": 1622,
+          "y": 283,
+          "w": 548,
+          "h": 1048,
+          "id": "char.employee.car_wash_attendant",
+          "anchor": {
+            "x": 1896,
+            "y": 1331
+          },
+          "kind": "sprite"
+        },
+        {
+          "x": 2190,
+          "y": 288,
+          "w": 465,
+          "h": 1043,
+          "id": "char.employee.hair_stylist",
+          "anchor": {
+            "x": 2422,
+            "y": 1331
+          },
+          "kind": "sprite"
+        }
+      ]
+    },
+    {
+      "source": "monetise-ikasi-artwork/characters/animations/Walking_animation_sprite.png",
+      "format": "png",
+      "width": 2720,
+      "height": 1530,
+      "mode": "RGBA",
+      "bytes": 8855309,
+      "sha256": "6309bcd0ac82c9cf2261886ee891de6f5c9386a106f4fe3364a558c1a5245911",
+      "alpha": {
+        "transparent_pct": 88.9,
+        "semi_pct": 1.0,
+        "opaque_pct": 10.1,
+        "faint_noise_px": 7510,
+        "trimmed_bbox": {
+          "x": 236,
+          "y": 25,
+          "w": 2218,
+          "h": 1491
+        },
+        "lowest_point": {
+          "x": 1773,
+          "y": 1515
+        }
+      },
+      "id": "char.walk_a",
+      "domain": "world",
+      "kind": "sheet",
+      "status": "needs-work",
+      "runtime_target": null,
+      "notes": "ONE character (green/yellow jacket, bucket hat), 4 directions x 4 frames on a 680x383 cell grid. Not the same character as any on the customer/employee sheets and ~2.2x smaller. 4-dir only (engine paths are 8-dir).",
+      "regions": [
+        {
+          "id": "char.walk_a.down_0",
+          "kind": "frame",
+          "direction": "down",
+          "frame": 0,
+          "cell": {
+            "x": 0,
+            "y": 0,
+            "w": 680,
+            "h": 383
+          },
+          "pivot_in_cell": {
+            "x": 340,
+            "y": 366
+          },
+          "x": 260,
+          "y": 25,
+          "w": 174,
+          "h": 342
+        },
+        {
+          "id": "char.walk_a.down_1",
+          "kind": "frame",
+          "direction": "down",
+          "frame": 1,
+          "cell": {
+            "x": 680,
+            "y": 0,
+            "w": 680,
+            "h": 383
+          },
+          "pivot_in_cell": {
+            "x": 340,
+            "y": 366
+          },
+          "x": 947,
+          "y": 25,
+          "w": 148,
+          "h": 343
+        },
+        {
+          "id": "char.walk_a.down_2",
+          "kind": "frame",
+          "direction": "down",
+          "frame": 2,
+          "cell": {
+            "x": 1360,
+            "y": 0,
+            "w": 680,
+            "h": 383
+          },
+          "pivot_in_cell": {
+            "x": 340,
+            "y": 366
+          },
+          "x": 1614,
+          "y": 25,
+          "w": 171,
+          "h": 342
+        },
+        {
+          "id": "char.walk_a.down_3",
+          "kind": "frame",
+          "direction": "down",
+          "frame": 3,
+          "cell": {
+            "x": 2040,
+            "y": 0,
+            "w": 680,
+            "h": 383
+          },
+          "pivot_in_cell": {
+            "x": 340,
+            "y": 366
+          },
+          "x": 2305,
+          "y": 25,
+          "w": 149,
+          "h": 343
+        },
+        {
+          "id": "char.walk_a.up_0",
+          "kind": "frame",
+          "direction": "up",
+          "frame": 0,
+          "cell": {
+            "x": 0,
+            "y": 382,
+            "w": 680,
+            "h": 383
+          },
+          "pivot_in_cell": {
+            "x": 340,
+            "y": 366
+          },
+          "x": 267,
+          "y": 409,
+          "w": 161,
+          "h": 341
+        },
+        {
+          "id": "char.walk_a.up_1",
+          "kind": "frame",
+          "direction": "up",
+          "frame": 1,
+          "cell": {
+            "x": 680,
+            "y": 382,
+            "w": 680,
+            "h": 383
+          },
+          "pivot_in_cell": {
+            "x": 340,
+            "y": 366
+          },
+          "x": 948,
+          "y": 410,
+          "w": 147,
+          "h": 339
+        },
+        {
+          "id": "char.walk_a.up_2",
+          "kind": "frame",
+          "direction": "up",
+          "frame": 2,
+          "cell": {
+            "x": 1360,
+            "y": 382,
+            "w": 680,
+            "h": 383
+          },
+          "pivot_in_cell": {
+            "x": 340,
+            "y": 366
+          },
+          "x": 1613,
+          "y": 410,
+          "w": 161,
+          "h": 340
+        },
+        {
+          "id": "char.walk_a.up_3",
+          "kind": "frame",
+          "direction": "up",
+          "frame": 3,
+          "cell": {
+            "x": 2040,
+            "y": 382,
+            "w": 680,
+            "h": 383
+          },
+          "pivot_in_cell": {
+            "x": 340,
+            "y": 366
+          },
+          "x": 2305,
+          "y": 410,
+          "w": 148,
+          "h": 340
+        },
+        {
+          "id": "char.walk_a.left_0",
+          "kind": "frame",
+          "direction": "left",
+          "frame": 0,
+          "cell": {
+            "x": 0,
+            "y": 765,
+            "w": 680,
+            "h": 383
+          },
+          "pivot_in_cell": {
+            "x": 340,
+            "y": 366
+          },
+          "x": 237,
+          "y": 788,
+          "w": 206,
+          "h": 342
+        },
+        {
+          "id": "char.walk_a.left_1",
+          "kind": "frame",
+          "direction": "left",
+          "frame": 1,
+          "cell": {
+            "x": 680,
+            "y": 765,
+            "w": 680,
+            "h": 383
+          },
+          "pivot_in_cell": {
+            "x": 340,
+            "y": 366
+          },
+          "x": 952,
+          "y": 788,
+          "w": 134,
+          "h": 346
+        },
+        {
+          "id": "char.walk_a.left_2",
+          "kind": "frame",
+          "direction": "left",
+          "frame": 2,
+          "cell": {
+            "x": 1360,
+            "y": 765,
+            "w": 680,
+            "h": 383
+          },
+          "pivot_in_cell": {
+            "x": 340,
+            "y": 366
+          },
+          "x": 1597,
+          "y": 789,
+          "w": 207,
+          "h": 341
+        },
+        {
+          "id": "char.walk_a.left_3",
+          "kind": "frame",
+          "direction": "left",
+          "frame": 3,
+          "cell": {
+            "x": 2040,
+            "y": 765,
+            "w": 680,
+            "h": 383
+          },
+          "pivot_in_cell": {
+            "x": 340,
+            "y": 366
+          },
+          "x": 2310,
+          "y": 789,
+          "w": 136,
+          "h": 345
+        },
+        {
+          "id": "char.walk_a.right_0",
+          "kind": "frame",
+          "direction": "right",
+          "frame": 0,
+          "cell": {
+            "x": 0,
+            "y": 1147,
+            "w": 680,
+            "h": 383
+          },
+          "pivot_in_cell": {
+            "x": 340,
+            "y": 366
+          },
+          "x": 236,
+          "y": 1171,
+          "w": 206,
+          "h": 341
+        },
+        {
+          "id": "char.walk_a.right_1",
+          "kind": "frame",
+          "direction": "right",
+          "frame": 1,
+          "cell": {
+            "x": 680,
+            "y": 1147,
+            "w": 680,
+            "h": 383
+          },
+          "pivot_in_cell": {
+            "x": 340,
+            "y": 366
+          },
+          "x": 951,
+          "y": 1170,
+          "w": 136,
+          "h": 346
+        },
+        {
+          "id": "char.walk_a.right_2",
+          "kind": "frame",
+          "direction": "right",
+          "frame": 2,
+          "cell": {
+            "x": 1360,
+            "y": 1147,
+            "w": 680,
+            "h": 383
+          },
+          "pivot_in_cell": {
+            "x": 340,
+            "y": 366
+          },
+          "x": 1595,
+          "y": 1171,
+          "w": 207,
+          "h": 341
+        },
+        {
+          "id": "char.walk_a.right_3",
+          "kind": "frame",
+          "direction": "right",
+          "frame": 3,
+          "cell": {
+            "x": 2040,
+            "y": 1147,
+            "w": 680,
+            "h": 383
+          },
+          "pivot_in_cell": {
+            "x": 340,
+            "y": 366
+          },
+          "x": 2312,
+          "y": 1170,
+          "w": 127,
+          "h": 346
+        }
+      ]
+    },
+    {
+      "source": "monetise-ikasi-artwork/vehicles/Township_vehicle_sprite.png",
+      "format": "png",
+      "width": 2720,
+      "height": 1530,
+      "mode": "RGBA",
+      "bytes": 6093176,
+      "sha256": "133b87e8195bad6b01256aa34c3bcb9cbc804e8a0ffde8e9e51a5ea9cff30f25",
+      "alpha": {
+        "transparent_pct": 82.4,
+        "semi_pct": 2.2,
+        "opaque_pct": 15.5,
+        "faint_noise_px": 8708,
+        "trimmed_bbox": {
+          "x": 78,
+          "y": 488,
+          "w": 2567,
+          "h": 574
+        },
+        "lowest_point": {
+          "x": 1259,
+          "y": 1061
+        }
+      },
+      "id": "vehicles.sheet",
+      "domain": "world",
+      "kind": "sheet",
+      "status": "blocked-ip",
+      "runtime_target": null,
+      "ip_note": "visible Toyota, Hyundai and Volkswagen badges",
+      "notes": "4 vehicles, one facing (south-east) each; baked purple ground shadows.",
+      "regions": [
+        {
+          "x": 78,
+          "y": 488,
+          "w": 654,
+          "h": 573,
+          "id": "vehicle.taxi_minibus",
+          "anchor": {
+            "x": 405,
+            "y": 1061
+          },
+          "kind": "sprite"
+        },
+        {
+          "x": 842,
+          "y": 499,
+          "w": 609,
+          "h": 563,
+          "id": "vehicle.delivery_truck",
+          "anchor": {
+            "x": 1146,
+            "y": 1062
+          },
+          "kind": "sprite"
+        },
+        {
+          "x": 1583,
+          "y": 635,
+          "w": 341,
+          "h": 408,
+          "id": "vehicle.courier_motorbike",
+          "anchor": {
+            "x": 1753,
+            "y": 1043
+          },
+          "kind": "sprite"
+        },
+        {
+          "x": 2053,
+          "y": 626,
+          "w": 592,
+          "h": 430,
+          "id": "vehicle.hatchback_car",
+          "anchor": {
+            "x": 2349,
+            "y": 1056
+          },
+          "kind": "sprite"
+        }
+      ]
+    },
+    {
+      "source": "monetise-ikasi-artwork/products/Spaza_shop_product_icon_collection.png",
+      "format": "png",
+      "width": 2720,
+      "height": 1530,
+      "mode": "RGBA",
+      "bytes": 6958060,
+      "sha256": "81654a1512de934d3de3dca28ffb6e39d159154c4cdfd411622b7bf453a98efe",
+      "alpha": {
+        "transparent_pct": 68.7,
+        "semi_pct": 0.8,
+        "opaque_pct": 30.4,
+        "faint_noise_px": 8915,
+        "trimmed_bbox": {
+          "x": 146,
+          "y": 65,
+          "w": 2501,
+          "h": 1395
+        },
+        "lowest_point": {
+          "x": 744,
+          "y": 1459
+        }
+      },
+      "id": "items.products",
+      "domain": "ui",
+      "kind": "sheet",
+      "status": "ready",
+      "runtime_target": null,
+      "notes": "15 item icons, irregular placement; fictional brands (Jozi Fizz, Lekka Chips, ...).",
+      "regions": [
+        {
+          "x": 216,
+          "y": 65,
+          "w": 162,
+          "h": 409,
+          "id": "item.jozi_fizz_cola",
+          "anchor": {
+            "x": 297,
+            "y": 474
+          },
+          "kind": "icon"
+        },
+        {
+          "x": 758,
+          "y": 72,
+          "w": 141,
+          "h": 397,
+          "id": "item.pure_water",
+          "anchor": {
+            "x": 828,
+            "y": 469
+          },
+          "kind": "icon"
+        },
+        {
+          "x": 1145,
+          "y": 127,
+          "w": 432,
+          "h": 308,
+          "id": "item.daily_bread",
+          "anchor": {
+            "x": 1361,
+            "y": 435
+          },
+          "kind": "icon"
+        },
+        {
+          "x": 1784,
+          "y": 75,
+          "w": 218,
+          "h": 391,
+          "id": "item.fresh_milk",
+          "anchor": {
+            "x": 1893,
+            "y": 466
+          },
+          "kind": "icon"
+        },
+        {
+          "x": 2233,
+          "y": 85,
+          "w": 386,
+          "h": 370,
+          "id": "item.eggs",
+          "anchor": {
+            "x": 2426,
+            "y": 455
+          },
+          "kind": "icon"
+        },
+        {
+          "x": 146,
+          "y": 570,
+          "w": 302,
+          "h": 394,
+          "id": "item.lekka_chips",
+          "anchor": {
+            "x": 297,
+            "y": 964
+          },
+          "kind": "icon"
+        },
+        {
+          "x": 684,
+          "y": 574,
+          "w": 290,
+          "h": 388,
+          "id": "item.sweeties",
+          "anchor": {
+            "x": 829,
+            "y": 962
+          },
+          "kind": "icon"
+        },
+        {
+          "x": 1167,
+          "y": 567,
+          "w": 386,
+          "h": 403,
+          "id": "item.mzansi_gold_choc",
+          "anchor": {
+            "x": 1360,
+            "y": 970
+          },
+          "kind": "icon"
+        },
+        {
+          "x": 1793,
+          "y": 557,
+          "w": 201,
+          "h": 421,
+          "id": "item.golden_oil",
+          "anchor": {
+            "x": 1893,
+            "y": 978
+          },
+          "kind": "icon"
+        },
+        {
+          "x": 2288,
+          "y": 566,
+          "w": 275,
+          "h": 404,
+          "id": "item.amandla_sugar",
+          "anchor": {
+            "x": 2425,
+            "y": 970
+          },
+          "kind": "icon"
+        },
+        {
+          "x": 149,
+          "y": 1077,
+          "w": 295,
+          "h": 381,
+          "id": "item.super_rice",
+          "anchor": {
+            "x": 296,
+            "y": 1458
+          },
+          "kind": "icon"
+        },
+        {
+          "x": 677,
+          "y": 1075,
+          "w": 303,
+          "h": 385,
+          "id": "item.spaza_wash_powder",
+          "anchor": {
+            "x": 828,
+            "y": 1460
+          },
+          "kind": "icon"
+        },
+        {
+          "x": 1181,
+          "y": 1091,
+          "w": 358,
+          "h": 355,
+          "id": "item.softy_toilet_paper",
+          "anchor": {
+            "x": 1360,
+            "y": 1446
+          },
+          "kind": "icon"
+        },
+        {
+          "x": 1768,
+          "y": 1081,
+          "w": 250,
+          "h": 373,
+          "id": "item.chakalaka_baked_beans",
+          "anchor": {
+            "x": 1893,
+            "y": 1454
+          },
+          "kind": "icon"
+        },
+        {
+          "x": 2205,
+          "y": 1131,
+          "w": 442,
+          "h": 271,
+          "id": "item.marie_biscuits",
+          "anchor": {
+            "x": 2426,
+            "y": 1402
+          },
+          "kind": "icon"
+        }
+      ]
+    },
+    {
+      "source": "monetise-ikasi-artwork/ui/icons/Mobile_game_UI_asset_collection_20322ee9.jpg",
+      "format": "jpeg",
+      "width": 2720,
+      "height": 1530,
+      "mode": "RGB",
+      "bytes": 2063588,
+      "sha256": "7648cc1341c981feb6642d135beeb98f99ec7e951b2a6cbb3b500f75c907ff24",
+      "alpha": null,
+      "id": "ui.icons",
+      "domain": "ui",
+      "kind": "sheet",
+      "status": "needs-work",
+      "runtime_target": null,
+      "notes": "OPAQUE JPG: 15 icons on baked cream rounded tiles (250,247,240 page / 242,229,212 tile). Needs matting to transparent PNG.",
+      "regions": [
+        {
+          "x": 134,
+          "y": 80,
+          "w": 414,
+          "h": 414,
+          "id": "ui.icon.cash_stack",
+          "anchor": {
+            "x": 341,
+            "y": 494
+          },
+          "kind": "icon_tile"
+        },
+        {
+          "x": 644,
+          "y": 80,
+          "w": 414,
+          "h": 414,
+          "id": "ui.icon.gold_bars",
+          "anchor": {
+            "x": 851,
+            "y": 494
+          },
+          "kind": "icon_tile"
+        },
+        {
+          "x": 1153,
+          "y": 80,
+          "w": 414,
+          "h": 414,
+          "id": "ui.icon.rank_badge",
+          "anchor": {
+            "x": 1360,
+            "y": 494
+          },
+          "kind": "icon_tile"
+        },
+        {
+          "x": 1662,
+          "y": 80,
+          "w": 414,
+          "h": 414,
+          "id": "ui.icon.shopfront",
+          "anchor": {
+            "x": 1869,
+            "y": 494
+          },
+          "kind": "icon_tile"
+        },
+        {
+          "x": 2172,
+          "y": 80,
+          "w": 414,
+          "h": 414,
+          "id": "ui.icon.market_stall",
+          "anchor": {
+            "x": 2379,
+            "y": 494
+          },
+          "kind": "icon_tile"
+        },
+        {
+          "x": 134,
+          "y": 559,
+          "w": 414,
+          "h": 413,
+          "id": "ui.icon.inventory_chest",
+          "anchor": {
+            "x": 341,
+            "y": 972
+          },
+          "kind": "icon_tile"
+        },
+        {
+          "x": 644,
+          "y": 558,
+          "w": 414,
+          "h": 414,
+          "id": "ui.icon.construction_site",
+          "anchor": {
+            "x": 851,
+            "y": 972
+          },
+          "kind": "icon_tile"
+        },
+        {
+          "x": 1153,
+          "y": 559,
+          "w": 414,
+          "h": 413,
+          "id": "ui.icon.staff_member",
+          "anchor": {
+            "x": 1360,
+            "y": 972
+          },
+          "kind": "icon_tile"
+        },
+        {
+          "x": 1662,
+          "y": 559,
+          "w": 414,
+          "h": 413,
+          "id": "ui.icon.upgrade_tools",
+          "anchor": {
+            "x": 1869,
+            "y": 972
+          },
+          "kind": "icon_tile"
+        },
+        {
+          "x": 2172,
+          "y": 559,
+          "w": 414,
+          "h": 413,
+          "id": "ui.icon.task_clipboard",
+          "anchor": {
+            "x": 2379,
+            "y": 972
+          },
+          "kind": "icon_tile"
+        },
+        {
+          "x": 134,
+          "y": 1037,
+          "w": 414,
+          "h": 413,
+          "id": "ui.icon.trophy",
+          "anchor": {
+            "x": 341,
+            "y": 1450
+          },
+          "kind": "icon_tile"
+        },
+        {
+          "x": 644,
+          "y": 1037,
+          "w": 414,
+          "h": 413,
+          "id": "ui.icon.settings_gears",
+          "anchor": {
+            "x": 851,
+            "y": 1450
+          },
+          "kind": "icon_tile"
+        },
+        {
+          "x": 1153,
+          "y": 1037,
+          "w": 414,
+          "h": 413,
+          "id": "ui.icon.notification_bell",
+          "anchor": {
+            "x": 1360,
+            "y": 1450
+          },
+          "kind": "icon_tile"
+        },
+        {
+          "x": 1662,
+          "y": 1037,
+          "w": 414,
+          "h": 413,
+          "id": "ui.icon.happy_customer",
+          "anchor": {
+            "x": 1869,
+            "y": 1450
+          },
+          "kind": "icon_tile"
+        },
+        {
+          "x": 2172,
+          "y": 1037,
+          "w": 414,
+          "h": 413,
+          "id": "ui.icon.delivery_truck",
+          "anchor": {
+            "x": 2379,
+            "y": 1450
+          },
+          "kind": "icon_tile"
+        }
+      ]
+    }
+  ]
+}
