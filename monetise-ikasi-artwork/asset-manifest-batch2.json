@@ -18,7 +18,21 @@
       "mode": "RGBA",
       "bytes": 3544072,
       "sha256": "a0665d8922336f0c3a94dc41a51cbfa9183d7b7e86f66aaebe953b56922b63ca",
-      "transparent_pct": 54.4
+      "transparent_pct": 54.4,
+      "trademark": {
+        "status": "blocked",
+        "excluded_from_build": true,
+        "marks": [
+          {
+            "brand": "jojo",
+            "confidence": "confirmed",
+            "replacement": "Unbranded tank (optional text: TANKIE)"
+          }
+        ],
+        "interim_fallback": "use one of the clear houses",
+        "register": "art-pipeline/trademark-manifest.json"
+      },
+      "excluded_from_build": true
     },
     {
       "id": "anim.barber_walk",
@@ -68,7 +82,14 @@
       "mode": "RGBA",
       "bytes": 3764118,
       "sha256": "f148b5a5df95c685237b2f4fd6486ac87d4d3f6e1e799e924caf29313ebd354a",
-      "transparent_pct": 52.4
+      "transparent_pct": 52.4,
+      "trademark": {
+        "status": "review",
+        "excluded_from_build": false,
+        "marks": [],
+        "interim_fallback": "usable only after a manual check of the roof dish",
+        "register": "art-pipeline/trademark-manifest.json"
+      }
     },
     {
       "id": "building.car_wash.construction",
@@ -83,7 +104,21 @@
       "mode": "RGBA",
       "bytes": 4066172,
       "sha256": "4339309e6090ecbb5be724e7bc94b9597319fbe83cd55ce9d8ded30f873b06e0",
-      "transparent_pct": 53.8
+      "transparent_pct": 53.8,
+      "trademark": {
+        "status": "blocked",
+        "excluded_from_build": true,
+        "marks": [
+          {
+            "brand": "jojo",
+            "confidence": "confirmed",
+            "replacement": "Unbranded tank (optional text: TANKIE)"
+          }
+        ],
+        "interim_fallback": "none: every car wash image carries the tank; the procedural renderer is the fallback",
+        "register": "art-pipeline/trademark-manifest.json"
+      },
+      "excluded_from_build": true
     },
     {
       "id": "building.barber_shop.construction",
@@ -143,7 +178,14 @@
       "mode": "RGBA",
       "bytes": 3969270,
       "sha256": "19681378d1c8e70a6963fd7003e6a42d35b2da17cd397a1be126b00dfb2312ec",
-      "transparent_pct": 53.9
+      "transparent_pct": 53.9,
+      "trademark": {
+        "status": "review",
+        "excluded_from_build": false,
+        "marks": [],
+        "interim_fallback": "usable only after a manual check of the roof dish",
+        "register": "art-pipeline/trademark-manifest.json"
+      }
     },
     {
       "id": "building.spaza.construction",
@@ -173,7 +215,14 @@
       "mode": "RGBA",
       "bytes": 3672055,
       "sha256": "3e27bd5c44eb563c215712b5b34d53056730ca1935e68fa7a0c9cf13c2739034",
-      "transparent_pct": 55.0
+      "transparent_pct": 55.0,
+      "trademark": {
+        "status": "review",
+        "excluded_from_build": false,
+        "marks": [],
+        "interim_fallback": "usable only after a manual check of the roof dish",
+        "register": "art-pipeline/trademark-manifest.json"
+      }
     },
     {
       "id": "char.customer.delivery_collector",
@@ -308,7 +357,14 @@
       "mode": "RGBA",
       "bytes": 3307816,
       "sha256": "40e71fa4b9cb676b593e27fbd772f54acd1729957efb4d7a834c093227e48f88",
-      "transparent_pct": 55.2
+      "transparent_pct": 55.2,
+      "trademark": {
+        "status": "review",
+        "excluded_from_build": false,
+        "marks": [],
+        "interim_fallback": "usable only after a manual check of dish/tank",
+        "register": "art-pipeline/trademark-manifest.json"
+      }
     },
     {
       "id": "building.shisha_nyama.day",
@@ -323,7 +379,14 @@
       "mode": "RGBA",
       "bytes": 4296457,
       "sha256": "4b896dbb10c466a0bf67138f0c9bed38ac000dd59aed4b450befe77f89310918",
-      "transparent_pct": 52.6
+      "transparent_pct": 52.6,
+      "trademark": {
+        "status": "review",
+        "excluded_from_build": false,
+        "marks": [],
+        "interim_fallback": "usable only after a manual check of the roof dish",
+        "register": "art-pipeline/trademark-manifest.json"
+      }
     },
     {
       "id": "building.repairs.day",
@@ -353,7 +416,14 @@
       "mode": "RGBA",
       "bytes": 2998207,
       "sha256": "cdb232140e817f3a72bb8d526c0595abf5bcefcbd41c6b752dd28d4e6b52fdc5",
-      "transparent_pct": 54.8
+      "transparent_pct": 54.8,
+      "trademark": {
+        "status": "review",
+        "excluded_from_build": false,
+        "marks": [],
+        "interim_fallback": "usable only after a manual check of the roof dish",
+        "register": "art-pipeline/trademark-manifest.json"
+      }
     },
     {
       "id": "building.kota_shop.night",
@@ -413,7 +483,14 @@
       "mode": "RGBA",
       "bytes": 3348064,
       "sha256": "a8667dd5459fdaf2b2eedb3e5d3c230be9ae916a9cbb86ee7072b1d1c93ed107",
-      "transparent_pct": 53.4
+      "transparent_pct": 53.4,
+      "trademark": {
+        "status": "review",
+        "excluded_from_build": false,
+        "marks": [],
+        "interim_fallback": "usable only after a manual check of the roof dish",
+        "register": "art-pipeline/trademark-manifest.json"
+      }
     },
     {
       "id": "building.car_wash.night",
@@ -428,7 +505,21 @@
       "mode": "RGBA",
       "bytes": 2597353,
       "sha256": "7ed64b0db469aba4c99cd7aa39d0b1446575c7ac3b920d3b55eb359c7b7e639a",
-      "transparent_pct": 63.8
+      "transparent_pct": 63.8,
+      "trademark": {
+        "status": "blocked",
+        "excluded_from_build": true,
+        "marks": [
+          {
+            "brand": "jojo",
+            "confidence": "confirmed",
+            "replacement": "Unbranded tank (optional text: TANKIE)"
+          }
+        ],
+        "interim_fallback": "none: every car wash image carries the tank; the procedural renderer is the fallback",
+        "register": "art-pipeline/trademark-manifest.json"
+      },
+      "excluded_from_build": true
     },
     {
       "id": "char.employee.kota_cook_2",
@@ -458,7 +549,14 @@
       "mode": "RGBA",
       "bytes": 3862263,
       "sha256": "7d5f41cc824fa4970e4eb532375af3280b5f43afd3a80e607e11c94061f68e67",
-      "transparent_pct": 51.8
+      "transparent_pct": 51.8,
+      "trademark": {
+        "status": "review",
+        "excluded_from_build": false,
+        "marks": [],
+        "interim_fallback": "usable only after a manual check of the roof dish",
+        "register": "art-pipeline/trademark-manifest.json"
+      }
     },
     {
       "id": "building.repairs.damaged",
@@ -488,7 +586,21 @@
       "mode": "RGBA",
       "bytes": 4691729,
       "sha256": "46d91e41e84d9f4cf0f85c7d27a3499fa66a36a3cc0abdf82c62ba6b6bd30144",
-      "transparent_pct": 43.5
+      "transparent_pct": 43.5,
+      "trademark": {
+        "status": "blocked",
+        "excluded_from_build": true,
+        "marks": [
+          {
+            "brand": "jojo",
+            "confidence": "confirmed",
+            "replacement": "Unbranded tank (optional text: TANKIE)"
+          }
+        ],
+        "interim_fallback": "none: every car wash image carries the tank; the procedural renderer is the fallback",
+        "register": "art-pipeline/trademark-manifest.json"
+      },
+      "excluded_from_build": true
     },
     {
       "id": "building.salon.damaged",
@@ -503,7 +615,14 @@
       "mode": "RGBA",
       "bytes": 3880803,
       "sha256": "9d2a93fc8dfd846653b93854d55949bef2ddedc80b987ad9c07129b9cd268462",
-      "transparent_pct": 54.4
+      "transparent_pct": 54.4,
+      "trademark": {
+        "status": "review",
+        "excluded_from_build": false,
+        "marks": [],
+        "interim_fallback": "usable only after a manual check of the roof dish",
+        "register": "art-pipeline/trademark-manifest.json"
+      }
     },
     {
       "id": "building.shisha_nyama.damaged",
@@ -518,7 +637,14 @@
       "mode": "RGBA",
       "bytes": 4234942,
       "sha256": "cf22146694537510ce26e6dfa7f909f2666ce1f55f0c9290d48875eba424134e",
-      "transparent_pct": 53.1
+      "transparent_pct": 53.1,
+      "trademark": {
+        "status": "review",
+        "excluded_from_build": false,
+        "marks": [],
+        "interim_fallback": "usable only after a manual check of the roof dish",
+        "register": "art-pipeline/trademark-manifest.json"
+      }
     },
     {
       "id": "building.kota_shop.damaged",
@@ -563,7 +689,14 @@
       "mode": "RGBA",
       "bytes": 4114913,
       "sha256": "019db2223890b49c41054a836074b9d0006e3a35db799434a53014e83ef7f7a4",
-      "transparent_pct": 54.5
+      "transparent_pct": 54.5,
+      "trademark": {
+        "status": "review",
+        "excluded_from_build": false,
+        "marks": [],
+        "interim_fallback": "usable only after a manual check of the roof dish",
+        "register": "art-pipeline/trademark-manifest.json"
+      }
     },
     {
       "id": "anim.employee_walk",
@@ -663,7 +796,21 @@
       "mode": "RGBA",
       "bytes": 3634823,
       "sha256": "b3947a50a594fb6ea472f7bbcbf5efcf9b789f012448b5e643d9045c742e9219",
-      "transparent_pct": 58.1
+      "transparent_pct": 58.1,
+      "trademark": {
+        "status": "blocked",
+        "excluded_from_build": true,
+        "marks": [
+          {
+            "brand": "toyota",
+            "confidence": "probable",
+            "replacement": "Kasi Cab (taxi minibus)"
+          }
+        ],
+        "interim_fallback": "none",
+        "register": "art-pipeline/trademark-manifest.json"
+      },
+      "excluded_from_build": true
     },
     {
       "id": "building.barber_shop.night",
@@ -713,7 +860,26 @@
       "mode": "RGBA",
       "bytes": 2807358,
       "sha256": "2ec6b7adb9cb02cfab3e06d0619dcf4f204d2092a3c16c67535c8a409667ed1c",
-      "transparent_pct": 64.0
+      "transparent_pct": 64.0,
+      "trademark": {
+        "status": "blocked",
+        "excluded_from_build": true,
+        "marks": [
+          {
+            "brand": "jojo",
+            "confidence": "confirmed",
+            "replacement": "Unbranded tank (optional text: TANKIE)"
+          },
+          {
+            "brand": "dstv",
+            "confidence": "confirmed",
+            "replacement": "Blank dish (optional text: KASIVISION)"
+          }
+        ],
+        "interim_fallback": "use one of the clear houses",
+        "register": "art-pipeline/trademark-manifest.json"
+      },
+      "excluded_from_build": true
     },
     {
       "id": "anim.customer_walk_d",
@@ -868,7 +1034,14 @@
       "mode": "RGBA",
       "bytes": 4025908,
       "sha256": "6d08cb52bbe562cb0e44ea235ec710d67bef8181ce47fd48797dbcf01bc93bbc",
-      "transparent_pct": 50.5
+      "transparent_pct": 50.5,
+      "trademark": {
+        "status": "review",
+        "excluded_from_build": false,
+        "marks": [],
+        "interim_fallback": "usable only after a manual check of the roof dish",
+        "register": "art-pipeline/trademark-manifest.json"
+      }
     },
     {
       "id": "anim.business_actions",
@@ -1053,7 +1226,26 @@
       "mode": "RGBA",
       "bytes": 4124581,
       "sha256": "14ab4ff3544592ba704fcf10905356845f1463d0522a4d54b80381037b9b1902",
-      "transparent_pct": 52.3
+      "transparent_pct": 52.3,
+      "trademark": {
+        "status": "blocked",
+        "excluded_from_build": true,
+        "marks": [
+          {
+            "brand": "jojo",
+            "confidence": "confirmed",
+            "replacement": "Unbranded tank (optional text: TANKIE)"
+          },
+          {
+            "brand": "dstv",
+            "confidence": "confirmed",
+            "replacement": "Blank dish (optional text: KASIVISION)"
+          }
+        ],
+        "interim_fallback": "use one of the clear houses",
+        "register": "art-pipeline/trademark-manifest.json"
+      },
+      "excluded_from_build": true
     },
     {
       "id": "building.house.orange_bungalow",
@@ -1068,7 +1260,21 @@
       "mode": "RGBA",
       "bytes": 3111168,
       "sha256": "1d6c555b0f3a5144ad1360c6f3efacaf0dc4f62036815f981b00939a17e8f142",
-      "transparent_pct": 57.4
+      "transparent_pct": 57.4,
+      "trademark": {
+        "status": "blocked",
+        "excluded_from_build": true,
+        "marks": [
+          {
+            "brand": "jojo",
+            "confidence": "confirmed",
+            "replacement": "Unbranded tank (optional text: TANKIE)"
+          }
+        ],
+        "interim_fallback": "use one of the clear houses",
+        "register": "art-pipeline/trademark-manifest.json"
+      },
+      "excluded_from_build": true
     },
     {
       "id": "building.house.teal_cottage",
@@ -1083,7 +1289,26 @@
       "mode": "RGBA",
       "bytes": 3750564,
       "sha256": "eaf561399ef619db49d117f86e2b776633e6a9cfc55976555709fd45c7360cd4",
-      "transparent_pct": 54.6
+      "transparent_pct": 54.6,
+      "trademark": {
+        "status": "blocked",
+        "excluded_from_build": true,
+        "marks": [
+          {
+            "brand": "jojo",
+            "confidence": "confirmed",
+            "replacement": "Unbranded tank (optional text: TANKIE)"
+          },
+          {
+            "brand": "dstv",
+            "confidence": "confirmed",
+            "replacement": "Blank dish (optional text: KASIVISION)"
+          }
+        ],
+        "interim_fallback": "use one of the clear houses",
+        "register": "art-pipeline/trademark-manifest.json"
+      },
+      "excluded_from_build": true
     },
     {
       "id": "building.house.brick_modern",
@@ -1098,7 +1323,14 @@
       "mode": "RGBA",
       "bytes": 2913144,
       "sha256": "c1f98f1019091b25306defd175e0ed0ad871a010750e694b5b6f0e2f2090d6bf",
-      "transparent_pct": 62.7
+      "transparent_pct": 62.7,
+      "trademark": {
+        "status": "review",
+        "excluded_from_build": false,
+        "marks": [],
+        "interim_fallback": "usable only after a manual check of dish/tank",
+        "register": "art-pipeline/trademark-manifest.json"
+      }
     },
     {
       "id": "prop.generator",
@@ -1203,7 +1435,21 @@
       "mode": "RGBA",
       "bytes": 2828386,
       "sha256": "c724fc91308b850b4c45191bc8dc5184e9670f3c3e30b64b0d0e4a34153116dd",
-      "transparent_pct": 53.4
+      "transparent_pct": 53.4,
+      "trademark": {
+        "status": "blocked",
+        "excluded_from_build": true,
+        "marks": [
+          {
+            "brand": "jojo",
+            "confidence": "confirmed",
+            "replacement": "Unbranded tank (optional text: TANKIE)"
+          }
+        ],
+        "interim_fallback": "not integrated anyway (alternative design, see BUILDING_VARIANTS.md)",
+        "register": "art-pipeline/trademark-manifest.json"
+      },
+      "excluded_from_build": true
     },
     {
       "id": "prop.product_display_rack",
@@ -1313,7 +1559,14 @@
       "mode": "RGBA",
       "bytes": 3460573,
       "sha256": "3ce25738c0d95bdb06ed71fed4accdd23eff653d7dd27d5f8c45235ea20c063b",
-      "transparent_pct": 57.2
+      "transparent_pct": 57.2,
+      "trademark": {
+        "status": "review",
+        "excluded_from_build": false,
+        "marks": [],
+        "interim_fallback": "usable only after a manual check of dish/tank",
+        "register": "art-pipeline/trademark-manifest.json"
+      }
     },
     {
       "id": "prop.wall_shelves",

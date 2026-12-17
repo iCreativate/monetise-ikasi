@@ -1,0 +1,652 @@
+{
+ "version": 1,
+ "evidence_files": [
+  "art-pipeline/ocr-scan.jsonl",
+  "art-pipeline/ocr-scan-x2.jsonl"
+ ],
+ "statuses": {
+  "blocked": "confirmed or probable third-party mark; excluded from the build; replacement must be supplied",
+  "review": "element that usually carries a mark is present; none found; owner to check at 100 % before use",
+  "clear": "viewed at overview size plus OCR twice; nothing found (not a legal clearance)"
+ },
+ "brands": {
+  "coca-cola": {
+   "owner": "The Coca-Cola Company",
+   "replacement": "Jozi Fizz",
+   "replacement_kind": "fictional brand already in the game (item.jozi_fizz_cola)",
+   "spec": "Use the existing Jozi Fizz label colours and wordmark on fridge, banners and crates. No red-and-white script, no contour-bottle trade dress."
+  },
+  "ice-cream-heart": {
+   "owner": "Unilever (Wall's / Heart brand)",
+   "replacement": "Kasi Cream",
+   "replacement_kind": "new fictional brand name (text only)",
+   "spec": "Plain white chest freezer with a generic ice-cream cone pictogram and the words KASI CREAM. No heart logo."
+  },
+  "jojo": {
+   "owner": "JoJo Tanks (Pty) Ltd",
+   "replacement": "Unbranded tank (optional text: TANKIE)",
+   "replacement_kind": "unbranded prop; the tank in the props sheet is already unbranded",
+   "spec": "Plain green or black water tank with no embossed name; if text is wanted use the fictional TANKIE."
+  },
+  "dstv": {
+   "owner": "MultiChoice (DStv)",
+   "replacement": "Blank dish (optional text: KASIVISION)",
+   "replacement_kind": "unbranded prop / fictional name",
+   "spec": "White dish with no lettering, or the fictional KASIVISION wordmark in a different colour from DStv's blue."
+  },
+  "toyota": {
+   "owner": "Toyota Motor Corporation",
+   "replacement": "Kasi Cab (taxi minibus)",
+   "replacement_kind": "fictional vehicle make, badge-less",
+   "spec": "Minibus with a generic grille/rear panel and no three-oval emblem; fictional plate. Body shape is generic panel-van; avoid exact Quantum/Hiace trade dress where possible."
+  },
+  "hyundai": {
+   "owner": "Hyundai Motor Company",
+   "replacement": "Mzansi Haul (light truck)",
+   "replacement_kind": "fictional vehicle make, badge-less",
+   "spec": "Light truck with no H badge."
+  },
+  "volkswagen": {
+   "owner": "Volkswagen AG",
+   "replacement": "Jozi Hatch (hatchback)",
+   "replacement_kind": "fictional vehicle make, badge-less",
+   "spec": "Hatchback with no VW roundel."
+  },
+  "rand-banknote": {
+   "owner": "South African Reserve Bank (note design and portrait of a real person)",
+   "replacement": "Generic fictional banknotes",
+   "spec": "Notes with an invented pattern and no real-person portrait or SARB design elements. Lower risk than the brands above; legal review recommended.",
+   "severity": "low"
+  }
+ },
+ "assets": [
+  {
+   "source": "monetise-ikasi-artwork/buildings/spaza/level-2/Spaza Shop 2.png",
+   "status": "blocked",
+   "excluded_from_build": true,
+   "marks": [
+    {
+     "brand": "ice-cream-heart",
+     "where": "ice-cream chest freezer, front of shop",
+     "evidence": "visual",
+     "confidence": "confirmed",
+     "replacement": "Kasi Cream"
+    }
+   ],
+   "kind": "building",
+   "interim_fallback": "use building.spaza.l1 art until clean L2 is supplied",
+   "note": ""
+  },
+  {
+   "source": "monetise-ikasi-artwork/buildings/spaza/level-3/Spaza Shop 3.png",
+   "status": "blocked",
+   "excluded_from_build": true,
+   "marks": [
+    {
+     "brand": "coca-cola",
+     "where": "glass-door fridge, left front",
+     "evidence": "visual",
+     "confidence": "confirmed",
+     "replacement": "Jozi Fizz"
+    },
+    {
+     "brand": "ice-cream-heart",
+     "where": "ice-cream chest freezer",
+     "evidence": "visual",
+     "confidence": "confirmed",
+     "replacement": "Kasi Cream"
+    }
+   ],
+   "kind": "building",
+   "interim_fallback": "use building.spaza.l1 art",
+   "note": ""
+  },
+  {
+   "source": "monetise-ikasi-artwork/buildings/spaza/level-4/Spaza Shop 4.png",
+   "status": "blocked",
+   "excluded_from_build": true,
+   "marks": [
+    {
+     "brand": "coca-cola",
+     "where": "two banners either side of the sign (x 821,1418 / y 384-610), glass-door fridge",
+     "evidence": "ocr+visual",
+     "confidence": "confirmed",
+     "replacement": "Jozi Fizz"
+    },
+    {
+     "brand": "ice-cream-heart",
+     "where": "ice-cream chest freezer",
+     "evidence": "visual",
+     "confidence": "confirmed",
+     "replacement": "Kasi Cream"
+    }
+   ],
+   "kind": "building",
+   "interim_fallback": "use building.spaza.l1 art",
+   "note": ""
+  },
+  {
+   "source": "monetise-ikasi-artwork/buildings/car-wash/Car Wash.png",
+   "status": "blocked",
+   "excluded_from_build": true,
+   "marks": [
+    {
+     "brand": "jojo",
+     "where": "green water tank(s) at the left of the lot",
+     "evidence": "ocr+visual",
+     "confidence": "confirmed",
+     "replacement": "Unbranded tank (optional text: TANKIE)"
+    }
+   ],
+   "kind": "building",
+   "interim_fallback": "none: every car wash image carries the tank; the procedural renderer is the fallback",
+   "note": "all four car wash images are affected, so the business has no clean art at all"
+  },
+  {
+   "source": "monetise-ikasi-artwork/buildings/car-wash/night/Create_building_night_state_fb6f6bc1_2K.png",
+   "status": "blocked",
+   "excluded_from_build": true,
+   "marks": [
+    {
+     "brand": "jojo",
+     "where": "green water tank(s) at the left of the lot",
+     "evidence": "ocr+visual",
+     "confidence": "confirmed",
+     "replacement": "Unbranded tank (optional text: TANKIE)"
+    }
+   ],
+   "kind": "building",
+   "interim_fallback": "none: every car wash image carries the tank; the procedural renderer is the fallback",
+   "note": "all four car wash images are affected, so the business has no clean art at all"
+  },
+  {
+   "source": "monetise-ikasi-artwork/buildings/car-wash/damaged/Create_damaged_building_state_3d7594c8_2K.png",
+   "status": "blocked",
+   "excluded_from_build": true,
+   "marks": [
+    {
+     "brand": "jojo",
+     "where": "green water tank(s) at the left of the lot",
+     "evidence": "ocr+visual",
+     "confidence": "confirmed",
+     "replacement": "Unbranded tank (optional text: TANKIE)"
+    }
+   ],
+   "kind": "building",
+   "interim_fallback": "none: every car wash image carries the tank; the procedural renderer is the fallback",
+   "note": "all four car wash images are affected, so the business has no clean art at all"
+  },
+  {
+   "source": "monetise-ikasi-artwork/buildings/car-wash/construction/Building_under_construction_1983a96e_2K.png",
+   "status": "blocked",
+   "excluded_from_build": true,
+   "marks": [
+    {
+     "brand": "jojo",
+     "where": "green water tank(s) at the left of the lot",
+     "evidence": "ocr+visual",
+     "confidence": "confirmed",
+     "replacement": "Unbranded tank (optional text: TANKIE)"
+    }
+   ],
+   "kind": "building",
+   "interim_fallback": "none: every car wash image carries the tank; the procedural renderer is the fallback",
+   "note": "all four car wash images are affected, so the business has no clean art at all"
+  },
+  {
+   "source": "monetise-ikasi-artwork/buildings/salon/Hair_salon_storefront.png",
+   "status": "blocked",
+   "excluded_from_build": true,
+   "marks": [
+    {
+     "brand": "dstv",
+     "where": "satellite dish on the roof",
+     "evidence": "visual",
+     "confidence": "confirmed",
+     "replacement": "Blank dish (optional text: KASIVISION)"
+    }
+   ],
+   "kind": "building",
+   "interim_fallback": "none for the day state",
+   "note": ""
+  },
+  {
+   "source": "monetise-ikasi-artwork/buildings/spaza/variants/Spaza_shop_game_asset_aba0ccd4_2K.png",
+   "status": "blocked",
+   "excluded_from_build": true,
+   "marks": [
+    {
+     "brand": "jojo",
+     "where": "water tank at the right wall (x 1750-1860, y 950-1020)",
+     "evidence": "ocr+visual",
+     "confidence": "confirmed",
+     "replacement": "Unbranded tank (optional text: TANKIE)"
+    }
+   ],
+   "kind": "building",
+   "interim_fallback": "not integrated anyway (alternative design, see BUILDING_VARIANTS.md)",
+   "note": ""
+  },
+  {
+   "source": "monetise-ikasi-artwork/buildings/houses/2D_illustrated_house_building_asset_55e6f567_2K.png",
+   "status": "blocked",
+   "excluded_from_build": true,
+   "marks": [
+    {
+     "brand": "jojo",
+     "where": "tank",
+     "evidence": "ocr+visual",
+     "confidence": "confirmed",
+     "replacement": "Unbranded tank (optional text: TANKIE)"
+    }
+   ],
+   "kind": "building",
+   "interim_fallback": "use one of the clear houses",
+   "note": ""
+  },
+  {
+   "source": "monetise-ikasi-artwork/buildings/houses/Create_township_rental_property___c6939942_2K.png",
+   "status": "blocked",
+   "excluded_from_build": true,
+   "marks": [
+    {
+     "brand": "jojo",
+     "where": "tank",
+     "evidence": "ocr+visual",
+     "confidence": "confirmed",
+     "replacement": "Unbranded tank (optional text: TANKIE)"
+    },
+    {
+     "brand": "dstv",
+     "where": "wall-mounted dish",
+     "evidence": "ocr+visual",
+     "confidence": "confirmed",
+     "replacement": "Blank dish (optional text: KASIVISION)"
+    }
+   ],
+   "kind": "building",
+   "interim_fallback": "use one of the clear houses",
+   "note": ""
+  },
+  {
+   "source": "monetise-ikasi-artwork/buildings/houses/House_illustration_design_asset_2d76d391_2K.png",
+   "status": "blocked",
+   "excluded_from_build": true,
+   "marks": [
+    {
+     "brand": "jojo",
+     "where": "tank",
+     "evidence": "ocr+visual",
+     "confidence": "confirmed",
+     "replacement": "Unbranded tank (optional text: TANKIE)"
+    }
+   ],
+   "kind": "building",
+   "interim_fallback": "use one of the clear houses",
+   "note": ""
+  },
+  {
+   "source": "monetise-ikasi-artwork/buildings/houses/House_building_asset_for_game_39b474c8_2K.png",
+   "status": "blocked",
+   "excluded_from_build": true,
+   "marks": [
+    {
+     "brand": "jojo",
+     "where": "tank",
+     "evidence": "ocr+visual",
+     "confidence": "confirmed",
+     "replacement": "Unbranded tank (optional text: TANKIE)"
+    },
+    {
+     "brand": "dstv",
+     "where": "wall-mounted dish",
+     "evidence": "ocr+visual",
+     "confidence": "confirmed",
+     "replacement": "Blank dish (optional text: KASIVISION)"
+    }
+   ],
+   "kind": "building",
+   "interim_fallback": "use one of the clear houses",
+   "note": ""
+  },
+  {
+   "source": "monetise-ikasi-artwork/buildings/houses/Illustrated_South_African_townsh__51e1128a_2K.png",
+   "status": "blocked",
+   "excluded_from_build": true,
+   "marks": [
+    {
+     "brand": "jojo",
+     "where": "tank",
+     "evidence": "ocr+visual",
+     "confidence": "confirmed",
+     "replacement": "Unbranded tank (optional text: TANKIE)"
+    },
+    {
+     "brand": "dstv",
+     "where": "wall-mounted dish",
+     "evidence": "visual",
+     "confidence": "confirmed",
+     "replacement": "Blank dish (optional text: KASIVISION)"
+    }
+   ],
+   "kind": "building",
+   "interim_fallback": "use one of the clear houses",
+   "note": ""
+  },
+  {
+   "source": "monetise-ikasi-artwork/vehicles/Township_vehicle_sprite.png",
+   "status": "blocked",
+   "excluded_from_build": true,
+   "marks": [
+    {
+     "brand": "toyota",
+     "where": "minibus badge",
+     "evidence": "visual",
+     "confidence": "confirmed",
+     "replacement": "Kasi Cab (taxi minibus)"
+    },
+    {
+     "brand": "hyundai",
+     "where": "truck badge",
+     "evidence": "visual",
+     "confidence": "confirmed",
+     "replacement": "Mzansi Haul (light truck)"
+    },
+    {
+     "brand": "volkswagen",
+     "where": "red hatchback badge",
+     "evidence": "visual",
+     "confidence": "confirmed",
+     "replacement": "Jozi Hatch (hatchback)"
+    }
+   ],
+   "kind": "vehicles",
+   "interim_fallback": "none; vehicles stay out of the build",
+   "note": ""
+  },
+  {
+   "source": "monetise-ikasi-artwork/buildings/taxi-rank/Create_modular_taxi_rank_asset_4604aab2_2K.png",
+   "status": "blocked",
+   "excluded_from_build": true,
+   "marks": [
+    {
+     "brand": "toyota",
+     "where": "three-oval emblem above the number plate on the rear of the white minibus; Quantum/Hiace body shape",
+     "evidence": "visual",
+     "confidence": "probable",
+     "replacement": "Kasi Cab (taxi minibus)"
+    }
+   ],
+   "kind": "building",
+   "interim_fallback": "none",
+   "note": "legibility is low at this scale; treat as marked until the owner has checked at 100 %"
+  },
+  {
+   "source": "monetise-ikasi-artwork/environment/township/Mobile_business_tycoon_game_art_023489ad.jpg",
+   "status": "blocked",
+   "excluded_from_build": true,
+   "marks": [
+    {
+     "brand": "jojo",
+     "where": "tank in the reference scene",
+     "evidence": "ocr",
+     "confidence": "confirmed",
+     "replacement": "Unbranded tank (optional text: TANKIE)"
+    }
+   ],
+   "kind": "reference scene",
+   "interim_fallback": "reference-only art, was never going into the build",
+   "note": ""
+  },
+  {
+   "source": "monetise-ikasi-artwork/branding/app-icon/Design_mobile_game_app_icon_742e2193_2K.jpg",
+   "status": "blocked",
+   "excluded_from_build": true,
+   "marks": [
+    {
+     "brand": "coca-cola",
+     "where": "red crate script and bottle labels, lower left",
+     "evidence": "visual",
+     "confidence": "confirmed",
+     "replacement": "Jozi Fizz"
+    },
+    {
+     "brand": "rand-banknote",
+     "where": "rand notes with a portrait, left",
+     "evidence": "visual",
+     "confidence": "probable",
+     "replacement": "Generic fictional banknotes"
+    }
+   ],
+   "kind": "app icon",
+   "interim_fallback": "launcher icons are built from the logo badge instead (docs/PWA_ICON_REPORT.md)",
+   "note": ""
+  },
+  {
+   "source": "monetise-ikasi-artwork/branding/app-icon/Create_app_icon_39ece19a_2K.jpg",
+   "status": "review",
+   "excluded_from_build": false,
+   "marks": [
+    {
+     "brand": "rand-banknote",
+     "where": "rand notes with a portrait, left",
+     "evidence": "visual",
+     "confidence": "probable",
+     "replacement": "Generic fictional banknotes"
+    }
+   ],
+   "kind": "app icon",
+   "interim_fallback": "not used",
+   "note": "crates and bottles carry generic \"SPAZA\" labels (no Coca-Cola); baked rounded gold frame on dark corners makes it unsuitable as-is"
+  },
+  {
+   "source": "monetise-ikasi-artwork/branding/app-icon/Design_mobile_game_app_icon_990d0dfc_2K.jpg",
+   "status": "review",
+   "excluded_from_build": false,
+   "marks": [
+    {
+     "brand": "rand-banknote",
+     "where": "rand notes with a portrait, left",
+     "evidence": "visual",
+     "confidence": "probable",
+     "replacement": "Generic fictional banknotes"
+    }
+   ],
+   "kind": "app icon",
+   "interim_fallback": "not used",
+   "note": "crates and bottles carry generic \"SPAZA\" labels (no Coca-Cola); baked rounded gold frame on dark corners makes it unsuitable as-is"
+  },
+  {
+   "source": "monetise-ikasi-artwork/buildings/salon/night/Create_building_night_state_c629e40b_2K.png",
+   "status": "review",
+   "excluded_from_build": false,
+   "marks": [],
+   "kind": "building",
+   "interim_fallback": "usable only after a manual check of the roof dish",
+   "note": "roof dish present; day image of the same dish carries DStv"
+  },
+  {
+   "source": "monetise-ikasi-artwork/buildings/salon/damaged/Create_damaged_building_state_4153f6ba_2K.png",
+   "status": "review",
+   "excluded_from_build": false,
+   "marks": [],
+   "kind": "building",
+   "interim_fallback": "usable only after a manual check of the roof dish",
+   "note": "roof dish present; day image of the same dish carries DStv"
+  },
+  {
+   "source": "monetise-ikasi-artwork/buildings/salon/construction/Building_under_construction_with__f1d418ce_2K.png",
+   "status": "review",
+   "excluded_from_build": false,
+   "marks": [],
+   "kind": "building",
+   "interim_fallback": "usable only after a manual check of the roof dish",
+   "note": "roof dish present; day image of the same dish carries DStv"
+  },
+  {
+   "source": "monetise-ikasi-artwork/buildings/barber-shop/fresh-cuts-container/Create_container_barber_shop_bui__f076beb8_2K.png",
+   "status": "review",
+   "excluded_from_build": false,
+   "marks": [],
+   "kind": "building",
+   "interim_fallback": "usable only after a manual check of the roof dish",
+   "note": "dish present; no lettering found by OCR (which is unreliable on small dishes)"
+  },
+  {
+   "source": "monetise-ikasi-artwork/buildings/barber-shop/fresh-cuts-container/construction/Creating_building_under_construc__9c9b3a5f_2K.png",
+   "status": "review",
+   "excluded_from_build": false,
+   "marks": [],
+   "kind": "building",
+   "interim_fallback": "usable only after a manual check of the roof dish",
+   "note": "dish present; no lettering found by OCR (which is unreliable on small dishes)"
+  },
+  {
+   "source": "monetise-ikasi-artwork/buildings/barber-shop/fresh-cuts-container/damaged/Create_damaged_building_state_f8bba40f_2K.png",
+   "status": "review",
+   "excluded_from_build": false,
+   "marks": [],
+   "kind": "building",
+   "interim_fallback": "usable only after a manual check of the roof dish",
+   "note": "dish present; no lettering found by OCR (which is unreliable on small dishes)"
+  },
+  {
+   "source": "monetise-ikasi-artwork/buildings/barber-shop/fresh-cuts-container/night/Create_building_night_state_19f4efa2_2K.png",
+   "status": "review",
+   "excluded_from_build": false,
+   "marks": [],
+   "kind": "building",
+   "interim_fallback": "usable only after a manual check of the roof dish",
+   "note": "dish present; no lettering found by OCR (which is unreliable on small dishes)"
+  },
+  {
+   "source": "monetise-ikasi-artwork/buildings/shisha-nyama/Create_South_African_township_bu__7d34f671_2K.png",
+   "status": "review",
+   "excluded_from_build": false,
+   "marks": [],
+   "kind": "building",
+   "interim_fallback": "usable only after a manual check of the roof dish",
+   "note": "dish present; no lettering found by OCR (which is unreliable on small dishes)"
+  },
+  {
+   "source": "monetise-ikasi-artwork/buildings/shisha-nyama/construction/Building_under_construction_with__04f4bc19_2K.png",
+   "status": "review",
+   "excluded_from_build": false,
+   "marks": [],
+   "kind": "building",
+   "interim_fallback": "usable only after a manual check of the roof dish",
+   "note": "dish present; no lettering found by OCR (which is unreliable on small dishes)"
+  },
+  {
+   "source": "monetise-ikasi-artwork/buildings/shisha-nyama/damaged/Create_damaged_building_state_44b9b630_2K.png",
+   "status": "review",
+   "excluded_from_build": false,
+   "marks": [],
+   "kind": "building",
+   "interim_fallback": "usable only after a manual check of the roof dish",
+   "note": "dish present; no lettering found by OCR (which is unreliable on small dishes)"
+  },
+  {
+   "source": "monetise-ikasi-artwork/buildings/shisha-nyama/night/Building_night_lighting_design_9207fc7c_2K.png",
+   "status": "review",
+   "excluded_from_build": false,
+   "marks": [],
+   "kind": "building",
+   "interim_fallback": "usable only after a manual check of the roof dish",
+   "note": "dish present; no lettering found by OCR (which is unreliable on small dishes)"
+  },
+  {
+   "source": "monetise-ikasi-artwork/buildings/houses/Corrugated_iron_house_asset_e0750488_2K.png",
+   "status": "review",
+   "excluded_from_build": false,
+   "marks": [],
+   "kind": "building",
+   "interim_fallback": "usable only after a manual check of dish/tank",
+   "note": "dish and/or water tank present, no lettering found"
+  },
+  {
+   "source": "monetise-ikasi-artwork/buildings/houses/Illustrated_South_African_townsh__e95cc14a_2K.png",
+   "status": "review",
+   "excluded_from_build": false,
+   "marks": [],
+   "kind": "building",
+   "interim_fallback": "usable only after a manual check of dish/tank",
+   "note": "dish and/or water tank present, no lettering found"
+  },
+  {
+   "source": "monetise-ikasi-artwork/buildings/houses/Township_house_game_asset_8022e2ca_2K.png",
+   "status": "review",
+   "excluded_from_build": false,
+   "marks": [],
+   "kind": "building",
+   "interim_fallback": "usable only after a manual check of dish/tank",
+   "note": "dish and/or water tank present, no lettering found"
+  }
+ ],
+ "clear": [
+  {
+   "source": "monetise-ikasi-artwork/buildings/spaza/level-1/Spaza Shop 1.png",
+   "status": "clear"
+  },
+  {
+   "source": "monetise-ikasi-artwork/buildings/spaza/night/Create_building_night_state_9c3d514c_2K.png",
+   "status": "clear"
+  },
+  {
+   "source": "monetise-ikasi-artwork/buildings/spaza/damaged/Creating_damaged_building_state_d07421f3_2K.png",
+   "status": "clear"
+  },
+  {
+   "source": "monetise-ikasi-artwork/buildings/spaza/construction/Building_under_construction_with__b223c34c_2K.png",
+   "status": "clear"
+  },
+  {
+   "source": "monetise-ikasi-artwork/buildings/barber-shop/Barber Shop.png",
+   "status": "clear"
+  },
+  {
+   "source": "monetise-ikasi-artwork/buildings/barber-shop/construction/Building_under_construction_scaf__8d1e2e97_2K.png",
+   "status": "clear"
+  },
+  {
+   "source": "monetise-ikasi-artwork/buildings/barber-shop/damaged/Create_damaged_building_state_bcd6f2f2_2K.png",
+   "status": "clear"
+  },
+  {
+   "source": "monetise-ikasi-artwork/buildings/barber-shop/night/Create_night_building_state_6af00f6a_2K.png",
+   "status": "clear"
+  },
+  {
+   "source": "monetise-ikasi-artwork/buildings/kota-shop/Kota Shop.png",
+   "status": "clear"
+  },
+  {
+   "source": "monetise-ikasi-artwork/buildings/kota-shop/construction/Building_under_construction_scaf__f5ca8ae5_2K.png",
+   "status": "clear"
+  },
+  {
+   "source": "monetise-ikasi-artwork/buildings/kota-shop/damaged/Create_damaged_building_state_9fdd3afd_2K.png",
+   "status": "clear"
+  },
+  {
+   "source": "monetise-ikasi-artwork/buildings/kota-shop/night/Create_building_night_state_79da1c36_2K.png",
+   "status": "clear"
+  },
+  {
+   "source": "monetise-ikasi-artwork/buildings/repairs-kiosk/Create_a_standalone_township_REPAIRS_749d194a_2K.png",
+   "status": "clear"
+  },
+  {
+   "source": "monetise-ikasi-artwork/buildings/repairs-kiosk/construction/Building_under_construction_scaf__a6a8bcc0_2K.png",
+   "status": "clear"
+  },
+  {
+   "source": "monetise-ikasi-artwork/buildings/repairs-kiosk/damaged/Create_damaged_building_state_310dc4e2_2K.png",
+   "status": "clear"
+  },
+  {
+   "source": "monetise-ikasi-artwork/buildings/repairs-kiosk/night/Create_building_night_state_ae9d8810_2K.png",
+   "status": "clear"
+  }
+ ]
+}

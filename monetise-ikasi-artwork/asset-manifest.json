@@ -130,7 +130,21 @@
       "kind": "single",
       "status": "blocked-ip",
       "ip_note": "ice-cream freezer carries a Wall's/Heart-style logo",
-      "runtime_target": null
+      "runtime_target": null,
+      "trademark": {
+        "status": "blocked",
+        "excluded_from_build": true,
+        "marks": [
+          {
+            "brand": "ice-cream-heart",
+            "confidence": "confirmed",
+            "replacement": "Kasi Cream"
+          }
+        ],
+        "interim_fallback": "use building.spaza.l1 art until clean L2 is supplied",
+        "register": "art-pipeline/trademark-manifest.json"
+      },
+      "excluded_from_build": true
     },
     {
       "source": "monetise-ikasi-artwork/buildings/spaza/level-3/Spaza Shop 3.png",
@@ -161,7 +175,26 @@
       "kind": "single",
       "status": "blocked-ip",
       "ip_note": "Coca-Cola fridge, ice-cream freezer logo",
-      "runtime_target": null
+      "runtime_target": null,
+      "trademark": {
+        "status": "blocked",
+        "excluded_from_build": true,
+        "marks": [
+          {
+            "brand": "coca-cola",
+            "confidence": "confirmed",
+            "replacement": "Jozi Fizz"
+          },
+          {
+            "brand": "ice-cream-heart",
+            "confidence": "confirmed",
+            "replacement": "Kasi Cream"
+          }
+        ],
+        "interim_fallback": "use building.spaza.l1 art",
+        "register": "art-pipeline/trademark-manifest.json"
+      },
+      "excluded_from_build": true
     },
     {
       "source": "monetise-ikasi-artwork/buildings/spaza/level-4/Spaza Shop 4.png",
@@ -192,7 +225,26 @@
       "kind": "single",
       "status": "blocked-ip",
       "ip_note": "two Coca-Cola signs, Coca-Cola fridge, ice-cream freezer logo",
-      "runtime_target": null
+      "runtime_target": null,
+      "trademark": {
+        "status": "blocked",
+        "excluded_from_build": true,
+        "marks": [
+          {
+            "brand": "coca-cola",
+            "confidence": "confirmed",
+            "replacement": "Jozi Fizz"
+          },
+          {
+            "brand": "ice-cream-heart",
+            "confidence": "confirmed",
+            "replacement": "Kasi Cream"
+          }
+        ],
+        "interim_fallback": "use building.spaza.l1 art",
+        "register": "art-pipeline/trademark-manifest.json"
+      },
+      "excluded_from_build": true
     },
     {
       "source": "monetise-ikasi-artwork/buildings/kota-shop/Kota Shop.png",
@@ -285,7 +337,21 @@
       "kind": "single",
       "status": "blocked-ip",
       "ip_note": "JoJo-branded water tanks",
-      "runtime_target": null
+      "runtime_target": null,
+      "trademark": {
+        "status": "blocked",
+        "excluded_from_build": true,
+        "marks": [
+          {
+            "brand": "jojo",
+            "confidence": "confirmed",
+            "replacement": "Unbranded tank (optional text: TANKIE)"
+          }
+        ],
+        "interim_fallback": "none: every car wash image carries the tank; the procedural renderer is the fallback",
+        "register": "art-pipeline/trademark-manifest.json"
+      },
+      "excluded_from_build": true
     },
     {
       "source": "monetise-ikasi-artwork/buildings/salon/Hair_salon_storefront.png",
@@ -316,7 +382,21 @@
       "kind": "single",
       "status": "blocked-ip",
       "ip_note": "DStv dish logo",
-      "runtime_target": null
+      "runtime_target": null,
+      "trademark": {
+        "status": "blocked",
+        "excluded_from_build": true,
+        "marks": [
+          {
+            "brand": "dstv",
+            "confidence": "confirmed",
+            "replacement": "Blank dish (optional text: KASIVISION)"
+          }
+        ],
+        "interim_fallback": "none for the day state",
+        "register": "art-pipeline/trademark-manifest.json"
+      },
+      "excluded_from_build": true
     },
     {
       "source": "monetise-ikasi-artwork/environment/pavements/Game_environment_tileset_design.png",
@@ -1409,7 +1489,21 @@
       "kind": "scene",
       "status": "reference-only",
       "runtime_target": null,
-      "notes": "Opaque concept scene. Shows businesses (Fresh Cuts container barber, Shisha Nyama, repairs kiosk) that have no sprite yet."
+      "notes": "Opaque concept scene. Shows businesses (Fresh Cuts container barber, Shisha Nyama, repairs kiosk) that have no sprite yet.",
+      "trademark": {
+        "status": "blocked",
+        "excluded_from_build": true,
+        "marks": [
+          {
+            "brand": "jojo",
+            "confidence": "confirmed",
+            "replacement": "Unbranded tank (optional text: TANKIE)"
+          }
+        ],
+        "interim_fallback": "reference-only art, was never going into the build",
+        "register": "art-pipeline/trademark-manifest.json"
+      },
+      "excluded_from_build": true
     },
     {
       "source": "monetise-ikasi-artwork/environment/roads/Township_environment_for_mobile_…_7f1ba31c.jpg",
@@ -2106,7 +2200,31 @@
           },
           "kind": "sprite"
         }
-      ]
+      ],
+      "trademark": {
+        "status": "blocked",
+        "excluded_from_build": true,
+        "marks": [
+          {
+            "brand": "toyota",
+            "confidence": "confirmed",
+            "replacement": "Kasi Cab (taxi minibus)"
+          },
+          {
+            "brand": "hyundai",
+            "confidence": "confirmed",
+            "replacement": "Mzansi Haul (light truck)"
+          },
+          {
+            "brand": "volkswagen",
+            "confidence": "confirmed",
+            "replacement": "Jozi Hatch (hatchback)"
+          }
+        ],
+        "interim_fallback": "none; vehicles stay out of the build",
+        "register": "art-pipeline/trademark-manifest.json"
+      },
+      "excluded_from_build": true
     },
     {
       "source": "monetise-ikasi-artwork/products/Spaza_shop_product_icon_collection.png",

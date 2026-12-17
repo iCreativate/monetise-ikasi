@@ -111,7 +111,20 @@
       "mode": "RGB",
       "bytes": 992532,
       "sha256": "386de1bb4ac37f055c71c7feee493ff0fb7be47584c9821dd12d383012fc7528",
-      "opaque": true
+      "opaque": true,
+      "trademark": {
+        "status": "review",
+        "excluded_from_build": false,
+        "marks": [
+          {
+            "brand": "rand-banknote",
+            "confidence": "probable",
+            "replacement": "Generic fictional banknotes"
+          }
+        ],
+        "interim_fallback": "not used",
+        "register": "art-pipeline/trademark-manifest.json"
+      }
     },
     {
       "id": "ui.icon.bank",
@@ -505,7 +518,26 @@
       "mode": "RGB",
       "bytes": 1040747,
       "sha256": "b880b214495d208bddd1ca5bb6e76b08f866d8f6acbb1150233fa424b6ee1996",
-      "opaque": true
+      "opaque": true,
+      "trademark": {
+        "status": "blocked",
+        "excluded_from_build": true,
+        "marks": [
+          {
+            "brand": "coca-cola",
+            "confidence": "confirmed",
+            "replacement": "Jozi Fizz"
+          },
+          {
+            "brand": "rand-banknote",
+            "confidence": "probable",
+            "replacement": "Generic fictional banknotes"
+          }
+        ],
+        "interim_fallback": "launcher icons are built from the logo badge instead (docs/PWA_ICON_REPORT.md)",
+        "register": "art-pipeline/trademark-manifest.json"
+      },
+      "excluded_from_build": true
     },
     {
       "id": "branding.app_icon.d",
@@ -520,7 +552,20 @@
       "mode": "RGB",
       "bytes": 997869,
       "sha256": "a7016aee72db0e0e539ebf789448d98f959d8cab14a3c063f6e3fee5ad9c7970",
-      "opaque": true
+      "opaque": true,
+      "trademark": {
+        "status": "review",
+        "excluded_from_build": false,
+        "marks": [
+          {
+            "brand": "rand-banknote",
+            "confidence": "probable",
+            "replacement": "Generic fictional banknotes"
+          }
+        ],
+        "interim_fallback": "not used",
+        "register": "art-pipeline/trademark-manifest.json"
+      }
     }
   ]
 }
