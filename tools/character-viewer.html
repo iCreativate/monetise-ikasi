@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<!-- ═══════════════════════════════════════════════════════════════
+     Monetise iKasi — character animation viewer and test page (dev tool, not shipped).
+     Serve the repo root (python3 -m http.server 8000) and open /tools/character-viewer.html.
+     1. Every character x every state/direction, animating live, with baseline / anchor / cell overlays.
+     2. A depth-sorted isometric scene with state changes (walk, idle, work, sit).
+     3. Render tests: draws each animation through CharacterAnimator.draw() and checks the pixels
+        (ground line, figure height, mirroring); results appear below and in window.__results.
+     ═══════════════════════════════════════════════════════════════ -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Character animation viewer</title>
+<style>
+  body { font: 12px/1.4 system-ui, sans-serif; margin: 0; background: #ece8de; color: #222; }
+  header { position: sticky; top: 0; background: #2d3a33; color: #fff; padding: 8px 12px; z-index: 5; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  header label { display: flex; gap: 4px; align-items: center; }
+  h2 { margin: 14px 12px 4px; font-size: 14px; }
+  table { border-collapse: collapse; margin: 0 12px; }
+  td, th { border: 1px solid #cfc9ba; padding: 2px 4px; vertical-align: bottom; background: #f6f3ea; }
+  th { background: #ddd6c4; font-weight: 600; font-size: 11px; }
+  td.name { min-width: 190px; vertical-align: top; }
+  td.name small { color: #666; display: block; }
+  td.na { color: #b00; text-align: center; font-size: 11px; vertical-align: middle; background: #f0e2e0; }
+  td.sub { color: #a60; text-align: center; font-size: 11px; vertical-align: middle; background: #f4ecd6; }
+  canvas { display: block; }
+  #scene { background: #cfd8c4; margin: 0 12px; border: 1px solid #999; }
+  #results { margin: 6px 12px 30px; font-family: ui-monospace, monospace; white-space: pre-wrap; }
+  .ok { color: #070; } .bad { color: #b00; font-weight: 700; }
+  #log { margin: 4px 12px; font-family: ui-monospace, monospace; max-height: 90px; overflow: auto; background: #fff; padding: 4px; }
+</style>
+</head>
+<body>
+<header>
+  <strong>Character viewer</strong>
+  <label>figure height px <input id="h" type="range" min="40" max="140" value="96"><span id="hv">96</span></label>
+  <label><input id="oBase" type="checkbox" checked> baseline + anchor</label>
+  <label><input id="oCell" type="checkbox"> cell bounds</label>
+  <label>speed <input id="spd" type="range" min="0" max="3" step="0.25" value="1"><span id="spdv">1</span>x</label>
+  <label><input id="only" type="checkbox"> animated characters only</label>
+  <span id="status">loading…</span>
+</header>
+
+<h2>1. Every character, every animation</h2>
+<div style="margin:0 12px 6px">Red line = ground baseline, blue cross = anchor. Mirrored views are marked <b>m</b>. Orange cells are substitutes (neutral walk frame or static pose); red cells are missing. Facing flagged <b>?</b> means the source row mixes left and right frames — confirm by eye and edit tools/asset-audit/p3-facing.json.</div>
+<table id="grid"></table>
+
+<h2>2. Depth-sorted scene and state changes</h2>
+<div style="margin:0 12px 6px">Walkers use <code>dirFromDelta</code> from their tile heading. Employees cycle walking → idle → working → sitting → idle through <code>setState</code> (finishing the step, cross-fading). Crates are sorted with the characters by x+y.</div>
+<canvas id="scene" width="940" height="460"></canvas>
+<div id="log"></div>
+
+<h2>3. Render tests</h2>
+<div id="results">running…</div>
+
+<script type="module">
+import { characterLibrary as lib, CharacterAnimator, dirFromDelta, depthOf, sortByDepth } from '../src/character-anim.js';
+
+const $ = id => document.getElementById(id);
+let heightPx = 96, showBase = true, showCell = false, speed = 1, onlyAnimated = false;
+$('h').oninput = e => { heightPx = +e.target.value; $('hv').textContent = heightPx; };
+$('oBase').onchange = e => { showBase = e.target.checked; };
+$('oCell').onchange = e => { showCell = e.target.checked; };
+$('spd').oninput = e => { speed = +e.target.value; $('spdv').textContent = speed; };
+$('only').onchange = e => { onlyAnimated = e.target.checked; build(); };
+
+const ok = await lib.load('../assets/characters/');
+if (!ok) { $('status').textContent = 'could not load assets/characters/characters.json'; throw new Error('no data'); }
+$('status').textContent = lib.ids().length + ' characters';
+
+// ── grid ───────────────────────────────────────────────────────────
+const CW = 130, CH = 190;   // canvas size per cell
+const cells = [];           // {ctx, anim, kind, id, ...}
+function build() {
+  cells.length = 0;
+  const tbl = $('grid'); tbl.innerHTML = '';
+  const head = tbl.insertRow();
+  for (const t of ['character', 'walk S', 'walk N', 'walk E', 'walk W', 'idle', 'working', 'sitting (down/seated/up)', 'static']) {
+    const th = document.createElement('th'); th.textContent = t; head.appendChild(th);
+  }
+  for (const id of lib.ids()) {
+    const info = lib.info(id);
+    const animated = !!(info.states.walk || info.states.idle);
+    if (onlyAnimated && !info.states.walk && !info.states.idle) continue;
+    const row = tbl.insertRow();
+    const nm = row.insertCell(); nm.className = 'name';
+    nm.innerHTML = `<b>${id}</b><small>${info.name}</small><small>${info.role}${info.business ? ' · ' + info.business : ''}</small>` +
+      (info.warnings.length ? `<small style="color:#a60">${info.warnings.join('<br>')}</small>` : '');
+    const add = (label, setup, naText) => {
+      const td = row.insertCell();
+      if (!setup) { td.className = 'na'; td.textContent = naText || 'missing'; td.style.minWidth = '60px'; return; }
+      const c = document.createElement('canvas'); c.width = CW; c.height = CH; td.appendChild(c);
+      const a = new CharacterAnimator(id, lib, { heightPx });
+      const cell = { ctx: c.getContext('2d'), anim: a, label, setup };
+      setup(a);
+      cells.push(cell);
+      if (setup.note) { const s = document.createElement('div'); s.style.cssText = 'font-size:10px;color:#a60'; s.textContent = setup.note; td.appendChild(s); }
+    };
+    const w = info.states.walk;
+    for (const d of ['S', 'N', 'E', 'W']) {
+      if (!w) { add('', null); continue; }
+      const dd = w.dirs[d];
+      const f = (a) => { a.setState('walking', { immediate: true }); a.setDirection(d); };
+      f.note = dd.mirror ? 'm ' + dd.clip : (dd.clip || '');
+      if (dd.reliability && dd.reliability !== 'ok') f.note += ' ?';
+      if (dd.frames <= 4) f.note += ' (' + dd.frames + 'f)';
+      add('walk' + d, f);
+    }
+    const r = lib.resolve(id, 'idle');
+    if (r) { const f = a => a.setState('idle', { immediate: true }); f.note = r.degraded ? 'substitute: ' + r.key : ''; add('idle', f); } else add('idle', null);
+    const rw = lib.resolve(id, 'working');
+    if (rw) { const f = a => a.setState('working', { immediate: true }); f.note = rw.degraded ? 'substitute: ' + rw.key : 'bust'; add('work', f); } else add('work', null);
+    const rs = lib.resolve(id, 'sitting');
+    if (rs) {
+      const f = a => { a.setState('sitting', { immediate: true }); a._loop = true; };
+      f.note = rs.degraded ? 'substitute: ' + rs.key : '';
+      add('sit', f);
+    } else add('sit', null);
+    if (info.states.static) { const f = a => { a.key = 'static'; a.degraded = false; a.hold = false; a.state = 'idle'; }; add('static', f); } else add('static', null, '—');
+    // colour the substitute cells
+    for (const td of row.cells) if (td.querySelector('div') && /substitute/.test(td.textContent)) td.classList.add('sub');
+  }
+}
+build();
+
+// sit cells loop: seated, stand up, sit down...
+let tNow = 0;
+function drawOverlay(ctx, a, gx, gy) {
+  if (showBase) {
+    ctx.strokeStyle = '#d00'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, gy + .5); ctx.lineTo(ctx.canvas.width, gy + .5); ctx.stroke();
+    ctx.strokeStyle = '#25c'; ctx.beginPath(); ctx.moveTo(gx - 6, gy + .5); ctx.lineTo(gx + 6, gy + .5); ctx.moveTo(gx + .5, gy - 6); ctx.lineTo(gx + .5, gy + 6); ctx.stroke();
+  }
+  if (showCell) {
+    for (const L of a.layers(1, heightPx)) {
+      ctx.strokeStyle = 'rgba(0,120,0,.7)';
+      const dx = L.mirror ? gx - (L.sw - L.ax) * L.scale : gx - L.ax * L.scale;
+      ctx.strokeRect(dx + .5, gy - L.ay * L.scale + .5, L.sw * L.scale, L.sh * L.scale);
+    }
+  }
+}
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.1, (now - last) / 1000) * speed; last = now; tNow += dt;
+  for (const c of cells) {
+    const a = c.anim;
+    a.setHeightPx(heightPx);
+    if (c.label === 'sit') {
+      // loop the whole sit sequence: down (auto) -> hold 2.5 s -> up -> repeat
+      const cyc = (tNow % 7);
+      if (cyc < 0.02 && a.state !== 'sitting') a.setState('sitting', { immediate: true });
+      if (cyc > 4.0 && cyc < 4.1 && a.state === 'sitting' && a.seat.mode === 'seated') a.setState('idle');
+      if (cyc > 6.0 && a.state === 'idle') a.setState('sitting', { immediate: true });
+    }
+    a.update(dt);
+    c.ctx.clearRect(0, 0, CW, CH);
+    const gx = CW / 2, gy = CH - 18;
+    a.draw(c.ctx, gx, gy, 1, { heightPx });
+    drawOverlay(c.ctx, a, gx, gy);
+  }
+  drawScene(dt);
+  requestAnimationFrame(frame);
+}
+
+// ── scene ──────────────────────────────────────────────────────────
+const sc = $('scene').getContext('2d');
+const TW = 64, TH = 32, OX = 470, OY = 90;
+const proj = (x, y) => ({ x: OX + (x - y) * TW / 2, y: OY + (x + y) * TH / 2 });
+const log = (m) => { const d = $('log'); d.innerHTML += m + '<br>'; d.scrollTop = d.scrollHeight; };
+const scene = { actors: [], props: [] };
+function actor(id, path, o = {}) {
+  const a = new CharacterAnimator(id, lib, { heightPx: 46 });
+  scene.actors.push(Object.assign({ id, a, path, i: 0, x: path[0][0], y: path[0][1], mode: 'walk', t: 0, speed: 1.3 }, o));
+}
+// customers walk loops, employees cycle through every state
+actor('cus_schoolgirl', [[0.5, 0.5], [6.5, 0.5], [6.5, 5.5], [0.5, 5.5]]);
+actor('cus_construction_worker', [[6.5, 6.5], [1.5, 1.5], [6.5, 1.5], [1.5, 6.5]]);
+actor('cus_gogo_brown_shawl', [[3.5, 7.5], [3.5, 0.5]], { speed: 0.8 });
+actor('cus_courier', [[7.5, 3.5], [0.5, 3.5]], { speed: 1.6 });
+actor('cus_mother_child', [[0.5, 7.5], [7.5, 7.5], [7.5, 2.5]], { speed: 1.0 });
+actor('cus_businesswoman', [[2.5, 0.5], [2.5, 7.5], [5.5, 7.5], [5.5, 0.5]]);
+const stations = {
+  emp_kota_cook: [2.5, 2.5], emp_barber: [4.5, 2.5], emp_car_wash_attendant: [2.5, 4.5],
+  emp_hair_stylist: [4.5, 4.5], emp_shop_assistant: [6.2, 3.5],
+};
+let k = 0;
+for (const [id, st] of Object.entries(stations)) {
+  actor(id, [[st[0] - 1.8, st[1] - 1.8], st], { mode: 'cycle', home: st, t: -k * 1.1, phase: 0 });
+  k++;
+}
+for (const [x, y] of [[3.5, 3.5], [5.5, 1.5], [1.5, 5.5], [5.5, 5.5]]) scene.props.push({ x, y });
+function tileDiamond(x, y, c) {
+  const p = proj(x, y); sc.beginPath();
+  sc.moveTo(p.x, p.y); sc.lineTo(p.x + TW / 2, p.y + TH / 2); sc.lineTo(p.x, p.y + TH); sc.lineTo(p.x - TW / 2, p.y + TH / 2); sc.closePath();
+  sc.fillStyle = c; sc.fill(); sc.strokeStyle = 'rgba(0,0,0,.12)'; sc.stroke();
+}
+function crate(x, y) {
+  const p = proj(x, y), w = 20, h = 26;
+  sc.fillStyle = '#8a6a43'; sc.fillRect(p.x - w, p.y - h, w * 2, h);
+  sc.fillStyle = '#a98558'; sc.beginPath(); sc.moveTo(p.x - w, p.y - h); sc.lineTo(p.x, p.y - h - 11); sc.lineTo(p.x + w, p.y - h); sc.lineTo(p.x, p.y - h + 11); sc.closePath(); sc.fill();
+  sc.strokeStyle = 'rgba(0,0,0,.35)'; sc.strokeRect(p.x - w + .5, p.y - h + .5, w * 2, h);
+}
+function stepActor(A, dt) {
+  A.t += dt;
+  if (A.mode === 'walk') {
+    const tgt = A.path[(A.i + 1) % A.path.length];
+    const dx = tgt[0] - A.x, dy = tgt[1] - A.y, d = Math.hypot(dx, dy);
+    A.a.setState('walking');
+    if (d < 0.05) { A.i = (A.i + 1) % A.path.length; return; }
+    A.a.face(dx, dy);
+    const s = Math.min(d, A.speed * dt);
+    A.x += dx / d * s; A.y += dy / d * s;
+    A.a.setSpeed(A.speed / 1.3);
+  } else {   // employee: walk to station, idle, work, sit, idle, walk away and back
+    const cyc = [['walk', 3.0], ['idle', 2.0], ['working', 3.5], ['sitting', 5.0], ['idle', 1.5], ['walkback', 3.0]];
+    const total = cyc.reduce((s, c) => s + c[1], 0);
+    let tt = ((A.t % total) + total) % total, name = null, off = 0;
+    for (const [n, d] of cyc) { if (tt < d) { name = n; off = tt / d; break; } tt -= d; }
+    const from = A.path[0], to = A.home;
+    if (name === 'walk') { A.x = from[0] + (to[0] - from[0]) * Math.min(1, off * 1.2); A.y = from[1] + (to[1] - from[1]) * Math.min(1, off * 1.2); }
+    if (name === 'walkback') { A.x = to[0] + (from[0] - to[0]) * off; A.y = to[1] + (from[1] - to[1]) * off; }
+    if (name === 'walk' || name === 'walkback') {
+      const moving = name === 'walkback' || off < 0.83;
+      if (moving) { A.a.setState('walking'); A.a.face(name === 'walk' ? to[0] - from[0] : from[0] - to[0], name === 'walk' ? to[1] - from[1] : from[1] - to[1]); }
+      else A.a.setState('idle');
+    } else { A.x = to[0]; A.y = to[1]; A.a.setState(name); }
+    if (A.lastName !== name) { log(`${A.id.replace('emp_', '')}: ${name}`); A.lastName = name; }
+  }
+}
+function drawScene(dt) {
+  sc.clearRect(0, 0, 940, 460);
+  for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) tileDiamond(x, y, (x + y) % 2 ? '#bfcdb0' : '#c8d6b9');
+  for (const A of scene.actors) { stepActor(A, dt); A.a.update(dt); }
+  const list = [
+    ...scene.props.map(p => ({ x: p.x, y: p.y, draw: () => crate(p.x, p.y) })),
+    ...scene.actors.map(A => ({ x: A.x, y: A.y, draw: () => { const p = proj(A.x, A.y); const ok = A.a.draw(sc, p.x, p.y + TH / 2 * 0, 1, { heightPx: 70 }); if (!ok) { sc.fillStyle = '#c00'; sc.fillRect(p.x - 4, p.y - 40, 8, 40); } } })),
+  ];
+  for (const e of sortByDepth(list)) e.draw();
+}
+requestAnimationFrame(frame);
+
+// ── render tests ───────────────────────────────────────────────────
+async function waitImages() {
+  const t0 = performance.now();
+  for (const id of lib.ids()) lib.preload([id], undefined, true);
+  while (performance.now() - t0 < 20000) {
+    const all = [...lib.images.values()];
+    if (all.every(e => e.ok || e.failed)) return all.filter(e => e.failed).length;
+    await new Promise(r => setTimeout(r, 100));
+  }
+  return -1;
+}
+function bounds(ctx, w, h) {
+  const d = ctx.getImageData(0, 0, w, h).data;
+  let top = h, bot = -1, left = w, right = -1;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (d[((y * w + x) << 2) + 3] > 40) { if (y < top) top = y; if (y > bot) bot = y; if (x < left) left = x; if (x > right) right = x; }
+  return bot < 0 ? null : { top, bot, left, right };
+}
+function centroidX(ctx, w, h) {
+  const d = ctx.getImageData(0, 0, w, h).data; let sx = 0, n = 0;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 40) { sx += x; n++; }
+  return n ? sx / n : 0;
+}
+async function runTests() {
+  const failedImgs = await waitImages();
+  const res = { pass: 0, fail: 0, failures: [], notes: [] };
+  const check = (n, c, d = '') => { if (c) res.pass++; else { res.fail++; res.failures.push(n + (d ? ' :: ' + d : '')); } };
+  check('all atlases loaded', failedImgs === 0, failedImgs + ' failed/timeout');
+  const W = 300, H = 260, GX = 150, GY = 230, HP = 100;
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const ctx = cv.getContext('2d', { willReadFrequently: true });
+  const want = HP;   // figure height in px
+  for (const id of lib.ids()) {
+    $('results').textContent = 'running… ' + id;
+    await new Promise(r => setTimeout(r, 0));
+    const info = lib.info(id);
+    const shadow = Object.values(info.states).some(s => s.bakedShadow);
+    const a = new CharacterAnimator(id, lib, { heightPx: HP });
+    const render = (setup, frames = 1, dtStep = 0) => {
+      const out = [];
+      setup();
+      for (let i = 0; i < frames; i++) {
+        ctx.clearRect(0, 0, W, H);
+        const drawn = a.draw(ctx, GX, GY, 1, { heightPx: HP, shadow: false });
+        out.push({ drawn, b: drawn ? bounds(ctx, W, H) : null, cx: drawn ? centroidX(ctx, W, H) : 0 });
+        a.update(dtStep);
+      }
+      return out;
+    };
+    if (info.states.walk) {
+      const heights = {};
+      for (const d of ['S', 'N', 'E', 'W']) {
+        const r = render(() => { a.setState('walking', { immediate: true }); a.setDirection(d); a.fade = null; a.phase = 0; }, 9, 0.9 / 12);
+        check(`${id} walk ${d} draws`, r.every(x => x.drawn && x.b));
+        const bots = r.filter(x => x.b).map(x => x.b.bot), tops = r.filter(x => x.b).map(x => x.b.top);
+        const lim = shadow ? 10 : 2;
+        check(`${id} walk ${d} feet on ground line`, bots.every(b => Math.abs(b - GY) <= lim), 'bottoms ' + bots.join(','));
+        check(`${id} walk ${d} baseline steady (no hopping)`, Math.max(...bots) - Math.min(...bots) <= (shadow ? 3 : 2), bots.join(','));
+        heights[d] = GY - Math.min(...tops);
+        check(`${id} walk ${d} height ≈ ${want}`, Math.abs(heights[d] - want) / want < 0.08, String(heights[d]));
+      }
+      const hs = Object.values(heights);
+      check(`${id} walk figure same height in all four views (±5%)`, (Math.max(...hs) - Math.min(...hs)) / want < 0.05, JSON.stringify(heights));
+      // E and W are mirrors or distinct rows; either way they must lean opposite ways
+      const e = render(() => { a.setState('walking', { immediate: true }); a.setDirection('E'); a.fade = null; a.phase = 0.0; }, 1)[0];
+      const w = render(() => { a.setState('walking', { immediate: true }); a.setDirection('W'); a.fade = null; a.phase = 0.0; }, 1)[0];
+      check(`${id} walk E and W are different drawings`, Math.abs(e.cx - w.cx) > 0.2 || JSON.stringify(e.b) !== JSON.stringify(w.b));
+      const dE = info.states.walk.dirs.E, dW = info.states.walk.dirs.W;
+      if (dE.mirror !== dW.mirror && dE.row === dW.row) {
+        // same row, one mirrored: horizontal centroids must be symmetric about the anchor
+        check(`${id} mirrored side view is symmetric about the anchor`, Math.abs((e.cx - GX) + (w.cx - GX)) < 1.5, `${e.cx - GX} vs ${w.cx - GX}`);
+      }
+    }
+    if (info.states.idle) {
+      const r = render(() => { a.setState('idle', { immediate: true }); a.fade = null; a.t = 0; }, 8, 0.25);
+      check(`${id} idle draws every frame`, r.every(x => x.drawn && x.b));
+      if (r.every(x => x.b)) {
+        const bots = r.map(x => x.b.bot), tops = r.map(x => x.b.top);
+        check(`${id} idle feet on ground line`, bots.every(b => Math.abs(b - GY) <= 2), bots.join(','));
+        check(`${id} idle height ≈ ${want}`, tops.every(t => Math.abs((GY - t) - want) / want < 0.06), tops.map(t => GY - t).join(','));
+        const xs = r.map(x => x.cx); check(`${id} idle does not drift sideways`, Math.max(...xs) - Math.min(...xs) < 12, xs.map(x => x.toFixed(0)).join(','));
+        if (info.states.work) {
+          const rw = render(() => { a.setState('working', { immediate: true }); a.fade = null; a.t = 0; }, 8, 0.5);
+          check(`${id} work draws every frame`, rw.every(x => x.drawn && x.b), JSON.stringify(rw.map(x => x.drawn)));
+          if (rw.every(x => x.b)) {
+            const top = Math.min(...rw.map(x => x.b.top)), topIdle = Math.min(...tops);
+            check(`${id} work bust head level matches standing figure (±8 px)`, Math.abs(rw[0].b.top - r[0].b.top) <= 8, `work top ${rw[0].b.top}, idle top ${r[0].b.top}`);
+            check(`${id} work bust floats above the ground (waist-up)`, rw.every(x => x.b.bot < GY - 20));
+          }
+        }
+      }
+    }
+    if (info.states.sit) {
+      const r = render(() => { a.setState('sitting', { immediate: true }); a.fade = null; a.seat = { mode: 'seated', t: 0, variant: 0 }; }, 1)[0];
+      check(`${id} seated draws`, r.drawn && !!r.b);
+      if (r.b) {
+        check(`${id} seated sits on the ground line`, Math.abs(r.b.bot - GY) <= 3, String(r.b.bot));
+        const hSeat = GY - r.b.top;
+        // Sit sprites carry a baked seat and the seated head can be drawn larger (up to ~19 %), so only a sane band is checked.
+        check(`${id} seated height is plausible (55-108 % of standing)`, hSeat < want * 1.08 && hSeat > want * 0.55, String(hSeat));
+      }
+    }
+    if (info.states.static && !info.states.walk) {
+      const r = render(() => { a.key = 'static'; a.hold = false; a.fade = null; }, 1)[0];
+      check(`${id} static draws, feet on ground line`, r.drawn && !!r.b && Math.abs(r.b.bot - GY) <= (shadow ? 12 : 8), String(r.b && r.b.bot));
+    }
+  }
+  // zoom invariance: a figure drawn at zoom 2 is twice as tall (half atlas ↔ full atlas switch must not jump)
+  {
+    const a = new CharacterAnimator('emp_barber', lib, { heightPx: 40 });
+    a.setState('idle', { immediate: true });
+    const hs = [];
+    for (const z of [0.5, 0.8, 1, 1.5, 2.5]) {
+      ctx.clearRect(0, 0, W, H); a.draw(ctx, GX, GY, z, { heightPx: 40, shadow: false });
+      const b = bounds(ctx, W, H); hs.push([z, b ? GY - b.top : 0]);
+    }
+    check('height scales linearly with zoom across LOD switch', hs.every(([z, h]) => Math.abs(h - 40 * z) / (40 * z) < 0.07), JSON.stringify(hs));
+  }
+  $('results').innerHTML = `<span class="${res.fail ? 'bad' : 'ok'}">${res.pass} passed, ${res.fail} failed</span>\n` + res.failures.map(f => '<span class="bad">FAIL</span> ' + f).join('\n');
+  window.__results = res;
+}
+runTests().catch(e => { $('results').innerHTML = '<span class="bad">test run crashed: ' + e.stack.replace(/</g, '&lt;') + '</span>'; window.__results = { crashed: String(e.stack) }; });
+</script>
+</body>
+</html>

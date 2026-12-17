@@ -1,0 +1,33 @@
+{
+  "_about": "Hand-maintained input to p3-export.py. For every walk clip: which way the character faces on screen (L or R, null = could not be established), whether every frame of the clip faces that way (uniform), and how the call was made. Established by viewing enlarged head crops of frames and by a colour comparison of every frame's head against frame 0 and its mirror (see docs/CHARACTER_ANIMATION_REPORT.md). Edit this file when the viewer (tools/character-viewer.html) shows a clip facing the other way, then re-run p3-export.py. status: 'visual' = read from enlarged crops, 'visual-low' = crops disagree between frames, 'unknown' = no reliable reading.",
+  "clips": {
+    "emp_shop_assistant":      { "side_row3": ["R", false, "visual-low", "frame 0 reads opposite to frames 1-9; 3/4 head turn"],
+                                 "side_row4": ["R", false, "visual-low", "frames 3-5 and 7-9 read opposite to frame 0"] },
+    "emp_kota_cook":           { "side_row3_cols1-4": ["L", true, "visual", "clear profile"],
+                                 "side_row3_cols5-8": ["R", true, "visual", "clear profile"] },
+    "emp_barber":              { "side_row3": ["R", false, "visual-low", "frames 0-2 read opposite to 3-9"],
+                                 "side_row4": ["R", false, "visual-low", "frames 3-4 and 7-9 read opposite to 0-2"] },
+    "emp_car_wash_attendant":  { "side_row3": ["L", true, "visual", "cap brim and beard clearly left in every frame"],
+                                 "side_row4": [null, false, "unknown", "frames 0-1 read left, 2-4 and 6-9 read right"] },
+    "emp_hair_stylist":        { "side_row3": ["R", true, "visual", "bun left, face right in every frame"],
+                                 "side_row4": ["L", false, "visual-low", "frames 4, 8 and 9 read opposite"] },
+    "cus_bucket_hat_rainbow":  { "side_row3": [null, false, "unknown", "frames 0-4 face one way, 5-11 the other"],
+                                 "side_row4": [null, false, "unknown", "frames 0-5 face one way, 6-11 the other"] },
+    "cus_gogo_brown_shawl":    { "side_row3": ["R", false, "visual-low", "frames 0-1 face left, 2-9 right"],
+                                 "side_row4": ["R", true, "visual", "knot left, face right in every frame"] },
+    "cus_mother_child":        { "side_row3": ["R", true, "visual", "both figures face right"],
+                                 "side_row4": ["R", true, "visual", "both figures face right"] },
+    "cus_schoolgirl":          { "side_row3": ["R", true, "visual", "ponytail left, face right"],
+                                 "side_row4": ["L", true, "visual", "ponytail right, face left"] },
+    "cus_courier":             { "side_row3": ["L", true, "visual", "clear profile"],
+                                 "side_row4": ["R", false, "visual-low", "frames 1-5 read opposite to 0 and 6-11"] },
+    "cus_khaki_hat_floral":    { "side_row3": ["L", true, "visual", "clear profile"],
+                                 "side_row4": ["R", true, "visual", "clear profile"] },
+    "cus_businesswoman":       { "side_row3": ["L", false, "visual-low", "frames 1-4, 6 and 9 read opposite to frame 0"],
+                                 "side_row4": ["L", false, "visual-low", "same pattern as row 3"] },
+    "cus_construction_worker": { "side_row3": ["R", true, "visual", "beard and brim right in every frame"],
+                                 "side_row4": ["R", true, "visual", "beard and brim right in every frame"] },
+    "cus_varsity_bucket_hat":  { "side_row3": ["L", true, "visual", "rows are opposite each other (colour check 4/4)"],
+                                 "side_row4": ["R", true, "visual", "rows are opposite each other (colour check 4/4)"] }
+  }
+}

@@ -1,0 +1,438 @@
+{
+ "characters": {
+  "emp_shop_assistant": {
+   "facing": {
+    "side_row3": {
+     "facing": "R",
+     "uniform": false,
+     "status": "visual-low",
+     "note": "frame 0 reads opposite to frames 1-9; 3/4 head turn"
+    },
+    "side_row4": {
+     "facing": "R",
+     "uniform": false,
+     "status": "visual-low",
+     "note": "frames 3-5 and 7-9 read opposite to frame 0"
+    }
+   },
+   "work_registration": {
+    "scores": [
+     0.95,
+     0.97,
+     0.93,
+     0.97
+    ],
+    "scale_vs_runtime_sheet": 0.97,
+    "scale_spread": 0.02,
+    "frames_used_for_scale": 4,
+    "per_frame_scale": [
+     0.96,
+     0.98,
+     0.98,
+     0.96
+    ],
+    "placement_scores": [
+     0.97,
+     0.94,
+     0.92,
+     0.96
+    ]
+   },
+   "sit": {
+    "standing_height_source_px": 493,
+    "runtime_factor": 0.3296,
+    "head_width_vs_standing": [
+     1.0,
+     1.07,
+     1.07,
+     1.07,
+     1.07
+    ],
+    "cell": [
+     108,
+     166
+    ]
+   }
+  },
+  "emp_kota_cook": {
+   "facing": {
+    "side_row3_cols1-4": {
+     "facing": "L",
+     "uniform": true,
+     "status": "visual",
+     "note": "clear profile"
+    },
+    "side_row3_cols5-8": {
+     "facing": "R",
+     "uniform": true,
+     "status": "visual",
+     "note": "clear profile"
+    }
+   },
+   "work_registration": {
+    "scores": [
+     0.98,
+     0.69,
+     0.71,
+     0.93
+    ],
+    "scale_vs_runtime_sheet": 0.98,
+    "scale_spread": 0.04,
+    "frames_used_for_scale": 2,
+    "per_frame_scale": [
+     1.0,
+     1.18,
+     1.02,
+     0.96
+    ],
+    "placement_scores": [
+     0.92,
+     0.61,
+     0.68,
+     0.92
+    ]
+   },
+   "sit": {
+    "standing_height_source_px": 440,
+    "runtime_factor": 0.3693,
+    "head_width_vs_standing": [
+     1.0,
+     1.09,
+     1.14,
+     1.14,
+     1.09,
+     1.18,
+     1.14
+    ],
+    "cell": [
+     134,
+     186
+    ]
+   }
+  },
+  "emp_barber": {
+   "facing": {
+    "side_row3": {
+     "facing": "R",
+     "uniform": false,
+     "status": "visual-low",
+     "note": "frames 0-2 read opposite to 3-9"
+    },
+    "side_row4": {
+     "facing": "R",
+     "uniform": false,
+     "status": "visual-low",
+     "note": "frames 3-4 and 7-9 read opposite to 0-2"
+    }
+   },
+   "work_registration": {
+    "scores": [
+     0.95,
+     0.87,
+     0.92,
+     0.95
+    ],
+    "scale_vs_runtime_sheet": 1.05,
+    "scale_spread": 0.04,
+    "frames_used_for_scale": 4,
+    "per_frame_scale": [
+     1.06,
+     1.02,
+     1.04,
+     1.06
+    ],
+    "placement_scores": [
+     0.93,
+     0.85,
+     0.92,
+     0.93
+    ]
+   },
+   "sit": {
+    "standing_height_source_px": 455,
+    "runtime_factor": 0.3571,
+    "head_width_vs_standing": [
+     1.0,
+     1.19,
+     1.1,
+     1.05
+    ],
+    "cell": [
+     122,
+     166
+    ]
+   }
+  },
+  "emp_car_wash_attendant": {
+   "facing": {
+    "side_row3": {
+     "facing": "L",
+     "uniform": true,
+     "status": "visual",
+     "note": "cap brim and beard clearly left in every frame"
+    },
+    "side_row4": {
+     "facing": null,
+     "uniform": false,
+     "status": "unknown",
+     "note": "frames 0-1 read left, 2-4 and 6-9 read right"
+    }
+   },
+   "work_registration": {
+    "scores": [
+     0.86,
+     0.64,
+     0.6,
+     0.85
+    ],
+    "scale_vs_runtime_sheet": 1.22,
+    "scale_spread": 0.04,
+    "frames_used_for_scale": 2,
+    "per_frame_scale": [
+     1.24,
+     1.02,
+     1.8,
+     1.2
+    ],
+    "placement_scores": [
+     0.84,
+     0.55,
+     0.5,
+     0.81
+    ]
+   },
+   "sit": {
+    "standing_height_source_px": 495,
+    "runtime_factor": 0.3283,
+    "head_width_vs_standing": [
+     1.0,
+     1.0,
+     1.08
+    ],
+    "cell": [
+     114,
+     166
+    ]
+   }
+  },
+  "emp_hair_stylist": {
+   "facing": {
+    "side_row3": {
+     "facing": "R",
+     "uniform": true,
+     "status": "visual",
+     "note": "bun left, face right in every frame"
+    },
+    "side_row4": {
+     "facing": "L",
+     "uniform": false,
+     "status": "visual-low",
+     "note": "frames 4, 8 and 9 read opposite"
+    }
+   },
+   "work_registration": {
+    "scores": [
+     0.86,
+     0.6,
+     0.58,
+     0.95
+    ],
+    "scale_vs_runtime_sheet": 1.07,
+    "scale_spread": 0.06,
+    "frames_used_for_scale": 2,
+    "per_frame_scale": [
+     1.1,
+     1.38,
+     1.12,
+     1.04
+    ],
+    "placement_scores": [
+     0.85,
+     0.46,
+     0.55,
+     0.93
+    ]
+   },
+   "sit": {
+    "standing_height_source_px": 487,
+    "runtime_factor": 0.3337,
+    "head_width_vs_standing": [
+     1.0,
+     0.93,
+     1.0,
+     1.04
+    ],
+    "cell": [
+     118,
+     166
+    ]
+   }
+  },
+  "emp_static_shop_attendant": {},
+  "emp_static_kota_cook": {},
+  "emp_static_barber": {},
+  "emp_static_car_wash_attendant": {},
+  "emp_static_hair_stylist": {},
+  "emp_kota_cook_2": {},
+  "cus_bucket_hat_rainbow": {
+   "facing": {
+    "side_row3": {
+     "facing": null,
+     "uniform": false,
+     "status": "unknown",
+     "note": "frames 0-4 face one way, 5-11 the other"
+    },
+    "side_row4": {
+     "facing": null,
+     "uniform": false,
+     "status": "unknown",
+     "note": "frames 0-5 face one way, 6-11 the other"
+    }
+   }
+  },
+  "cus_gogo_brown_shawl": {
+   "facing": {
+    "side_row3": {
+     "facing": "R",
+     "uniform": false,
+     "status": "visual-low",
+     "note": "frames 0-1 face left, 2-9 right"
+    },
+    "side_row4": {
+     "facing": "R",
+     "uniform": true,
+     "status": "visual",
+     "note": "knot left, face right in every frame"
+    }
+   }
+  },
+  "cus_mother_child": {
+   "facing": {
+    "side_row3": {
+     "facing": "R",
+     "uniform": true,
+     "status": "visual",
+     "note": "both figures face right"
+    },
+    "side_row4": {
+     "facing": "R",
+     "uniform": true,
+     "status": "visual",
+     "note": "both figures face right"
+    }
+   }
+  },
+  "cus_schoolgirl": {
+   "facing": {
+    "side_row3": {
+     "facing": "R",
+     "uniform": true,
+     "status": "visual",
+     "note": "ponytail left, face right"
+    },
+    "side_row4": {
+     "facing": "L",
+     "uniform": true,
+     "status": "visual",
+     "note": "ponytail right, face left"
+    }
+   }
+  },
+  "cus_courier": {
+   "facing": {
+    "side_row3": {
+     "facing": "L",
+     "uniform": true,
+     "status": "visual",
+     "note": "clear profile"
+    },
+    "side_row4": {
+     "facing": "R",
+     "uniform": false,
+     "status": "visual-low",
+     "note": "frames 1-5 read opposite to 0 and 6-11"
+    }
+   }
+  },
+  "cus_khaki_hat_floral": {
+   "facing": {
+    "side_row3": {
+     "facing": "L",
+     "uniform": true,
+     "status": "visual",
+     "note": "clear profile"
+    },
+    "side_row4": {
+     "facing": "R",
+     "uniform": true,
+     "status": "visual",
+     "note": "clear profile"
+    }
+   }
+  },
+  "cus_businesswoman": {
+   "facing": {
+    "side_row3": {
+     "facing": "L",
+     "uniform": false,
+     "status": "visual-low",
+     "note": "frames 1-4, 6 and 9 read opposite to frame 0"
+    },
+    "side_row4": {
+     "facing": "L",
+     "uniform": false,
+     "status": "visual-low",
+     "note": "same pattern as row 3"
+    }
+   }
+  },
+  "cus_construction_worker": {
+   "facing": {
+    "side_row3": {
+     "facing": "R",
+     "uniform": true,
+     "status": "visual",
+     "note": "beard and brim right in every frame"
+    },
+    "side_row4": {
+     "facing": "R",
+     "uniform": true,
+     "status": "visual",
+     "note": "beard and brim right in every frame"
+    }
+   }
+  },
+  "cus_varsity_bucket_hat": {
+   "facing": {
+    "side_row3": {
+     "facing": "L",
+     "uniform": true,
+     "status": "visual",
+     "note": "rows are opposite each other (colour check 4/4)"
+    },
+    "side_row4": {
+     "facing": "R",
+     "uniform": true,
+     "status": "visual",
+     "note": "rows are opposite each other (colour check 4/4)"
+    }
+   }
+  },
+  "cus_static_delivery_collector": {},
+  "cus_static_driver_lunch": {},
+  "cus_static_kota_buyer_hat": {},
+  "cus_static_parent_food": {},
+  "cus_static_student_kota": {},
+  "cus_static_worker_food": {},
+  "cus_static_professional_kota": {},
+  "cus_static_b1_student": {},
+  "cus_static_b1_businesswoman": {},
+  "cus_static_b1_mother_and_child": {},
+  "cus_static_b1_man_bucket_hat": {},
+  "cus_static_b1_young_man_cap_tablet": {},
+  "cus_static_b1_construction_worker": {},
+  "cus_static_b1_gogo_elder": {},
+  "cus_static_b1_teen_shopper": {}
+ },
+ "flags": []
+}
