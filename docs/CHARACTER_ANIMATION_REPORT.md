@@ -52,13 +52,13 @@ No walk cycle was given to a different character because of similar size or appe
 
 Ordered by how much they affect play.
 
-1. **Mother + child, side view: every second frame shows only the child.** In the source sheet the mother is missing on alternating frames of both side rows, so the side walk flickers between "mother and child" and "child". The S and N views are fine. Needs corrected art. Until then, treat E/W for this character as unreliable.
+1. **Mother + child, side view: the source frames are not a clean cycle.** On alternating frames of the source row only the child appears (the mother is missing), and on the last mother-and-child frame the child jumps from behind the mother to in front of her. Child-only frames are dropped and only the 3 consistent frames are kept, so the side walk is short (3 frames) and choppy but no longer flickers. Needs redrawn side views for a smooth cycle. Front and back views (8 frames) are fine.
 2. **21 characters have no walk cycle** (all static-only employees and customers). Missing, not substituted.
 3. **Customers have no idle, work or sit.** Stationary customers use a frozen neutral walk frame. Acceptable for queueing, but they never sit or interact.
-4. **Work art is waist-up only** (a bust). It floats above the ground, which is intended for use behind a counter or workstation, not for a standing figure. Registration of the car wash attendant and the stylist is weaker (some frames scored below 0.65); the kota cook has two frames with similar weak scores.
-5. **Sit art contains a baked-in seat** (stool, crate or chair). The seated head can be up to 19 % larger than the standing head. The car wash attendant has no stand-up/sit-down transition, only the seated frames, so the game cuts directly.
+4. **Work art is waist-up only, with a hard straight cut at the waist in the source.** This is how the art was drawn (the source sheet is cut at the waist), not an export error. The runtime copies now fade the last 14 rows of each frame to transparent so the cut no longer shows (`bottomFadePx` in `characters.json`); masters are untouched. Best used behind a counter or workstation prop. Registration of the car wash attendant and the stylist is weaker (some frames scored below 0.65); the kota cook has two frames with similar weak scores.
+5. **Sit art contains a baked-in seat** (stool, crate or chair), including on the first "standing" frame, so a stool or chair appears beside the standing figure at the start of the sit-down. The seated head can be up to 19 % larger than the standing head. The car wash attendant has no stand-up/sit-down transition, only the seated frames, so the game cuts directly.
 6. **Short walk cycles.** The varsity bucket hat customer has only 4 frames per direction; the kota cook has 4 frames per side direction (two groups of 4, one facing each way). The cycle length is fixed at 0.9 s so these play at a lower frame rate; they look choppier than the 10 and 12 frame cycles.
-7. **Side-facing is low confidence** for the shop assistant, barber, businesswoman and rainbow shopper (frames in one row appear to face both ways), and one row of the car wash attendant and the stylist is mixed. The rainbow shopper's facing could not be established at all (`unknown`). The manager mirrors the best row and records `reliability: mixed | unknown`. Fix is data-only: edit `tools/asset-audit/p3-facing.json` after checking in the viewer, then re-run `p3-export.py`.
+7. **Side rows flip direction from frame to frame in the source (fixed, with a caveat).** In 9 of the 13 sheets that have side views, single frames or runs of frames are drawn looking the opposite way, so a character would turn around mid-step (barber 8 of 20 frames, rainbow shopper 11 of 24, businesswoman 8 of 20, shop assistant 5 of 20, courier 5, kota cook 2 of 8, and others). The exporter now sorts every side frame by facing and flips the frames that disagree with their clip, about the anchor, so every clip faces one way. Caveats: a flipped frame also swaps which hand holds a prop (barber clippers, courier clipboard) and which leg leads, so a few props change hand between frames; facing is marked `reliability: corrected` for those clips. The earlier table that said which way each clip faced was wrong for several characters (khaki hat man, varsity customer and courier were inverted, so they would have walked backwards); it is replaced by a per-frame check plus a hand-read label per character in `p3-facing.json`. The detector margin is lowest for the hair stylist and courier (about 2.5), so look at those two first.
 8. **Source scale differs by row.** In many sheets the side and back rows were drawn smaller than the front row (up to 44 % for the stylist). Each clip is scaled uniformly (no stretching) to the same figure height. See `rowScaleCorrection` in `characters.json`. After correction, figure height is within 6 % across views, states and sheets (validation: 0 failures).
 9. **Baked shadow ellipses** in customers a, b, c, e, f, h and j. The manager anchors on the shadow centre and does not draw its own shadow for them.
 10. **Costume resemblance.** The Phase 2 trademark register did not cover the character sheets. Two looks should be reviewed by eye before release: the shop assistant (canvas sneaker resembling a well-known brand) and the barber (chunky sneaker). A text/OCR pass over the character sheets was not done.
@@ -66,22 +66,22 @@ Ordered by how much they affect play.
 
 ## Walk direction coverage
 
-| Character | Frames per direction | E / W source | Reliability |
-|-----------|----------------------|--------------|-------------|
-| shop assistant | 10 | native / mirrored | mixed |
-| kota cook | 8 front/back, 4 sides | native / native | ok |
-| barber | 10 | native / mirrored | mixed |
-| car wash attendant | 10 | mirrored / native | ok |
-| hair stylist | 10 | native / mirrored | ok |
-| rainbow shopper | 12 | native / mirrored | unknown |
-| gogo | 10 | native / mirrored | ok |
-| mother + child | 8 | native / mirrored | ok (but see item 1) |
-| schoolgirl | 12 | native / native | ok |
-| courier | 12 | mirrored / native | ok |
-| khaki hat man | 12 | native / native | ok |
-| businesswoman | 10 | mirrored / native | mixed |
-| construction worker | 12 | native / mirrored | ok |
-| varsity bucket hat | 4 | native / native | ok |
+| Character | Frames per direction | Side frames flipped to fix facing | Side views |
+|-----------|----------------------|-----------------------------------|------------|
+| shop assistant | 10 | 5 of 20 | corrected |
+| kota cook | 8 front/back, 4 sides | 2 of 8 | corrected (separate left and right clips) |
+| barber | 10 | 8 of 20 | corrected |
+| car wash attendant | 10 | 3 of 20 | corrected |
+| hair stylist | 10 | 3 of 20 | corrected (low margin) |
+| rainbow shopper | 12 | 11 of 24 | corrected |
+| gogo | 10 | 2 of 20 | corrected |
+| mother + child | 8 front/back, 3 sides | child-only frames dropped | ok, short |
+| schoolgirl | 12 | 0 | ok |
+| courier | 12 | 5 of 24 | corrected (low margin) |
+| khaki hat man | 12 | 0 | ok |
+| businesswoman | 10 | 8 of 20 | corrected |
+| construction worker | 12 | 0 | ok |
+| varsity bucket hat | 4 | 0 | ok |
 
 Where a side was mirrored, the manager mirrors about the anchor x so the feet do not slide.
 
@@ -115,7 +115,7 @@ Business ids (`kota_takeaway`, `barber_shop`, `car_wash`, `hair_salon`) are prov
 |-------|--------|
 | `node tools/character-anim-test.mjs` | 14,134 passed, 0 failed |
 | `python3 tools/asset-audit/p3-validate.py` (pixels: non-empty, not clipped, feet on ground line, height within 6 %) | 40 states checked, 0 failures |
-| `tools/character-viewer.html` render tests in a browser (every character x state x direction, LOD switch, zoom invariance, transitions) | 335 passed, 0 failed |
+| `tools/character-viewer.html` render tests in a browser (every character x state x direction, LOD switch, zoom invariance, transitions) | 332 passed, 0 failed |
 | Viewer scene (depth-sorted, employees cycling state) | looked at by eye; characters occlude crates correctly |
 
 The viewer run first found two real problems, both fixed: the mother + child side clips were scaled up by about 16 % because their height was a median across alternating tall and short frames, and a test threshold assumed a seated figure is always shorter than a standing one. Run the viewer with:
@@ -156,7 +156,7 @@ If `draw` returns false, the caller keeps its existing procedural drawing.
 
 1. Confirm or edit the business cast, especially the customer suggestions.
 2. Confirm the on-screen character height. `CHARACTER_HEIGHT_PX = 46` is provisional (tile is 64 x 32).
-3. Mother + child: replace the side clips, or restrict that customer to front/back only.
+3. Mother + child: supply new side views, or restrict that customer to front/back only (side view is now 3 frames).
 4. Walk art for the 21 static-only characters: supply, or accept that they stand still.
-5. Confirm side-facing for the mixed and unknown rows by eye in the viewer.
+5. Check the flipped-frame side views in the viewer, starting with the hair stylist and courier, and say if you would rather have the original mixed frames or new side views.
 6. Approve wiring `src/renderer/agents.js` and `src/renderer/` visitor drawing to use the manager, with the procedural drawing kept as the fallback.
