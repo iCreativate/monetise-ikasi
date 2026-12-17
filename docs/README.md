@@ -15,6 +15,7 @@
 | [ASSET_CORRECTION_REPORT.md](ASSET_CORRECTION_REPORT.md) | Phase 2 outcome: what was corrected, what needs manual work, what is missing, validation results |
 | [CHARACTER_MANIFEST.md](CHARACTER_MANIFEST.md) | Character identities, roles, scale factors, animation states and source sheets |
 | [CHARACTER_ANIMATION_REPORT.md](CHARACTER_ANIMATION_REPORT.md) | Character animation manager, state/direction coverage, missing and inconsistent animations, business mapping |
+| [CHARACTER_MISSING_SHOTS.md](CHARACTER_MISSING_SHOTS.md) | Every missing character state and view, and cycles that are too short (generated) |
 | [BUILDING_VARIANTS.md](BUILDING_VARIANTS.md) | Day / night / damaged / construction registration, scale factors and anchors; spaza dark-variant investigation |
 | [TRADEMARK_REPLACEMENTS.md](TRADEMARK_REPLACEMENTS.md) | Third-party marks found, blocked assets, fictional replacement references |
 | [PWA_ICON_REPORT.md](PWA_ICON_REPORT.md) | Launcher/PWA icon problem, masters reviewed, icons built, manifest changes |
