@@ -46,7 +46,7 @@ export class CharacterLibrary {
 
   async load(baseUrl = CHARACTER_BASE_URL) {
     try {
-      const res = await fetch(baseUrl + 'characters.json');
+      const res = await fetch(baseUrl + 'characters.json', { cache: 'no-cache' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       this.setData(await res.json(), baseUrl);
       return true;
@@ -91,7 +91,7 @@ export class CharacterLibrary {
         const img = new Image();
         img.onload = () => { e.ok = true; };
         img.onerror = () => { e.ok = false; e.failed = true; console.warn('[characters] could not load', path); };
-        img.src = this.baseUrl + path;
+        img.src = this.baseUrl + path + (this.data && this.data.build ? '?v=' + this.data.build : '');   // build hash defeats stale cached atlases
         e.img = img;
       }
     }

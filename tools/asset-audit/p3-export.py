@@ -583,7 +583,15 @@ def main():
                 entry['missing'].append(need)
         data[cid] = entry
         report['characters'][cid] = rep
-    out = dict(version=1,
+    # content hash of every atlas: the manager appends it to image URLs so a browser can never pair a new
+    # characters.json with an older cached atlas (the sizes of an atlas can change between exports)
+    import hashlib
+    h = hashlib.sha1()
+    for dp, _, fs in sorted(os.walk(OUT)):
+        for f in sorted(fs):
+            if f.endswith('.png'):
+                h.update(f.encode()); h.update(open(os.path.join(dp, f), 'rb').read())
+    out = dict(version=1, build=h.hexdigest()[:10],
                reference=dict(figureHeightPx=REF_RT_HEIGHT,
                               note='Every animated figure is normalised to this height at atlas (runtime) scale; draw scale = wanted height / figureHeightPx.'),
                characters=data)

@@ -54,7 +54,8 @@
 <div id="results">running…</div>
 
 <script type="module">
-import { characterLibrary as lib, CharacterAnimator, dirFromDelta, depthOf, sortByDepth } from '../src/character-anim.js';
+// Dev viewer: always load the newest manager, so a browser-cached older module cannot be paired with newly exported atlases.
+const { characterLibrary: lib, CharacterAnimator, dirFromDelta, depthOf, sortByDepth } = await import('../src/character-anim.js?t=' + Date.now());
 
 const $ = id => document.getElementById(id);
 let heightPx = 96, showBase = true, showCell = false, speed = 1, onlyAnimated = false;
@@ -69,7 +70,13 @@ if (!ok) { $('status').textContent = 'could not load assets/characters/character
 $('status').textContent = lib.ids().length + ' characters';
 
 // ── grid ───────────────────────────────────────────────────────────
-const CW = 130, CH = 190;   // canvas size per cell
+const CW0 = 130, CH = 190;  // minimum canvas size per cell; wide sprites (groups) get a wider canvas so nothing is clipped by the viewer
+// widest half-extent (px, at the largest slider height) any state of this character reaches either side of its anchor
+function halfWidthFor(id) {
+  const st = lib.info(id).states; let half = 0;
+  for (const k of Object.keys(st)) { const s = st[k]; if (s && s.cell && s.anchor) half = Math.max(half, s.anchor[0], s.cell[0] - s.anchor[0]); }
+  return Math.ceil(half * 140 / lib.figureHeightPx) + 8;
+}
 const cells = [];           // {ctx, anim, kind, id, ...}
 function build() {
   cells.length = 0;
@@ -89,9 +96,10 @@ function build() {
     const add = (label, setup, naText) => {
       const td = row.insertCell();
       if (!setup) { td.className = 'na'; td.textContent = naText || 'missing'; td.style.minWidth = '60px'; return; }
-      const c = document.createElement('canvas'); c.width = CW; c.height = CH; td.appendChild(c);
+      const cwRow = Math.max(CW0, 2 * halfWidthFor(id));
+      const c = document.createElement('canvas'); c.width = cwRow; c.height = CH; td.appendChild(c);
       const a = new CharacterAnimator(id, lib, { heightPx });
-      const cell = { ctx: c.getContext('2d'), anim: a, label, setup };
+      const cell = { ctx: c.getContext('2d'), anim: a, label, setup, cw: cwRow };
       setup(a);
       cells.push(cell);
       if (setup.note) { const s = document.createElement('div'); s.style.cssText = 'font-size:10px;color:#a60'; s.textContent = setup.note; td.appendChild(s); }
@@ -152,8 +160,8 @@ function frame(now) {
       if (cyc > 6.0 && a.state === 'idle') a.setState('sitting', { immediate: true });
     }
     a.update(dt);
-    c.ctx.clearRect(0, 0, CW, CH);
-    const gx = CW / 2, gy = CH - 18;
+    c.ctx.clearRect(0, 0, c.cw, CH);
+    const gx = c.cw / 2, gy = CH - 18;
     a.draw(c.ctx, gx, gy, 1, { heightPx });
     drawOverlay(c.ctx, a, gx, gy);
   }
