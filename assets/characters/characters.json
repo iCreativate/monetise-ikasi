@@ -1,5 +1,6 @@
 {
  "version": 1,
+ "build": "dcb74e8abe",
  "reference": {
   "figureHeightPx": 162.5,
   "note": "Every animated figure is normalised to this height at atlas (runtime) scale; draw scale = wanted height / figureHeightPx."
