@@ -34,7 +34,11 @@ os.chdir(ROOT)
 PIPE = 'art-pipeline/'
 OUT = 'assets/characters/'
 M = json.load(open(PIPE + 'character-manifest.json'))
-FACING = json.load(open('tools/asset-audit/p3-facing.json'))['clips']
+_FACING_CFG = json.load(open('tools/asset-audit/p3-facing.json'))
+FACING = dict(_FACING_CFG['manual'])           # characters whose side clips are read by hand
+CLASS_A = _FACING_CFG['classA']                # side frames are sorted into two looks (A / b); this says which way A faces
+DROP_NARROW = set(_FACING_CFG['dropNarrowFrames'])
+KEEP_FRAMES = _FACING_CFG.get('keepFrames', {})
 REF_RT_HEIGHT = M['reference']['height_px'] * M['reference']['runtime_scale']   # 162.5 px figure at runtime scale
 ALPHA_T = 24
 
@@ -108,7 +112,7 @@ def resolve_side(cid, clips):
                 if i['facing'] is None or i['uniform'] != uni:
                     continue
                 if (i['facing'] == want) == native and (native or i['facing'] == opp):
-                    pick = (name, not native, 'ok' if uni else 'mixed')
+                    pick = (name, not native, 'corrected' if i['status'] == 'corrected' else ('ok' if uni else 'mixed'))
                     break
             if pick:
                 break
@@ -117,6 +121,67 @@ def resolve_side(cid, clips):
             pick = (name, dkey == 'W', 'unknown')
         out[dkey] = pick
     return out, info
+
+
+# ── per-frame facing ─────────────────────────────────────────────────────────
+# The generated side rows do not keep one facing direction: single frames (or runs of frames) are drawn
+# looking the other way, so the character appears to flip while walking. Each side frame is compared
+# (upper body, small sideways shift allowed) with every other frame, as drawn and as mirrored; frames
+# whose upper body matches the mirrored version belong to the opposite look. Which look faces right is
+# a hand-read label per character (CLASS_A, from enlarged head crops).
+def _upper(arr):
+    a = arr[:, :, 3] > ALPHA_T
+    ys, xs = np.where(a)
+    y0, y1 = ys.min(), ys.max()
+    h = y1 - y0
+    sub = arr[y0:y0 + int(h * 0.5)]
+    A = sub[:, :, 3] > ALPHA_T
+    head = A[:max(1, int(h * 0.18))]
+    cx = int(np.where(head)[1].mean()) if head.any() else sub.shape[1] // 2
+    R = 60
+    pad = np.zeros((sub.shape[0], sub.shape[1] + 2 * R, 4), np.uint8)
+    pad[:, R:R + sub.shape[1]] = sub
+    crop = pad[:, cx:cx + 2 * R]
+    g = cv2.cvtColor(crop[:, :, :3], cv2.COLOR_RGB2GRAY).astype(np.float32) * (crop[:, :, 3] > ALPHA_T)
+    return cv2.resize(g, (120, 80))
+
+
+def _dist(a, b):
+    return min(float(np.abs(a - np.roll(b, dx, axis=1)).mean()) for dx in range(-4, 5))
+
+
+def classify_side_frames(rows_by_name):
+    """rows_by_name: {clip: [PIL cells]} -> ({clip: ['A'|'b', ...]}, margins) pooled over all side clips."""
+    items = [(n, i, _upper(np.array(f))) for n, fr in rows_by_name.items() for i, f in enumerate(fr)]
+    n = len(items)
+    same = np.zeros((n, n))
+    for i in range(n):
+        for j in range(n):
+            same[i, j] = _dist(items[i][2], items[j][2][:, ::-1]) - _dist(items[i][2], items[j][2])
+    ref = int(np.argmax((same > 0).sum(1)))
+    out = {k: [] for k in rows_by_name}
+    for j, (nm, _, _) in enumerate(items):
+        out[nm].append('A' if (j == ref or same[ref, j] > 0) else 'b')
+    return out, float(min(abs(x) for x in same[ref][np.arange(n) != ref]))
+
+
+def plan_flips(cid, classes):
+    """Per clip: target facing = its majority facing (ties: whole-sheet majority); frames facing the other
+    way are flipped about the anchor. Returns ({clip: set(frame idx)}, table entries for resolve_side)."""
+    a_face = CLASS_A[cid]
+    b_face = 'L' if a_face == 'R' else 'R'
+    total = [c for v in classes.values() for c in v]
+    pool_maj = 'A' if total.count('A') >= total.count('b') else 'b'
+    flips, table = {}, {}
+    for name, cl in classes.items():
+        na, nb = cl.count('A'), cl.count('b')
+        maj = pool_maj if na == nb else ('A' if na > nb else 'b')
+        flips[name] = {i for i, c in enumerate(cl) if c != maj}
+        face = a_face if maj == 'A' else b_face
+        k = len(flips[name])
+        table[name] = [face, True, 'corrected' if k else 'visual',
+                       ('%d of %d frames drawn facing the other way were flipped about the anchor' % (k, len(cl))) if k else 'all frames face the same way']
+    return flips, table
 
 
 def export_walk(c):
@@ -133,42 +198,73 @@ def export_walk(c):
     clips = []
     for name, row, c0, c1 in cfg['clips']:
         fs = [by[(row, cc)] for cc in range(c0, c1)]
+        if cid in DROP_NARROW and name.startswith('side'):
+            # mother_child: every second side frame shows only the child (the mother is missing from the
+            # source frame). Those frames are dropped; the clip keeps the frames that show both figures.
+            wmax = max(f['x1'] - f['x0'] for f in fs)
+            fs = [f for f in fs if (f['x1'] - f['x0']) >= 0.6 * wmax]
+            if name in KEEP_FRAMES.get(cid, {}):
+                fs = [fs[i] for i in KEEP_FRAMES[cid][name]]
         hs_ = [f['anchor_y'] - f['y0'] for f in fs]
-        # A clip whose frames alternate between two very different heights (mother_child side clip: every
-        # second frame shows only the child) must be scaled by its tall frames, not by the median.
+        # A clip whose frames alternate between two very different heights must be scaled by its tall frames.
         hmed = float(np.percentile(hs_, 75)) if max(hs_) / min(hs_) > 1.15 else float(np.median(hs_))
         clips.append(dict(name=name, frames=fs, h=hmed, s=REF_RT_HEIGHT / hmed))
     s_front = clips[0]['s']
-    L = max((f['anchor_x'] - f['x0']) * k['s'] for k in clips for f in k['frames'])
-    R = max((f['x1'] - f['anchor_x']) * k['s'] for k in clips for f in k['frames'])
-    U = max((f['anchor_y'] - f['y0']) * k['s'] for k in clips for f in k['frames'])
-    Dn = max((f['y1'] - f['anchor_y']) * k['s'] for k in clips for f in k['frames'])
-    pad = 2
-    CW, CH = even(int(np.ceil(L + R)) + 2 * pad), even(int(np.ceil(U + Dn)) + 2 * pad)
-    ax, ay = int(round(L)) + pad, int(round(U)) + pad
-    rows, neutral, row_scale = [], {}, {}
-    for k in clips:
-        fr = []
-        for f in k['frames']:
-            patch = im.crop(f['cell'])
-            arr = np.array(patch)
-            keep = np.zeros(arr.shape[:2], bool)
-            keep[f['y0'] - f['cell'][1]:f['y1'] - f['cell'][1], f['x0'] - f['cell'][0]:f['x1'] - f['cell'][0]] = True
-            arr[~keep] = 0
-            patch = Image.fromarray(arr).crop((f['x0'] - f['cell'][0], f['y0'] - f['cell'][1], f['x1'] - f['cell'][0], f['y1'] - f['cell'][1]))
-            sw, sh = max(1, int(round(patch.width * k['s']))), max(1, int(round(patch.height * k['s'])))
-            patch = patch.resize((sw, sh), Image.LANCZOS)
-            cell = Image.new('RGBA', (CW, CH), (0, 0, 0, 0))
-            cell.alpha_composite(patch, (int(round(ax - (f['anchor_x'] - f['x0']) * k['s'])), int(round(ay - (f['anchor_y'] - f['y0']) * k['s']))))
-            fr.append(cell)
-        rows.append(fr)
+    order = [k['name'] for k in clips]
+
+    def render(flips):
+        any_flip = any(flips.get(k['name']) for k in clips)
+        L = max((f['anchor_x'] - f['x0']) * k['s'] for k in clips for f in k['frames'])
+        R = max((f['x1'] - f['anchor_x']) * k['s'] for k in clips for f in k['frames'])
+        if any_flip:                                  # a flipped frame swaps its left and right extents
+            L = R = max(L, R)
+        U = max((f['anchor_y'] - f['y0']) * k['s'] for k in clips for f in k['frames'])
+        Dn = max((f['y1'] - f['anchor_y']) * k['s'] for k in clips for f in k['frames'])
+        pad = 2
+        CW, CH = even(int(np.ceil(L + R)) + 2 * pad), even(int(np.ceil(U + Dn)) + 2 * pad)
+        ax, ay = int(round(L)) + pad, int(round(U)) + pad
+        rows = []
+        for k in clips:
+            fr = []
+            for idx, f in enumerate(k['frames']):
+                patch = im.crop(f['cell'])
+                arr = np.array(patch)
+                keep = np.zeros(arr.shape[:2], bool)
+                keep[f['y0'] - f['cell'][1]:f['y1'] - f['cell'][1], f['x0'] - f['cell'][0]:f['x1'] - f['cell'][0]] = True
+                arr[~keep] = 0
+                patch = Image.fromarray(arr).crop((f['x0'] - f['cell'][0], f['y0'] - f['cell'][1], f['x1'] - f['cell'][0], f['y1'] - f['cell'][1]))
+                a_off = f['anchor_x'] - f['x0']
+                if idx in flips.get(k['name'], ()):
+                    patch = patch.transpose(Image.FLIP_LEFT_RIGHT)
+                    a_off = f['x1'] - f['anchor_x']
+                sw, sh = max(1, int(round(patch.width * k['s']))), max(1, int(round(patch.height * k['s'])))
+                patch = patch.resize((sw, sh), Image.LANCZOS)
+                cell = Image.new('RGBA', (CW, CH), (0, 0, 0, 0))
+                cell.alpha_composite(patch, (int(round(ax - a_off * k['s'])), int(round(ay - (f['anchor_y'] - f['y0']) * k['s']))))
+                fr.append(cell)
+            rows.append(fr)
+        return rows, CW, CH, ax, ay
+
+    rows, CW, CH, ax, ay = render({})
+    flip_info = {}
+    if cid in CLASS_A:
+        side = {k['name']: rows[n] for n, k in enumerate(clips) if k['name'].startswith('side')}
+        classes, margin = classify_side_frames(side)
+        flips, FACING[cid] = plan_flips(cid, classes)
+        flip_info = dict(classes={n: ''.join(v) for n, v in classes.items()}, flipped={n: sorted(v) for n, v in flips.items()},
+                         min_margin=round(margin, 1), class_A_faces=CLASS_A[cid])
+        if any(flips.values()):
+            rows, CW, CH, ax, ay = render(flips)
+    neutral, row_scale = {}, {}
+    for k, fr in zip(clips, rows):
         sw_ = [fb_stance_width(x) for x in fr]
         lo = min(sw_)
         neutral[k['name']] = [i for i, v in enumerate(sw_) if v <= lo + max(2, 0.15 * (max(sw_) - lo))]
         row_scale[k['name']] = round(k['s'] / s_front, 3)
-    order = [k['name'] for k in clips]
     save_pair(None, rows, (CW, CH), cid + '/walk')
     picks, info = resolve_side(cid, [dict(name=n) for n in order])
+    if flip_info:
+        info['_frame_facing'] = flip_info
     dirs = {'S': dict(row=0, frames=len(rows[0]), mirror=False, neutral=neutral[order[0]]),
             'N': dict(row=1, frames=len(rows[1]), mirror=False, neutral=neutral[order[1]])}
     for dkey, (name, mirror, rel) in picks.items():
@@ -241,6 +337,26 @@ def head_template(idle0):
     return grey(crop), (x0, top)
 
 
+BUST_FADE_PX = 14      # full-resolution rows over which the cut waist edge fades out
+
+
+def feather_bottom(cell, fade):
+    arr = np.array(cell)
+    a = arr[:, :, 3]
+    ys = np.where((a > ALPHA_T).any(1))[0]
+    if not len(ys):
+        return cell
+    bot = ys.max()
+    for k in range(fade):
+        y = bot - k
+        if y < 0:
+            break
+        t = 1.0 - k / float(fade)                # k = rows above the cut edge
+        keep = 1.0 - t * t * (3 - 2 * t)         # smoothstep: 0 at the cut edge, 1 at `fade` rows above it
+        arr[y, :, 3] = (arr[y, :, 3] * keep).astype(np.uint8)
+    return Image.fromarray(arr)
+
+
 def export_work(c, idle_frames, idle_anchor):
     s = c['states']['business_actions']
     cid = c['id']
@@ -291,11 +407,14 @@ def export_work(c, idle_frames, idle_anchor):
         cell = Image.new('RGBA', (CW, CH), (0, 0, 0, 0))
         cell.alpha_composite(p[0], (int(o[0] - x_min), int(o[1] - y_min)))
         frames.append(cell)
+    # The source busts are cut off with a hard straight edge at the waist. A short alpha ramp over the
+    # last rows of each frame removes the visible cut; the masters stay untouched.
+    frames = [feather_bottom(f, BUST_FADE_PX) for f in frames]
     anchor = [iax - x_min, iay - y_min]
     lift = float(iay - max(o[1] + p[0].height for o, p in zip(offs, placed)))
     save_pair(None, [frames], (CW, CH), cid + '/work')
     meta = dict(image=cid + '/work.png', imageHalf=cid + '/work@half.png', cell=[CW, CH], anchor=[float(anchor[0]), float(anchor[1])],
-                frames=n, fps=2, loop='loop', kind='bust', view='front, waist-up',
+                frames=n, fps=2, loop='loop', kind='bust', view='front, waist-up', bottomFadePx=BUST_FADE_PX,
                 waistLiftPx=round(lift, 1))
     reg = dict(scores=[round(t[0], 2) for t in best], scale_vs_runtime_sheet=round(f, 3),
                scale_spread=round(float(np.ptp([t[1] for t in good])), 3), frames_used_for_scale=len(good), per_frame_scale=[round(t[1], 2) for t in best],

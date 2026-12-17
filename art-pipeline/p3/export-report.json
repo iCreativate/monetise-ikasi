@@ -4,15 +4,34 @@
    "facing": {
     "side_row3": {
      "facing": "R",
-     "uniform": false,
-     "status": "visual-low",
-     "note": "frame 0 reads opposite to frames 1-9; 3/4 head turn"
+     "uniform": true,
+     "status": "corrected",
+     "note": "1 of 10 frames drawn facing the other way were flipped about the anchor"
     },
     "side_row4": {
      "facing": "R",
-     "uniform": false,
-     "status": "visual-low",
-     "note": "frames 3-5 and 7-9 read opposite to frame 0"
+     "uniform": true,
+     "status": "corrected",
+     "note": "4 of 10 frames drawn facing the other way were flipped about the anchor"
+    },
+    "_frame_facing": {
+     "classes": {
+      "side_row3": "bAAAAAAAAA",
+      "side_row4": "bbbAAbAAAA"
+     },
+     "flipped": {
+      "side_row3": [
+       0
+      ],
+      "side_row4": [
+       0,
+       1,
+       2,
+       5
+      ]
+     },
+     "min_margin": 5.5,
+     "class_A_faces": "R"
     }
    },
    "work_registration": {
@@ -59,14 +78,30 @@
     "side_row3_cols1-4": {
      "facing": "L",
      "uniform": true,
-     "status": "visual",
-     "note": "clear profile"
+     "status": "corrected",
+     "note": "1 of 4 frames drawn facing the other way were flipped about the anchor"
     },
     "side_row3_cols5-8": {
      "facing": "R",
      "uniform": true,
-     "status": "visual",
-     "note": "clear profile"
+     "status": "corrected",
+     "note": "1 of 4 frames drawn facing the other way were flipped about the anchor"
+    },
+    "_frame_facing": {
+     "classes": {
+      "side_row3_cols1-4": "AAAb",
+      "side_row3_cols5-8": "Abbb"
+     },
+     "flipped": {
+      "side_row3_cols1-4": [
+       3
+      ],
+      "side_row3_cols5-8": [
+       0
+      ]
+     },
+     "min_margin": 8.0,
+     "class_A_faces": "L"
     }
    },
    "work_registration": {
@@ -114,15 +149,37 @@
    "facing": {
     "side_row3": {
      "facing": "R",
-     "uniform": false,
-     "status": "visual-low",
-     "note": "frames 0-2 read opposite to 3-9"
+     "uniform": true,
+     "status": "corrected",
+     "note": "3 of 10 frames drawn facing the other way were flipped about the anchor"
     },
     "side_row4": {
      "facing": "R",
-     "uniform": false,
-     "status": "visual-low",
-     "note": "frames 3-4 and 7-9 read opposite to 0-2"
+     "uniform": true,
+     "status": "corrected",
+     "note": "5 of 10 frames drawn facing the other way were flipped about the anchor"
+    },
+    "_frame_facing": {
+     "classes": {
+      "side_row3": "bbbAAAAAAA",
+      "side_row4": "bbbAAbbAAA"
+     },
+     "flipped": {
+      "side_row3": [
+       0,
+       1,
+       2
+      ],
+      "side_row4": [
+       0,
+       1,
+       2,
+       5,
+       6
+      ]
+     },
+     "min_margin": 6.1,
+     "class_A_faces": "R"
     }
    },
    "work_registration": {
@@ -169,13 +226,29 @@
      "facing": "L",
      "uniform": true,
      "status": "visual",
-     "note": "cap brim and beard clearly left in every frame"
+     "note": "all frames face the same way"
     },
     "side_row4": {
-     "facing": null,
-     "uniform": false,
-     "status": "unknown",
-     "note": "frames 0-1 read left, 2-4 and 6-9 read right"
+     "facing": "R",
+     "uniform": true,
+     "status": "corrected",
+     "note": "3 of 10 frames drawn facing the other way were flipped about the anchor"
+    },
+    "_frame_facing": {
+     "classes": {
+      "side_row3": "AAAAAAAAAA",
+      "side_row4": "AAbbbAbbbb"
+     },
+     "flipped": {
+      "side_row3": [],
+      "side_row4": [
+       0,
+       1,
+       5
+      ]
+     },
+     "min_margin": 4.7,
+     "class_A_faces": "L"
     }
    },
    "work_registration": {
@@ -221,13 +294,29 @@
      "facing": "R",
      "uniform": true,
      "status": "visual",
-     "note": "bun left, face right in every frame"
+     "note": "all frames face the same way"
     },
     "side_row4": {
      "facing": "L",
-     "uniform": false,
-     "status": "visual-low",
-     "note": "frames 4, 8 and 9 read opposite"
+     "uniform": true,
+     "status": "corrected",
+     "note": "3 of 10 frames drawn facing the other way were flipped about the anchor"
+    },
+    "_frame_facing": {
+     "classes": {
+      "side_row3": "AAAAAAAAAA",
+      "side_row4": "bbbbAbbbAA"
+     },
+     "flipped": {
+      "side_row3": [],
+      "side_row4": [
+       4,
+       8,
+       9
+      ]
+     },
+     "min_margin": 2.7,
+     "class_A_faces": "R"
     }
    },
    "work_registration": {
@@ -277,16 +366,41 @@
   "cus_bucket_hat_rainbow": {
    "facing": {
     "side_row3": {
-     "facing": null,
-     "uniform": false,
-     "status": "unknown",
-     "note": "frames 0-4 face one way, 5-11 the other"
+     "facing": "R",
+     "uniform": true,
+     "status": "corrected",
+     "note": "5 of 12 frames drawn facing the other way were flipped about the anchor"
     },
     "side_row4": {
-     "facing": null,
-     "uniform": false,
-     "status": "unknown",
-     "note": "frames 0-5 face one way, 6-11 the other"
+     "facing": "R",
+     "uniform": true,
+     "status": "corrected",
+     "note": "6 of 12 frames drawn facing the other way were flipped about the anchor"
+    },
+    "_frame_facing": {
+     "classes": {
+      "side_row3": "bbbbbAAAAAAA",
+      "side_row4": "bbbbbbAAAAAA"
+     },
+     "flipped": {
+      "side_row3": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "side_row4": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     },
+     "min_margin": 7.6,
+     "class_A_faces": "R"
     }
    }
   },
@@ -294,15 +408,30 @@
    "facing": {
     "side_row3": {
      "facing": "R",
-     "uniform": false,
-     "status": "visual-low",
-     "note": "frames 0-1 face left, 2-9 right"
+     "uniform": true,
+     "status": "corrected",
+     "note": "2 of 10 frames drawn facing the other way were flipped about the anchor"
     },
     "side_row4": {
      "facing": "R",
      "uniform": true,
      "status": "visual",
-     "note": "knot left, face right in every frame"
+     "note": "all frames face the same way"
+    },
+    "_frame_facing": {
+     "classes": {
+      "side_row3": "bbAAAAAAAA",
+      "side_row4": "AAAAAAAAAA"
+     },
+     "flipped": {
+      "side_row3": [
+       0,
+       1
+      ],
+      "side_row4": []
+     },
+     "min_margin": 6.8,
+     "class_A_faces": "R"
     }
    }
   },
@@ -328,61 +457,125 @@
      "facing": "R",
      "uniform": true,
      "status": "visual",
-     "note": "ponytail left, face right"
+     "note": "all frames face the same way"
     },
     "side_row4": {
      "facing": "L",
      "uniform": true,
      "status": "visual",
-     "note": "ponytail right, face left"
+     "note": "all frames face the same way"
+    },
+    "_frame_facing": {
+     "classes": {
+      "side_row3": "AAAAAAAAAAAA",
+      "side_row4": "bbbbbbbbbbbb"
+     },
+     "flipped": {
+      "side_row3": [],
+      "side_row4": []
+     },
+     "min_margin": 12.6,
+     "class_A_faces": "R"
     }
    }
   },
   "cus_courier": {
    "facing": {
     "side_row3": {
-     "facing": "L",
+     "facing": "R",
      "uniform": true,
      "status": "visual",
-     "note": "clear profile"
+     "note": "all frames face the same way"
     },
     "side_row4": {
-     "facing": "R",
-     "uniform": false,
-     "status": "visual-low",
-     "note": "frames 1-5 read opposite to 0 and 6-11"
+     "facing": "L",
+     "uniform": true,
+     "status": "corrected",
+     "note": "5 of 12 frames drawn facing the other way were flipped about the anchor"
+    },
+    "_frame_facing": {
+     "classes": {
+      "side_row3": "AAAAAAAAAAAA",
+      "side_row4": "bAAAAAbbbbbb"
+     },
+     "flipped": {
+      "side_row3": [],
+      "side_row4": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     },
+     "min_margin": 2.5,
+     "class_A_faces": "R"
     }
    }
   },
   "cus_khaki_hat_floral": {
    "facing": {
     "side_row3": {
-     "facing": "L",
-     "uniform": true,
-     "status": "visual",
-     "note": "clear profile"
-    },
-    "side_row4": {
      "facing": "R",
      "uniform": true,
      "status": "visual",
-     "note": "clear profile"
+     "note": "all frames face the same way"
+    },
+    "side_row4": {
+     "facing": "L",
+     "uniform": true,
+     "status": "visual",
+     "note": "all frames face the same way"
+    },
+    "_frame_facing": {
+     "classes": {
+      "side_row3": "AAAAAAAAAAAA",
+      "side_row4": "bbbbbbbbbbbb"
+     },
+     "flipped": {
+      "side_row3": [],
+      "side_row4": []
+     },
+     "min_margin": 8.5,
+     "class_A_faces": "R"
     }
    }
   },
   "cus_businesswoman": {
    "facing": {
     "side_row3": {
-     "facing": "L",
-     "uniform": false,
-     "status": "visual-low",
-     "note": "frames 1-4, 6 and 9 read opposite to frame 0"
+     "facing": "R",
+     "uniform": true,
+     "status": "corrected",
+     "note": "4 of 10 frames drawn facing the other way were flipped about the anchor"
     },
     "side_row4": {
-     "facing": "L",
-     "uniform": false,
-     "status": "visual-low",
-     "note": "same pattern as row 3"
+     "facing": "R",
+     "uniform": true,
+     "status": "corrected",
+     "note": "4 of 10 frames drawn facing the other way were flipped about the anchor"
+    },
+    "_frame_facing": {
+     "classes": {
+      "side_row3": "bAAAAbAbbA",
+      "side_row4": "bAAAAbAbbA"
+     },
+     "flipped": {
+      "side_row3": [
+       0,
+       5,
+       7,
+       8
+      ],
+      "side_row4": [
+       0,
+       5,
+       7,
+       8
+      ]
+     },
+     "min_margin": 5.5,
+     "class_A_faces": "R"
     }
    }
   },
@@ -392,29 +585,53 @@
      "facing": "R",
      "uniform": true,
      "status": "visual",
-     "note": "beard and brim right in every frame"
+     "note": "all frames face the same way"
     },
     "side_row4": {
      "facing": "R",
      "uniform": true,
      "status": "visual",
-     "note": "beard and brim right in every frame"
+     "note": "all frames face the same way"
+    },
+    "_frame_facing": {
+     "classes": {
+      "side_row3": "AAAAAAAAAAAA",
+      "side_row4": "AAAAAAAAAAAA"
+     },
+     "flipped": {
+      "side_row3": [],
+      "side_row4": []
+     },
+     "min_margin": 7.8,
+     "class_A_faces": "R"
     }
    }
   },
   "cus_varsity_bucket_hat": {
    "facing": {
     "side_row3": {
-     "facing": "L",
-     "uniform": true,
-     "status": "visual",
-     "note": "rows are opposite each other (colour check 4/4)"
-    },
-    "side_row4": {
      "facing": "R",
      "uniform": true,
      "status": "visual",
-     "note": "rows are opposite each other (colour check 4/4)"
+     "note": "all frames face the same way"
+    },
+    "side_row4": {
+     "facing": "L",
+     "uniform": true,
+     "status": "visual",
+     "note": "all frames face the same way"
+    },
+    "_frame_facing": {
+     "classes": {
+      "side_row3": "AAAA",
+      "side_row4": "bbbb"
+     },
+     "flipped": {
+      "side_row3": [],
+      "side_row4": []
+     },
+     "min_margin": 9.6,
+     "class_A_faces": "R"
     }
    }
   },
