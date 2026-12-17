@@ -110,3 +110,7 @@ If you confirm either pair, the static portrait can inherit the walk cycle; unti
 - Cut `anim.sitting` by hand.
 - Baked ground shadows remain in the art for 7 of the 14 walk sheets and all static figures; they are consistent within a sheet but differ in colour between sheets.
 - The two cooks, and the two employee casts, need an owner decision on which cast the game uses per role.
+
+---
+
+Runtime atlases, animation states, directions and the list of missing or inconsistent animations: see [CHARACTER_ANIMATION_REPORT.md](CHARACTER_ANIMATION_REPORT.md).
