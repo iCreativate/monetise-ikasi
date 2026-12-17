@@ -1,0 +1,2302 @@
+{
+  "manifest_version": 1,
+  "scale": 0.5,
+  "source_manifest": "monetise-ikasi-artwork/asset-manifest.json",
+  "note": "Runtime copies. Anchors are in runtime pixels, bottom of ground footprint.",
+  "assets": [
+    {
+      "id": "building.spaza.l1",
+      "url": "assets/world/buildings/spaza_l1.png",
+      "w": 722,
+      "h": 612,
+      "source": "monetise-ikasi-artwork/buildings/spaza/level-1/Spaza Shop 1.png",
+      "source_sha256": "53e64eea1768f67e015f388a8caf36962c50ff2f9a8c64991bbc2b89c039c405",
+      "anchor": {
+        "x": 355,
+        "y": 612
+      },
+      "facing": "front=SW side=SE",
+      "rotation_policy": "locked"
+    },
+    {
+      "id": "building.kota_shop",
+      "url": "assets/world/buildings/kota_shop.png",
+      "w": 938,
+      "h": 612,
+      "source": "monetise-ikasi-artwork/buildings/kota-shop/Kota Shop.png",
+      "source_sha256": "0885a93569fe56b91f3f0869a1f91abd3fff58122214feb8552782978d18eed5",
+      "anchor": {
+        "x": 446,
+        "y": 612
+      },
+      "facing": "front=SW side=SE",
+      "rotation_policy": "locked"
+    },
+    {
+      "id": "building.barber_shop",
+      "url": "assets/world/buildings/barber_shop.png",
+      "w": 800,
+      "h": 682,
+      "source": "monetise-ikasi-artwork/buildings/barber-shop/Barber Shop.png",
+      "source_sha256": "203b5a484a0e6c1f9373063c5e9500eae385f36da2f4fff6a3aae1c71fbbb09c",
+      "anchor": {
+        "x": 404,
+        "y": 682
+      },
+      "facing": "front=SW side=SE",
+      "rotation_policy": "locked"
+    },
+    {
+      "id": "branding.logo",
+      "url": "assets/brand/logo.png",
+      "w": 636,
+      "h": 635,
+      "source": "monetise-ikasi-artwork/branding/logo/Monetise_iKasi_logo.png",
+      "source_sha256": "08ab4fdd33930e28ceb0579b34ef71acc7178e9a354dae4dd5a104e00363aaf3"
+    },
+    {
+      "id": "item.jozi_fizz_cola",
+      "url": "assets/ui/items/jozi_fizz_cola.png",
+      "w": 81,
+      "h": 204,
+      "source": "monetise-ikasi-artwork/products/Spaza_shop_product_icon_collection.png",
+      "region": {
+        "x": 216,
+        "y": 65,
+        "w": 162,
+        "h": 409
+      }
+    },
+    {
+      "id": "item.pure_water",
+      "url": "assets/ui/items/pure_water.png",
+      "w": 70,
+      "h": 198,
+      "source": "monetise-ikasi-artwork/products/Spaza_shop_product_icon_collection.png",
+      "region": {
+        "x": 758,
+        "y": 72,
+        "w": 141,
+        "h": 397
+      }
+    },
+    {
+      "id": "item.daily_bread",
+      "url": "assets/ui/items/daily_bread.png",
+      "w": 216,
+      "h": 154,
+      "source": "monetise-ikasi-artwork/products/Spaza_shop_product_icon_collection.png",
+      "region": {
+        "x": 1145,
+        "y": 127,
+        "w": 432,
+        "h": 308
+      }
+    },
+    {
+      "id": "item.fresh_milk",
+      "url": "assets/ui/items/fresh_milk.png",
+      "w": 109,
+      "h": 196,
+      "source": "monetise-ikasi-artwork/products/Spaza_shop_product_icon_collection.png",
+      "region": {
+        "x": 1784,
+        "y": 75,
+        "w": 218,
+        "h": 391
+      }
+    },
+    {
+      "id": "item.eggs",
+      "url": "assets/ui/items/eggs.png",
+      "w": 193,
+      "h": 185,
+      "source": "monetise-ikasi-artwork/products/Spaza_shop_product_icon_collection.png",
+      "region": {
+        "x": 2233,
+        "y": 85,
+        "w": 386,
+        "h": 370
+      }
+    },
+    {
+      "id": "item.lekka_chips",
+      "url": "assets/ui/items/lekka_chips.png",
+      "w": 151,
+      "h": 197,
+      "source": "monetise-ikasi-artwork/products/Spaza_shop_product_icon_collection.png",
+      "region": {
+        "x": 146,
+        "y": 570,
+        "w": 302,
+        "h": 394
+      }
+    },
+    {
+      "id": "item.sweeties",
+      "url": "assets/ui/items/sweeties.png",
+      "w": 145,
+      "h": 194,
+      "source": "monetise-ikasi-artwork/products/Spaza_shop_product_icon_collection.png",
+      "region": {
+        "x": 684,
+        "y": 574,
+        "w": 290,
+        "h": 388
+      }
+    },
+    {
+      "id": "item.mzansi_gold_choc",
+      "url": "assets/ui/items/mzansi_gold_choc.png",
+      "w": 193,
+      "h": 202,
+      "source": "monetise-ikasi-artwork/products/Spaza_shop_product_icon_collection.png",
+      "region": {
+        "x": 1167,
+        "y": 567,
+        "w": 386,
+        "h": 403
+      }
+    },
+    {
+      "id": "item.golden_oil",
+      "url": "assets/ui/items/golden_oil.png",
+      "w": 100,
+      "h": 210,
+      "source": "monetise-ikasi-artwork/products/Spaza_shop_product_icon_collection.png",
+      "region": {
+        "x": 1793,
+        "y": 557,
+        "w": 201,
+        "h": 421
+      }
+    },
+    {
+      "id": "item.amandla_sugar",
+      "url": "assets/ui/items/amandla_sugar.png",
+      "w": 138,
+      "h": 202,
+      "source": "monetise-ikasi-artwork/products/Spaza_shop_product_icon_collection.png",
+      "region": {
+        "x": 2288,
+        "y": 566,
+        "w": 275,
+        "h": 404
+      }
+    },
+    {
+      "id": "item.super_rice",
+      "url": "assets/ui/items/super_rice.png",
+      "w": 148,
+      "h": 190,
+      "source": "monetise-ikasi-artwork/products/Spaza_shop_product_icon_collection.png",
+      "region": {
+        "x": 149,
+        "y": 1077,
+        "w": 295,
+        "h": 381
+      }
+    },
+    {
+      "id": "item.spaza_wash_powder",
+      "url": "assets/ui/items/spaza_wash_powder.png",
+      "w": 152,
+      "h": 192,
+      "source": "monetise-ikasi-artwork/products/Spaza_shop_product_icon_collection.png",
+      "region": {
+        "x": 677,
+        "y": 1075,
+        "w": 303,
+        "h": 385
+      }
+    },
+    {
+      "id": "item.softy_toilet_paper",
+      "url": "assets/ui/items/softy_toilet_paper.png",
+      "w": 179,
+      "h": 178,
+      "source": "monetise-ikasi-artwork/products/Spaza_shop_product_icon_collection.png",
+      "region": {
+        "x": 1181,
+        "y": 1091,
+        "w": 358,
+        "h": 355
+      }
+    },
+    {
+      "id": "item.chakalaka_baked_beans",
+      "url": "assets/ui/items/chakalaka_baked_beans.png",
+      "w": 125,
+      "h": 186,
+      "source": "monetise-ikasi-artwork/products/Spaza_shop_product_icon_collection.png",
+      "region": {
+        "x": 1768,
+        "y": 1081,
+        "w": 250,
+        "h": 373
+      }
+    },
+    {
+      "id": "item.marie_biscuits",
+      "url": "assets/ui/items/marie_biscuits.png",
+      "w": 221,
+      "h": 136,
+      "source": "monetise-ikasi-artwork/products/Spaza_shop_product_icon_collection.png",
+      "region": {
+        "x": 2205,
+        "y": 1131,
+        "w": 442,
+        "h": 271
+      }
+    },
+    {
+      "id": "ui.icon.cash_stack",
+      "url": "assets/ui/icons/cash_stack.png",
+      "w": 207,
+      "h": 207,
+      "source": "monetise-ikasi-artwork/ui/icons/Mobile_game_UI_asset_collection_20322ee9.jpg",
+      "region": {
+        "x": 134,
+        "y": 80,
+        "w": 414,
+        "h": 414
+      }
+    },
+    {
+      "id": "ui.icon.cash_stack_tile",
+      "url": "assets/ui/icons_tile/cash_stack.png",
+      "w": 207,
+      "h": 207,
+      "source": "monetise-ikasi-artwork/ui/icons/Mobile_game_UI_asset_collection_20322ee9.jpg",
+      "region": {
+        "x": 134,
+        "y": 80,
+        "w": 414,
+        "h": 414
+      }
+    },
+    {
+      "id": "ui.icon.gold_bars",
+      "url": "assets/ui/icons/gold_bars.png",
+      "w": 207,
+      "h": 207,
+      "source": "monetise-ikasi-artwork/ui/icons/Mobile_game_UI_asset_collection_20322ee9.jpg",
+      "region": {
+        "x": 644,
+        "y": 80,
+        "w": 414,
+        "h": 414
+      },
+      "note": "baked glow; clean on light backgrounds only"
+    },
+    {
+      "id": "ui.icon.gold_bars_tile",
+      "url": "assets/ui/icons_tile/gold_bars.png",
+      "w": 207,
+      "h": 207,
+      "source": "monetise-ikasi-artwork/ui/icons/Mobile_game_UI_asset_collection_20322ee9.jpg",
+      "region": {
+        "x": 644,
+        "y": 80,
+        "w": 414,
+        "h": 414
+      }
+    },
+    {
+      "id": "ui.icon.rank_badge",
+      "url": "assets/ui/icons/rank_badge.png",
+      "w": 207,
+      "h": 207,
+      "source": "monetise-ikasi-artwork/ui/icons/Mobile_game_UI_asset_collection_20322ee9.jpg",
+      "region": {
+        "x": 1153,
+        "y": 80,
+        "w": 414,
+        "h": 414
+      },
+      "note": "baked glow; clean on light backgrounds only"
+    },
+    {
+      "id": "ui.icon.rank_badge_tile",
+      "url": "assets/ui/icons_tile/rank_badge.png",
+      "w": 207,
+      "h": 207,
+      "source": "monetise-ikasi-artwork/ui/icons/Mobile_game_UI_asset_collection_20322ee9.jpg",
+      "region": {
+        "x": 1153,
+        "y": 80,
+        "w": 414,
+        "h": 414
+      }
+    },
+    {
+      "id": "ui.icon.shopfront",
+      "url": "assets/ui/icons/shopfront.png",
+      "w": 207,
+      "h": 207,
+      "source": "monetise-ikasi-artwork/ui/icons/Mobile_game_UI_asset_collection_20322ee9.jpg",
+      "region": {
+        "x": 1662,
+        "y": 80,
+        "w": 414,
+        "h": 414
+      }
+    },
+    {
+      "id": "ui.icon.shopfront_tile",
+      "url": "assets/ui/icons_tile/shopfront.png",
+      "w": 207,
+      "h": 207,
+      "source": "monetise-ikasi-artwork/ui/icons/Mobile_game_UI_asset_collection_20322ee9.jpg",
+      "region": {
+        "x": 1662,
+        "y": 80,
+        "w": 414,
+        "h": 414
+      }
+    },
+    {
+      "id": "ui.icon.market_stall",
+      "url": "assets/ui/icons/market_stall.png",
+      "w": 207,
+      "h": 207,
+      "source": "monetise-ikasi-artwork/ui/icons/Mobile_game_UI_asset_collection_20322ee9.jpg",
+      "region": {
+        "x": 2172,
+        "y": 80,
+        "w": 414,
+        "h": 414
+      }
+    },
+    {
+      "id": "ui.icon.market_stall_tile",
+      "url": "assets/ui/icons_tile/market_stall.png",
+      "w": 207,
+      "h": 207,
+      "source": "monetise-ikasi-artwork/ui/icons/Mobile_game_UI_asset_collection_20322ee9.jpg",
+      "region": {
+        "x": 2172,
+        "y": 80,
+        "w": 414,
+        "h": 414
+      }
+    },
+    {
+      "id": "ui.icon.inventory_chest",
+      "url": "assets/ui/icons/inventory_chest.png",
+      "w": 207,
+      "h": 206,
+      "source": "monetise-ikasi-artwork/ui/icons/Mobile_game_UI_asset_collection_20322ee9.jpg",
+      "region": {
+        "x": 134,
+        "y": 559,
+        "w": 414,
+        "h": 413
+      }
+    },
+    {
+      "id": "ui.icon.inventory_chest_tile",
+      "url": "assets/ui/icons_tile/inventory_chest.png",
+      "w": 207,
+      "h": 206,
+      "source": "monetise-ikasi-artwork/ui/icons/Mobile_game_UI_asset_collection_20322ee9.jpg",
+      "region": {
+        "x": 134,
+        "y": 559,
+        "w": 414,
+        "h": 413
+      }
+    },
+    {
+      "id": "ui.icon.construction_site",
+      "url": "assets/ui/icons/construction_site.png",
+      "w": 207,
+      "h": 207,
+      "source": "monetise-ikasi-artwork/ui/icons/Mobile_game_UI_asset_collection_20322ee9.jpg",
+      "region": {
+        "x": 644,
+        "y": 558,
+        "w": 414,
+        "h": 414
+      }
+    },
+    {
+      "id": "ui.icon.construction_site_tile",
+      "url": "assets/ui/icons_tile/construction_site.png",
+      "w": 207,
+      "h": 207,
+      "source": "monetise-ikasi-artwork/ui/icons/Mobile_game_UI_asset_collection_20322ee9.jpg",
+      "region": {
+        "x": 644,
+        "y": 558,
+        "w": 414,
+        "h": 414
+      }
+    },
+    {
+      "id": "ui.icon.staff_member",
+      "url": "assets/ui/icons/staff_member.png",
+      "w": 207,
+      "h": 206,
+      "source": "monetise-ikasi-artwork/ui/icons/Mobile_game_UI_asset_collection_20322ee9.jpg",
+      "region": {
+        "x": 1153,
+        "y": 559,
+        "w": 414,
+        "h": 413
+      }
+    },
+    {
+      "id": "ui.icon.staff_member_tile",
+      "url": "assets/ui/icons_tile/staff_member.png",
+      "w": 207,
+      "h": 206,
+      "source": "monetise-ikasi-artwork/ui/icons/Mobile_game_UI_asset_collection_20322ee9.jpg",
+      "region": {
+        "x": 1153,
+        "y": 559,
+        "w": 414,
+        "h": 413
+      }
+    },
+    {
+      "id": "ui.icon.upgrade_tools",
+      "url": "assets/ui/icons/upgrade_tools.png",
+      "w": 207,
+      "h": 206,
+      "source": "monetise-ikasi-artwork/ui/icons/Mobile_game_UI_asset_collection_20322ee9.jpg",
+      "region": {
+        "x": 1662,
+        "y": 559,
+        "w": 414,
+        "h": 413
+      }
+    },
+    {
+      "id": "ui.icon.upgrade_tools_tile",
+      "url": "assets/ui/icons_tile/upgrade_tools.png",
+      "w": 207,
+      "h": 206,
+      "source": "monetise-ikasi-artwork/ui/icons/Mobile_game_UI_asset_collection_20322ee9.jpg",
+      "region": {
+        "x": 1662,
+        "y": 559,
+        "w": 414,
+        "h": 413
+      }
+    },
+    {
+      "id": "ui.icon.task_clipboard",
+      "url": "assets/ui/icons/task_clipboard.png",
+      "w": 207,
+      "h": 206,
+      "source": "monetise-ikasi-artwork/ui/icons/Mobile_game_UI_asset_collection_20322ee9.jpg",
+      "region": {
+        "x": 2172,
+        "y": 559,
+        "w": 414,
+        "h": 413
+      }
+    },
+    {
+      "id": "ui.icon.task_clipboard_tile",
+      "url": "assets/ui/icons_tile/task_clipboard.png",
+      "w": 207,
+      "h": 206,
+      "source": "monetise-ikasi-artwork/ui/icons/Mobile_game_UI_asset_collection_20322ee9.jpg",
+      "region": {
+        "x": 2172,
+        "y": 559,
+        "w": 414,
+        "h": 413
+      }
+    },
+    {
+      "id": "ui.icon.trophy",
+      "url": "assets/ui/icons/trophy.png",
+      "w": 207,
+      "h": 206,
+      "source": "monetise-ikasi-artwork/ui/icons/Mobile_game_UI_asset_collection_20322ee9.jpg",
+      "region": {
+        "x": 134,
+        "y": 1037,
+        "w": 414,
+        "h": 413
+      }
+    },
+    {
+      "id": "ui.icon.trophy_tile",
+      "url": "assets/ui/icons_tile/trophy.png",
+      "w": 207,
+      "h": 206,
+      "source": "monetise-ikasi-artwork/ui/icons/Mobile_game_UI_asset_collection_20322ee9.jpg",
+      "region": {
+        "x": 134,
+        "y": 1037,
+        "w": 414,
+        "h": 413
+      }
+    },
+    {
+      "id": "ui.icon.settings_gears",
+      "url": "assets/ui/icons/settings_gears.png",
+      "w": 207,
+      "h": 206,
+      "source": "monetise-ikasi-artwork/ui/icons/Mobile_game_UI_asset_collection_20322ee9.jpg",
+      "region": {
+        "x": 644,
+        "y": 1037,
+        "w": 414,
+        "h": 413
+      }
+    },
+    {
+      "id": "ui.icon.settings_gears_tile",
+      "url": "assets/ui/icons_tile/settings_gears.png",
+      "w": 207,
+      "h": 206,
+      "source": "monetise-ikasi-artwork/ui/icons/Mobile_game_UI_asset_collection_20322ee9.jpg",
+      "region": {
+        "x": 644,
+        "y": 1037,
+        "w": 414,
+        "h": 413
+      }
+    },
+    {
+      "id": "ui.icon.notification_bell",
+      "url": "assets/ui/icons/notification_bell.png",
+      "w": 207,
+      "h": 206,
+      "source": "monetise-ikasi-artwork/ui/icons/Mobile_game_UI_asset_collection_20322ee9.jpg",
+      "region": {
+        "x": 1153,
+        "y": 1037,
+        "w": 414,
+        "h": 413
+      }
+    },
+    {
+      "id": "ui.icon.notification_bell_tile",
+      "url": "assets/ui/icons_tile/notification_bell.png",
+      "w": 207,
+      "h": 206,
+      "source": "monetise-ikasi-artwork/ui/icons/Mobile_game_UI_asset_collection_20322ee9.jpg",
+      "region": {
+        "x": 1153,
+        "y": 1037,
+        "w": 414,
+        "h": 413
+      }
+    },
+    {
+      "id": "ui.icon.happy_customer",
+      "url": "assets/ui/icons/happy_customer.png",
+      "w": 207,
+      "h": 206,
+      "source": "monetise-ikasi-artwork/ui/icons/Mobile_game_UI_asset_collection_20322ee9.jpg",
+      "region": {
+        "x": 1662,
+        "y": 1037,
+        "w": 414,
+        "h": 413
+      }
+    },
+    {
+      "id": "ui.icon.happy_customer_tile",
+      "url": "assets/ui/icons_tile/happy_customer.png",
+      "w": 207,
+      "h": 206,
+      "source": "monetise-ikasi-artwork/ui/icons/Mobile_game_UI_asset_collection_20322ee9.jpg",
+      "region": {
+        "x": 1662,
+        "y": 1037,
+        "w": 414,
+        "h": 413
+      }
+    },
+    {
+      "id": "ui.icon.delivery_truck",
+      "url": "assets/ui/icons/delivery_truck.png",
+      "w": 207,
+      "h": 206,
+      "source": "monetise-ikasi-artwork/ui/icons/Mobile_game_UI_asset_collection_20322ee9.jpg",
+      "region": {
+        "x": 2172,
+        "y": 1037,
+        "w": 414,
+        "h": 413
+      }
+    },
+    {
+      "id": "ui.icon.delivery_truck_tile",
+      "url": "assets/ui/icons_tile/delivery_truck.png",
+      "w": 207,
+      "h": 206,
+      "source": "monetise-ikasi-artwork/ui/icons/Mobile_game_UI_asset_collection_20322ee9.jpg",
+      "region": {
+        "x": 2172,
+        "y": 1037,
+        "w": 414,
+        "h": 413
+      }
+    },
+    {
+      "id": "env.tile.01",
+      "url": "assets/world/ground/tile_01.png",
+      "w": 154,
+      "h": 154,
+      "source": "monetise-ikasi-artwork/environment/pavements/Game_environment_tileset_design.png",
+      "region": {
+        "x": 51,
+        "y": 51,
+        "w": 309,
+        "h": 309
+      },
+      "projection": "top-down-square",
+      "note": "needs 2:1 affine draw or iso re-render"
+    },
+    {
+      "id": "env.tile.02",
+      "url": "assets/world/ground/tile_02.png",
+      "w": 155,
+      "h": 154,
+      "source": "monetise-ikasi-artwork/environment/pavements/Game_environment_tileset_design.png",
+      "region": {
+        "x": 422,
+        "y": 51,
+        "w": 310,
+        "h": 309
+      },
+      "projection": "top-down-square",
+      "note": "needs 2:1 affine draw or iso re-render"
+    },
+    {
+      "id": "env.tile.03",
+      "url": "assets/world/ground/tile_03.png",
+      "w": 155,
+      "h": 154,
+      "source": "monetise-ikasi-artwork/environment/pavements/Game_environment_tileset_design.png",
+      "region": {
+        "x": 827,
+        "y": 51,
+        "w": 310,
+        "h": 309
+      },
+      "projection": "top-down-square",
+      "note": "needs 2:1 affine draw or iso re-render"
+    },
+    {
+      "id": "env.tile.04",
+      "url": "assets/world/ground/tile_04.png",
+      "w": 155,
+      "h": 154,
+      "source": "monetise-ikasi-artwork/environment/pavements/Game_environment_tileset_design.png",
+      "region": {
+        "x": 1205,
+        "y": 51,
+        "w": 310,
+        "h": 309
+      },
+      "projection": "top-down-square",
+      "note": "needs 2:1 affine draw or iso re-render"
+    },
+    {
+      "id": "env.tile.05",
+      "url": "assets/world/ground/tile_05.png",
+      "w": 155,
+      "h": 154,
+      "source": "monetise-ikasi-artwork/environment/pavements/Game_environment_tileset_design.png",
+      "region": {
+        "x": 1583,
+        "y": 51,
+        "w": 310,
+        "h": 309
+      },
+      "projection": "top-down-square",
+      "note": "needs 2:1 affine draw or iso re-render"
+    },
+    {
+      "id": "env.tile.06",
+      "url": "assets/world/ground/tile_06.png",
+      "w": 155,
+      "h": 154,
+      "source": "monetise-ikasi-artwork/environment/pavements/Game_environment_tileset_design.png",
+      "region": {
+        "x": 1988,
+        "y": 51,
+        "w": 310,
+        "h": 309
+      },
+      "projection": "top-down-square",
+      "note": "needs 2:1 affine draw or iso re-render"
+    },
+    {
+      "id": "env.tile.07",
+      "url": "assets/world/ground/tile_07.png",
+      "w": 154,
+      "h": 154,
+      "source": "monetise-ikasi-artwork/environment/pavements/Game_environment_tileset_design.png",
+      "region": {
+        "x": 2360,
+        "y": 51,
+        "w": 309,
+        "h": 309
+      },
+      "projection": "top-down-square",
+      "note": "needs 2:1 affine draw or iso re-render"
+    },
+    {
+      "id": "env.tile.08",
+      "url": "assets/world/ground/tile_08.png",
+      "w": 154,
+      "h": 155,
+      "source": "monetise-ikasi-artwork/environment/pavements/Game_environment_tileset_design.png",
+      "region": {
+        "x": 51,
+        "y": 428,
+        "w": 309,
+        "h": 310
+      },
+      "projection": "top-down-square",
+      "note": "needs 2:1 affine draw or iso re-render"
+    },
+    {
+      "id": "env.tile.09",
+      "url": "assets/world/ground/tile_09.png",
+      "w": 155,
+      "h": 155,
+      "source": "monetise-ikasi-artwork/environment/pavements/Game_environment_tileset_design.png",
+      "region": {
+        "x": 422,
+        "y": 428,
+        "w": 310,
+        "h": 310
+      },
+      "projection": "top-down-square",
+      "note": "needs 2:1 affine draw or iso re-render"
+    },
+    {
+      "id": "env.tile.10",
+      "url": "assets/world/ground/tile_10.png",
+      "w": 155,
+      "h": 155,
+      "source": "monetise-ikasi-artwork/environment/pavements/Game_environment_tileset_design.png",
+      "region": {
+        "x": 827,
+        "y": 428,
+        "w": 310,
+        "h": 310
+      },
+      "projection": "top-down-square",
+      "note": "needs 2:1 affine draw or iso re-render"
+    },
+    {
+      "id": "env.tile.11",
+      "url": "assets/world/ground/tile_11.png",
+      "w": 155,
+      "h": 155,
+      "source": "monetise-ikasi-artwork/environment/pavements/Game_environment_tileset_design.png",
+      "region": {
+        "x": 1205,
+        "y": 428,
+        "w": 310,
+        "h": 310
+      },
+      "projection": "top-down-square",
+      "note": "needs 2:1 affine draw or iso re-render"
+    },
+    {
+      "id": "env.tile.12",
+      "url": "assets/world/ground/tile_12.png",
+      "w": 155,
+      "h": 155,
+      "source": "monetise-ikasi-artwork/environment/pavements/Game_environment_tileset_design.png",
+      "region": {
+        "x": 1583,
+        "y": 428,
+        "w": 310,
+        "h": 310
+      },
+      "projection": "top-down-square",
+      "note": "needs 2:1 affine draw or iso re-render"
+    },
+    {
+      "id": "env.tile.13",
+      "url": "assets/world/ground/tile_13.png",
+      "w": 155,
+      "h": 155,
+      "source": "monetise-ikasi-artwork/environment/pavements/Game_environment_tileset_design.png",
+      "region": {
+        "x": 1988,
+        "y": 428,
+        "w": 310,
+        "h": 310
+      },
+      "projection": "top-down-square",
+      "note": "needs 2:1 affine draw or iso re-render"
+    },
+    {
+      "id": "env.tile.14",
+      "url": "assets/world/ground/tile_14.png",
+      "w": 154,
+      "h": 155,
+      "source": "monetise-ikasi-artwork/environment/pavements/Game_environment_tileset_design.png",
+      "region": {
+        "x": 2360,
+        "y": 428,
+        "w": 309,
+        "h": 310
+      },
+      "projection": "top-down-square",
+      "note": "needs 2:1 affine draw or iso re-render"
+    },
+    {
+      "id": "env.tile.15",
+      "url": "assets/world/ground/tile_15.png",
+      "w": 154,
+      "h": 155,
+      "source": "monetise-ikasi-artwork/environment/pavements/Game_environment_tileset_design.png",
+      "region": {
+        "x": 51,
+        "y": 796,
+        "w": 309,
+        "h": 310
+      },
+      "projection": "top-down-square",
+      "note": "needs 2:1 affine draw or iso re-render"
+    },
+    {
+      "id": "env.tile.16",
+      "url": "assets/world/ground/tile_16.png",
+      "w": 154,
+      "h": 155,
+      "source": "monetise-ikasi-artwork/environment/pavements/Game_environment_tileset_design.png",
+      "region": {
+        "x": 51,
+        "y": 1170,
+        "w": 309,
+        "h": 310
+      },
+      "projection": "top-down-square",
+      "note": "needs 2:1 affine draw or iso re-render"
+    },
+    {
+      "id": "env.tile.17",
+      "url": "assets/world/ground/tile_17.png",
+      "w": 155,
+      "h": 155,
+      "source": "monetise-ikasi-artwork/environment/pavements/Game_environment_tileset_design.png",
+      "region": {
+        "x": 422,
+        "y": 796,
+        "w": 310,
+        "h": 310
+      },
+      "projection": "top-down-square",
+      "note": "needs 2:1 affine draw or iso re-render"
+    },
+    {
+      "id": "env.tile.18",
+      "url": "assets/world/ground/tile_18.png",
+      "w": 155,
+      "h": 155,
+      "source": "monetise-ikasi-artwork/environment/pavements/Game_environment_tileset_design.png",
+      "region": {
+        "x": 422,
+        "y": 1170,
+        "w": 310,
+        "h": 310
+      },
+      "projection": "top-down-square",
+      "note": "needs 2:1 affine draw or iso re-render"
+    },
+    {
+      "id": "env.tile.19",
+      "url": "assets/world/ground/tile_19.png",
+      "w": 155,
+      "h": 155,
+      "source": "monetise-ikasi-artwork/environment/pavements/Game_environment_tileset_design.png",
+      "region": {
+        "x": 827,
+        "y": 796,
+        "w": 310,
+        "h": 310
+      },
+      "projection": "top-down-square",
+      "note": "needs 2:1 affine draw or iso re-render"
+    },
+    {
+      "id": "env.tile.20",
+      "url": "assets/world/ground/tile_20.png",
+      "w": 155,
+      "h": 154,
+      "source": "monetise-ikasi-artwork/environment/pavements/Game_environment_tileset_design.png",
+      "region": {
+        "x": 827,
+        "y": 1170,
+        "w": 310,
+        "h": 309
+      },
+      "projection": "top-down-square",
+      "note": "needs 2:1 affine draw or iso re-render"
+    },
+    {
+      "id": "env.tile.21",
+      "url": "assets/world/ground/tile_21.png",
+      "w": 155,
+      "h": 155,
+      "source": "monetise-ikasi-artwork/environment/pavements/Game_environment_tileset_design.png",
+      "region": {
+        "x": 1205,
+        "y": 796,
+        "w": 310,
+        "h": 310
+      },
+      "projection": "top-down-square",
+      "note": "needs 2:1 affine draw or iso re-render"
+    },
+    {
+      "id": "env.tile.22",
+      "url": "assets/world/ground/tile_22.png",
+      "w": 155,
+      "h": 155,
+      "source": "monetise-ikasi-artwork/environment/pavements/Game_environment_tileset_design.png",
+      "region": {
+        "x": 1205,
+        "y": 1170,
+        "w": 310,
+        "h": 310
+      },
+      "projection": "top-down-square",
+      "note": "needs 2:1 affine draw or iso re-render"
+    },
+    {
+      "id": "env.tile.23",
+      "url": "assets/world/ground/tile_23.png",
+      "w": 155,
+      "h": 155,
+      "source": "monetise-ikasi-artwork/environment/pavements/Game_environment_tileset_design.png",
+      "region": {
+        "x": 1583,
+        "y": 796,
+        "w": 310,
+        "h": 310
+      },
+      "projection": "top-down-square",
+      "note": "needs 2:1 affine draw or iso re-render"
+    },
+    {
+      "id": "env.tile.24",
+      "url": "assets/world/ground/tile_24.png",
+      "w": 155,
+      "h": 155,
+      "source": "monetise-ikasi-artwork/environment/pavements/Game_environment_tileset_design.png",
+      "region": {
+        "x": 1583,
+        "y": 1170,
+        "w": 310,
+        "h": 310
+      },
+      "projection": "top-down-square",
+      "note": "needs 2:1 affine draw or iso re-render"
+    },
+    {
+      "id": "env.tile.25",
+      "url": "assets/world/ground/tile_25.png",
+      "w": 155,
+      "h": 155,
+      "source": "monetise-ikasi-artwork/environment/pavements/Game_environment_tileset_design.png",
+      "region": {
+        "x": 1988,
+        "y": 796,
+        "w": 310,
+        "h": 310
+      },
+      "projection": "top-down-square",
+      "note": "needs 2:1 affine draw or iso re-render"
+    },
+    {
+      "id": "env.tile.26",
+      "url": "assets/world/ground/tile_26.png",
+      "w": 155,
+      "h": 155,
+      "source": "monetise-ikasi-artwork/environment/pavements/Game_environment_tileset_design.png",
+      "region": {
+        "x": 1988,
+        "y": 1170,
+        "w": 310,
+        "h": 310
+      },
+      "projection": "top-down-square",
+      "note": "needs 2:1 affine draw or iso re-render"
+    },
+    {
+      "id": "env.tile.27",
+      "url": "assets/world/ground/tile_27.png",
+      "w": 154,
+      "h": 155,
+      "source": "monetise-ikasi-artwork/environment/pavements/Game_environment_tileset_design.png",
+      "region": {
+        "x": 2360,
+        "y": 796,
+        "w": 309,
+        "h": 310
+      },
+      "projection": "top-down-square",
+      "note": "needs 2:1 affine draw or iso re-render"
+    },
+    {
+      "id": "env.tile.28",
+      "url": "assets/world/ground/tile_28.png",
+      "w": 154,
+      "h": 155,
+      "source": "monetise-ikasi-artwork/environment/pavements/Game_environment_tileset_design.png",
+      "region": {
+        "x": 2360,
+        "y": 1170,
+        "w": 309,
+        "h": 310
+      },
+      "projection": "top-down-square",
+      "note": "needs 2:1 affine draw or iso re-render"
+    },
+    {
+      "id": "ui.btn.orange_normal",
+      "url": "assets/ui/buttons/orange_normal.png",
+      "w": 419,
+      "h": 104,
+      "source": "monetise-ikasi-artwork/ui/_sliced/buttons/orange_normal.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.btn.orange_pressed",
+      "url": "assets/ui/buttons/orange_pressed.png",
+      "w": 418,
+      "h": 94,
+      "source": "monetise-ikasi-artwork/ui/_sliced/buttons/orange_pressed.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.btn.orange_disabled",
+      "url": "assets/ui/buttons/orange_disabled.png",
+      "w": 419,
+      "h": 98,
+      "source": "monetise-ikasi-artwork/ui/_sliced/buttons/orange_disabled.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.btn.green_normal",
+      "url": "assets/ui/buttons/green_normal.png",
+      "w": 419,
+      "h": 104,
+      "source": "monetise-ikasi-artwork/ui/_sliced/buttons/green_normal.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.btn.green_pressed",
+      "url": "assets/ui/buttons/green_pressed.png",
+      "w": 418,
+      "h": 94,
+      "source": "monetise-ikasi-artwork/ui/_sliced/buttons/green_pressed.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.btn.green_disabled",
+      "url": "assets/ui/buttons/green_disabled.png",
+      "w": 419,
+      "h": 98,
+      "source": "monetise-ikasi-artwork/ui/_sliced/buttons/green_disabled.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.btn.blue_normal",
+      "url": "assets/ui/buttons/blue_normal.png",
+      "w": 419,
+      "h": 104,
+      "source": "monetise-ikasi-artwork/ui/_sliced/buttons/blue_normal.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.btn.blue_pressed",
+      "url": "assets/ui/buttons/blue_pressed.png",
+      "w": 418,
+      "h": 94,
+      "source": "monetise-ikasi-artwork/ui/_sliced/buttons/blue_pressed.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.btn.blue_disabled",
+      "url": "assets/ui/buttons/blue_disabled.png",
+      "w": 419,
+      "h": 98,
+      "source": "monetise-ikasi-artwork/ui/_sliced/buttons/blue_disabled.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.btn.gold_normal",
+      "url": "assets/ui/buttons/gold_normal.png",
+      "w": 419,
+      "h": 104,
+      "source": "monetise-ikasi-artwork/ui/_sliced/buttons/gold_normal.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.btn.gold_pressed",
+      "url": "assets/ui/buttons/gold_pressed.png",
+      "w": 418,
+      "h": 94,
+      "source": "monetise-ikasi-artwork/ui/_sliced/buttons/gold_pressed.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.btn.gold_disabled",
+      "url": "assets/ui/buttons/gold_disabled.png",
+      "w": 419,
+      "h": 98,
+      "source": "monetise-ikasi-artwork/ui/_sliced/buttons/gold_disabled.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.btn.red_normal",
+      "url": "assets/ui/buttons/red_normal.png",
+      "w": 419,
+      "h": 104,
+      "source": "monetise-ikasi-artwork/ui/_sliced/buttons/red_normal.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.btn.red_pressed",
+      "url": "assets/ui/buttons/red_pressed.png",
+      "w": 418,
+      "h": 94,
+      "source": "monetise-ikasi-artwork/ui/_sliced/buttons/red_pressed.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.btn.red_disabled",
+      "url": "assets/ui/buttons/red_disabled.png",
+      "w": 419,
+      "h": 98,
+      "source": "monetise-ikasi-artwork/ui/_sliced/buttons/red_disabled.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.btn.cream_normal",
+      "url": "assets/ui/buttons/cream_normal.png",
+      "w": 419,
+      "h": 104,
+      "source": "monetise-ikasi-artwork/ui/_sliced/buttons/cream_normal.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.btn.cream_pressed",
+      "url": "assets/ui/buttons/cream_pressed.png",
+      "w": 418,
+      "h": 94,
+      "source": "monetise-ikasi-artwork/ui/_sliced/buttons/cream_pressed.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.btn.cream_disabled",
+      "url": "assets/ui/buttons/cream_disabled.png",
+      "w": 419,
+      "h": 98,
+      "source": "monetise-ikasi-artwork/ui/_sliced/buttons/cream_disabled.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.btn.teal_square_normal",
+      "url": "assets/ui/buttons/teal_square_normal.png",
+      "w": 100,
+      "h": 103,
+      "source": "monetise-ikasi-artwork/ui/_sliced/buttons/teal_square_normal.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.btn.teal_square_pressed",
+      "url": "assets/ui/buttons/teal_square_pressed.png",
+      "w": 99,
+      "h": 98,
+      "source": "monetise-ikasi-artwork/ui/_sliced/buttons/teal_square_pressed.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.btn.teal_square_disabled",
+      "url": "assets/ui/buttons/teal_square_disabled.png",
+      "w": 100,
+      "h": 98,
+      "source": "monetise-ikasi-artwork/ui/_sliced/buttons/teal_square_disabled.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.btn.purple_round_normal",
+      "url": "assets/ui/buttons/purple_round_normal.png",
+      "w": 106,
+      "h": 117,
+      "source": "monetise-ikasi-artwork/ui/_sliced/buttons/purple_round_normal.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.btn.purple_round_pressed",
+      "url": "assets/ui/buttons/purple_round_pressed.png",
+      "w": 105,
+      "h": 111,
+      "source": "monetise-ikasi-artwork/ui/_sliced/buttons/purple_round_pressed.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.btn.purple_round_disabled",
+      "url": "assets/ui/buttons/purple_round_disabled.png",
+      "w": 106,
+      "h": 111,
+      "source": "monetise-ikasi-artwork/ui/_sliced/buttons/purple_round_disabled.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.btn.cyan_wide_normal",
+      "url": "assets/ui/buttons/cyan_wide_normal.png",
+      "w": 500,
+      "h": 103,
+      "source": "monetise-ikasi-artwork/ui/_sliced/buttons/cyan_wide_normal.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.btn.cyan_wide_pressed",
+      "url": "assets/ui/buttons/cyan_wide_pressed.png",
+      "w": 500,
+      "h": 93,
+      "source": "monetise-ikasi-artwork/ui/_sliced/buttons/cyan_wide_pressed.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.btn.cyan_wide_disabled",
+      "url": "assets/ui/buttons/cyan_wide_disabled.png",
+      "w": 500,
+      "h": 98,
+      "source": "monetise-ikasi-artwork/ui/_sliced/buttons/cyan_wide_disabled.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.btn.orange_small_normal",
+      "url": "assets/ui/buttons/orange_small_normal.png",
+      "w": 278,
+      "h": 94,
+      "source": "monetise-ikasi-artwork/ui/_sliced/buttons/orange_small_normal.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.btn.orange_small_pressed",
+      "url": "assets/ui/buttons/orange_small_pressed.png",
+      "w": 278,
+      "h": 85,
+      "source": "monetise-ikasi-artwork/ui/_sliced/buttons/orange_small_pressed.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.btn.orange_small_disabled",
+      "url": "assets/ui/buttons/orange_small_disabled.png",
+      "w": 278,
+      "h": 88,
+      "source": "monetise-ikasi-artwork/ui/_sliced/buttons/orange_small_disabled.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.ctl.close",
+      "url": "assets/ui/controls/close.png",
+      "w": 165,
+      "h": 166,
+      "source": "monetise-ikasi-artwork/ui/_sliced/controls/close.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.ctl.back",
+      "url": "assets/ui/controls/back.png",
+      "w": 166,
+      "h": 166,
+      "source": "monetise-ikasi-artwork/ui/_sliced/controls/back.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.ctl.forward",
+      "url": "assets/ui/controls/forward.png",
+      "w": 166,
+      "h": 166,
+      "source": "monetise-ikasi-artwork/ui/_sliced/controls/forward.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.ctl.plus",
+      "url": "assets/ui/controls/plus.png",
+      "w": 165,
+      "h": 166,
+      "source": "monetise-ikasi-artwork/ui/_sliced/controls/plus.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.ctl.minus",
+      "url": "assets/ui/controls/minus.png",
+      "w": 166,
+      "h": 166,
+      "source": "monetise-ikasi-artwork/ui/_sliced/controls/minus.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.ctl.tick",
+      "url": "assets/ui/controls/tick.png",
+      "w": 166,
+      "h": 166,
+      "source": "monetise-ikasi-artwork/ui/_sliced/controls/tick.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.ctl.lock",
+      "url": "assets/ui/controls/lock.png",
+      "w": 166,
+      "h": 166,
+      "source": "monetise-ikasi-artwork/ui/_sliced/controls/lock.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.ctl.unlock",
+      "url": "assets/ui/controls/unlock.png",
+      "w": 165,
+      "h": 166,
+      "source": "monetise-ikasi-artwork/ui/_sliced/controls/unlock.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.ctl.expand",
+      "url": "assets/ui/controls/expand.png",
+      "w": 166,
+      "h": 166,
+      "source": "monetise-ikasi-artwork/ui/_sliced/controls/expand.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.ctl.collapse",
+      "url": "assets/ui/controls/collapse.png",
+      "w": 166,
+      "h": 166,
+      "source": "monetise-ikasi-artwork/ui/_sliced/controls/collapse.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.ctl.info",
+      "url": "assets/ui/controls/info.png",
+      "w": 165,
+      "h": 166,
+      "source": "monetise-ikasi-artwork/ui/_sliced/controls/info.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.ctl.alert",
+      "url": "assets/ui/controls/alert.png",
+      "w": 166,
+      "h": 166,
+      "source": "monetise-ikasi-artwork/ui/_sliced/controls/alert.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.ctl.help",
+      "url": "assets/ui/controls/help.png",
+      "w": 166,
+      "h": 166,
+      "source": "monetise-ikasi-artwork/ui/_sliced/controls/help.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.ctl.bell",
+      "url": "assets/ui/controls/bell.png",
+      "w": 166,
+      "h": 166,
+      "source": "monetise-ikasi-artwork/ui/_sliced/controls/bell.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.nav.business",
+      "url": "assets/ui/nav/business.png",
+      "w": 276,
+      "h": 290,
+      "source": "monetise-ikasi-artwork/ui/_sliced/nav/business.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.nav.tools",
+      "url": "assets/ui/nav/tools.png",
+      "w": 276,
+      "h": 289,
+      "source": "monetise-ikasi-artwork/ui/_sliced/nav/tools.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.nav.build",
+      "url": "assets/ui/nav/build.png",
+      "w": 277,
+      "h": 289,
+      "source": "monetise-ikasi-artwork/ui/_sliced/nav/build.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.nav.tasks",
+      "url": "assets/ui/nav/tasks.png",
+      "w": 278,
+      "h": 289,
+      "source": "monetise-ikasi-artwork/ui/_sliced/nav/tasks.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.nav.staff",
+      "url": "assets/ui/nav/staff.png",
+      "w": 278,
+      "h": 293,
+      "source": "monetise-ikasi-artwork/ui/_sliced/nav/staff.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.nav.property",
+      "url": "assets/ui/nav/property.png",
+      "w": 277,
+      "h": 293,
+      "source": "monetise-ikasi-artwork/ui/_sliced/nav/property.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.nav.shop",
+      "url": "assets/ui/nav/shop.png",
+      "w": 277,
+      "h": 294,
+      "source": "monetise-ikasi-artwork/ui/_sliced/nav/shop.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.nav.settings",
+      "url": "assets/ui/nav/settings.png",
+      "w": 278,
+      "h": 293,
+      "source": "monetise-ikasi-artwork/ui/_sliced/nav/settings.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.hud.coins",
+      "url": "assets/ui/hud/coins.png",
+      "w": 536,
+      "h": 151,
+      "source": "monetise-ikasi-artwork/ui/_sliced/hud_bars/coins.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.hud.gems",
+      "url": "assets/ui/hud/gems.png",
+      "w": 294,
+      "h": 148,
+      "source": "monetise-ikasi-artwork/ui/_sliced/hud_bars/gems.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.hud.level",
+      "url": "assets/ui/hud/level.png",
+      "w": 293,
+      "h": 148,
+      "source": "monetise-ikasi-artwork/ui/_sliced/hud_bars/level.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.hud.xp",
+      "url": "assets/ui/hud/xp.png",
+      "w": 536,
+      "h": 151,
+      "source": "monetise-ikasi-artwork/ui/_sliced/hud_bars/xp.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.hud.date",
+      "url": "assets/ui/hud/date.png",
+      "w": 295,
+      "h": 150,
+      "source": "monetise-ikasi-artwork/ui/_sliced/hud_bars/date.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.hud.time",
+      "url": "assets/ui/hud/time.png",
+      "w": 300,
+      "h": 147,
+      "source": "monetise-ikasi-artwork/ui/_sliced/hud_bars/time.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.hud.sales",
+      "url": "assets/ui/hud/sales.png",
+      "w": 382,
+      "h": 151,
+      "source": "monetise-ikasi-artwork/ui/_sliced/hud_bars/sales.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.hud.growth",
+      "url": "assets/ui/hud/growth.png",
+      "w": 377,
+      "h": 151,
+      "source": "monetise-ikasi-artwork/ui/_sliced/hud_bars/growth.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.hud.customers",
+      "url": "assets/ui/hud/customers.png",
+      "w": 376,
+      "h": 150,
+      "source": "monetise-ikasi-artwork/ui/_sliced/hud_bars/customers.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.hud.notification",
+      "url": "assets/ui/hud/notification.png",
+      "w": 308,
+      "h": 146,
+      "source": "monetise-ikasi-artwork/ui/_sliced/hud_bars/notification.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.hud.reputation",
+      "url": "assets/ui/hud/reputation.png",
+      "w": 394,
+      "h": 151,
+      "source": "monetise-ikasi-artwork/ui/_sliced/hud_bars/reputation.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.hud.gift",
+      "url": "assets/ui/hud/gift.png",
+      "w": 310,
+      "h": 159,
+      "source": "monetise-ikasi-artwork/ui/_sliced/hud_bars/gift.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.reward.springbok_coin",
+      "url": "assets/ui/rewards/springbok_coin.png",
+      "w": 203,
+      "h": 204,
+      "source": "monetise-ikasi-artwork/ui/_sliced/rewards/springbok_coin.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.reward.coin_stack",
+      "url": "assets/ui/rewards/coin_stack.png",
+      "w": 212,
+      "h": 209,
+      "source": "monetise-ikasi-artwork/ui/_sliced/rewards/coin_stack.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.reward.cash",
+      "url": "assets/ui/rewards/cash.png",
+      "w": 221,
+      "h": 195,
+      "source": "monetise-ikasi-artwork/ui/_sliced/rewards/cash.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.reward.xp_star",
+      "url": "assets/ui/rewards/xp_star.png",
+      "w": 205,
+      "h": 207,
+      "source": "monetise-ikasi-artwork/ui/_sliced/rewards/xp_star.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.reward.trophy",
+      "url": "assets/ui/rewards/trophy.png",
+      "w": 190,
+      "h": 217,
+      "source": "monetise-ikasi-artwork/ui/_sliced/rewards/trophy.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.reward.medal",
+      "url": "assets/ui/rewards/medal.png",
+      "w": 155,
+      "h": 217,
+      "source": "monetise-ikasi-artwork/ui/_sliced/rewards/medal.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.reward.chest",
+      "url": "assets/ui/rewards/chest.png",
+      "w": 213,
+      "h": 213,
+      "source": "monetise-ikasi-artwork/ui/_sliced/rewards/chest.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.reward.gift",
+      "url": "assets/ui/rewards/gift.png",
+      "w": 219,
+      "h": 220,
+      "source": "monetise-ikasi-artwork/ui/_sliced/rewards/gift.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.prog.frame_xp_star",
+      "url": "assets/ui/progress/frame_xp_star.png",
+      "w": 516,
+      "h": 90,
+      "source": "monetise-ikasi-artwork/ui/_sliced/progress_bars/frame_xp_star.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.prog.fill_orange",
+      "url": "assets/ui/progress/fill_orange.png",
+      "w": 501,
+      "h": 61,
+      "source": "monetise-ikasi-artwork/ui/_sliced/progress_bars/fill_orange.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.prog.frame_shop_upgrade",
+      "url": "assets/ui/progress/frame_shop_upgrade.png",
+      "w": 508,
+      "h": 77,
+      "source": "monetise-ikasi-artwork/ui/_sliced/progress_bars/frame_shop_upgrade.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.prog.fill_yellow_sparkle",
+      "url": "assets/ui/progress/fill_yellow_sparkle.png",
+      "w": 501,
+      "h": 62,
+      "source": "monetise-ikasi-artwork/ui/_sliced/progress_bars/fill_yellow_sparkle.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.prog.frame_stock",
+      "url": "assets/ui/progress/frame_stock.png",
+      "w": 508,
+      "h": 80,
+      "source": "monetise-ikasi-artwork/ui/_sliced/progress_bars/frame_stock.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.prog.fill_blue",
+      "url": "assets/ui/progress/fill_blue.png",
+      "w": 501,
+      "h": 61,
+      "source": "monetise-ikasi-artwork/ui/_sliced/progress_bars/fill_blue.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.prog.frame_happiness",
+      "url": "assets/ui/progress/frame_happiness.png",
+      "w": 509,
+      "h": 76,
+      "source": "monetise-ikasi-artwork/ui/_sliced/progress_bars/frame_happiness.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.prog.fill_green",
+      "url": "assets/ui/progress/fill_green.png",
+      "w": 501,
+      "h": 62,
+      "source": "monetise-ikasi-artwork/ui/_sliced/progress_bars/fill_green.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.prog.frame_medal",
+      "url": "assets/ui/progress/frame_medal.png",
+      "w": 504,
+      "h": 86,
+      "source": "monetise-ikasi-artwork/ui/_sliced/progress_bars/frame_medal.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.prog.fill_yellow",
+      "url": "assets/ui/progress/fill_yellow.png",
+      "w": 501,
+      "h": 61,
+      "source": "monetise-ikasi-artwork/ui/_sliced/progress_bars/fill_yellow.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.prog.frame_target",
+      "url": "assets/ui/progress/frame_target.png",
+      "w": 510,
+      "h": 81,
+      "source": "monetise-ikasi-artwork/ui/_sliced/progress_bars/frame_target.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.prog.fill_green_check",
+      "url": "assets/ui/progress/fill_green_check.png",
+      "w": 501,
+      "h": 62,
+      "source": "monetise-ikasi-artwork/ui/_sliced/progress_bars/fill_green_check.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.prog.frame_build",
+      "url": "assets/ui/progress/frame_build.png",
+      "w": 510,
+      "h": 73,
+      "source": "monetise-ikasi-artwork/ui/_sliced/progress_bars/frame_build.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.prog.fill_cyan",
+      "url": "assets/ui/progress/fill_cyan.png",
+      "w": 501,
+      "h": 61,
+      "source": "monetise-ikasi-artwork/ui/_sliced/progress_bars/fill_cyan.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.prog.frame_timer",
+      "url": "assets/ui/progress/frame_timer.png",
+      "w": 509,
+      "h": 78,
+      "source": "monetise-ikasi-artwork/ui/_sliced/progress_bars/frame_timer.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.prog.fill_orange_deep",
+      "url": "assets/ui/progress/fill_orange_deep.png",
+      "w": 501,
+      "h": 61,
+      "source": "monetise-ikasi-artwork/ui/_sliced/progress_bars/fill_orange_deep.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.popup.popup_info_large",
+      "url": "assets/ui/popups/popup_info_large.png",
+      "w": 344,
+      "h": 260,
+      "source": "monetise-ikasi-artwork/ui/_sliced/popups/popup_info_large.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.popup.popup_small",
+      "url": "assets/ui/popups/popup_small.png",
+      "w": 268,
+      "h": 192,
+      "source": "monetise-ikasi-artwork/ui/_sliced/popups/popup_small.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.popup.popup_warning",
+      "url": "assets/ui/popups/popup_warning.png",
+      "w": 292,
+      "h": 214,
+      "source": "monetise-ikasi-artwork/ui/_sliced/popups/popup_warning.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.popup.popup_success",
+      "url": "assets/ui/popups/popup_success.png",
+      "w": 292,
+      "h": 220,
+      "source": "monetise-ikasi-artwork/ui/_sliced/popups/popup_success.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.popup.popup_shop",
+      "url": "assets/ui/popups/popup_shop.png",
+      "w": 280,
+      "h": 224,
+      "source": "monetise-ikasi-artwork/ui/_sliced/popups/popup_shop.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.popup.popup_reward",
+      "url": "assets/ui/popups/popup_reward.png",
+      "w": 272,
+      "h": 234,
+      "source": "monetise-ikasi-artwork/ui/_sliced/popups/popup_reward.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.popup.toast_success",
+      "url": "assets/ui/popups/toast_success.png",
+      "w": 304,
+      "h": 104,
+      "source": "monetise-ikasi-artwork/ui/_sliced/popups/toast_success.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.popup.toast_warning",
+      "url": "assets/ui/popups/toast_warning.png",
+      "w": 304,
+      "h": 89,
+      "source": "monetise-ikasi-artwork/ui/_sliced/popups/toast_warning.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.popup.toast_danger",
+      "url": "assets/ui/popups/toast_danger.png",
+      "w": 304,
+      "h": 89,
+      "source": "monetise-ikasi-artwork/ui/_sliced/popups/toast_danger.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.popup.toast_info",
+      "url": "assets/ui/popups/toast_info.png",
+      "w": 304,
+      "h": 89,
+      "source": "monetise-ikasi-artwork/ui/_sliced/popups/toast_info.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.popup.tooltip_plain",
+      "url": "assets/ui/popups/tooltip_plain.png",
+      "w": 208,
+      "h": 92,
+      "source": "monetise-ikasi-artwork/ui/_sliced/popups/tooltip_plain.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.popup.tooltip_speech",
+      "url": "assets/ui/popups/tooltip_speech.png",
+      "w": 216,
+      "h": 114,
+      "source": "monetise-ikasi-artwork/ui/_sliced/popups/tooltip_speech.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.popup.tooltip_arrow_down",
+      "url": "assets/ui/popups/tooltip_arrow_down.png",
+      "w": 231,
+      "h": 120,
+      "source": "monetise-ikasi-artwork/ui/_sliced/popups/tooltip_arrow_down.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.popup.tooltip_arrow_up",
+      "url": "assets/ui/popups/tooltip_arrow_up.png",
+      "w": 231,
+      "h": 120,
+      "source": "monetise-ikasi-artwork/ui/_sliced/popups/tooltip_arrow_up.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.panel.panel_medium_tab",
+      "url": "assets/ui/panels/panel_medium_tab.png",
+      "w": 256,
+      "h": 188,
+      "source": "monetise-ikasi-artwork/ui/_sliced/panels/panel_medium_tab.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.panel.panel_small_tab",
+      "url": "assets/ui/panels/panel_small_tab.png",
+      "w": 208,
+      "h": 140,
+      "source": "monetise-ikasi-artwork/ui/_sliced/panels/panel_small_tab.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.panel.panel_large_tab",
+      "url": "assets/ui/panels/panel_large_tab.png",
+      "w": 326,
+      "h": 278,
+      "source": "monetise-ikasi-artwork/ui/_sliced/panels/panel_large_tab.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.panel.frame_awning_tabs",
+      "url": "assets/ui/panels/frame_awning_tabs.png",
+      "w": 280,
+      "h": 237,
+      "source": "monetise-ikasi-artwork/ui/_sliced/panels/frame_awning_tabs.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.panel.frame_shop_awning",
+      "url": "assets/ui/panels/frame_shop_awning.png",
+      "w": 268,
+      "h": 228,
+      "source": "monetise-ikasi-artwork/ui/_sliced/panels/frame_shop_awning.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.panel.frame_house",
+      "url": "assets/ui/panels/frame_house.png",
+      "w": 260,
+      "h": 238,
+      "source": "monetise-ikasi-artwork/ui/_sliced/panels/frame_house.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.panel.panel_profile",
+      "url": "assets/ui/panels/panel_profile.png",
+      "w": 270,
+      "h": 205,
+      "source": "monetise-ikasi-artwork/ui/_sliced/panels/panel_profile.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.panel.panel_large_ribbon",
+      "url": "assets/ui/panels/panel_large_ribbon.png",
+      "w": 326,
+      "h": 280,
+      "source": "monetise-ikasi-artwork/ui/_sliced/panels/panel_large_ribbon.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.panel.header_orange_tab",
+      "url": "assets/ui/panels/header_orange_tab.png",
+      "w": 256,
+      "h": 51,
+      "source": "monetise-ikasi-artwork/ui/_sliced/panels/header_orange_tab.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.panel.header_gold_1",
+      "url": "assets/ui/panels/header_gold_1.png",
+      "w": 254,
+      "h": 45,
+      "source": "monetise-ikasi-artwork/ui/_sliced/panels/header_gold_1.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.panel.ornament_01",
+      "url": "assets/ui/panels/ornament_01.png",
+      "w": 56,
+      "h": 56,
+      "source": "monetise-ikasi-artwork/ui/_sliced/panels/ornament_01.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.panel.ornament_02",
+      "url": "assets/ui/panels/ornament_02.png",
+      "w": 60,
+      "h": 59,
+      "source": "monetise-ikasi-artwork/ui/_sliced/panels/ornament_02.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.panel.ornament_03",
+      "url": "assets/ui/panels/ornament_03.png",
+      "w": 60,
+      "h": 59,
+      "source": "monetise-ikasi-artwork/ui/_sliced/panels/ornament_03.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.panel.ornament_04",
+      "url": "assets/ui/panels/ornament_04.png",
+      "w": 60,
+      "h": 60,
+      "source": "monetise-ikasi-artwork/ui/_sliced/panels/ornament_04.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.panel.header_ribbon_scroll",
+      "url": "assets/ui/panels/header_ribbon_scroll.png",
+      "w": 256,
+      "h": 51,
+      "source": "monetise-ikasi-artwork/ui/_sliced/panels/header_ribbon_scroll.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.panel.header_gold_2",
+      "url": "assets/ui/panels/header_gold_2.png",
+      "w": 254,
+      "h": 44,
+      "source": "monetise-ikasi-artwork/ui/_sliced/panels/header_gold_2.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.panel.header_orange_dip",
+      "url": "assets/ui/panels/header_orange_dip.png",
+      "w": 256,
+      "h": 40,
+      "source": "monetise-ikasi-artwork/ui/_sliced/panels/header_orange_dip.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.panel.header_gold_3",
+      "url": "assets/ui/panels/header_gold_3.png",
+      "w": 254,
+      "h": 45,
+      "source": "monetise-ikasi-artwork/ui/_sliced/panels/header_gold_3.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.panel.ornament_05",
+      "url": "assets/ui/panels/ornament_05.png",
+      "w": 52,
+      "h": 50,
+      "source": "monetise-ikasi-artwork/ui/_sliced/panels/ornament_05.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.panel.star_a",
+      "url": "assets/ui/panels/star_a.png",
+      "w": 46,
+      "h": 44,
+      "source": "monetise-ikasi-artwork/ui/_sliced/panels/star_a.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.panel.star_b",
+      "url": "assets/ui/panels/star_b.png",
+      "w": 41,
+      "h": 40,
+      "source": "monetise-ikasi-artwork/ui/_sliced/panels/star_b.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.panel.ornament_06",
+      "url": "assets/ui/panels/ornament_06.png",
+      "w": 52,
+      "h": 50,
+      "source": "monetise-ikasi-artwork/ui/_sliced/panels/ornament_06.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.panel.bar_flag",
+      "url": "assets/ui/panels/bar_flag.png",
+      "w": 326,
+      "h": 82,
+      "source": "monetise-ikasi-artwork/ui/_sliced/panels/bar_flag.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.panel.header_cream_notch",
+      "url": "assets/ui/panels/header_cream_notch.png",
+      "w": 256,
+      "h": 46,
+      "source": "monetise-ikasi-artwork/ui/_sliced/panels/header_cream_notch.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.panel.header_gold_4",
+      "url": "assets/ui/panels/header_gold_4.png",
+      "w": 254,
+      "h": 48,
+      "source": "monetise-ikasi-artwork/ui/_sliced/panels/header_gold_4.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.panel.ornament_07",
+      "url": "assets/ui/panels/ornament_07.png",
+      "w": 56,
+      "h": 55,
+      "source": "monetise-ikasi-artwork/ui/_sliced/panels/ornament_07.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.panel.ornament_08",
+      "url": "assets/ui/panels/ornament_08.png",
+      "w": 56,
+      "h": 55,
+      "source": "monetise-ikasi-artwork/ui/_sliced/panels/ornament_08.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.panel.ornament_09",
+      "url": "assets/ui/panels/ornament_09.png",
+      "w": 53,
+      "h": 52,
+      "source": "monetise-ikasi-artwork/ui/_sliced/panels/ornament_09.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.panel.ornament_10",
+      "url": "assets/ui/panels/ornament_10.png",
+      "w": 60,
+      "h": 60,
+      "source": "monetise-ikasi-artwork/ui/_sliced/panels/ornament_10.png",
+      "group": "ui-export"
+    },
+    {
+      "id": "ui.icon.room",
+      "url": "assets/ui/icons_ext/room.png",
+      "w": 245,
+      "h": 256,
+      "source": "monetise-ikasi-artwork/ui/icons/tiles/Create_MONETISE_iKasi_room_icon_3da377df_2K.jpg",
+      "group": "ui-export",
+      "note": "opaque JPG matted to transparent; soft shadow kept as partial alpha"
+    },
+    {
+      "id": "ui.icon.bank",
+      "url": "assets/ui/icons_ext/bank.png",
+      "w": 256,
+      "h": 219,
+      "source": "monetise-ikasi-artwork/ui/icons/tiles/Create_bank_icon_interface_f4b7273a_2K.jpg",
+      "group": "ui-export",
+      "note": "opaque JPG matted to transparent; soft shadow kept as partial alpha"
+    },
+    {
+      "id": "ui.icon.community_event",
+      "url": "assets/ui/icons_ext/community_event.png",
+      "w": 237,
+      "h": 256,
+      "source": "monetise-ikasi-artwork/ui/icons/tiles/Create_community_event_icon_858d896e_2K.jpg",
+      "group": "ui-export",
+      "note": "opaque JPG matted to transparent; soft shadow kept as partial alpha"
+    },
+    {
+      "id": "ui.icon.construction",
+      "url": "assets/ui/icons_ext/construction.png",
+      "w": 254,
+      "h": 256,
+      "source": "monetise-ikasi-artwork/ui/icons/tiles/Create_construction_interface_icon_5b06040b_2K.jpg",
+      "group": "ui-export",
+      "note": "opaque JPG matted to transparent; soft shadow kept as partial alpha"
+    },
+    {
+      "id": "ui.icon.daily_challenge",
+      "url": "assets/ui/icons_ext/daily_challenge.png",
+      "w": 256,
+      "h": 255,
+      "source": "monetise-ikasi-artwork/ui/icons/tiles/Create_daily_challenge_icon_5a9695eb_2K.jpg",
+      "group": "ui-export",
+      "note": "opaque JPG matted to transparent; soft shadow kept as partial alpha"
+    },
+    {
+      "id": "ui.icon.festival",
+      "url": "assets/ui/icons_ext/festival.png",
+      "w": 256,
+      "h": 251,
+      "source": "monetise-ikasi-artwork/ui/icons/tiles/Create_festival_interface_icon_0b669f4d_2K.jpg",
+      "group": "ui-export",
+      "note": "opaque JPG matted to transparent; soft shadow kept as partial alpha"
+    },
+    {
+      "id": "ui.icon.furniture",
+      "url": "assets/ui/icons_ext/furniture.png",
+      "w": 256,
+      "h": 241,
+      "source": "monetise-ikasi-artwork/ui/icons/tiles/Create_furniture_interface_icon_fcc3ac4f_2K.jpg",
+      "group": "ui-export",
+      "note": "opaque JPG matted to transparent; soft shadow kept as partial alpha"
+    },
+    {
+      "id": "ui.icon.decoration",
+      "url": "assets/ui/icons_ext/decoration.png",
+      "w": 229,
+      "h": 256,
+      "source": "monetise-ikasi-artwork/ui/icons/tiles/Create_interface_decoration_icon_8ec84236_2K.jpg",
+      "group": "ui-export",
+      "note": "opaque JPG matted to transparent; soft shadow kept as partial alpha"
+    },
+    {
+      "id": "ui.icon.repairs",
+      "url": "assets/ui/icons_ext/repairs.png",
+      "w": 256,
+      "h": 236,
+      "source": "monetise-ikasi-artwork/ui/icons/tiles/Create_interface_icon_685d771d_2K.jpg",
+      "group": "ui-export",
+      "note": "opaque JPG matted to transparent; soft shadow kept as partial alpha"
+    },
+    {
+      "id": "ui.icon.living_room",
+      "url": "assets/ui/icons_ext/living_room.png",
+      "w": 256,
+      "h": 216,
+      "source": "monetise-ikasi-artwork/ui/icons/tiles/Create_interface_icon_design_e5f46271_2K.jpg",
+      "group": "ui-export",
+      "note": "opaque JPG matted to transparent; soft shadow kept as partial alpha"
+    },
+    {
+      "id": "ui.icon.build_house",
+      "url": "assets/ui/icons_ext/build_house.png",
+      "w": 256,
+      "h": 232,
+      "source": "monetise-ikasi-artwork/ui/icons/tiles/Create_interface_icon_for_build_3bfc2cb6_2K.jpg",
+      "group": "ui-export",
+      "note": "opaque JPG matted to transparent; soft shadow kept as partial alpha"
+    },
+    {
+      "id": "ui.icon.repayment",
+      "url": "assets/ui/icons_ext/repayment.png",
+      "w": 256,
+      "h": 250,
+      "source": "monetise-ikasi-artwork/ui/icons/tiles/Create_interface_repayment_icon_11d29ed9_2K.jpg",
+      "group": "ui-export",
+      "note": "opaque JPG matted to transparent; soft shadow kept as partial alpha"
+    },
+    {
+      "id": "ui.icon.loan_approved",
+      "url": "assets/ui/icons_ext/loan_approved.png",
+      "w": 256,
+      "h": 254,
+      "source": "monetise-ikasi-artwork/ui/icons/tiles/Create_loan_approved_interface_icon_3ec8ca53_2K.jpg",
+      "group": "ui-export",
+      "note": "opaque JPG matted to transparent; soft shadow kept as partial alpha"
+    },
+    {
+      "id": "ui.icon.loan_overdue",
+      "url": "assets/ui/icons_ext/loan_overdue.png",
+      "w": 256,
+      "h": 230,
+      "source": "monetise-ikasi-artwork/ui/icons/tiles/Create_loan_overdue_icon_46a1b6d4_2K.jpg",
+      "group": "ui-export",
+      "note": "opaque JPG matted to transparent; soft shadow kept as partial alpha"
+    },
+    {
+      "id": "ui.icon.decoration_b",
+      "url": "assets/ui/icons_ext/decoration_b.png",
+      "w": 241,
+      "h": 256,
+      "source": "monetise-ikasi-artwork/ui/icons/tiles/Create_monetise_ikasi_icon_41f01dd3_2K.jpg",
+      "group": "ui-export",
+      "note": "opaque JPG matted to transparent; soft shadow kept as partial alpha"
+    },
+    {
+      "id": "ui.icon.entertainment_venue",
+      "url": "assets/ui/icons_ext/entertainment_venue.png",
+      "w": 256,
+      "h": 249,
+      "source": "monetise-ikasi-artwork/ui/icons/tiles/Create_monetise_ikasi_icon_8bab4ed5_2K.jpg",
+      "group": "ui-export",
+      "note": "opaque JPG matted to transparent; soft shadow kept as partial alpha"
+    },
+    {
+      "id": "ui.icon.interest",
+      "url": "assets/ui/icons_ext/interest.png",
+      "w": 252,
+      "h": 256,
+      "source": "monetise-ikasi-artwork/ui/icons/tiles/Create_monetise_ikasi_interest_icon_215ef1a8_2K.jpg",
+      "group": "ui-export",
+      "note": "opaque JPG matted to transparent; soft shadow kept as partial alpha"
+    },
+    {
+      "id": "ui.icon.promotion",
+      "url": "assets/ui/icons_ext/promotion.png",
+      "w": 237,
+      "h": 256,
+      "source": "monetise-ikasi-artwork/ui/icons/tiles/Create_promotion_interface_icon_a72fcbff_2K.jpg",
+      "group": "ui-export",
+      "note": "opaque JPG matted to transparent; soft shadow kept as partial alpha"
+    },
+    {
+      "id": "ui.icon.retail_build",
+      "url": "assets/ui/icons_ext/retail_build.png",
+      "w": 256,
+      "h": 227,
+      "source": "monetise-ikasi-artwork/ui/icons/tiles/Create_retail_build_icon_0f8524ee_2K.jpg",
+      "group": "ui-export",
+      "note": "opaque JPG matted to transparent; soft shadow kept as partial alpha"
+    },
+    {
+      "id": "ui.icon.upgrade_build",
+      "url": "assets/ui/icons_ext/upgrade_build.png",
+      "w": 254,
+      "h": 256,
+      "source": "monetise-ikasi-artwork/ui/icons/tiles/Create_upgrade_build_icon_96e9d4e4_2K.jpg",
+      "group": "ui-export",
+      "note": "opaque JPG matted to transparent; soft shadow kept as partial alpha"
+    },
+    {
+      "id": "ui.icon.utilities",
+      "url": "assets/ui/icons_ext/utilities.png",
+      "w": 256,
+      "h": 247,
+      "source": "monetise-ikasi-artwork/ui/icons/tiles/Create_utility_interface_icon_7ade1e9b_2K.jpg",
+      "group": "ui-export",
+      "note": "opaque JPG matted to transparent; soft shadow kept as partial alpha"
+    }
+  ]
+}
