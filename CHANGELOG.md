@@ -25,10 +25,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - Runtime copies of 64 sliced UI pieces plus 21 transparent single icons: `assets/ui/{buttons,controls,nav,hud}/*.png` (30 + 14 + 8 + 12) and `assets/ui/icons_ext/*.png` (21, longest side 256 px), listed in `assets/asset-manifest.json` (`group: ui-export`). Not yet referenced by game code. Made by `tools/asset-audit/export-ui.py` (run after `export-runtime.py`).
 - Complete asset library audit: `tools/asset-audit/scan-library.py` (measures every image file), `tools/asset-audit/write-audit-docs.py` (writes the docs), `monetise-ikasi-artwork/asset-inventory.json`, `docs/COMPLETE_ASSET_INVENTORY.md`, `docs/ASSET_CATEGORIES.md`, plus new audit sections in `docs/ASSET_ISSUES.md` and `docs/ASSET_MAPPING.md`.
 - Runtime copies of the remaining sliced UI groups: `assets/ui/{rewards,progress,popups,panels}/*.png` (8 + 16 + 14 + 29).
+- Phase 2 asset correction and preparation (dev tooling in `tools/asset-audit/p2-*.py` and `ocr-scan.swift`; work area `art-pipeline/`, images git-ignored, manifests and reports tracked): masters made read-only with a SHA-256 baseline, processing log, 8 matted achievement badges (`assets/ui/achievements/`), 14 walk sheets cut into 552 frames and normalised to one reference height, character manifest (35 characters; `customer_walk_g` and `_i` corrected to employees), building-state registration with per-state scale and anchor, alignment overlays, trademark register with build exclusions and fictional replacement references, and a validation script.
+- `docs/ASSET_CORRECTION_REPORT.md`, `docs/CHARACTER_MANIFEST.md`, `docs/BUILDING_VARIANTS.md`, `docs/TRADEMARK_REPLACEMENTS.md`, `docs/PWA_ICON_REPORT.md`.
+- `assets/icons/`: valid 192 and 512 PNG launcher icons (any) and maskable 192 and 512, built from the supplied logo on a code-drawn background (temporary branded fallback).
+- `trademark` / `excluded_from_build` flags in the three source asset manifests; `build_exclusions` in `assets/asset-manifest.json`.
 - `tools/asset-audit/build-asset-manifest.py` — dev-only script that regenerates the manifest (needs Python, Pillow, numpy, scipy).
 
 ### Changed
-- None. Game code, assets, `LICENSE`, and `README.md` are identical to upstream `7da41dc`.
+- `manifest.json`: icons now point to real PNG files (`assets/icons/`, purposes `any` and `maskable`) instead of the 1200x630 `og-image.jpg` declared as 192 and 512. No game code, `LICENSE` or `README.md` changes.
 
 ### Removed
 - None.

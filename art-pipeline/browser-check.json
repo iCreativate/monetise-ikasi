@@ -1,0 +1,19 @@
+{
+ "date": "2026-12-17",
+ "server": "python3 -m http.server (temporary, stopped afterwards)",
+ "url": "http://127.0.0.1:8123/",
+ "http_200": [
+  "/",
+  "index.html",
+  "manifest.json",
+  "src/main.js",
+  "assets/asset-manifest.json",
+  "assets/icons/icon-192.png",
+  "assets/icons/icon-512.png",
+  "assets/icons/icon-maskable-192.png",
+  "assets/icons/icon-maskable-512.png",
+  "sw.js"
+ ],
+ "result": "Game loaded, company picker -> start worked, HUD updated (money, day counter), simulation advanced from day 1 to day 5 at 4x; error/unhandledrejection/console.error collector installed before start recorded 0 entries.",
+ "limits": "Viewport was 490x408; the collector was installed after first page load (CDP script injection did not persist), so errors thrown during initial module load would not be captured, but that load succeeded (UI rendered)."
+}

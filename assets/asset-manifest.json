@@ -2297,6 +2297,102 @@
       "source": "monetise-ikasi-artwork/ui/icons/tiles/Create_utility_interface_icon_7ade1e9b_2K.jpg",
       "group": "ui-export",
       "note": "opaque JPG matted to transparent; soft shadow kept as partial alpha"
+    },
+    {
+      "id": "ui.achievement.bronze",
+      "url": "assets/ui/achievements/bronze.png",
+      "w": 241,
+      "h": 264,
+      "source": "monetise-ikasi-artwork/ui/achievements/Create_illustrated_business_achi\u2026_7e0b733a_2K.jpg",
+      "group": "phase2-ui",
+      "note": "matted from opaque JPG"
+    },
+    {
+      "id": "ui.achievement.silver",
+      "url": "assets/ui/achievements/silver.png",
+      "w": 241,
+      "h": 264,
+      "source": "monetise-ikasi-artwork/ui/achievements/Create_illustrated_business_achi\u2026_7e0b733a_2K.jpg",
+      "group": "phase2-ui",
+      "note": "matted from opaque JPG"
+    },
+    {
+      "id": "ui.achievement.gold",
+      "url": "assets/ui/achievements/gold.png",
+      "w": 242,
+      "h": 289,
+      "source": "monetise-ikasi-artwork/ui/achievements/Create_illustrated_business_achi\u2026_7e0b733a_2K.jpg",
+      "group": "phase2-ui",
+      "note": "matted from opaque JPG"
+    },
+    {
+      "id": "ui.achievement.platinum",
+      "url": "assets/ui/achievements/platinum.png",
+      "w": 269,
+      "h": 304,
+      "source": "monetise-ikasi-artwork/ui/achievements/Create_illustrated_business_achi\u2026_7e0b733a_2K.jpg",
+      "group": "phase2-ui",
+      "note": "matted from opaque JPG; baked outer glow, dark/mid backgrounds only"
+    },
+    {
+      "id": "ui.achievement.growth",
+      "url": "assets/ui/achievements/growth.png",
+      "w": 242,
+      "h": 279,
+      "source": "monetise-ikasi-artwork/ui/achievements/Create_illustrated_business_achi\u2026_7e0b733a_2K.jpg",
+      "group": "phase2-ui",
+      "note": "matted from opaque JPG"
+    },
+    {
+      "id": "ui.achievement.premium",
+      "url": "assets/ui/achievements/premium.png",
+      "w": 261,
+      "h": 296,
+      "source": "monetise-ikasi-artwork/ui/achievements/Create_illustrated_business_achi\u2026_7e0b733a_2K.jpg",
+      "group": "phase2-ui",
+      "note": "matted from opaque JPG"
+    },
+    {
+      "id": "ui.achievement.popularity",
+      "url": "assets/ui/achievements/popularity.png",
+      "w": 246,
+      "h": 276,
+      "source": "monetise-ikasi-artwork/ui/achievements/Create_illustrated_business_achi\u2026_7e0b733a_2K.jpg",
+      "group": "phase2-ui",
+      "note": "matted from opaque JPG"
+    },
+    {
+      "id": "ui.achievement.profit",
+      "url": "assets/ui/achievements/profit.png",
+      "w": 244,
+      "h": 274,
+      "source": "monetise-ikasi-artwork/ui/achievements/Create_illustrated_business_achi\u2026_7e0b733a_2K.jpg",
+      "group": "phase2-ui",
+      "note": "matted from opaque JPG; baked outer glow, dark/mid backgrounds only"
     }
-  ]
+  ],
+  "build_exclusions": {
+    "register": "art-pipeline/trademark-manifest.json",
+    "rule": "no asset whose source is listed as blocked may be copied into assets/ or referenced from code",
+    "blocked_sources": [
+      "monetise-ikasi-artwork/branding/app-icon/Design_mobile_game_app_icon_742e2193_2K.jpg",
+      "monetise-ikasi-artwork/buildings/car-wash/Car Wash.png",
+      "monetise-ikasi-artwork/buildings/car-wash/construction/Building_under_construction_1983a96e_2K.png",
+      "monetise-ikasi-artwork/buildings/car-wash/damaged/Create_damaged_building_state_3d7594c8_2K.png",
+      "monetise-ikasi-artwork/buildings/car-wash/night/Create_building_night_state_fb6f6bc1_2K.png",
+      "monetise-ikasi-artwork/buildings/houses/2D_illustrated_house_building_asset_55e6f567_2K.png",
+      "monetise-ikasi-artwork/buildings/houses/Create_township_rental_property___c6939942_2K.png",
+      "monetise-ikasi-artwork/buildings/houses/House_building_asset_for_game_39b474c8_2K.png",
+      "monetise-ikasi-artwork/buildings/houses/House_illustration_design_asset_2d76d391_2K.png",
+      "monetise-ikasi-artwork/buildings/houses/Illustrated_South_African_townsh__51e1128a_2K.png",
+      "monetise-ikasi-artwork/buildings/salon/Hair_salon_storefront.png",
+      "monetise-ikasi-artwork/buildings/spaza/level-2/Spaza Shop 2.png",
+      "monetise-ikasi-artwork/buildings/spaza/level-3/Spaza Shop 3.png",
+      "monetise-ikasi-artwork/buildings/spaza/level-4/Spaza Shop 4.png",
+      "monetise-ikasi-artwork/buildings/spaza/variants/Spaza_shop_game_asset_aba0ccd4_2K.png",
+      "monetise-ikasi-artwork/buildings/taxi-rank/Create_modular_taxi_rank_asset_4604aab2_2K.png",
+      "monetise-ikasi-artwork/environment/township/Mobile_business_tycoon_game_art_023489ad.jpg",
+      "monetise-ikasi-artwork/vehicles/Township_vehicle_sprite.png"
+    ]
+  }
 }

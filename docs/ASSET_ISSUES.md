@@ -2,6 +2,10 @@
 
 Found during the artwork audit (see `ASSET_CATALOG.md`). Nothing has been fixed or altered: originals are preserved and no replacement art was created. Severity: **B** = blocks connecting that asset, **M** = must be decided/fixed before shipping, **m** = minor.
 
+<!-- PHASE2 START -->
+> **Phase 2 update (17 Dec 2026).** Several items below have since been corrected or re-scoped; see `ASSET_CORRECTION_REPORT.md`. Resolved: transparency of the achievement badges; `customer_walk_g` / `customer_walk_i` are employees (`CHARACTER_MANIFEST.md`); per-state building scale and anchors (`BUILDING_VARIANTS.md`); spaza dark variant identified as an alternative design; PWA icons rebuilt (`PWA_ICON_REPORT.md`); trademark register with exclusions and fictional replacement references (`TRADEMARK_REPLACEMENTS.md`). Newly found: JoJo tanks on the car wash (all four images), five houses and the spaza dark variant; DStv dishes on three houses; a Coca-Cola crate in the best launcher-icon master; Toyota-style emblem on the taxi-rank minibuses.
+<!-- PHASE2 END -->
+
 <!-- AUDIT-2026-12-17 START -->
 ## Complete library audit — 17 Dec 2026
 

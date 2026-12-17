@@ -1,0 +1,72 @@
+[
+ {
+  "check": "all processed images load",
+  "status": "PASS",
+  "detail": "727 files, 0 failed []"
+ },
+ {
+  "check": "alpha present and corners clear",
+  "status": "PASS",
+  "detail": "685 sprite outputs checked, 0 problems []"
+ },
+ {
+  "check": "sprite sheet dimensions = frames x cell",
+  "status": "PASS",
+  "detail": "14 walk sheets + 10 role sheets, 0 mismatches []"
+ },
+ {
+  "check": "walk frame counts",
+  "status": "PASS",
+  "detail": "552 walk frames across 14 sheets"
+ },
+ {
+  "check": "building variants align to day base",
+  "status": "WARN",
+  "detail": "23/27 states within tolerance (IoU>=0.80, width 0.85-1.15x, centroid <=30 px); outside: ['car-wash/damaged (iou 0.79)', 'car-wash/construction (iou 0.80)', 'kota-shop/construction (iou 0.79)', 'repairs-kiosk/construction (iou 0.82)']"
+ },
+ {
+  "check": "building manifest files exist",
+  "status": "PASS",
+  "detail": "0 missing"
+ },
+ {
+  "check": "no master modified",
+  "status": "PASS",
+  "detail": "286 masters checked, 0 changed, 0 missing []"
+ },
+ {
+  "check": "runtime manifest urls exist",
+  "status": "PASS",
+  "detail": "237 assets, 0 missing []"
+ },
+ {
+  "check": "no blocked (trademark) asset in the runtime build",
+  "status": "PASS",
+  "detail": "18 blocked sources registered, 0 leaked []"
+ },
+ {
+  "check": "character manifest files exist",
+  "status": "PASS",
+  "detail": "35 characters, 0 missing []"
+ },
+ {
+  "check": "manifest.json icons valid",
+  "status": "PASS",
+  "detail": "4 icons, purposes ['any', 'maskable'], problems []"
+ },
+ {
+  "check": "JS import paths resolve",
+  "status": "PASS",
+  "detail": "0 broken []"
+ },
+ {
+  "check": "sw.js precache entries exist",
+  "status": "PASS",
+  "detail": "46 entries"
+ },
+ {
+  "check": "node syntax check of src/*.js",
+  "status": "PASS",
+  "detail": "40 files, 0 failed []"
+ }
+]

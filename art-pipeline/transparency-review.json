@@ -1,0 +1,597 @@
+{
+ "decisions": [
+  {
+   "file": "monetise-ikasi-artwork/branding/app-icon/Create_app_icon_39ece19a_2K.jpg",
+   "decision": "kept opaque",
+   "reason": "launcher icon master; background is part of the icon (see PWA_ICON_REPORT)"
+  },
+  {
+   "file": "monetise-ikasi-artwork/branding/app-icon/Design_mobile_game_app_icon_742e2193_2K.jpg",
+   "decision": "kept opaque",
+   "reason": "launcher icon master; background is part of the icon (see PWA_ICON_REPORT)"
+  },
+  {
+   "file": "monetise-ikasi-artwork/branding/app-icon/Design_mobile_game_app_icon_990d0dfc_2K.jpg",
+   "decision": "kept opaque",
+   "reason": "launcher icon master; background is part of the icon (see PWA_ICON_REPORT)"
+  },
+  {
+   "file": "monetise-ikasi-artwork/branding/app-icon/Monetise_iKasi_mobile_game_icon.jpg",
+   "decision": "kept opaque",
+   "reason": "launcher icon master; background is part of the icon (see PWA_ICON_REPORT)"
+  },
+  {
+   "file": "monetise-ikasi-artwork/branding/style-guide/Create_a_premium_2D_illustrated_865c970c.jpg",
+   "decision": "kept opaque",
+   "reason": "style guide mock-up; reference only"
+  },
+  {
+   "file": "monetise-ikasi-artwork/environment/roads/Township_environment_for_mobile_\u2026_7f1ba31c.jpg",
+   "decision": "kept opaque",
+   "reason": "township scene (reference artwork); background intentional"
+  },
+  {
+   "file": "monetise-ikasi-artwork/environment/township/Mobile_business_tycoon_game_art_023489ad.jpg",
+   "decision": "kept opaque",
+   "reason": "township scene (reference artwork); background intentional"
+  },
+  {
+   "file": "monetise-ikasi-artwork/ui/achievements/Create_illustrated_business_achi\u2026_7e0b733a_2K.jpg",
+   "decision": "fixed (phase 2)",
+   "reason": "badges matted and sliced to art-pipeline/ui/achievements"
+  },
+  {
+   "file": "monetise-ikasi-artwork/ui/icons/Mobile_game_UI_asset_collection_20322ee9.jpg",
+   "decision": "fixed (phase 1)",
+   "reason": "HUD icon sheet; 15 icons matted (assets/ui/icons, icons_tile)"
+  },
+  {
+   "file": "monetise-ikasi-artwork/ui/icons/tiles/Create_MONETISE_iKasi_room_icon_3da377df_2K.jpg",
+   "decision": "fixed (phase 1)",
+   "reason": "single icon; matted to transparent, exported to assets/ui/icons_ext/"
+  },
+  {
+   "file": "monetise-ikasi-artwork/ui/icons/tiles/Create_bank_icon_interface_f4b7273a_2K.jpg",
+   "decision": "fixed (phase 1)",
+   "reason": "single icon; matted to transparent, exported to assets/ui/icons_ext/"
+  },
+  {
+   "file": "monetise-ikasi-artwork/ui/icons/tiles/Create_community_event_icon_858d896e_2K.jpg",
+   "decision": "fixed (phase 1)",
+   "reason": "single icon; matted to transparent, exported to assets/ui/icons_ext/"
+  },
+  {
+   "file": "monetise-ikasi-artwork/ui/icons/tiles/Create_construction_interface_icon_5b06040b_2K.jpg",
+   "decision": "fixed (phase 1)",
+   "reason": "single icon; matted to transparent, exported to assets/ui/icons_ext/"
+  },
+  {
+   "file": "monetise-ikasi-artwork/ui/icons/tiles/Create_daily_challenge_icon_5a9695eb_2K.jpg",
+   "decision": "fixed (phase 1)",
+   "reason": "single icon; matted to transparent, exported to assets/ui/icons_ext/"
+  },
+  {
+   "file": "monetise-ikasi-artwork/ui/icons/tiles/Create_festival_interface_icon_0b669f4d_2K.jpg",
+   "decision": "fixed (phase 1)",
+   "reason": "single icon; matted to transparent, exported to assets/ui/icons_ext/"
+  },
+  {
+   "file": "monetise-ikasi-artwork/ui/icons/tiles/Create_furniture_interface_icon_fcc3ac4f_2K.jpg",
+   "decision": "fixed (phase 1)",
+   "reason": "single icon; matted to transparent, exported to assets/ui/icons_ext/"
+  },
+  {
+   "file": "monetise-ikasi-artwork/ui/icons/tiles/Create_interface_decoration_icon_8ec84236_2K.jpg",
+   "decision": "fixed (phase 1)",
+   "reason": "single icon; matted to transparent, exported to assets/ui/icons_ext/"
+  },
+  {
+   "file": "monetise-ikasi-artwork/ui/icons/tiles/Create_interface_icon_685d771d_2K.jpg",
+   "decision": "fixed (phase 1)",
+   "reason": "single icon; matted to transparent, exported to assets/ui/icons_ext/"
+  },
+  {
+   "file": "monetise-ikasi-artwork/ui/icons/tiles/Create_interface_icon_design_e5f46271_2K.jpg",
+   "decision": "fixed (phase 1)",
+   "reason": "single icon; matted to transparent, exported to assets/ui/icons_ext/"
+  },
+  {
+   "file": "monetise-ikasi-artwork/ui/icons/tiles/Create_interface_icon_for_build_3bfc2cb6_2K.jpg",
+   "decision": "fixed (phase 1)",
+   "reason": "single icon; matted to transparent, exported to assets/ui/icons_ext/"
+  },
+  {
+   "file": "monetise-ikasi-artwork/ui/icons/tiles/Create_interface_repayment_icon_11d29ed9_2K.jpg",
+   "decision": "fixed (phase 1)",
+   "reason": "single icon; matted to transparent, exported to assets/ui/icons_ext/"
+  },
+  {
+   "file": "monetise-ikasi-artwork/ui/icons/tiles/Create_loan_approved_interface_icon_3ec8ca53_2K.jpg",
+   "decision": "fixed (phase 1)",
+   "reason": "single icon; matted to transparent, exported to assets/ui/icons_ext/"
+  },
+  {
+   "file": "monetise-ikasi-artwork/ui/icons/tiles/Create_loan_overdue_icon_46a1b6d4_2K.jpg",
+   "decision": "fixed (phase 1)",
+   "reason": "single icon; matted to transparent, exported to assets/ui/icons_ext/"
+  },
+  {
+   "file": "monetise-ikasi-artwork/ui/icons/tiles/Create_monetise_ikasi_icon_41f01dd3_2K.jpg",
+   "decision": "fixed (phase 1)",
+   "reason": "single icon; matted to transparent, exported to assets/ui/icons_ext/"
+  },
+  {
+   "file": "monetise-ikasi-artwork/ui/icons/tiles/Create_monetise_ikasi_icon_8bab4ed5_2K.jpg",
+   "decision": "fixed (phase 1)",
+   "reason": "single icon; matted to transparent, exported to assets/ui/icons_ext/"
+  },
+  {
+   "file": "monetise-ikasi-artwork/ui/icons/tiles/Create_monetise_ikasi_interest_icon_215ef1a8_2K.jpg",
+   "decision": "fixed (phase 1)",
+   "reason": "single icon; matted to transparent, exported to assets/ui/icons_ext/"
+  },
+  {
+   "file": "monetise-ikasi-artwork/ui/icons/tiles/Create_promotion_interface_icon_a72fcbff_2K.jpg",
+   "decision": "fixed (phase 1)",
+   "reason": "single icon; matted to transparent, exported to assets/ui/icons_ext/"
+  },
+  {
+   "file": "monetise-ikasi-artwork/ui/icons/tiles/Create_retail_build_icon_0f8524ee_2K.jpg",
+   "decision": "fixed (phase 1)",
+   "reason": "single icon; matted to transparent, exported to assets/ui/icons_ext/"
+  },
+  {
+   "file": "monetise-ikasi-artwork/ui/icons/tiles/Create_upgrade_build_icon_96e9d4e4_2K.jpg",
+   "decision": "fixed (phase 1)",
+   "reason": "single icon; matted to transparent, exported to assets/ui/icons_ext/"
+  },
+  {
+   "file": "monetise-ikasi-artwork/ui/icons/tiles/Create_utility_interface_icon_7ade1e9b_2K.jpg",
+   "decision": "fixed (phase 1)",
+   "reason": "single icon; matted to transparent, exported to assets/ui/icons_ext/"
+  }
+ ],
+ "verification": [
+  {
+   "file": "art-pipeline/ui/achievements/bronze.png",
+   "size": [
+    602,
+    659
+   ],
+   "transparent_pct": 33.8,
+   "semi_pct": 1.3,
+   "corners_clear": true
+  },
+  {
+   "file": "art-pipeline/ui/achievements/silver.png",
+   "size": [
+    603,
+    659
+   ],
+   "transparent_pct": 33.0,
+   "semi_pct": 1.3,
+   "corners_clear": true
+  },
+  {
+   "file": "art-pipeline/ui/achievements/gold.png",
+   "size": [
+    605,
+    722
+   ],
+   "transparent_pct": 32.9,
+   "semi_pct": 2.0,
+   "corners_clear": true
+  },
+  {
+   "file": "art-pipeline/ui/achievements/platinum.png",
+   "size": [
+    672,
+    760
+   ],
+   "transparent_pct": 27.9,
+   "semi_pct": 2.4,
+   "corners_clear": true
+  },
+  {
+   "file": "art-pipeline/ui/achievements/growth.png",
+   "size": [
+    605,
+    698
+   ],
+   "transparent_pct": 36.7,
+   "semi_pct": 1.2,
+   "corners_clear": true
+  },
+  {
+   "file": "art-pipeline/ui/achievements/premium.png",
+   "size": [
+    652,
+    739
+   ],
+   "transparent_pct": 30.5,
+   "semi_pct": 2.6,
+   "corners_clear": true
+  },
+  {
+   "file": "art-pipeline/ui/achievements/popularity.png",
+   "size": [
+    614,
+    691
+   ],
+   "transparent_pct": 31.9,
+   "semi_pct": 1.7,
+   "corners_clear": true
+  },
+  {
+   "file": "art-pipeline/ui/achievements/profit.png",
+   "size": [
+    610,
+    686
+   ],
+   "transparent_pct": 30.2,
+   "semi_pct": 1.4,
+   "corners_clear": true
+  },
+  {
+   "file": "assets/ui/icons/cash_stack.png",
+   "size": [
+    207,
+    207
+   ],
+   "transparent_pct": 59.1,
+   "semi_pct": 6.1,
+   "corners_clear": true
+  },
+  {
+   "file": "assets/ui/icons/construction_site.png",
+   "size": [
+    207,
+    207
+   ],
+   "transparent_pct": 53.2,
+   "semi_pct": 6.7,
+   "corners_clear": true
+  },
+  {
+   "file": "assets/ui/icons/delivery_truck.png",
+   "size": [
+    207,
+    206
+   ],
+   "transparent_pct": 56.3,
+   "semi_pct": 5.7,
+   "corners_clear": true
+  },
+  {
+   "file": "assets/ui/icons/gold_bars.png",
+   "size": [
+    207,
+    207
+   ],
+   "transparent_pct": 57.4,
+   "semi_pct": 15.7,
+   "corners_clear": true
+  },
+  {
+   "file": "assets/ui/icons/happy_customer.png",
+   "size": [
+    207,
+    206
+   ],
+   "transparent_pct": 60.1,
+   "semi_pct": 6.7,
+   "corners_clear": true
+  },
+  {
+   "file": "assets/ui/icons/inventory_chest.png",
+   "size": [
+    207,
+    206
+   ],
+   "transparent_pct": 54.8,
+   "semi_pct": 5.2,
+   "corners_clear": true
+  },
+  {
+   "file": "assets/ui/icons/market_stall.png",
+   "size": [
+    207,
+    207
+   ],
+   "transparent_pct": 57.8,
+   "semi_pct": 5.1,
+   "corners_clear": true
+  },
+  {
+   "file": "assets/ui/icons/notification_bell.png",
+   "size": [
+    207,
+    206
+   ],
+   "transparent_pct": 68.6,
+   "semi_pct": 7.8,
+   "corners_clear": true
+  },
+  {
+   "file": "assets/ui/icons/rank_badge.png",
+   "size": [
+    207,
+    207
+   ],
+   "transparent_pct": 47.5,
+   "semi_pct": 30.7,
+   "corners_clear": true
+  },
+  {
+   "file": "assets/ui/icons/settings_gears.png",
+   "size": [
+    207,
+    206
+   ],
+   "transparent_pct": 64.7,
+   "semi_pct": 8.5,
+   "corners_clear": true
+  },
+  {
+   "file": "assets/ui/icons/shopfront.png",
+   "size": [
+    207,
+    207
+   ],
+   "transparent_pct": 53.7,
+   "semi_pct": 5.5,
+   "corners_clear": true
+  },
+  {
+   "file": "assets/ui/icons/staff_member.png",
+   "size": [
+    207,
+    206
+   ],
+   "transparent_pct": 66.5,
+   "semi_pct": 5.1,
+   "corners_clear": true
+  },
+  {
+   "file": "assets/ui/icons/task_clipboard.png",
+   "size": [
+    207,
+    206
+   ],
+   "transparent_pct": 59.3,
+   "semi_pct": 5.2,
+   "corners_clear": true
+  },
+  {
+   "file": "assets/ui/icons/trophy.png",
+   "size": [
+    207,
+    206
+   ],
+   "transparent_pct": 59.8,
+   "semi_pct": 11.5,
+   "corners_clear": true
+  },
+  {
+   "file": "assets/ui/icons/upgrade_tools.png",
+   "size": [
+    207,
+    206
+   ],
+   "transparent_pct": 58.9,
+   "semi_pct": 8.3,
+   "corners_clear": true
+  },
+  {
+   "file": "assets/ui/icons_ext/bank.png",
+   "size": [
+    256,
+    219
+   ],
+   "transparent_pct": 31.4,
+   "semi_pct": 4.6,
+   "corners_clear": true
+  },
+  {
+   "file": "assets/ui/icons_ext/build_house.png",
+   "size": [
+    256,
+    232
+   ],
+   "transparent_pct": 32.5,
+   "semi_pct": 5.5,
+   "corners_clear": true
+  },
+  {
+   "file": "assets/ui/icons_ext/community_event.png",
+   "size": [
+    237,
+    256
+   ],
+   "transparent_pct": 20.7,
+   "semi_pct": 10.9,
+   "corners_clear": true
+  },
+  {
+   "file": "assets/ui/icons_ext/construction.png",
+   "size": [
+    254,
+    256
+   ],
+   "transparent_pct": 25.9,
+   "semi_pct": 5.9,
+   "corners_clear": true
+  },
+  {
+   "file": "assets/ui/icons_ext/daily_challenge.png",
+   "size": [
+    256,
+    255
+   ],
+   "transparent_pct": 25.4,
+   "semi_pct": 5.8,
+   "corners_clear": true
+  },
+  {
+   "file": "assets/ui/icons_ext/decoration.png",
+   "size": [
+    229,
+    256
+   ],
+   "transparent_pct": 50.3,
+   "semi_pct": 12.3,
+   "corners_clear": true
+  },
+  {
+   "file": "assets/ui/icons_ext/decoration_b.png",
+   "size": [
+    241,
+    256
+   ],
+   "transparent_pct": 22.9,
+   "semi_pct": 5.7,
+   "corners_clear": true
+  },
+  {
+   "file": "assets/ui/icons_ext/entertainment_venue.png",
+   "size": [
+    256,
+    249
+   ],
+   "transparent_pct": 30.8,
+   "semi_pct": 6.6,
+   "corners_clear": true
+  },
+  {
+   "file": "assets/ui/icons_ext/festival.png",
+   "size": [
+    256,
+    251
+   ],
+   "transparent_pct": 31.5,
+   "semi_pct": 10.1,
+   "corners_clear": true
+  },
+  {
+   "file": "assets/ui/icons_ext/furniture.png",
+   "size": [
+    256,
+    241
+   ],
+   "transparent_pct": 19.5,
+   "semi_pct": 4.8,
+   "corners_clear": true
+  },
+  {
+   "file": "assets/ui/icons_ext/interest.png",
+   "size": [
+    252,
+    256
+   ],
+   "transparent_pct": 33.3,
+   "semi_pct": 6.3,
+   "corners_clear": true
+  },
+  {
+   "file": "assets/ui/icons_ext/living_room.png",
+   "size": [
+    256,
+    216
+   ],
+   "transparent_pct": 30.4,
+   "semi_pct": 9.6,
+   "corners_clear": true
+  },
+  {
+   "file": "assets/ui/icons_ext/loan_approved.png",
+   "size": [
+    256,
+    254
+   ],
+   "transparent_pct": 21.7,
+   "semi_pct": 5.4,
+   "corners_clear": true
+  },
+  {
+   "file": "assets/ui/icons_ext/loan_overdue.png",
+   "size": [
+    256,
+    230
+   ],
+   "transparent_pct": 27.7,
+   "semi_pct": 6.0,
+   "corners_clear": true
+  },
+  {
+   "file": "assets/ui/icons_ext/promotion.png",
+   "size": [
+    237,
+    256
+   ],
+   "transparent_pct": 30.2,
+   "semi_pct": 8.7,
+   "corners_clear": true
+  },
+  {
+   "file": "assets/ui/icons_ext/repairs.png",
+   "size": [
+    256,
+    236
+   ],
+   "transparent_pct": 27.2,
+   "semi_pct": 7.1,
+   "corners_clear": true
+  },
+  {
+   "file": "assets/ui/icons_ext/repayment.png",
+   "size": [
+    256,
+    250
+   ],
+   "transparent_pct": 33.9,
+   "semi_pct": 8.3,
+   "corners_clear": true
+  },
+  {
+   "file": "assets/ui/icons_ext/retail_build.png",
+   "size": [
+    256,
+    227
+   ],
+   "transparent_pct": 25.9,
+   "semi_pct": 7.5,
+   "corners_clear": true
+  },
+  {
+   "file": "assets/ui/icons_ext/room.png",
+   "size": [
+    245,
+    256
+   ],
+   "transparent_pct": 25.5,
+   "semi_pct": 3.7,
+   "corners_clear": true
+  },
+  {
+   "file": "assets/ui/icons_ext/upgrade_build.png",
+   "size": [
+    254,
+    256
+   ],
+   "transparent_pct": 29.1,
+   "semi_pct": 7.7,
+   "corners_clear": true
+  },
+  {
+   "file": "assets/ui/icons_ext/utilities.png",
+   "size": [
+    256,
+    247
+   ],
+   "transparent_pct": 47.7,
+   "semi_pct": 11.2,
+   "corners_clear": true
+  }
+ ],
+ "failures": []
+}

@@ -12,6 +12,11 @@
 | [COMPLETE_ASSET_INVENTORY.md](COMPLETE_ASSET_INVENTORY.md) | Every image file: size, format, measured transparency, category, status |
 | [ASSET_CATEGORIES.md](ASSET_CATEGORIES.md) | Assets grouped into 25 categories with counts and readiness |
 | [ARTWORK_REQUESTS.md](ARTWORK_REQUESTS.md) | What the artist/owner must supply or clear: unbranded replacements, licences, iso tiles, extra views |
+| [ASSET_CORRECTION_REPORT.md](ASSET_CORRECTION_REPORT.md) | Phase 2 outcome: what was corrected, what needs manual work, what is missing, validation results |
+| [CHARACTER_MANIFEST.md](CHARACTER_MANIFEST.md) | Character identities, roles, scale factors, animation states and source sheets |
+| [BUILDING_VARIANTS.md](BUILDING_VARIANTS.md) | Day / night / damaged / construction registration, scale factors and anchors; spaza dark-variant investigation |
+| [TRADEMARK_REPLACEMENTS.md](TRADEMARK_REPLACEMENTS.md) | Third-party marks found, blocked assets, fictional replacement references |
+| [PWA_ICON_REPORT.md](PWA_ICON_REPORT.md) | Launcher/PWA icon problem, masters reviewed, icons built, manifest changes |
 | [TECHNICAL_ROADMAP.md](TECHNICAL_ROADMAP.md) | Milestones and recommended implementation order |
 | [DEVELOPMENT_WORKFLOW.md](DEVELOPMENT_WORKFLOW.md) | Branches, commits, verification, approvals, licence rules |
 | [balance.md](balance.md) | Economy balance simulator (inherited from upstream) |
