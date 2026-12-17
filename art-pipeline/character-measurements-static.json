@@ -1,0 +1,853 @@
+{
+ "static_sheets": [
+  {
+   "sheet_id": "char.customers",
+   "source": "monetise-ikasi-artwork/characters/customers/A_character_sprite_collection.png",
+   "source_size": [
+    2720,
+    1530
+   ],
+   "figures": [
+    {
+     "index": 1,
+     "label": "student",
+     "source_box": [
+      44,
+      431,
+      324,
+      1184
+     ],
+     "figure_height_px": 715.0,
+     "baseline": "shadow-ellipse centre",
+     "scale_factor": 0.4545,
+     "runtime_factor": 0.2273,
+     "file": "art-pipeline/processed/characters/A_character_sprite_collection__01_student.png",
+     "size": [
+      64,
+      171
+     ],
+     "anchor": [
+      34,
+      162
+     ]
+    },
+    {
+     "index": 2,
+     "label": "businesswoman",
+     "source_box": [
+      335,
+      397,
+      656,
+      1184
+     ],
+     "figure_height_px": 749.0,
+     "baseline": "shadow-ellipse centre",
+     "scale_factor": 0.4339,
+     "runtime_factor": 0.217,
+     "file": "art-pipeline/processed/characters/A_character_sprite_collection__02_businesswoman.png",
+     "size": [
+      70,
+      171
+     ],
+     "anchor": [
+      32,
+      162
+     ]
+    },
+    {
+     "index": 3,
+     "label": "mother_and_child",
+     "source_box": [
+      626,
+      436,
+      1080,
+      1185
+     ],
+     "figure_height_px": 709.5,
+     "baseline": "shadow-ellipse centre",
+     "scale_factor": 0.4581,
+     "runtime_factor": 0.229,
+     "file": "art-pipeline/processed/characters/A_character_sprite_collection__03_mother_and_child.png",
+     "size": [
+      104,
+      172
+     ],
+     "anchor": [
+      55,
+      162
+     ]
+    },
+    {
+     "index": 4,
+     "label": "man_bucket_hat",
+     "source_box": [
+      1062,
+      388,
+      1374,
+      1184
+     ],
+     "figure_height_px": 758.5,
+     "baseline": "shadow-ellipse centre",
+     "scale_factor": 0.4285,
+     "runtime_factor": 0.2142,
+     "file": "art-pipeline/processed/characters/A_character_sprite_collection__04_man_bucket_hat.png",
+     "size": [
+      67,
+      171
+     ],
+     "anchor": [
+      35,
+      162
+     ]
+    },
+    {
+     "index": 5,
+     "label": "young_man_cap_tablet",
+     "source_box": [
+      1341,
+      391,
+      1682,
+      1184
+     ],
+     "figure_height_px": 753.5,
+     "baseline": "shadow-ellipse centre",
+     "scale_factor": 0.4313,
+     "runtime_factor": 0.2157,
+     "file": "art-pipeline/processed/characters/A_character_sprite_collection__05_young_man_cap_tablet.png",
+     "size": [
+      74,
+      171
+     ],
+     "anchor": [
+      45,
+      162
+     ]
+    },
+    {
+     "index": 6,
+     "label": "construction_worker",
+     "source_box": [
+      1667,
+      370,
+      1999,
+      1185
+     ],
+     "figure_height_px": 775.5,
+     "baseline": "shadow-ellipse centre",
+     "scale_factor": 0.4191,
+     "runtime_factor": 0.2095,
+     "file": "art-pipeline/processed/characters/A_character_sprite_collection__06_construction_worker.png",
+     "size": [
+      70,
+      171
+     ],
+     "anchor": [
+      39,
+      162
+     ]
+    },
+    {
+     "index": 7,
+     "label": "gogo_elder",
+     "source_box": [
+      2032,
+      457,
+      2339,
+      1184
+     ],
+     "figure_height_px": 688.5,
+     "baseline": "shadow-ellipse centre",
+     "scale_factor": 0.472,
+     "runtime_factor": 0.236,
+     "file": "art-pipeline/processed/characters/A_character_sprite_collection__07_gogo_elder.png",
+     "size": [
+      72,
+      172
+     ],
+     "anchor": [
+      36,
+      162
+     ]
+    },
+    {
+     "index": 8,
+     "label": "teen_shopper",
+     "source_box": [
+      2353,
+      391,
+      2681,
+      1185
+     ],
+     "figure_height_px": 753.5,
+     "baseline": "shadow-ellipse centre",
+     "scale_factor": 0.4313,
+     "runtime_factor": 0.2157,
+     "file": "art-pipeline/processed/characters/A_character_sprite_collection__08_teen_shopper.png",
+     "size": [
+      71,
+      171
+     ],
+     "anchor": [
+      30,
+      162
+     ]
+    }
+   ]
+  },
+  {
+   "sheet_id": "char.employees",
+   "source": "monetise-ikasi-artwork/characters/employees/Business_employee_character_sprite.png",
+   "source_size": [
+    2720,
+    1530
+   ],
+   "figures": [
+    {
+     "index": 1,
+     "label": "shop_attendant",
+     "source_box": [
+      89,
+      296,
+      552,
+      1332
+     ],
+     "figure_height_px": 1033,
+     "baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.3146,
+     "runtime_factor": 0.1573,
+     "file": "art-pipeline/processed/characters/Business_employee_character_sprite__01_shop_attendant.png",
+     "size": [
+      73,
+      163
+     ],
+     "anchor": [
+      36,
+      162
+     ]
+    },
+    {
+     "index": 2,
+     "label": "kota_cook",
+     "source_box": [
+      529,
+      281,
+      1025,
+      1331
+     ],
+     "figure_height_px": 1047,
+     "baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.3104,
+     "runtime_factor": 0.1552,
+     "file": "art-pipeline/processed/characters/Business_employee_character_sprite__02_kota_cook.png",
+     "size": [
+      77,
+      163
+     ],
+     "anchor": [
+      38,
+      163
+     ]
+    },
+    {
+     "index": 3,
+     "label": "barber",
+     "source_box": [
+      1108,
+      273,
+      1612,
+      1332
+     ],
+     "figure_height_px": 1056,
+     "baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.3078,
+     "runtime_factor": 0.1539,
+     "file": "art-pipeline/processed/characters/Business_employee_character_sprite__03_barber.png",
+     "size": [
+      78,
+      163
+     ],
+     "anchor": [
+      39,
+      162
+     ]
+    },
+    {
+     "index": 4,
+     "label": "car_wash_attendant",
+     "source_box": [
+      1622,
+      283,
+      2170,
+      1331
+     ],
+     "figure_height_px": 1045,
+     "baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.311,
+     "runtime_factor": 0.1555,
+     "file": "art-pipeline/processed/characters/Business_employee_character_sprite__04_car_wash_attendant.png",
+     "size": [
+      85,
+      163
+     ],
+     "anchor": [
+      43,
+      162
+     ]
+    },
+    {
+     "index": 5,
+     "label": "hair_stylist",
+     "source_box": [
+      2190,
+      288,
+      2655,
+      1331
+     ],
+     "figure_height_px": 1040,
+     "baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.3125,
+     "runtime_factor": 0.1562,
+     "file": "art-pipeline/processed/characters/Business_employee_character_sprite__05_hair_stylist.png",
+     "size": [
+      73,
+      163
+     ],
+     "anchor": [
+      36,
+      162
+     ]
+    }
+   ]
+  }
+ ],
+ "singles": [
+  {
+   "sheet_id": "char.customer.delivery_collector",
+   "source": "monetise-ikasi-artwork/characters/customers/Character_sprite_collecting_deli__61afcc11_2K.png",
+   "source_size": [
+    2048,
+    2048
+   ],
+   "label": "delivery_collector",
+   "source_box": [
+    553,
+    135,
+    1553,
+    1955
+   ],
+   "figure_height_px": 1742.0,
+   "baseline": "shadow-ellipse centre",
+   "scale_factor": 0.1866,
+   "runtime_factor": 0.0933,
+   "file": "art-pipeline/processed/characters/Character_sprite_collecting_deli__61afcc11_2K.png",
+   "size": [
+    93,
+    170
+   ],
+   "anchor": [
+    47,
+    162
+   ]
+  },
+  {
+   "sheet_id": "char.customer.driver_lunch",
+   "source": "monetise-ikasi-artwork/characters/customers/Driver_buying_lunch_illustration_8df4c9d5_2K.png",
+   "source_size": [
+    2048,
+    2048
+   ],
+   "label": "driver_lunch",
+   "source_box": [
+    422,
+    61,
+    1418,
+    1967
+   ],
+   "figure_height_px": 1806.0,
+   "baseline": "shadow-ellipse centre",
+   "scale_factor": 0.18,
+   "runtime_factor": 0.09,
+   "file": "art-pipeline/processed/characters/Driver_buying_lunch_illustration_8df4c9d5_2K.png",
+   "size": [
+    90,
+    171
+   ],
+   "anchor": [
+    55,
+    162
+   ]
+  },
+  {
+   "sheet_id": "char.customer.kota_buyer_hat",
+   "source": "monetise-ikasi-artwork/characters/customers/Illustrated_character_sprite_for__a566c0b0_2K.png",
+   "source_size": [
+    2048,
+    2048
+   ],
+   "label": "kota_buyer_hat",
+   "source_box": [
+    475,
+    136,
+    1399,
+    1974
+   ],
+   "figure_height_px": 1741.5,
+   "baseline": "shadow-ellipse centre",
+   "scale_factor": 0.1866,
+   "runtime_factor": 0.0933,
+   "file": "art-pipeline/processed/characters/Illustrated_character_sprite_for__a566c0b0_2K.png",
+   "size": [
+    86,
+    172
+   ],
+   "anchor": [
+    52,
+    162
+   ]
+  },
+  {
+   "sheet_id": "char.customer.parent_food",
+   "source": "monetise-ikasi-artwork/characters/customers/Parent_buying_food_character_sprite_ad408b67_2K.png",
+   "source_size": [
+    2048,
+    2048
+   ],
+   "label": "parent_food",
+   "source_box": [
+    555,
+    91,
+    1575,
+    2002
+   ],
+   "figure_height_px": 1836.0,
+   "baseline": "shadow-ellipse centre",
+   "scale_factor": 0.177,
+   "runtime_factor": 0.0885,
+   "file": "art-pipeline/processed/characters/Parent_buying_food_character_sprite_ad408b67_2K.png",
+   "size": [
+    90,
+    169
+   ],
+   "anchor": [
+    47,
+    162
+   ]
+  },
+  {
+   "sheet_id": "char.customer.student_kota",
+   "source": "monetise-ikasi-artwork/characters/customers/Student_buying_kota_takeaway_sprite_171e141c_2K.png",
+   "source_size": [
+    2048,
+    2048
+   ],
+   "label": "student_kota",
+   "source_box": [
+    651,
+    90,
+    1613,
+    2015
+   ],
+   "figure_height_px": 1856.0,
+   "baseline": "shadow-ellipse centre",
+   "scale_factor": 0.1751,
+   "runtime_factor": 0.0876,
+   "file": "art-pipeline/processed/characters/Student_buying_kota_takeaway_sprite_171e141c_2K.png",
+   "size": [
+    84,
+    169
+   ],
+   "anchor": [
+    34,
+    162
+   ]
+  },
+  {
+   "sheet_id": "char.customer.worker_food",
+   "source": "monetise-ikasi-artwork/characters/customers/Worker_buying_food_at_takeaway_7b55f16a_2K.png",
+   "source_size": [
+    2048,
+    2048
+   ],
+   "label": "worker_food",
+   "source_box": [
+    444,
+    74,
+    1572,
+    1972
+   ],
+   "figure_height_px": 1815.5,
+   "baseline": "shadow-ellipse centre",
+   "scale_factor": 0.179,
+   "runtime_factor": 0.0895,
+   "file": "art-pipeline/processed/characters/Worker_buying_food_at_takeaway_7b55f16a_2K.png",
+   "size": [
+    101,
+    170
+   ],
+   "anchor": [
+    33,
+    162
+   ]
+  },
+  {
+   "sheet_id": "char.customer.professional_kota",
+   "source": "monetise-ikasi-artwork/characters/customers/Young_professional_collecting_ko__9b061907_2K.png",
+   "source_size": [
+    2048,
+    2048
+   ],
+   "label": "professional_kota",
+   "source_box": [
+    559,
+    89,
+    1547,
+    1989
+   ],
+   "figure_height_px": 1897,
+   "baseline": "feet bottom (no baked shadow)",
+   "scale_factor": 0.1713,
+   "runtime_factor": 0.0857,
+   "file": "art-pipeline/processed/characters/Young_professional_collecting_ko__9b061907_2K.png",
+   "size": [
+    85,
+    163
+   ],
+   "anchor": [
+    42,
+    162
+   ]
+  },
+  {
+   "sheet_id": "char.employee.kota_cook_2",
+   "source": "monetise-ikasi-artwork/characters/employees/Create_character_sprite_for_game_da189a7c_2K.png",
+   "source_size": [
+    2048,
+    2048
+   ],
+   "label": "kota_cook_2",
+   "source_box": [
+    410,
+    114,
+    1644,
+    1991
+   ],
+   "figure_height_px": 1799.5,
+   "baseline": "shadow-ellipse centre",
+   "scale_factor": 0.1806,
+   "runtime_factor": 0.0903,
+   "file": "art-pipeline/processed/characters/Create_character_sprite_for_game_da189a7c_2K.png",
+   "size": [
+    111,
+    169
+   ],
+   "anchor": [
+    69,
+    162
+   ]
+  }
+ ],
+ "idle": {
+  "sheet_id": "anim.employees_idle",
+  "source": "monetise-ikasi-artwork/characters/animations/employees/Create_idle_animation_sprite_sheet_682a9853_2K.png",
+  "source_size": [
+   2752,
+   1536
+  ],
+  "kind": "idle",
+  "roles": [
+   {
+    "role": "shop_assistant",
+    "frames": 4,
+    "source_row": 1,
+    "source_cols": [
+     1,
+     4
+    ],
+    "figure_height_px": 686.0,
+    "scale_factor": 0.4738,
+    "scale_note": null,
+    "cell": [
+     70,
+     166
+    ],
+    "anchor": [
+     35,
+     164
+    ],
+    "spritesheet": "art-pipeline/spritesheets/Create_idle_animation_sprite_sheet_682a9853_2K__shop_assistant.png",
+    "files": [
+     "art-pipeline/frames/Create_idle_animation_sprite_sheet_682a9853_2K/shop_assistant/00.png",
+     "art-pipeline/frames/Create_idle_animation_sprite_sheet_682a9853_2K/shop_assistant/01.png",
+     "art-pipeline/frames/Create_idle_animation_sprite_sheet_682a9853_2K/shop_assistant/02.png",
+     "art-pipeline/frames/Create_idle_animation_sprite_sheet_682a9853_2K/shop_assistant/03.png"
+    ],
+    "baseline": "shadow-ellipse centre / feet bottom"
+   },
+   {
+    "role": "kota_cook",
+    "frames": 3,
+    "source_row": 1,
+    "source_cols": [
+     5,
+     7
+    ],
+    "figure_height_px": 719.0,
+    "scale_factor": 0.452,
+    "scale_note": null,
+    "cell": [
+     101,
+     172
+    ],
+    "anchor": [
+     40,
+     164
+    ],
+    "spritesheet": "art-pipeline/spritesheets/Create_idle_animation_sprite_sheet_682a9853_2K__kota_cook.png",
+    "files": [
+     "art-pipeline/frames/Create_idle_animation_sprite_sheet_682a9853_2K/kota_cook/00.png",
+     "art-pipeline/frames/Create_idle_animation_sprite_sheet_682a9853_2K/kota_cook/01.png",
+     "art-pipeline/frames/Create_idle_animation_sprite_sheet_682a9853_2K/kota_cook/02.png"
+    ],
+    "baseline": "shadow-ellipse centre / feet bottom"
+   },
+   {
+    "role": "barber",
+    "frames": 3,
+    "source_row": 2,
+    "source_cols": [
+     1,
+     3
+    ],
+    "figure_height_px": 713.0,
+    "scale_factor": 0.4558,
+    "scale_note": null,
+    "cell": [
+     88,
+     166
+    ],
+    "anchor": [
+     44,
+     164
+    ],
+    "spritesheet": "art-pipeline/spritesheets/Create_idle_animation_sprite_sheet_682a9853_2K__barber.png",
+    "files": [
+     "art-pipeline/frames/Create_idle_animation_sprite_sheet_682a9853_2K/barber/00.png",
+     "art-pipeline/frames/Create_idle_animation_sprite_sheet_682a9853_2K/barber/01.png",
+     "art-pipeline/frames/Create_idle_animation_sprite_sheet_682a9853_2K/barber/02.png"
+    ],
+    "baseline": "shadow-ellipse centre / feet bottom"
+   },
+   {
+    "role": "car_wash_attendant",
+    "frames": 2,
+    "source_row": 2,
+    "source_cols": [
+     4,
+     5
+    ],
+    "figure_height_px": 714.5,
+    "scale_factor": 0.4549,
+    "scale_note": null,
+    "cell": [
+     61,
+     166
+    ],
+    "anchor": [
+     30,
+     164
+    ],
+    "spritesheet": "art-pipeline/spritesheets/Create_idle_animation_sprite_sheet_682a9853_2K__car_wash_attendant.png",
+    "files": [
+     "art-pipeline/frames/Create_idle_animation_sprite_sheet_682a9853_2K/car_wash_attendant/00.png",
+     "art-pipeline/frames/Create_idle_animation_sprite_sheet_682a9853_2K/car_wash_attendant/01.png"
+    ],
+    "baseline": "shadow-ellipse centre / feet bottom"
+   },
+   {
+    "role": "hair_stylist",
+    "frames": 3,
+    "source_row": 2,
+    "source_cols": [
+     6,
+     8
+    ],
+    "figure_height_px": 691.0,
+    "scale_factor": 0.4703,
+    "scale_note": null,
+    "cell": [
+     72,
+     168
+    ],
+    "anchor": [
+     36,
+     166
+    ],
+    "spritesheet": "art-pipeline/spritesheets/Create_idle_animation_sprite_sheet_682a9853_2K__hair_stylist.png",
+    "files": [
+     "art-pipeline/frames/Create_idle_animation_sprite_sheet_682a9853_2K/hair_stylist/00.png",
+     "art-pipeline/frames/Create_idle_animation_sprite_sheet_682a9853_2K/hair_stylist/01.png",
+     "art-pipeline/frames/Create_idle_animation_sprite_sheet_682a9853_2K/hair_stylist/02.png"
+    ],
+    "baseline": "shadow-ellipse centre / feet bottom"
+   }
+  ]
+ },
+ "actions": {
+  "sheet_id": "anim.business_actions",
+  "source": "monetise-ikasi-artwork/characters/animations/employees/Creating_business_animation_spri__203756fa_2K.png",
+  "source_size": [
+   2752,
+   1536
+  ],
+  "kind": "action",
+  "roles": [
+   {
+    "role": "shop_assistant",
+    "frames": 4,
+    "source_row": 1,
+    "source_cols": [
+     1,
+     4
+    ],
+    "figure_height_px": null,
+    "scale_factor": null,
+    "scale_note": "waist-up bust; no feet baseline, so no height-based scale. Exported at 0.5 x runtime scale for UI/overlay use.",
+    "cell": [
+     87,
+     79
+    ],
+    "anchor": [
+     44,
+     78
+    ],
+    "spritesheet": "art-pipeline/spritesheets/Creating_business_animation_spri__203756fa_2K__shop_assistant.png",
+    "files": [
+     "art-pipeline/frames/Creating_business_animation_spri__203756fa_2K/shop_assistant/00.png",
+     "art-pipeline/frames/Creating_business_animation_spri__203756fa_2K/shop_assistant/01.png",
+     "art-pipeline/frames/Creating_business_animation_spri__203756fa_2K/shop_assistant/02.png",
+     "art-pipeline/frames/Creating_business_animation_spri__203756fa_2K/shop_assistant/03.png"
+    ],
+    "baseline": "bottom edge of bust (cropped at waist)"
+   },
+   {
+    "role": "kota_cook",
+    "frames": 4,
+    "source_row": 2,
+    "source_cols": [
+     1,
+     4
+    ],
+    "figure_height_px": null,
+    "scale_factor": null,
+    "scale_note": "waist-up bust; no feet baseline, so no height-based scale. Exported at 0.5 x runtime scale for UI/overlay use.",
+    "cell": [
+     100,
+     76
+    ],
+    "anchor": [
+     50,
+     75
+    ],
+    "spritesheet": "art-pipeline/spritesheets/Creating_business_animation_spri__203756fa_2K__kota_cook.png",
+    "files": [
+     "art-pipeline/frames/Creating_business_animation_spri__203756fa_2K/kota_cook/00.png",
+     "art-pipeline/frames/Creating_business_animation_spri__203756fa_2K/kota_cook/01.png",
+     "art-pipeline/frames/Creating_business_animation_spri__203756fa_2K/kota_cook/02.png",
+     "art-pipeline/frames/Creating_business_animation_spri__203756fa_2K/kota_cook/03.png"
+    ],
+    "baseline": "bottom edge of bust (cropped at waist)"
+   },
+   {
+    "role": "barber",
+    "frames": 4,
+    "source_row": 3,
+    "source_cols": [
+     1,
+     4
+    ],
+    "figure_height_px": null,
+    "scale_factor": null,
+    "scale_note": "waist-up bust; no feet baseline, so no height-based scale. Exported at 0.5 x runtime scale for UI/overlay use.",
+    "cell": [
+     83,
+     77
+    ],
+    "anchor": [
+     42,
+     76
+    ],
+    "spritesheet": "art-pipeline/spritesheets/Creating_business_animation_spri__203756fa_2K__barber.png",
+    "files": [
+     "art-pipeline/frames/Creating_business_animation_spri__203756fa_2K/barber/00.png",
+     "art-pipeline/frames/Creating_business_animation_spri__203756fa_2K/barber/01.png",
+     "art-pipeline/frames/Creating_business_animation_spri__203756fa_2K/barber/02.png",
+     "art-pipeline/frames/Creating_business_animation_spri__203756fa_2K/barber/03.png"
+    ],
+    "baseline": "bottom edge of bust (cropped at waist)"
+   },
+   {
+    "role": "car_wash_attendant",
+    "frames": 4,
+    "source_row": 4,
+    "source_cols": [
+     1,
+     4
+    ],
+    "figure_height_px": null,
+    "scale_factor": null,
+    "scale_note": "waist-up bust; no feet baseline, so no height-based scale. Exported at 0.5 x runtime scale for UI/overlay use.",
+    "cell": [
+     126,
+     80
+    ],
+    "anchor": [
+     63,
+     78
+    ],
+    "spritesheet": "art-pipeline/spritesheets/Creating_business_animation_spri__203756fa_2K__car_wash_attendant.png",
+    "files": [
+     "art-pipeline/frames/Creating_business_animation_spri__203756fa_2K/car_wash_attendant/00.png",
+     "art-pipeline/frames/Creating_business_animation_spri__203756fa_2K/car_wash_attendant/01.png",
+     "art-pipeline/frames/Creating_business_animation_spri__203756fa_2K/car_wash_attendant/02.png",
+     "art-pipeline/frames/Creating_business_animation_spri__203756fa_2K/car_wash_attendant/03.png"
+    ],
+    "baseline": "bottom edge of bust (cropped at waist)"
+   },
+   {
+    "role": "hair_stylist",
+    "frames": 4,
+    "source_row": 5,
+    "source_cols": [
+     1,
+     4
+    ],
+    "figure_height_px": null,
+    "scale_factor": null,
+    "scale_note": "waist-up bust; no feet baseline, so no height-based scale. Exported at 0.5 x runtime scale for UI/overlay use.",
+    "cell": [
+     82,
+     77
+    ],
+    "anchor": [
+     41,
+     76
+    ],
+    "spritesheet": "art-pipeline/spritesheets/Creating_business_animation_spri__203756fa_2K__hair_stylist.png",
+    "files": [
+     "art-pipeline/frames/Creating_business_animation_spri__203756fa_2K/hair_stylist/00.png",
+     "art-pipeline/frames/Creating_business_animation_spri__203756fa_2K/hair_stylist/01.png",
+     "art-pipeline/frames/Creating_business_animation_spri__203756fa_2K/hair_stylist/02.png",
+     "art-pipeline/frames/Creating_business_animation_spri__203756fa_2K/hair_stylist/03.png"
+    ],
+    "baseline": "bottom edge of bust (cropped at waist)"
+   }
+  ]
+ },
+ "flagged": [
+  {
+   "sheet_id": "anim.sitting",
+   "source": "monetise-ikasi-artwork/characters/animations/Create_sitting_sprite_sheet_b67233e1_2K.png",
+   "problem": "baked tile borders and uneven tile widths (3 tiles left half, 4 right half, some tiles hold two figures); not cut automatically. Manual slicing needed."
+  }
+ ]
+}

@@ -1,0 +1,1894 @@
+{
+ "version": 1,
+ "reference": {
+  "height_px": 325,
+  "space": "S1: pixel scale of the batch-1 spaza L1 building (door ~380 px; adult ~0.85 x door)",
+  "runtime_scale": 0.5,
+  "rule": "runtime_factor = scale_factor x runtime_scale; matches the exported building scale of 0.5"
+ },
+ "id_corrections": [
+  {
+   "old_id": "anim.customer_walk_g",
+   "new_character": "emp_shop_assistant",
+   "role": "employee",
+   "was": "customer"
+  },
+  {
+   "old_id": "anim.customer_walk_i",
+   "new_character": "emp_car_wash_attendant",
+   "role": "employee",
+   "was": "customer"
+  }
+ ],
+ "unlinked_sources": [
+  {
+   "source_sheet_id": "anim.sitting",
+   "reason": "baked tile borders and uneven tile widths (3 tiles left half, 4 right half, some tiles hold two figures); not cut automatically. Manual slicing needed."
+  }
+ ],
+ "characters": [
+  {
+   "id": "emp_shop_assistant",
+   "name": "Shop assistant (yellow apron)",
+   "role": "employee",
+   "business": "spaza / retail",
+   "corrected_from": {
+    "id": "anim.customer_walk_g",
+    "previous_label": "customer",
+    "reason": "yellow apron + name tag; same costume as the idle/action shop assistant"
+   },
+   "description": "Young woman, curly hair, yellow apron with green trim, jeans, dark sneakers; holds a card terminal in idle/action.",
+   "states": {
+    "walk": {
+     "type": "walk",
+     "source_sheet_id": "anim.customer_walk_g",
+     "source_file": "monetise-ikasi-artwork/characters/animations/customers/Create_walking_animation_sprite___23bfa90c_2K.png",
+     "source_size": [
+      2752,
+      1536
+     ],
+     "grid": "4x10",
+     "frames_total": 40,
+     "frame_size_source_px": [
+      161,
+      399
+     ],
+     "character_height_source_px": 384.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.8464,
+     "runtime_factor": 0.4232,
+     "runtime_cell": [
+      68,
+      169
+     ],
+     "runtime_anchor": [
+      34,
+      165
+     ],
+     "spritesheet": "art-pipeline/spritesheets/Create_walking_animation_sprite___23bfa90c_2K__walk.png",
+     "views": "4 screen directions (front/back/two side rows), not isometric 8-direction",
+     "clips": [
+      {
+       "name": "S",
+       "source_row": 1,
+       "frames": 10,
+       "frames_dir": "art-pipeline/frames/Create_walking_animation_sprite___23bfa90c_2K/S/"
+      },
+      {
+       "name": "N",
+       "source_row": 2,
+       "frames": 10,
+       "frames_dir": "art-pipeline/frames/Create_walking_animation_sprite___23bfa90c_2K/N/"
+      },
+      {
+       "name": "side_row3",
+       "source_row": 3,
+       "frames": 10,
+       "frames_dir": "art-pipeline/frames/Create_walking_animation_sprite___23bfa90c_2K/side_row3/"
+      },
+      {
+       "name": "side_row4",
+       "source_row": 4,
+       "frames": 10,
+       "frames_dir": "art-pipeline/frames/Create_walking_animation_sprite___23bfa90c_2K/side_row4/"
+      }
+     ],
+     "side_facing_review": {
+      "row3_or_group1": "R",
+      "row4_or_group2": "mixed",
+      "method": "visual spot-check of one frame per row",
+      "status": "needs manual confirmation",
+      "note": "row 4 mixes left- and right-facing frames"
+     },
+     "identity_evidence": "Costume, hair, tools and proportions match across the walk, idle and business-action sheets (visual comparison, Phase 2)."
+    },
+    "idle": {
+     "type": "idle",
+     "source_sheet_id": "anim.employees_idle",
+     "source_file": "monetise-ikasi-artwork/characters/animations/employees/Create_idle_animation_sprite_sheet_682a9853_2K.png",
+     "frames": 4,
+     "character_height_source_px": 686.0,
+     "scale_factor": 0.4738,
+     "runtime_cell": [
+      70,
+      166
+     ],
+     "runtime_anchor": [
+      35,
+      164
+     ],
+     "spritesheet": "art-pipeline/spritesheets/Create_idle_animation_sprite_sheet_682a9853_2K__shop_assistant.png",
+     "view": "front",
+     "note": "front-facing idle/gesture loop (talking/working pose), 3-4 frames"
+    },
+    "business_actions": {
+     "type": "business_actions",
+     "source_sheet_id": "anim.business_actions",
+     "source_file": "monetise-ikasi-artwork/characters/animations/employees/Creating_business_animation_spri__203756fa_2K.png",
+     "frames": 4,
+     "character_height_source_px": null,
+     "scale_factor": null,
+     "runtime_cell": [
+      87,
+      79
+     ],
+     "runtime_anchor": [
+      44,
+      78
+     ],
+     "spritesheet": "art-pipeline/spritesheets/Creating_business_animation_spri__203756fa_2K__shop_assistant.png",
+     "view": "front, waist-up bust",
+     "note": "waist-up bust; no feet baseline, so no height-based scale. Exported at 0.5 x runtime scale for UI/overlay use."
+    },
+    "sit": {
+     "type": "sit",
+     "source_sheet_id": "anim.sitting",
+     "source_file": "monetise-ikasi-artwork/characters/animations/Create_sitting_sprite_sheet_b67233e1_2K.png",
+     "status": "MANUAL",
+     "note": "baked tile borders and uneven tile widths (3 tiles left half, 4 right half, some tiles hold two figures); not cut automatically. Manual slicing needed."
+    }
+   },
+   "link_confidence": "confirmed-visual"
+  },
+  {
+   "id": "emp_kota_cook",
+   "name": "Kota cook (blue apron, white cap)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Heavy-set man, white cap, cream tee, worn blue-grey apron, jeans; spatula and kota in idle/action.",
+   "states": {
+    "walk": {
+     "type": "walk",
+     "source_sheet_id": "anim.employee_walk",
+     "source_file": "monetise-ikasi-artwork/characters/animations/employees/Create_employee_walking_animatio__f8b16ff9_2K.png",
+     "source_size": [
+      2752,
+      1536
+     ],
+     "grid": "3x8",
+     "frames_total": 24,
+     "frame_size_source_px": [
+      259,
+      499
+     ],
+     "character_height_source_px": 483.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.6729,
+     "runtime_factor": 0.3364,
+     "runtime_cell": [
+      87,
+      168
+     ],
+     "runtime_anchor": [
+      43,
+      165
+     ],
+     "spritesheet": "art-pipeline/spritesheets/Create_employee_walking_animatio__f8b16ff9_2K__walk.png",
+     "views": "4 screen directions (front/back/two side rows), not isometric 8-direction",
+     "clips": [
+      {
+       "name": "S",
+       "source_row": 1,
+       "frames": 8,
+       "frames_dir": "art-pipeline/frames/Create_employee_walking_animatio__f8b16ff9_2K/S/"
+      },
+      {
+       "name": "N",
+       "source_row": 2,
+       "frames": 8,
+       "frames_dir": "art-pipeline/frames/Create_employee_walking_animatio__f8b16ff9_2K/N/"
+      },
+      {
+       "name": "side_row3_cols1-4",
+       "source_row": 3,
+       "frames": 4,
+       "frames_dir": "art-pipeline/frames/Create_employee_walking_animatio__f8b16ff9_2K/side_row3_cols1-4/"
+      },
+      {
+       "name": "side_row3_cols5-8",
+       "source_row": 3,
+       "frames": 4,
+       "frames_dir": "art-pipeline/frames/Create_employee_walking_animatio__f8b16ff9_2K/side_row3_cols5-8/"
+      }
+     ],
+     "side_facing_review": {
+      "row3_or_group1": "L",
+      "row4_or_group2": "R",
+      "method": "visual spot-check of one frame per row",
+      "status": "provisional",
+      "note": "rows face opposite ways"
+     },
+     "identity_evidence": "Costume, hair, tools and proportions match across the walk, idle and business-action sheets (visual comparison, Phase 2)."
+    },
+    "idle": {
+     "type": "idle",
+     "source_sheet_id": "anim.employees_idle",
+     "source_file": "monetise-ikasi-artwork/characters/animations/employees/Create_idle_animation_sprite_sheet_682a9853_2K.png",
+     "frames": 3,
+     "character_height_source_px": 719.0,
+     "scale_factor": 0.452,
+     "runtime_cell": [
+      101,
+      172
+     ],
+     "runtime_anchor": [
+      40,
+      164
+     ],
+     "spritesheet": "art-pipeline/spritesheets/Create_idle_animation_sprite_sheet_682a9853_2K__kota_cook.png",
+     "view": "front",
+     "note": "front-facing idle/gesture loop (talking/working pose), 3-4 frames"
+    },
+    "business_actions": {
+     "type": "business_actions",
+     "source_sheet_id": "anim.business_actions",
+     "source_file": "monetise-ikasi-artwork/characters/animations/employees/Creating_business_animation_spri__203756fa_2K.png",
+     "frames": 4,
+     "character_height_source_px": null,
+     "scale_factor": null,
+     "runtime_cell": [
+      100,
+      76
+     ],
+     "runtime_anchor": [
+      50,
+      75
+     ],
+     "spritesheet": "art-pipeline/spritesheets/Creating_business_animation_spri__203756fa_2K__kota_cook.png",
+     "view": "front, waist-up bust",
+     "note": "waist-up bust; no feet baseline, so no height-based scale. Exported at 0.5 x runtime scale for UI/overlay use."
+    },
+    "sit": {
+     "type": "sit",
+     "source_sheet_id": "anim.sitting",
+     "source_file": "monetise-ikasi-artwork/characters/animations/Create_sitting_sprite_sheet_b67233e1_2K.png",
+     "status": "MANUAL",
+     "note": "baked tile borders and uneven tile widths (3 tiles left half, 4 right half, some tiles hold two figures); not cut automatically. Manual slicing needed."
+    }
+   },
+   "link_confidence": "confirmed-visual"
+  },
+  {
+   "id": "emp_barber",
+   "name": "Barber (black tee and apron)",
+   "role": "employee",
+   "business": "barber shop",
+   "description": "Man with fade and beard, black tee, black tool apron, joggers; clippers and comb.",
+   "states": {
+    "walk": {
+     "type": "walk",
+     "source_sheet_id": "anim.barber_walk",
+     "source_file": "monetise-ikasi-artwork/characters/animations/employees/Barber_walking_animation_sprite___84f03e28_2K.png",
+     "source_size": [
+      2752,
+      1536
+     ],
+     "grid": "4x10",
+     "frames_total": 40,
+     "frame_size_source_px": [
+      208,
+      409
+     ],
+     "character_height_source_px": 393.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.827,
+     "runtime_factor": 0.4135,
+     "runtime_cell": [
+      86,
+      169
+     ],
+     "runtime_anchor": [
+      43,
+      165
+     ],
+     "spritesheet": "art-pipeline/spritesheets/Barber_walking_animation_sprite___84f03e28_2K__walk.png",
+     "views": "4 screen directions (front/back/two side rows), not isometric 8-direction",
+     "clips": [
+      {
+       "name": "S",
+       "source_row": 1,
+       "frames": 10,
+       "frames_dir": "art-pipeline/frames/Barber_walking_animation_sprite___84f03e28_2K/S/"
+      },
+      {
+       "name": "N",
+       "source_row": 2,
+       "frames": 10,
+       "frames_dir": "art-pipeline/frames/Barber_walking_animation_sprite___84f03e28_2K/N/"
+      },
+      {
+       "name": "side_row3",
+       "source_row": 3,
+       "frames": 10,
+       "frames_dir": "art-pipeline/frames/Barber_walking_animation_sprite___84f03e28_2K/side_row3/"
+      },
+      {
+       "name": "side_row4",
+       "source_row": 4,
+       "frames": 10,
+       "frames_dir": "art-pipeline/frames/Barber_walking_animation_sprite___84f03e28_2K/side_row4/"
+      }
+     ],
+     "side_facing_review": {
+      "row3_or_group1": "L",
+      "row4_or_group2": "L",
+      "method": "visual spot-check of one frame per row",
+      "status": "provisional",
+      "note": "both side rows face the same way; the opposite direction must be produced by mirroring"
+     },
+     "identity_evidence": "Costume, hair, tools and proportions match across the walk, idle and business-action sheets (visual comparison, Phase 2)."
+    },
+    "idle": {
+     "type": "idle",
+     "source_sheet_id": "anim.employees_idle",
+     "source_file": "monetise-ikasi-artwork/characters/animations/employees/Create_idle_animation_sprite_sheet_682a9853_2K.png",
+     "frames": 3,
+     "character_height_source_px": 713.0,
+     "scale_factor": 0.4558,
+     "runtime_cell": [
+      88,
+      166
+     ],
+     "runtime_anchor": [
+      44,
+      164
+     ],
+     "spritesheet": "art-pipeline/spritesheets/Create_idle_animation_sprite_sheet_682a9853_2K__barber.png",
+     "view": "front",
+     "note": "front-facing idle/gesture loop (talking/working pose), 3-4 frames"
+    },
+    "business_actions": {
+     "type": "business_actions",
+     "source_sheet_id": "anim.business_actions",
+     "source_file": "monetise-ikasi-artwork/characters/animations/employees/Creating_business_animation_spri__203756fa_2K.png",
+     "frames": 4,
+     "character_height_source_px": null,
+     "scale_factor": null,
+     "runtime_cell": [
+      83,
+      77
+     ],
+     "runtime_anchor": [
+      42,
+      76
+     ],
+     "spritesheet": "art-pipeline/spritesheets/Creating_business_animation_spri__203756fa_2K__barber.png",
+     "view": "front, waist-up bust",
+     "note": "waist-up bust; no feet baseline, so no height-based scale. Exported at 0.5 x runtime scale for UI/overlay use."
+    },
+    "sit": {
+     "type": "sit",
+     "source_sheet_id": "anim.sitting",
+     "source_file": "monetise-ikasi-artwork/characters/animations/Create_sitting_sprite_sheet_b67233e1_2K.png",
+     "status": "MANUAL",
+     "note": "baked tile borders and uneven tile widths (3 tiles left half, 4 right half, some tiles hold two figures); not cut automatically. Manual slicing needed."
+    }
+   },
+   "link_confidence": "confirmed-visual"
+  },
+  {
+   "id": "emp_car_wash_attendant",
+   "name": "Car wash attendant (blue apron, yellow boots)",
+   "role": "employee",
+   "business": "car wash",
+   "corrected_from": {
+    "id": "anim.customer_walk_i",
+    "previous_label": "customer",
+    "reason": "blue apron, rubber gloves, yellow boots; same costume as the idle/action attendant"
+   },
+   "description": "Man in cap, navy tee, blue waterproof apron, gloves, yellow boots; pressure hose and sponge.",
+   "states": {
+    "walk": {
+     "type": "walk",
+     "source_sheet_id": "anim.customer_walk_i",
+     "source_file": "monetise-ikasi-artwork/characters/animations/customers/Create_walking_animation_sprite___518710ec_2K.png",
+     "source_size": [
+      2752,
+      1536
+     ],
+     "grid": "4x10",
+     "frames_total": 40,
+     "frame_size_source_px": [
+      191,
+      396
+     ],
+     "character_height_source_px": 378.5,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.8587,
+     "runtime_factor": 0.4293,
+     "runtime_cell": [
+      82,
+      170
+     ],
+     "runtime_anchor": [
+      41,
+      166
+     ],
+     "spritesheet": "art-pipeline/spritesheets/Create_walking_animation_sprite___518710ec_2K__walk.png",
+     "views": "4 screen directions (front/back/two side rows), not isometric 8-direction",
+     "clips": [
+      {
+       "name": "S",
+       "source_row": 1,
+       "frames": 10,
+       "frames_dir": "art-pipeline/frames/Create_walking_animation_sprite___518710ec_2K/S/"
+      },
+      {
+       "name": "N",
+       "source_row": 2,
+       "frames": 10,
+       "frames_dir": "art-pipeline/frames/Create_walking_animation_sprite___518710ec_2K/N/"
+      },
+      {
+       "name": "side_row3",
+       "source_row": 3,
+       "frames": 10,
+       "frames_dir": "art-pipeline/frames/Create_walking_animation_sprite___518710ec_2K/side_row3/"
+      },
+      {
+       "name": "side_row4",
+       "source_row": 4,
+       "frames": 10,
+       "frames_dir": "art-pipeline/frames/Create_walking_animation_sprite___518710ec_2K/side_row4/"
+      }
+     ],
+     "side_facing_review": {
+      "row3_or_group1": "L",
+      "row4_or_group2": "L",
+      "method": "visual spot-check of one frame per row",
+      "status": "provisional",
+      "note": "both side rows face the same way; the opposite direction must be produced by mirroring"
+     },
+     "identity_evidence": "Costume, hair, tools and proportions match across the walk, idle and business-action sheets (visual comparison, Phase 2)."
+    },
+    "idle": {
+     "type": "idle",
+     "source_sheet_id": "anim.employees_idle",
+     "source_file": "monetise-ikasi-artwork/characters/animations/employees/Create_idle_animation_sprite_sheet_682a9853_2K.png",
+     "frames": 2,
+     "character_height_source_px": 714.5,
+     "scale_factor": 0.4549,
+     "runtime_cell": [
+      61,
+      166
+     ],
+     "runtime_anchor": [
+      30,
+      164
+     ],
+     "spritesheet": "art-pipeline/spritesheets/Create_idle_animation_sprite_sheet_682a9853_2K__car_wash_attendant.png",
+     "view": "front",
+     "note": "front-facing idle/gesture loop (talking/working pose), 3-4 frames"
+    },
+    "business_actions": {
+     "type": "business_actions",
+     "source_sheet_id": "anim.business_actions",
+     "source_file": "monetise-ikasi-artwork/characters/animations/employees/Creating_business_animation_spri__203756fa_2K.png",
+     "frames": 4,
+     "character_height_source_px": null,
+     "scale_factor": null,
+     "runtime_cell": [
+      126,
+      80
+     ],
+     "runtime_anchor": [
+      63,
+      78
+     ],
+     "spritesheet": "art-pipeline/spritesheets/Creating_business_animation_spri__203756fa_2K__car_wash_attendant.png",
+     "view": "front, waist-up bust",
+     "note": "waist-up bust; no feet baseline, so no height-based scale. Exported at 0.5 x runtime scale for UI/overlay use."
+    },
+    "sit": {
+     "type": "sit",
+     "source_sheet_id": "anim.sitting",
+     "source_file": "monetise-ikasi-artwork/characters/animations/Create_sitting_sprite_sheet_b67233e1_2K.png",
+     "status": "MANUAL",
+     "note": "baked tile borders and uneven tile widths (3 tiles left half, 4 right half, some tiles hold two figures); not cut automatically. Manual slicing needed."
+    }
+   },
+   "link_confidence": "confirmed-visual"
+  },
+  {
+   "id": "emp_hair_stylist",
+   "name": "Hair stylist (African-print top, black apron)",
+   "role": "employee",
+   "business": "hair salon",
+   "description": "Woman with braided updo, African-print blouse, black apron, black trousers; spray bottle and comb.",
+   "states": {
+    "walk": {
+     "type": "walk",
+     "source_sheet_id": "anim.stylist_walk",
+     "source_file": "monetise-ikasi-artwork/characters/animations/employees/Stylist_walking_animation_sprite__c2e43c17_2K.png",
+     "source_size": [
+      2752,
+      1536
+     ],
+     "grid": "4x10",
+     "frames_total": 40,
+     "frame_size_source_px": [
+      171,
+      428
+     ],
+     "character_height_source_px": 414.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.785,
+     "runtime_factor": 0.3925,
+     "runtime_cell": [
+      67,
+      168
+     ],
+     "runtime_anchor": [
+      34,
+      165
+     ],
+     "spritesheet": "art-pipeline/spritesheets/Stylist_walking_animation_sprite__c2e43c17_2K__walk.png",
+     "views": "4 screen directions (front/back/two side rows), not isometric 8-direction",
+     "clips": [
+      {
+       "name": "S",
+       "source_row": 1,
+       "frames": 10,
+       "frames_dir": "art-pipeline/frames/Stylist_walking_animation_sprite__c2e43c17_2K/S/"
+      },
+      {
+       "name": "N",
+       "source_row": 2,
+       "frames": 10,
+       "frames_dir": "art-pipeline/frames/Stylist_walking_animation_sprite__c2e43c17_2K/N/"
+      },
+      {
+       "name": "side_row3",
+       "source_row": 3,
+       "frames": 10,
+       "frames_dir": "art-pipeline/frames/Stylist_walking_animation_sprite__c2e43c17_2K/side_row3/"
+      },
+      {
+       "name": "side_row4",
+       "source_row": 4,
+       "frames": 10,
+       "frames_dir": "art-pipeline/frames/Stylist_walking_animation_sprite__c2e43c17_2K/side_row4/"
+      }
+     ],
+     "side_facing_review": {
+      "row3_or_group1": "R",
+      "row4_or_group2": "L",
+      "method": "visual spot-check of one frame per row",
+      "status": "provisional",
+      "note": "rows face opposite ways"
+     },
+     "identity_evidence": "Costume, hair, tools and proportions match across the walk, idle and business-action sheets (visual comparison, Phase 2)."
+    },
+    "idle": {
+     "type": "idle",
+     "source_sheet_id": "anim.employees_idle",
+     "source_file": "monetise-ikasi-artwork/characters/animations/employees/Create_idle_animation_sprite_sheet_682a9853_2K.png",
+     "frames": 3,
+     "character_height_source_px": 691.0,
+     "scale_factor": 0.4703,
+     "runtime_cell": [
+      72,
+      168
+     ],
+     "runtime_anchor": [
+      36,
+      166
+     ],
+     "spritesheet": "art-pipeline/spritesheets/Create_idle_animation_sprite_sheet_682a9853_2K__hair_stylist.png",
+     "view": "front",
+     "note": "front-facing idle/gesture loop (talking/working pose), 3-4 frames"
+    },
+    "business_actions": {
+     "type": "business_actions",
+     "source_sheet_id": "anim.business_actions",
+     "source_file": "monetise-ikasi-artwork/characters/animations/employees/Creating_business_animation_spri__203756fa_2K.png",
+     "frames": 4,
+     "character_height_source_px": null,
+     "scale_factor": null,
+     "runtime_cell": [
+      82,
+      77
+     ],
+     "runtime_anchor": [
+      41,
+      76
+     ],
+     "spritesheet": "art-pipeline/spritesheets/Creating_business_animation_spri__203756fa_2K__hair_stylist.png",
+     "view": "front, waist-up bust",
+     "note": "waist-up bust; no feet baseline, so no height-based scale. Exported at 0.5 x runtime scale for UI/overlay use."
+    },
+    "sit": {
+     "type": "sit",
+     "source_sheet_id": "anim.sitting",
+     "source_file": "monetise-ikasi-artwork/characters/animations/Create_sitting_sprite_sheet_b67233e1_2K.png",
+     "status": "MANUAL",
+     "note": "baked tile borders and uneven tile widths (3 tiles left half, 4 right half, some tiles hold two figures); not cut automatically. Manual slicing needed."
+    }
+   },
+   "link_confidence": "confirmed-visual"
+  },
+  {
+   "id": "emp_static_shop_attendant",
+   "name": "Shop attendant (green apron, elder)",
+   "role": "employee",
+   "business": "spaza / retail",
+   "description": "Older woman, patterned headwrap, green apron over print dress.",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "char.employees",
+     "source_file": "monetise-ikasi-artwork/characters/employees/Business_employee_character_sprite.png",
+     "file": "art-pipeline/processed/characters/Business_employee_character_sprite__01_shop_attendant.png",
+     "character_height_source_px": 1033,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.3146,
+     "runtime_factor": 0.1573,
+     "runtime_size": [
+      73,
+      163
+     ],
+     "runtime_anchor": [
+      36,
+      162
+     ]
+    }
+   },
+   "link_confidence": "static-only",
+   "note": "Different person from the animated shop attendant: costume differs, so none of the walk/idle/action sheets are assigned."
+  },
+  {
+   "id": "emp_static_kota_cook",
+   "name": "Kota cook (cap, striped apron)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Man in dark cap and striped apron, holding a kota and spatula.",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "char.employees",
+     "source_file": "monetise-ikasi-artwork/characters/employees/Business_employee_character_sprite.png",
+     "file": "art-pipeline/processed/characters/Business_employee_character_sprite__02_kota_cook.png",
+     "character_height_source_px": 1047,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.3104,
+     "runtime_factor": 0.1552,
+     "runtime_size": [
+      77,
+      163
+     ],
+     "runtime_anchor": [
+      38,
+      163
+     ]
+    }
+   },
+   "link_confidence": "static-only",
+   "note": "Different person from the animated kota cook: costume differs, so none of the walk/idle/action sheets are assigned."
+  },
+  {
+   "id": "emp_static_barber",
+   "name": "Barber (brown apron)",
+   "role": "employee",
+   "business": "barber shop",
+   "description": "Man with fade, brown leather apron, clippers and comb.",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "char.employees",
+     "source_file": "monetise-ikasi-artwork/characters/employees/Business_employee_character_sprite.png",
+     "file": "art-pipeline/processed/characters/Business_employee_character_sprite__03_barber.png",
+     "character_height_source_px": 1056,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.3078,
+     "runtime_factor": 0.1539,
+     "runtime_size": [
+      78,
+      163
+     ],
+     "runtime_anchor": [
+      39,
+      162
+     ]
+    }
+   },
+   "link_confidence": "static-only",
+   "note": "Different person from the animated barber: costume differs, so none of the walk/idle/action sheets are assigned."
+  },
+  {
+   "id": "emp_static_car_wash_attendant",
+   "name": "Car wash attendant (blue overalls, hat)",
+   "role": "employee",
+   "business": "car wash",
+   "description": "Man in cap, blue overalls, yellow gloves, hose and sponge.",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "char.employees",
+     "source_file": "monetise-ikasi-artwork/characters/employees/Business_employee_character_sprite.png",
+     "file": "art-pipeline/processed/characters/Business_employee_character_sprite__04_car_wash_attendant.png",
+     "character_height_source_px": 1045,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.311,
+     "runtime_factor": 0.1555,
+     "runtime_size": [
+      85,
+      163
+     ],
+     "runtime_anchor": [
+      43,
+      162
+     ]
+    }
+   },
+   "link_confidence": "static-only",
+   "note": "Different person from the animated car wash attendant: costume differs, so none of the walk/idle/action sheets are assigned."
+  },
+  {
+   "id": "emp_static_hair_stylist",
+   "name": "Hair stylist (braids, black apron)",
+   "role": "employee",
+   "business": "hair salon",
+   "description": "Woman with long braids, black apron, jeans, comb and clipper.",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "char.employees",
+     "source_file": "monetise-ikasi-artwork/characters/employees/Business_employee_character_sprite.png",
+     "file": "art-pipeline/processed/characters/Business_employee_character_sprite__05_hair_stylist.png",
+     "character_height_source_px": 1040,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.3125,
+     "runtime_factor": 0.1562,
+     "runtime_size": [
+      73,
+      163
+     ],
+     "runtime_anchor": [
+      36,
+      162
+     ]
+    }
+   },
+   "link_confidence": "static-only",
+   "note": "Different person from the animated hair stylist: costume differs, so none of the walk/idle/action sheets are assigned."
+  },
+  {
+   "id": "emp_kota_cook_2",
+   "name": "Kota cook (KASI KOTA apron)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Man in black cap and black \"KASI KOTA\" apron, holding a kota and tongs.",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "char.employee.kota_cook_2",
+     "source_file": "monetise-ikasi-artwork/characters/employees/Create_character_sprite_for_game_da189a7c_2K.png",
+     "file": "art-pipeline/processed/characters/Create_character_sprite_for_game_da189a7c_2K.png",
+     "character_height_source_px": 1799.5,
+     "ground_baseline": "shadow-ellipse centre",
+     "scale_factor": 0.1806,
+     "runtime_factor": 0.0903,
+     "runtime_size": [
+      111,
+      169
+     ],
+     "runtime_anchor": [
+      69,
+      162
+     ]
+    }
+   },
+   "link_confidence": "static-only",
+   "note": "Not the same cook as emp_kota_cook (cap, apron and build differ)."
+  },
+  {
+   "id": "cus_bucket_hat_rainbow",
+   "name": "Shopper (bucket hat, rainbow jacket)",
+   "role": "customer",
+   "description": "Young adult, beige bucket hat, pastel rainbow hooded jacket, shopping bags.",
+   "states": {
+    "walk": {
+     "type": "walk",
+     "source_sheet_id": "anim.customer_walk_a",
+     "source_file": "monetise-ikasi-artwork/characters/animations/customers/Character_walking_animation_spri__4586d613_2K.png",
+     "source_size": [
+      2752,
+      1536
+     ],
+     "grid": "4x12",
+     "frames_total": 48,
+     "frame_size_source_px": [
+      205,
+      358
+     ],
+     "character_height_source_px": 323.2,
+     "ground_baseline": "shadow-ellipse centre",
+     "scale_factor": 1.0054,
+     "runtime_factor": 0.5027,
+     "runtime_cell": [
+      103,
+      180
+     ],
+     "runtime_anchor": [
+      51,
+      166
+     ],
+     "spritesheet": "art-pipeline/spritesheets/Character_walking_animation_spri__4586d613_2K__walk.png",
+     "views": "4 screen directions (front/back/two side rows), not isometric 8-direction",
+     "clips": [
+      {
+       "name": "S",
+       "source_row": 1,
+       "frames": 12,
+       "frames_dir": "art-pipeline/frames/Character_walking_animation_spri__4586d613_2K/S/"
+      },
+      {
+       "name": "N",
+       "source_row": 2,
+       "frames": 12,
+       "frames_dir": "art-pipeline/frames/Character_walking_animation_spri__4586d613_2K/N/"
+      },
+      {
+       "name": "side_row3",
+       "source_row": 3,
+       "frames": 12,
+       "frames_dir": "art-pipeline/frames/Character_walking_animation_spri__4586d613_2K/side_row3/"
+      },
+      {
+       "name": "side_row4",
+       "source_row": 4,
+       "frames": 12,
+       "frames_dir": "art-pipeline/frames/Character_walking_animation_spri__4586d613_2K/side_row4/"
+      }
+     ],
+     "side_facing_review": {
+      "row3_or_group1": "R",
+      "row4_or_group2": "R",
+      "method": "visual spot-check of one frame per row",
+      "status": "provisional",
+      "note": "both side rows face the same way; the opposite direction must be produced by mirroring"
+     },
+     "identity_evidence": "Single sheet: every frame depicts this character."
+    }
+   },
+   "link_confidence": "confirmed-same-sheet"
+  },
+  {
+   "id": "cus_gogo_brown_shawl",
+   "name": "Gogo (brown shawl, walking stick)",
+   "role": "customer",
+   "description": "Elderly woman, patterned headscarf, brown shawl, walking stick and basket.",
+   "states": {
+    "walk": {
+     "type": "walk",
+     "source_sheet_id": "anim.customer_walk_b",
+     "source_file": "monetise-ikasi-artwork/characters/animations/customers/Character_walking_animation_spri__72cd4996_2K.png",
+     "source_size": [
+      2752,
+      1536
+     ],
+     "grid": "4x10",
+     "frames_total": 40,
+     "frame_size_source_px": [
+      216,
+      361
+     ],
+     "character_height_source_px": 327.5,
+     "ground_baseline": "shadow-ellipse centre",
+     "scale_factor": 0.9924,
+     "runtime_factor": 0.4962,
+     "runtime_cell": [
+      107,
+      179
+     ],
+     "runtime_anchor": [
+      52,
+      166
+     ],
+     "spritesheet": "art-pipeline/spritesheets/Character_walking_animation_spri__72cd4996_2K__walk.png",
+     "views": "4 screen directions (front/back/two side rows), not isometric 8-direction",
+     "clips": [
+      {
+       "name": "S",
+       "source_row": 1,
+       "frames": 10,
+       "frames_dir": "art-pipeline/frames/Character_walking_animation_spri__72cd4996_2K/S/"
+      },
+      {
+       "name": "N",
+       "source_row": 2,
+       "frames": 10,
+       "frames_dir": "art-pipeline/frames/Character_walking_animation_spri__72cd4996_2K/N/"
+      },
+      {
+       "name": "side_row3",
+       "source_row": 3,
+       "frames": 10,
+       "frames_dir": "art-pipeline/frames/Character_walking_animation_spri__72cd4996_2K/side_row3/"
+      },
+      {
+       "name": "side_row4",
+       "source_row": 4,
+       "frames": 10,
+       "frames_dir": "art-pipeline/frames/Character_walking_animation_spri__72cd4996_2K/side_row4/"
+      }
+     ],
+     "side_facing_review": {
+      "row3_or_group1": "L",
+      "row4_or_group2": "R",
+      "method": "visual spot-check of one frame per row",
+      "status": "provisional",
+      "note": "rows face opposite ways"
+     },
+     "identity_evidence": "Single sheet: every frame depicts this character."
+    }
+   },
+   "link_confidence": "confirmed-same-sheet"
+  },
+  {
+   "id": "cus_mother_child",
+   "name": "Mother and child (group)",
+   "role": "customer",
+   "description": "Woman in orange headwrap with shopping bag holding a toddler's hand. One sprite = two figures.",
+   "states": {
+    "walk": {
+     "type": "walk",
+     "source_sheet_id": "anim.customer_walk_c",
+     "source_file": "monetise-ikasi-artwork/characters/animations/customers/Character_walking_animation_spri__8595d254_2K.png",
+     "source_size": [
+      2752,
+      1536
+     ],
+     "grid": "4x8",
+     "frames_total": 32,
+     "frame_size_source_px": [
+      557,
+      393
+     ],
+     "character_height_source_px": 350.5,
+     "ground_baseline": "shadow-ellipse centre",
+     "scale_factor": 0.9272,
+     "runtime_factor": 0.4636,
+     "runtime_cell": [
+      258,
+      182
+     ],
+     "runtime_anchor": [
+      127,
+      167
+     ],
+     "spritesheet": "art-pipeline/spritesheets/Character_walking_animation_spri__8595d254_2K__walk.png",
+     "views": "4 screen directions (front/back/two side rows), not isometric 8-direction",
+     "clips": [
+      {
+       "name": "S",
+       "source_row": 1,
+       "frames": 8,
+       "frames_dir": "art-pipeline/frames/Character_walking_animation_spri__8595d254_2K/S/"
+      },
+      {
+       "name": "N",
+       "source_row": 2,
+       "frames": 8,
+       "frames_dir": "art-pipeline/frames/Character_walking_animation_spri__8595d254_2K/N/"
+      },
+      {
+       "name": "side_row3",
+       "source_row": 3,
+       "frames": 8,
+       "frames_dir": "art-pipeline/frames/Character_walking_animation_spri__8595d254_2K/side_row3/"
+      },
+      {
+       "name": "side_row4",
+       "source_row": 4,
+       "frames": 8,
+       "frames_dir": "art-pipeline/frames/Character_walking_animation_spri__8595d254_2K/side_row4/"
+      }
+     ],
+     "side_facing_review": {
+      "row3_or_group1": "R",
+      "row4_or_group2": "R",
+      "method": "visual spot-check of one frame per row",
+      "status": "provisional",
+      "note": "both side rows face the same way; the opposite direction must be produced by mirroring"
+     },
+     "identity_evidence": "Single sheet: every frame depicts this character."
+    }
+   },
+   "link_confidence": "confirmed-same-sheet",
+   "note": "Group sprite: anchor and height are the mother's; the child shares the frame."
+  },
+  {
+   "id": "cus_schoolgirl",
+   "name": "Learner (navy uniform, backpack)",
+   "role": "customer",
+   "description": "Schoolgirl with braids, navy blazer and pleated skirt, grey backpack, exercise book.",
+   "states": {
+    "walk": {
+     "type": "walk",
+     "source_sheet_id": "anim.customer_walk_d",
+     "source_file": "monetise-ikasi-artwork/characters/animations/customers/Create_walking_animation_sprite___08ee53f4_2K.png",
+     "source_size": [
+      2752,
+      1536
+     ],
+     "grid": "4x12",
+     "frames_total": 48,
+     "frame_size_source_px": [
+      180,
+      356
+     ],
+     "character_height_source_px": 340.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.9559,
+     "runtime_factor": 0.4779,
+     "runtime_cell": [
+      86,
+      170
+     ],
+     "runtime_anchor": [
+      43,
+      165
+     ],
+     "spritesheet": "art-pipeline/spritesheets/Create_walking_animation_sprite___08ee53f4_2K__walk.png",
+     "views": "4 screen directions (front/back/two side rows), not isometric 8-direction",
+     "clips": [
+      {
+       "name": "S",
+       "source_row": 1,
+       "frames": 12,
+       "frames_dir": "art-pipeline/frames/Create_walking_animation_sprite___08ee53f4_2K/S/"
+      },
+      {
+       "name": "N",
+       "source_row": 2,
+       "frames": 12,
+       "frames_dir": "art-pipeline/frames/Create_walking_animation_sprite___08ee53f4_2K/N/"
+      },
+      {
+       "name": "side_row3",
+       "source_row": 3,
+       "frames": 12,
+       "frames_dir": "art-pipeline/frames/Create_walking_animation_sprite___08ee53f4_2K/side_row3/"
+      },
+      {
+       "name": "side_row4",
+       "source_row": 4,
+       "frames": 12,
+       "frames_dir": "art-pipeline/frames/Create_walking_animation_sprite___08ee53f4_2K/side_row4/"
+      }
+     ],
+     "side_facing_review": {
+      "row3_or_group1": "R",
+      "row4_or_group2": "L",
+      "method": "visual spot-check of one frame per row",
+      "status": "provisional",
+      "note": "rows face opposite ways"
+     },
+     "identity_evidence": "Single sheet: every frame depicts this character."
+    }
+   },
+   "link_confidence": "confirmed-same-sheet"
+  },
+  {
+   "id": "cus_courier",
+   "name": "Courier (denim jacket, parcels)",
+   "role": "customer",
+   "description": "Young man in denim jacket and chinos carrying parcels and a clipboard.",
+   "states": {
+    "walk": {
+     "type": "walk",
+     "source_sheet_id": "anim.customer_walk_e",
+     "source_file": "monetise-ikasi-artwork/characters/animations/customers/Create_walking_animation_sprite___0b602ed8_2K.png",
+     "source_size": [
+      2752,
+      1536
+     ],
+     "grid": "4x12",
+     "frames_total": 48,
+     "frame_size_source_px": [
+      198,
+      358
+     ],
+     "character_height_source_px": 321.5,
+     "ground_baseline": "shadow-ellipse centre",
+     "scale_factor": 1.0109,
+     "runtime_factor": 0.5054,
+     "runtime_cell": [
+      100,
+      181
+     ],
+     "runtime_anchor": [
+      52,
+      169
+     ],
+     "spritesheet": "art-pipeline/spritesheets/Create_walking_animation_sprite___0b602ed8_2K__walk.png",
+     "views": "4 screen directions (front/back/two side rows), not isometric 8-direction",
+     "clips": [
+      {
+       "name": "S",
+       "source_row": 1,
+       "frames": 12,
+       "frames_dir": "art-pipeline/frames/Create_walking_animation_sprite___0b602ed8_2K/S/"
+      },
+      {
+       "name": "N",
+       "source_row": 2,
+       "frames": 12,
+       "frames_dir": "art-pipeline/frames/Create_walking_animation_sprite___0b602ed8_2K/N/"
+      },
+      {
+       "name": "side_row3",
+       "source_row": 3,
+       "frames": 12,
+       "frames_dir": "art-pipeline/frames/Create_walking_animation_sprite___0b602ed8_2K/side_row3/"
+      },
+      {
+       "name": "side_row4",
+       "source_row": 4,
+       "frames": 12,
+       "frames_dir": "art-pipeline/frames/Create_walking_animation_sprite___0b602ed8_2K/side_row4/"
+      }
+     ],
+     "side_facing_review": {
+      "row3_or_group1": "L",
+      "row4_or_group2": "L",
+      "method": "visual spot-check of one frame per row",
+      "status": "provisional",
+      "note": "both side rows face the same way; the opposite direction must be produced by mirroring"
+     },
+     "identity_evidence": "Single sheet: every frame depicts this character."
+    }
+   },
+   "link_confidence": "confirmed-same-sheet",
+   "suggested_use": "delivery / courier visitor; not a shopper archetype"
+  },
+  {
+   "id": "cus_khaki_hat_floral",
+   "name": "Man (khaki hat, floral shirt, satchel)",
+   "role": "customer",
+   "description": "Man in khaki bucket hat, cream floral shirt, cargo trousers, cross-body satchel.",
+   "states": {
+    "walk": {
+     "type": "walk",
+     "source_sheet_id": "anim.customer_walk_f",
+     "source_file": "monetise-ikasi-artwork/characters/animations/customers/Create_walking_animation_sprite___0c077635_2K.png",
+     "source_size": [
+      2752,
+      1536
+     ],
+     "grid": "4x12",
+     "frames_total": 48,
+     "frame_size_source_px": [
+      202,
+      384
+     ],
+     "character_height_source_px": 348.8,
+     "ground_baseline": "shadow-ellipse centre",
+     "scale_factor": 0.9319,
+     "runtime_factor": 0.4659,
+     "runtime_cell": [
+      94,
+      179
+     ],
+     "runtime_anchor": [
+      47,
+      166
+     ],
+     "spritesheet": "art-pipeline/spritesheets/Create_walking_animation_sprite___0c077635_2K__walk.png",
+     "views": "4 screen directions (front/back/two side rows), not isometric 8-direction",
+     "clips": [
+      {
+       "name": "S",
+       "source_row": 1,
+       "frames": 12,
+       "frames_dir": "art-pipeline/frames/Create_walking_animation_sprite___0c077635_2K/S/"
+      },
+      {
+       "name": "N",
+       "source_row": 2,
+       "frames": 12,
+       "frames_dir": "art-pipeline/frames/Create_walking_animation_sprite___0c077635_2K/N/"
+      },
+      {
+       "name": "side_row3",
+       "source_row": 3,
+       "frames": 12,
+       "frames_dir": "art-pipeline/frames/Create_walking_animation_sprite___0c077635_2K/side_row3/"
+      },
+      {
+       "name": "side_row4",
+       "source_row": 4,
+       "frames": 12,
+       "frames_dir": "art-pipeline/frames/Create_walking_animation_sprite___0c077635_2K/side_row4/"
+      }
+     ],
+     "side_facing_review": {
+      "row3_or_group1": "L",
+      "row4_or_group2": "R",
+      "method": "visual spot-check of one frame per row",
+      "status": "provisional",
+      "note": "rows face opposite ways"
+     },
+     "identity_evidence": "Single sheet: every frame depicts this character."
+    }
+   },
+   "link_confidence": "confirmed-same-sheet",
+   "possible_matches": [
+    {
+     "other": "char.customer.driver_lunch",
+     "confidence": "probable (hat, shirt, trousers match); NOT yet assigned - owner to confirm"
+    }
+   ]
+  },
+  {
+   "id": "cus_businesswoman",
+   "name": "Businesswoman (navy suit, brown handbag)",
+   "role": "customer",
+   "description": "Woman with short natural hair, navy suit, tan handbag, phone.",
+   "states": {
+    "walk": {
+     "type": "walk",
+     "source_sheet_id": "anim.customer_walk_h",
+     "source_file": "monetise-ikasi-artwork/characters/animations/customers/Create_walking_animation_sprite___4a7b5fb8_2K.png",
+     "source_size": [
+      2752,
+      1536
+     ],
+     "grid": "4x10",
+     "frames_total": 40,
+     "frame_size_source_px": [
+      209,
+      410
+     ],
+     "character_height_source_px": 370.0,
+     "ground_baseline": "shadow-ellipse centre",
+     "scale_factor": 0.8784,
+     "runtime_factor": 0.4392,
+     "runtime_cell": [
+      92,
+      180
+     ],
+     "runtime_anchor": [
+      47,
+      166
+     ],
+     "spritesheet": "art-pipeline/spritesheets/Create_walking_animation_sprite___4a7b5fb8_2K__walk.png",
+     "views": "4 screen directions (front/back/two side rows), not isometric 8-direction",
+     "clips": [
+      {
+       "name": "S",
+       "source_row": 1,
+       "frames": 10,
+       "frames_dir": "art-pipeline/frames/Create_walking_animation_sprite___4a7b5fb8_2K/S/"
+      },
+      {
+       "name": "N",
+       "source_row": 2,
+       "frames": 10,
+       "frames_dir": "art-pipeline/frames/Create_walking_animation_sprite___4a7b5fb8_2K/N/"
+      },
+      {
+       "name": "side_row3",
+       "source_row": 3,
+       "frames": 10,
+       "frames_dir": "art-pipeline/frames/Create_walking_animation_sprite___4a7b5fb8_2K/side_row3/"
+      },
+      {
+       "name": "side_row4",
+       "source_row": 4,
+       "frames": 10,
+       "frames_dir": "art-pipeline/frames/Create_walking_animation_sprite___4a7b5fb8_2K/side_row4/"
+      }
+     ],
+     "side_facing_review": {
+      "row3_or_group1": "R",
+      "row4_or_group2": "R",
+      "method": "visual spot-check of one frame per row",
+      "status": "provisional",
+      "note": "both side rows face the same way; the opposite direction must be produced by mirroring"
+     },
+     "identity_evidence": "Single sheet: every frame depicts this character."
+    }
+   },
+   "link_confidence": "confirmed-same-sheet"
+  },
+  {
+   "id": "cus_construction_worker",
+   "name": "Construction worker (yellow hard hat)",
+   "role": "customer",
+   "description": "Man in yellow hard hat, orange hi-vis vest, jeans, rolled plans.",
+   "states": {
+    "walk": {
+     "type": "walk",
+     "source_sheet_id": "anim.customer_walk_j",
+     "source_file": "monetise-ikasi-artwork/characters/animations/customers/Create_walking_animation_sprite___618408d6_2K.png",
+     "source_size": [
+      2752,
+      1536
+     ],
+     "grid": "4x12",
+     "frames_total": 48,
+     "frame_size_source_px": [
+      221,
+      376
+     ],
+     "character_height_source_px": 345.0,
+     "ground_baseline": "shadow-ellipse centre",
+     "scale_factor": 0.942,
+     "runtime_factor": 0.471,
+     "runtime_cell": [
+      104,
+      177
+     ],
+     "runtime_anchor": [
+      52,
+      166
+     ],
+     "spritesheet": "art-pipeline/spritesheets/Create_walking_animation_sprite___618408d6_2K__walk.png",
+     "views": "4 screen directions (front/back/two side rows), not isometric 8-direction",
+     "clips": [
+      {
+       "name": "S",
+       "source_row": 1,
+       "frames": 12,
+       "frames_dir": "art-pipeline/frames/Create_walking_animation_sprite___618408d6_2K/S/"
+      },
+      {
+       "name": "N",
+       "source_row": 2,
+       "frames": 12,
+       "frames_dir": "art-pipeline/frames/Create_walking_animation_sprite___618408d6_2K/N/"
+      },
+      {
+       "name": "side_row3",
+       "source_row": 3,
+       "frames": 12,
+       "frames_dir": "art-pipeline/frames/Create_walking_animation_sprite___618408d6_2K/side_row3/"
+      },
+      {
+       "name": "side_row4",
+       "source_row": 4,
+       "frames": 12,
+       "frames_dir": "art-pipeline/frames/Create_walking_animation_sprite___618408d6_2K/side_row4/"
+      }
+     ],
+     "side_facing_review": {
+      "row3_or_group1": "R",
+      "row4_or_group2": "R",
+      "method": "visual spot-check of one frame per row",
+      "status": "provisional",
+      "note": "both side rows face the same way; the opposite direction must be produced by mirroring"
+     },
+     "identity_evidence": "Single sheet: every frame depicts this character."
+    }
+   },
+   "link_confidence": "confirmed-same-sheet",
+   "possible_matches": [
+    {
+     "other": "char.customer.worker_food",
+     "confidence": "probable (hard hat, vest, jeans match); NOT yet assigned - owner to confirm"
+    }
+   ],
+   "suggested_use": "customer, or contractor visual for the construction build state"
+  },
+  {
+   "id": "cus_varsity_bucket_hat",
+   "name": "Youth (green varsity jacket, patterned bucket hat)",
+   "role": "customer",
+   "description": "Teen in patterned bucket hat, green and yellow varsity jacket, rolled jeans, colourful sneakers. Batch-1 art style (outlined).",
+   "states": {
+    "walk": {
+     "type": "walk",
+     "source_sheet_id": "char.walk_a",
+     "source_file": "monetise-ikasi-artwork/characters/animations/Walking_animation_sprite.png",
+     "source_size": [
+      2720,
+      1530
+     ],
+     "grid": "4x4",
+     "frames_total": 16,
+     "frame_size_source_px": [
+      219,
+      357
+     ],
+     "character_height_source_px": 339.5,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.9573,
+     "runtime_factor": 0.4786,
+     "runtime_cell": [
+      105,
+      171
+     ],
+     "runtime_anchor": [
+      53,
+      167
+     ],
+     "spritesheet": "art-pipeline/spritesheets/Walking_animation_sprite__walk.png",
+     "views": "4 screen directions (front/back/two side rows), not isometric 8-direction",
+     "clips": [
+      {
+       "name": "S",
+       "source_row": 1,
+       "frames": 4,
+       "frames_dir": "art-pipeline/frames/Walking_animation_sprite/S/"
+      },
+      {
+       "name": "N",
+       "source_row": 2,
+       "frames": 4,
+       "frames_dir": "art-pipeline/frames/Walking_animation_sprite/N/"
+      },
+      {
+       "name": "side_row3",
+       "source_row": 3,
+       "frames": 4,
+       "frames_dir": "art-pipeline/frames/Walking_animation_sprite/side_row3/"
+      },
+      {
+       "name": "side_row4",
+       "source_row": 4,
+       "frames": 4,
+       "frames_dir": "art-pipeline/frames/Walking_animation_sprite/side_row4/"
+      }
+     ],
+     "side_facing_review": {
+      "row3_or_group1": "R",
+      "row4_or_group2": "R",
+      "method": "visual spot-check of one frame per row",
+      "status": "provisional",
+      "note": "both side rows face the same way; the opposite direction must be produced by mirroring"
+     },
+     "identity_evidence": "Single sheet: every frame depicts this character."
+    }
+   },
+   "link_confidence": "confirmed-same-sheet",
+   "note": "Batch-1 sheet; style differs from batch-2 walkers."
+  },
+  {
+   "id": "cus_static_delivery_collector",
+   "name": "Delivery collector (bucket hat, teal jacket)",
+   "role": "customer",
+   "description": "Man in bucket hat, teal/yellow jacket, phone and package.",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "char.customer.delivery_collector",
+     "source_file": "monetise-ikasi-artwork/characters/customers/Character_sprite_collecting_deli__61afcc11_2K.png",
+     "file": "art-pipeline/processed/characters/Character_sprite_collecting_deli__61afcc11_2K.png",
+     "character_height_source_px": 1742.0,
+     "ground_baseline": "shadow-ellipse centre",
+     "scale_factor": 0.1866,
+     "runtime_factor": 0.0933,
+     "runtime_size": [
+      93,
+      170
+     ],
+     "runtime_anchor": [
+      47,
+      162
+     ]
+    }
+   },
+   "link_confidence": "static-only"
+  },
+  {
+   "id": "cus_static_driver_lunch",
+   "name": "Driver buying lunch (khaki hat)",
+   "role": "customer",
+   "description": "Man in khaki bucket hat, cream floral shirt, cargo trousers, holding lunch.",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "char.customer.driver_lunch",
+     "source_file": "monetise-ikasi-artwork/characters/customers/Driver_buying_lunch_illustration_8df4c9d5_2K.png",
+     "file": "art-pipeline/processed/characters/Driver_buying_lunch_illustration_8df4c9d5_2K.png",
+     "character_height_source_px": 1806.0,
+     "ground_baseline": "shadow-ellipse centre",
+     "scale_factor": 0.18,
+     "runtime_factor": 0.09,
+     "runtime_size": [
+      90,
+      171
+     ],
+     "runtime_anchor": [
+      55,
+      162
+     ]
+    }
+   },
+   "link_confidence": "static-only",
+   "possible_matches": [
+    {
+     "other": "cus_khaki_hat_floral",
+     "confidence": "probable; NOT yet assigned - owner to confirm"
+    }
+   ]
+  },
+  {
+   "id": "cus_static_kota_buyer_hat",
+   "name": "Kota buyer (green camo hat and jacket)",
+   "role": "customer",
+   "description": "Man in camo bucket hat and green jacket carrying a kota.",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "char.customer.kota_buyer_hat",
+     "source_file": "monetise-ikasi-artwork/characters/customers/Illustrated_character_sprite_for__a566c0b0_2K.png",
+     "file": "art-pipeline/processed/characters/Illustrated_character_sprite_for__a566c0b0_2K.png",
+     "character_height_source_px": 1741.5,
+     "ground_baseline": "shadow-ellipse centre",
+     "scale_factor": 0.1866,
+     "runtime_factor": 0.0933,
+     "runtime_size": [
+      86,
+      172
+     ],
+     "runtime_anchor": [
+      52,
+      162
+     ]
+    }
+   },
+   "link_confidence": "static-only"
+  },
+  {
+   "id": "cus_static_parent_food",
+   "name": "Parent buying food (doek, orange skirt)",
+   "role": "customer",
+   "description": "Woman in orange head wrap, navy top, patterned skirt, bread bag and cola bottle.",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "char.customer.parent_food",
+     "source_file": "monetise-ikasi-artwork/characters/customers/Parent_buying_food_character_sprite_ad408b67_2K.png",
+     "file": "art-pipeline/processed/characters/Parent_buying_food_character_sprite_ad408b67_2K.png",
+     "character_height_source_px": 1836.0,
+     "ground_baseline": "shadow-ellipse centre",
+     "scale_factor": 0.177,
+     "runtime_factor": 0.0885,
+     "runtime_size": [
+      90,
+      169
+     ],
+     "runtime_anchor": [
+      47,
+      162
+     ]
+    }
+   },
+   "link_confidence": "static-only"
+  },
+  {
+   "id": "cus_static_student_kota",
+   "name": "Student buying kota (navy blazer)",
+   "role": "customer",
+   "description": "Boy in navy blazer and tie, backpack, holding a kota.",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "char.customer.student_kota",
+     "source_file": "monetise-ikasi-artwork/characters/customers/Student_buying_kota_takeaway_sprite_171e141c_2K.png",
+     "file": "art-pipeline/processed/characters/Student_buying_kota_takeaway_sprite_171e141c_2K.png",
+     "character_height_source_px": 1856.0,
+     "ground_baseline": "shadow-ellipse centre",
+     "scale_factor": 0.1751,
+     "runtime_factor": 0.0876,
+     "runtime_size": [
+      84,
+      169
+     ],
+     "runtime_anchor": [
+      34,
+      162
+     ]
+    }
+   },
+   "link_confidence": "static-only"
+  },
+  {
+   "id": "cus_static_worker_food",
+   "name": "Worker buying food (hard hat)",
+   "role": "customer",
+   "description": "Man in yellow hard hat, orange vest, tool belt, holding lunch.",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "char.customer.worker_food",
+     "source_file": "monetise-ikasi-artwork/characters/customers/Worker_buying_food_at_takeaway_7b55f16a_2K.png",
+     "file": "art-pipeline/processed/characters/Worker_buying_food_at_takeaway_7b55f16a_2K.png",
+     "character_height_source_px": 1815.5,
+     "ground_baseline": "shadow-ellipse centre",
+     "scale_factor": 0.179,
+     "runtime_factor": 0.0895,
+     "runtime_size": [
+      101,
+      170
+     ],
+     "runtime_anchor": [
+      33,
+      162
+     ]
+    }
+   },
+   "link_confidence": "static-only",
+   "possible_matches": [
+    {
+     "other": "cus_construction_worker",
+     "confidence": "probable; NOT yet assigned - owner to confirm"
+    }
+   ]
+  },
+  {
+   "id": "cus_static_professional_kota",
+   "name": "Young professional (blazer, kota bag)",
+   "role": "customer",
+   "description": "Man in navy blazer and chinos with phone and takeaway bag.",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "char.customer.professional_kota",
+     "source_file": "monetise-ikasi-artwork/characters/customers/Young_professional_collecting_ko__9b061907_2K.png",
+     "file": "art-pipeline/processed/characters/Young_professional_collecting_ko__9b061907_2K.png",
+     "character_height_source_px": 1897,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.1713,
+     "runtime_factor": 0.0857,
+     "runtime_size": [
+      85,
+      163
+     ],
+     "runtime_anchor": [
+      42,
+      162
+     ]
+    }
+   },
+   "link_confidence": "static-only"
+  },
+  {
+   "id": "cus_static_b1_student",
+   "name": "Student (green blazer)",
+   "role": "customer",
+   "description": "Boy in green blazer and tie, backpack, books.",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "char.customers",
+     "source_file": "monetise-ikasi-artwork/characters/customers/A_character_sprite_collection.png",
+     "file": "art-pipeline/processed/characters/A_character_sprite_collection__01_student.png",
+     "character_height_source_px": 715.0,
+     "ground_baseline": "shadow-ellipse centre",
+     "scale_factor": 0.4545,
+     "runtime_factor": 0.2273,
+     "runtime_size": [
+      64,
+      171
+     ],
+     "runtime_anchor": [
+      34,
+      162
+     ]
+    }
+   },
+   "link_confidence": "static-only",
+   "note": "Batch-1 static cast: none of these match a batch-2 walker (checked costume by costume), so they have no walk cycle."
+  },
+  {
+   "id": "cus_static_b1_businesswoman",
+   "name": "Businesswoman (braids, navy suit)",
+   "role": "customer",
+   "description": "Woman with long braids, navy suit, tan bag, phone.",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "char.customers",
+     "source_file": "monetise-ikasi-artwork/characters/customers/A_character_sprite_collection.png",
+     "file": "art-pipeline/processed/characters/A_character_sprite_collection__02_businesswoman.png",
+     "character_height_source_px": 749.0,
+     "ground_baseline": "shadow-ellipse centre",
+     "scale_factor": 0.4339,
+     "runtime_factor": 0.217,
+     "runtime_size": [
+      70,
+      171
+     ],
+     "runtime_anchor": [
+      32,
+      162
+     ]
+    }
+   },
+   "link_confidence": "static-only",
+   "note": "Batch-1 static cast: none of these match a batch-2 walker (checked costume by costume), so they have no walk cycle."
+  },
+  {
+   "id": "cus_static_b1_mother_and_child",
+   "name": "Mother and child (static)",
+   "role": "customer",
+   "description": "Woman in patterned dress with shopping bag and a toddler in yellow tee.",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "char.customers",
+     "source_file": "monetise-ikasi-artwork/characters/customers/A_character_sprite_collection.png",
+     "file": "art-pipeline/processed/characters/A_character_sprite_collection__03_mother_and_child.png",
+     "character_height_source_px": 709.5,
+     "ground_baseline": "shadow-ellipse centre",
+     "scale_factor": 0.4581,
+     "runtime_factor": 0.229,
+     "runtime_size": [
+      104,
+      172
+     ],
+     "runtime_anchor": [
+      55,
+      162
+     ]
+    }
+   },
+   "link_confidence": "static-only",
+   "note": "Batch-1 static cast: none of these match a batch-2 walker (checked costume by costume), so they have no walk cycle."
+  },
+  {
+   "id": "cus_static_b1_man_bucket_hat",
+   "name": "Man (bucket hat, floral shirt)",
+   "role": "customer",
+   "description": "Man in beige bucket hat, floral shirt, jeans, keys.",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "char.customers",
+     "source_file": "monetise-ikasi-artwork/characters/customers/A_character_sprite_collection.png",
+     "file": "art-pipeline/processed/characters/A_character_sprite_collection__04_man_bucket_hat.png",
+     "character_height_source_px": 758.5,
+     "ground_baseline": "shadow-ellipse centre",
+     "scale_factor": 0.4285,
+     "runtime_factor": 0.2142,
+     "runtime_size": [
+      67,
+      171
+     ],
+     "runtime_anchor": [
+      35,
+      162
+     ]
+    }
+   },
+   "link_confidence": "static-only",
+   "note": "Batch-1 static cast: none of these match a batch-2 walker (checked costume by costume), so they have no walk cycle."
+  },
+  {
+   "id": "cus_static_b1_young_man_cap_tablet",
+   "name": "Young man (cap, tablet)",
+   "role": "customer",
+   "description": "Young man in cap and varsity jacket with tablet and satchel.",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "char.customers",
+     "source_file": "monetise-ikasi-artwork/characters/customers/A_character_sprite_collection.png",
+     "file": "art-pipeline/processed/characters/A_character_sprite_collection__05_young_man_cap_tablet.png",
+     "character_height_source_px": 753.5,
+     "ground_baseline": "shadow-ellipse centre",
+     "scale_factor": 0.4313,
+     "runtime_factor": 0.2157,
+     "runtime_size": [
+      74,
+      171
+     ],
+     "runtime_anchor": [
+      45,
+      162
+     ]
+    }
+   },
+   "link_confidence": "static-only",
+   "note": "Batch-1 static cast: none of these match a batch-2 walker (checked costume by costume), so they have no walk cycle."
+  },
+  {
+   "id": "cus_static_b1_construction_worker",
+   "name": "Worker (hi-vis, white hard hat)",
+   "role": "customer",
+   "description": "Man in white hard hat, blue hi-vis coverall, gloves, plans.",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "char.customers",
+     "source_file": "monetise-ikasi-artwork/characters/customers/A_character_sprite_collection.png",
+     "file": "art-pipeline/processed/characters/A_character_sprite_collection__06_construction_worker.png",
+     "character_height_source_px": 775.5,
+     "ground_baseline": "shadow-ellipse centre",
+     "scale_factor": 0.4191,
+     "runtime_factor": 0.2095,
+     "runtime_size": [
+      70,
+      171
+     ],
+     "runtime_anchor": [
+      39,
+      162
+     ]
+    }
+   },
+   "link_confidence": "static-only",
+   "note": "Batch-1 static cast: none of these match a batch-2 walker (checked costume by costume), so they have no walk cycle."
+  },
+  {
+   "id": "cus_static_b1_gogo_elder",
+   "name": "Gogo (blue dress, stick)",
+   "role": "customer",
+   "description": "Elderly woman, blue headscarf and dress, beige cardigan, stick and handbag.",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "char.customers",
+     "source_file": "monetise-ikasi-artwork/characters/customers/A_character_sprite_collection.png",
+     "file": "art-pipeline/processed/characters/A_character_sprite_collection__07_gogo_elder.png",
+     "character_height_source_px": 688.5,
+     "ground_baseline": "shadow-ellipse centre",
+     "scale_factor": 0.472,
+     "runtime_factor": 0.236,
+     "runtime_size": [
+      72,
+      172
+     ],
+     "runtime_anchor": [
+      36,
+      162
+     ]
+    }
+   },
+   "link_confidence": "static-only",
+   "note": "Batch-1 static cast: none of these match a batch-2 walker (checked costume by costume), so they have no walk cycle."
+  },
+  {
+   "id": "cus_static_b1_teen_shopper",
+   "name": "Teen shopper (black bucket hat)",
+   "role": "customer",
+   "description": "Teen in black bucket hat, bomber jacket, cargo trousers, shopping bags.",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "char.customers",
+     "source_file": "monetise-ikasi-artwork/characters/customers/A_character_sprite_collection.png",
+     "file": "art-pipeline/processed/characters/A_character_sprite_collection__08_teen_shopper.png",
+     "character_height_source_px": 753.5,
+     "ground_baseline": "shadow-ellipse centre",
+     "scale_factor": 0.4313,
+     "runtime_factor": 0.2157,
+     "runtime_size": [
+      71,
+      171
+     ],
+     "runtime_anchor": [
+      30,
+      162
+     ]
+    }
+   },
+   "link_confidence": "static-only",
+   "note": "Batch-1 static cast: none of these match a batch-2 walker (checked costume by costume), so they have no walk cycle."
+  }
+ ]
+}
