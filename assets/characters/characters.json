@@ -1,0 +1,2426 @@
+{
+ "version": 1,
+ "reference": {
+  "figureHeightPx": 162.5,
+  "note": "Every animated figure is normalised to this height at atlas (runtime) scale; draw scale = wanted height / figureHeightPx."
+ },
+ "characters": {
+  "emp_shop_assistant": {
+   "name": "Shop assistant (yellow apron)",
+   "role": "employee",
+   "business": "spaza / retail",
+   "description": "Young woman, curly hair, yellow apron with green trim, jeans, dark sneakers; holds a card terminal in idle/action.",
+   "identity": "confirmed-visual",
+   "states": {
+    "walk": {
+     "image": "emp_shop_assistant/walk.png",
+     "imageHalf": "emp_shop_assistant/walk@half.png",
+     "cell": [
+      84,
+      170
+     ],
+     "anchor": [
+      42,
+      166
+     ],
+     "dirs": {
+      "S": {
+       "row": 0,
+       "frames": 10,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ]
+      },
+      "N": {
+       "row": 1,
+       "frames": 10,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ]
+      },
+      "E": {
+       "row": 2,
+       "frames": 10,
+       "mirror": false,
+       "clip": "side_row3",
+       "source": "native",
+       "reliability": "mixed",
+       "neutral": [
+        2,
+        7
+       ]
+      },
+      "W": {
+       "row": 2,
+       "frames": 10,
+       "mirror": true,
+       "clip": "side_row3",
+       "source": "mirrored",
+       "reliability": "mixed",
+       "neutral": [
+        2,
+        7
+       ]
+      }
+     },
+     "cycleSeconds": 0.9,
+     "bakedShadow": true,
+     "rowScaleCorrection": {
+      "S": 1.0,
+      "N": 1.049,
+      "side_row3": 1.265,
+      "side_row4": 1.272
+     }
+    },
+    "idle": {
+     "image": "emp_shop_assistant/idle.png",
+     "imageHalf": "emp_shop_assistant/idle@half.png",
+     "cell": [
+      72,
+      166
+     ],
+     "anchor": [
+      37,
+      164
+     ],
+     "frames": 4,
+     "fps": 4,
+     "loop": "loop",
+     "view": "front",
+     "motion": 7.96,
+     "alignShiftPx": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       -1,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    },
+    "work": {
+     "image": "emp_shop_assistant/work.png",
+     "imageHalf": "emp_shop_assistant/work@half.png",
+     "cell": [
+      94,
+      78
+     ],
+     "anchor": [
+      46.0,
+      165.0
+     ],
+     "frames": 4,
+     "fps": 2,
+     "loop": "loop",
+     "kind": "bust",
+     "view": "front, waist-up",
+     "waistLiftPx": 87.0
+    },
+    "sit": {
+     "image": "emp_shop_assistant/sit.png",
+     "imageHalf": "emp_shop_assistant/sit@half.png",
+     "cell": [
+      108,
+      166
+     ],
+     "anchor": [
+      52.5,
+      164
+     ],
+     "frames": 5,
+     "labels": [
+      "stand",
+      "bend",
+      "bend",
+      "seated_stool",
+      "seated_crate"
+     ],
+     "transition": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "seated": [
+      3,
+      4
+     ],
+     "transitionFps": 6,
+     "kind": "baked-seat",
+     "note": "each seated frame carries its own stool, crate or chair"
+    }
+   },
+   "missing": [],
+   "warnings": [
+    "walk E: facing mixed (side_row3)",
+    "walk W: facing mixed (side_row3)"
+   ]
+  },
+  "emp_kota_cook": {
+   "name": "Kota cook (blue apron, white cap)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Heavy-set man, white cap, cream tee, worn blue-grey apron, jeans; spatula and kota in idle/action.",
+   "identity": "confirmed-visual",
+   "states": {
+    "walk": {
+     "image": "emp_kota_cook/walk.png",
+     "imageHalf": "emp_kota_cook/walk@half.png",
+     "cell": [
+      94,
+      170
+     ],
+     "anchor": [
+      46,
+      166
+     ],
+     "dirs": {
+      "S": {
+       "row": 0,
+       "frames": 8,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ]
+      },
+      "N": {
+       "row": 1,
+       "frames": 8,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ]
+      },
+      "E": {
+       "row": 3,
+       "frames": 4,
+       "mirror": false,
+       "clip": "side_row3_cols5-8",
+       "source": "native",
+       "reliability": "ok",
+       "neutral": [
+        1
+       ]
+      },
+      "W": {
+       "row": 2,
+       "frames": 4,
+       "mirror": false,
+       "clip": "side_row3_cols1-4",
+       "source": "native",
+       "reliability": "ok",
+       "neutral": [
+        2
+       ]
+      }
+     },
+     "cycleSeconds": 0.9,
+     "bakedShadow": true,
+     "rowScaleCorrection": {
+      "S": 1.0,
+      "N": 1.119,
+      "side_row3_cols1-4": 1.067,
+      "side_row3_cols5-8": 1.065
+     }
+    },
+    "idle": {
+     "image": "emp_kota_cook/idle.png",
+     "imageHalf": "emp_kota_cook/idle@half.png",
+     "cell": [
+      144,
+      178
+     ],
+     "anchor": [
+      58,
+      164
+     ],
+     "frames": 3,
+     "fps": 4,
+     "loop": "loop",
+     "view": "front",
+     "motion": 2.11,
+     "alignShiftPx": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       -21,
+       -6
+      ]
+     ]
+    },
+    "work": {
+     "image": "emp_kota_cook/work.png",
+     "imageHalf": "emp_kota_cook/work@half.png",
+     "cell": [
+      104,
+      76
+     ],
+     "anchor": [
+      49.0,
+      165.0
+     ],
+     "frames": 4,
+     "fps": 2,
+     "loop": "loop",
+     "kind": "bust",
+     "view": "front, waist-up",
+     "waistLiftPx": 89.0
+    },
+    "sit": {
+     "image": "emp_kota_cook/sit.png",
+     "imageHalf": "emp_kota_cook/sit@half.png",
+     "cell": [
+      134,
+      186
+     ],
+     "anchor": [
+      66.5,
+      184
+     ],
+     "frames": 7,
+     "labels": [
+      "stand",
+      "bend",
+      "bend",
+      "seated_crate",
+      "stand_stool",
+      "seated_chair",
+      "seated_crate_b"
+     ],
+     "transition": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "seated": [
+      3,
+      6,
+      5
+     ],
+     "transitionFps": 6,
+     "kind": "baked-seat",
+     "note": "each seated frame carries its own stool, crate or chair"
+    }
+   },
+   "missing": [],
+   "warnings": [
+    "walk E has only 4 frames: choppy at 0.9 s cycle",
+    "walk W has only 4 frames: choppy at 0.9 s cycle"
+   ]
+  },
+  "emp_barber": {
+   "name": "Barber (black tee and apron)",
+   "role": "employee",
+   "business": "barber shop",
+   "description": "Man with fade and beard, black tee, black tool apron, joggers; clippers and comb.",
+   "identity": "confirmed-visual",
+   "states": {
+    "walk": {
+     "image": "emp_barber/walk.png",
+     "imageHalf": "emp_barber/walk@half.png",
+     "cell": [
+      96,
+      170
+     ],
+     "anchor": [
+      48,
+      165
+     ],
+     "dirs": {
+      "S": {
+       "row": 0,
+       "frames": 10,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ]
+      },
+      "N": {
+       "row": 1,
+       "frames": 10,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ]
+      },
+      "E": {
+       "row": 2,
+       "frames": 10,
+       "mirror": false,
+       "clip": "side_row3",
+       "source": "native",
+       "reliability": "mixed",
+       "neutral": [
+        2,
+        3,
+        6,
+        7
+       ]
+      },
+      "W": {
+       "row": 2,
+       "frames": 10,
+       "mirror": true,
+       "clip": "side_row3",
+       "source": "mirrored",
+       "reliability": "mixed",
+       "neutral": [
+        2,
+        3,
+        6,
+        7
+       ]
+      }
+     },
+     "cycleSeconds": 0.9,
+     "bakedShadow": true,
+     "rowScaleCorrection": {
+      "S": 1.0,
+      "N": 1.086,
+      "side_row3": 1.319,
+      "side_row4": 1.228
+     }
+    },
+    "idle": {
+     "image": "emp_barber/idle.png",
+     "imageHalf": "emp_barber/idle@half.png",
+     "cell": [
+      92,
+      166
+     ],
+     "anchor": [
+      48,
+      164
+     ],
+     "frames": 3,
+     "fps": 4,
+     "loop": "loop",
+     "view": "front",
+     "motion": 6.94,
+     "alignShiftPx": [
+      [
+       0,
+       0
+      ],
+      [
+       -2,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    },
+    "work": {
+     "image": "emp_barber/work.png",
+     "imageHalf": "emp_barber/work@half.png",
+     "cell": [
+      94,
+      84
+     ],
+     "anchor": [
+      45.0,
+      167.0
+     ],
+     "frames": 4,
+     "fps": 2,
+     "loop": "loop",
+     "kind": "bust",
+     "view": "front, waist-up",
+     "waistLiftPx": 84.0
+    },
+    "sit": {
+     "image": "emp_barber/sit.png",
+     "imageHalf": "emp_barber/sit@half.png",
+     "cell": [
+      122,
+      166
+     ],
+     "anchor": [
+      57.0,
+      164
+     ],
+     "frames": 4,
+     "labels": [
+      "stand",
+      "seated_chair_lean",
+      "seated_chair",
+      "seated_chair_comb"
+     ],
+     "transition": [
+      0,
+      1,
+      2
+     ],
+     "seated": [
+      2,
+      3
+     ],
+     "transitionFps": 6,
+     "kind": "baked-seat",
+     "note": "each seated frame carries its own stool, crate or chair"
+    }
+   },
+   "missing": [],
+   "warnings": [
+    "walk E: facing mixed (side_row3)",
+    "walk W: facing mixed (side_row3)"
+   ]
+  },
+  "emp_car_wash_attendant": {
+   "name": "Car wash attendant (blue apron, yellow boots)",
+   "role": "employee",
+   "business": "car wash",
+   "description": "Man in cap, navy tee, blue waterproof apron, gloves, yellow boots; pressure hose and sponge.",
+   "identity": "confirmed-visual",
+   "states": {
+    "walk": {
+     "image": "emp_car_wash_attendant/walk.png",
+     "imageHalf": "emp_car_wash_attendant/walk@half.png",
+     "cell": [
+      92,
+      172
+     ],
+     "anchor": [
+      45,
+      167
+     ],
+     "dirs": {
+      "S": {
+       "row": 0,
+       "frames": 10,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        7,
+        9
+       ]
+      },
+      "N": {
+       "row": 1,
+       "frames": 10,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ]
+      },
+      "E": {
+       "row": 2,
+       "frames": 10,
+       "mirror": true,
+       "clip": "side_row3",
+       "source": "mirrored",
+       "reliability": "ok",
+       "neutral": [
+        1,
+        2,
+        7
+       ]
+      },
+      "W": {
+       "row": 2,
+       "frames": 10,
+       "mirror": false,
+       "clip": "side_row3",
+       "source": "native",
+       "reliability": "ok",
+       "neutral": [
+        1,
+        2,
+        7
+       ]
+      }
+     },
+     "cycleSeconds": 0.9,
+     "bakedShadow": true,
+     "rowScaleCorrection": {
+      "S": 1.0,
+      "N": 1.051,
+      "side_row3": 1.13,
+      "side_row4": 1.12
+     }
+    },
+    "idle": {
+     "image": "emp_car_wash_attendant/idle.png",
+     "imageHalf": "emp_car_wash_attendant/idle@half.png",
+     "cell": [
+      62,
+      166
+     ],
+     "anchor": [
+      29,
+      164
+     ],
+     "frames": 2,
+     "fps": 4,
+     "loop": "loop",
+     "view": "front",
+     "motion": 7.42,
+     "alignShiftPx": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    },
+    "work": {
+     "image": "emp_car_wash_attendant/work.png",
+     "imageHalf": "emp_car_wash_attendant/work@half.png",
+     "cell": [
+      204,
+      102
+     ],
+     "anchor": [
+      92.0,
+      168.0
+     ],
+     "frames": 4,
+     "fps": 2,
+     "loop": "loop",
+     "kind": "bust",
+     "view": "front, waist-up",
+     "waistLiftPx": 67.0
+    },
+    "sit": {
+     "image": "emp_car_wash_attendant/sit.png",
+     "imageHalf": "emp_car_wash_attendant/sit@half.png",
+     "cell": [
+      114,
+      166
+     ],
+     "anchor": [
+      50.5,
+      164
+     ],
+     "frames": 3,
+     "labels": [
+      "stand",
+      "crouch_hose",
+      "seated_crate"
+     ],
+     "transition": null,
+     "seated": [
+      2
+     ],
+     "transitionFps": 6,
+     "kind": "baked-seat",
+     "note": "each seated frame carries its own stool, crate or chair"
+    }
+   },
+   "missing": [],
+   "warnings": []
+  },
+  "emp_hair_stylist": {
+   "name": "Hair stylist (African-print top, black apron)",
+   "role": "employee",
+   "business": "hair salon",
+   "description": "Woman with braided updo, African-print blouse, black apron, black trousers; spray bottle and comb.",
+   "identity": "confirmed-visual",
+   "states": {
+    "walk": {
+     "image": "emp_hair_stylist/walk.png",
+     "imageHalf": "emp_hair_stylist/walk@half.png",
+     "cell": [
+      90,
+      170
+     ],
+     "anchor": [
+      44,
+      165
+     ],
+     "dirs": {
+      "S": {
+       "row": 0,
+       "frames": 10,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ]
+      },
+      "N": {
+       "row": 1,
+       "frames": 10,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ]
+      },
+      "E": {
+       "row": 2,
+       "frames": 10,
+       "mirror": false,
+       "clip": "side_row3",
+       "source": "native",
+       "reliability": "ok",
+       "neutral": [
+        1,
+        6
+       ]
+      },
+      "W": {
+       "row": 2,
+       "frames": 10,
+       "mirror": true,
+       "clip": "side_row3",
+       "source": "mirrored",
+       "reliability": "ok",
+       "neutral": [
+        1,
+        6
+       ]
+      }
+     },
+     "cycleSeconds": 0.9,
+     "bakedShadow": true,
+     "rowScaleCorrection": {
+      "S": 1.0,
+      "N": 1.11,
+      "side_row3": 1.443,
+      "side_row4": 1.323
+     }
+    },
+    "idle": {
+     "image": "emp_hair_stylist/idle.png",
+     "imageHalf": "emp_hair_stylist/idle@half.png",
+     "cell": [
+      76,
+      168
+     ],
+     "anchor": [
+      42,
+      166
+     ],
+     "frames": 3,
+     "fps": 4,
+     "loop": "loop",
+     "view": "front",
+     "motion": 8.94,
+     "alignShiftPx": [
+      [
+       -1,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       2,
+       0
+      ]
+     ]
+    },
+    "work": {
+     "image": "emp_hair_stylist/work.png",
+     "imageHalf": "emp_hair_stylist/work@half.png",
+     "cell": [
+      118,
+      84
+     ],
+     "anchor": [
+      49.0,
+      167.0
+     ],
+     "frames": 4,
+     "fps": 2,
+     "loop": "loop",
+     "kind": "bust",
+     "view": "front, waist-up",
+     "waistLiftPx": 83.0
+    },
+    "sit": {
+     "image": "emp_hair_stylist/sit.png",
+     "imageHalf": "emp_hair_stylist/sit@half.png",
+     "cell": [
+      118,
+      166
+     ],
+     "anchor": [
+      60.5,
+      164
+     ],
+     "frames": 4,
+     "labels": [
+      "stand",
+      "bend",
+      "seated_chair",
+      "seated_chair_spray"
+     ],
+     "transition": [
+      0,
+      1,
+      2
+     ],
+     "seated": [
+      2,
+      3
+     ],
+     "transitionFps": 6,
+     "kind": "baked-seat",
+     "note": "each seated frame carries its own stool, crate or chair"
+    }
+   },
+   "missing": [],
+   "warnings": []
+  },
+  "emp_static_shop_attendant": {
+   "name": "Shop attendant (green apron, elder)",
+   "role": "employee",
+   "business": "spaza / retail",
+   "description": "Older woman, patterned headwrap, green apron over print dress.",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "static/emp_static_shop_attendant.png",
+     "imageHalf": "static/emp_static_shop_attendant@half.png",
+     "cell": [
+      74,
+      164
+     ],
+     "anchor": [
+      36,
+      162
+     ],
+     "frames": 1,
+     "bakedShadow": true
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": []
+  },
+  "emp_static_kota_cook": {
+   "name": "Kota cook (cap, striped apron)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Man in dark cap and striped apron, holding a kota and spatula.",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "static/emp_static_kota_cook.png",
+     "imageHalf": "static/emp_static_kota_cook@half.png",
+     "cell": [
+      78,
+      164
+     ],
+     "anchor": [
+      38,
+      163
+     ],
+     "frames": 1,
+     "bakedShadow": true
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": []
+  },
+  "emp_static_barber": {
+   "name": "Barber (brown apron)",
+   "role": "employee",
+   "business": "barber shop",
+   "description": "Man with fade, brown leather apron, clippers and comb.",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "static/emp_static_barber.png",
+     "imageHalf": "static/emp_static_barber@half.png",
+     "cell": [
+      78,
+      164
+     ],
+     "anchor": [
+      39,
+      162
+     ],
+     "frames": 1,
+     "bakedShadow": true
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": []
+  },
+  "emp_static_car_wash_attendant": {
+   "name": "Car wash attendant (blue overalls, hat)",
+   "role": "employee",
+   "business": "car wash",
+   "description": "Man in cap, blue overalls, yellow gloves, hose and sponge.",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "static/emp_static_car_wash_attendant.png",
+     "imageHalf": "static/emp_static_car_wash_attendant@half.png",
+     "cell": [
+      86,
+      164
+     ],
+     "anchor": [
+      43,
+      162
+     ],
+     "frames": 1,
+     "bakedShadow": true
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": []
+  },
+  "emp_static_hair_stylist": {
+   "name": "Hair stylist (braids, black apron)",
+   "role": "employee",
+   "business": "hair salon",
+   "description": "Woman with long braids, black apron, jeans, comb and clipper.",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "static/emp_static_hair_stylist.png",
+     "imageHalf": "static/emp_static_hair_stylist@half.png",
+     "cell": [
+      74,
+      164
+     ],
+     "anchor": [
+      36,
+      162
+     ],
+     "frames": 1,
+     "bakedShadow": true
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": []
+  },
+  "emp_kota_cook_2": {
+   "name": "Kota cook (KASI KOTA apron)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Man in black cap and black \"KASI KOTA\" apron, holding a kota and tongs.",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "static/emp_kota_cook_2.png",
+     "imageHalf": "static/emp_kota_cook_2@half.png",
+     "cell": [
+      112,
+      170
+     ],
+     "anchor": [
+      69,
+      162
+     ],
+     "frames": 1,
+     "bakedShadow": true
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": []
+  },
+  "cus_bucket_hat_rainbow": {
+   "name": "Shopper (bucket hat, rainbow jacket)",
+   "role": "customer",
+   "business": null,
+   "description": "Young adult, beige bucket hat, pastel rainbow hooded jacket, shopping bags.",
+   "identity": "confirmed-same-sheet",
+   "states": {
+    "walk": {
+     "image": "cus_bucket_hat_rainbow/walk.png",
+     "imageHalf": "cus_bucket_hat_rainbow/walk@half.png",
+     "cell": [
+      102,
+      178
+     ],
+     "anchor": [
+      50,
+      165
+     ],
+     "dirs": {
+      "S": {
+       "row": 0,
+       "frames": 12,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ]
+      },
+      "N": {
+       "row": 1,
+       "frames": 12,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ]
+      },
+      "E": {
+       "row": 2,
+       "frames": 12,
+       "mirror": false,
+       "clip": "side_row3",
+       "source": "native",
+       "reliability": "unknown",
+       "neutral": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ]
+      },
+      "W": {
+       "row": 2,
+       "frames": 12,
+       "mirror": true,
+       "clip": "side_row3",
+       "source": "mirrored",
+       "reliability": "unknown",
+       "neutral": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ]
+      }
+     },
+     "cycleSeconds": 0.9,
+     "bakedShadow": true,
+     "rowScaleCorrection": {
+      "S": 1.0,
+      "N": 1.025,
+      "side_row3": 1.026,
+      "side_row4": 1.017
+     }
+    }
+   },
+   "missing": [
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [
+    "walk E: facing unknown (side_row3)",
+    "walk W: facing unknown (side_row3)"
+   ]
+  },
+  "cus_gogo_brown_shawl": {
+   "name": "Gogo (brown shawl, walking stick)",
+   "role": "customer",
+   "business": null,
+   "description": "Elderly woman, patterned headscarf, brown shawl, walking stick and basket.",
+   "identity": "confirmed-same-sheet",
+   "states": {
+    "walk": {
+     "image": "cus_gogo_brown_shawl/walk.png",
+     "imageHalf": "cus_gogo_brown_shawl/walk@half.png",
+     "cell": [
+      106,
+      178
+     ],
+     "anchor": [
+      51,
+      165
+     ],
+     "dirs": {
+      "S": {
+       "row": 0,
+       "frames": 10,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ]
+      },
+      "N": {
+       "row": 1,
+       "frames": 10,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ]
+      },
+      "E": {
+       "row": 3,
+       "frames": 10,
+       "mirror": false,
+       "clip": "side_row4",
+       "source": "native",
+       "reliability": "ok",
+       "neutral": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ]
+      },
+      "W": {
+       "row": 3,
+       "frames": 10,
+       "mirror": true,
+       "clip": "side_row4",
+       "source": "mirrored",
+       "reliability": "ok",
+       "neutral": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ]
+      }
+     },
+     "cycleSeconds": 0.9,
+     "bakedShadow": true,
+     "rowScaleCorrection": {
+      "S": 1.0,
+      "N": 1.011,
+      "side_row3": 1.014,
+      "side_row4": 1.009
+     }
+    }
+   },
+   "missing": [
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": []
+  },
+  "cus_mother_child": {
+   "name": "Mother and child (group)",
+   "role": "customer",
+   "business": null,
+   "description": "Woman in orange headwrap with shopping bag holding a toddler's hand. One sprite = two figures.",
+   "identity": "confirmed-same-sheet",
+   "states": {
+    "walk": {
+     "image": "cus_mother_child/walk.png",
+     "imageHalf": "cus_mother_child/walk@half.png",
+     "cell": [
+      276,
+      180
+     ],
+     "anchor": [
+      136,
+      166
+     ],
+     "dirs": {
+      "S": {
+       "row": 0,
+       "frames": 8,
+       "mirror": false,
+       "neutral": [
+        7
+       ]
+      },
+      "N": {
+       "row": 1,
+       "frames": 8,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ]
+      },
+      "E": {
+       "row": 2,
+       "frames": 8,
+       "mirror": false,
+       "clip": "side_row3",
+       "source": "native",
+       "reliability": "ok",
+       "neutral": [
+        1,
+        3,
+        5,
+        6
+       ]
+      },
+      "W": {
+       "row": 2,
+       "frames": 8,
+       "mirror": true,
+       "clip": "side_row3",
+       "source": "mirrored",
+       "reliability": "ok",
+       "neutral": [
+        1,
+        3,
+        5,
+        6
+       ]
+      }
+     },
+     "cycleSeconds": 0.9,
+     "bakedShadow": true,
+     "rowScaleCorrection": {
+      "S": 1.0,
+      "N": 1.032,
+      "side_row3": 1.079,
+      "side_row4": 1.071
+     }
+    }
+   },
+   "missing": [
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "group": true
+  },
+  "cus_schoolgirl": {
+   "name": "Learner (navy uniform, backpack)",
+   "role": "customer",
+   "business": null,
+   "description": "Schoolgirl with braids, navy blazer and pleated skirt, grey backpack, exercise book.",
+   "identity": "confirmed-same-sheet",
+   "states": {
+    "walk": {
+     "image": "cus_schoolgirl/walk.png",
+     "imageHalf": "cus_schoolgirl/walk@half.png",
+     "cell": [
+      90,
+      170
+     ],
+     "anchor": [
+      44,
+      165
+     ],
+     "dirs": {
+      "S": {
+       "row": 0,
+       "frames": 12,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ]
+      },
+      "N": {
+       "row": 1,
+       "frames": 12,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ]
+      },
+      "E": {
+       "row": 2,
+       "frames": 12,
+       "mirror": false,
+       "clip": "side_row3",
+       "source": "native",
+       "reliability": "ok",
+       "neutral": [
+        1,
+        2,
+        4,
+        7,
+        10
+       ]
+      },
+      "W": {
+       "row": 3,
+       "frames": 12,
+       "mirror": false,
+       "clip": "side_row4",
+       "source": "native",
+       "reliability": "ok",
+       "neutral": [
+        2,
+        8
+       ]
+      }
+     },
+     "cycleSeconds": 0.9,
+     "bakedShadow": true,
+     "rowScaleCorrection": {
+      "S": 1.0,
+      "N": 1.006,
+      "side_row3": 1.049,
+      "side_row4": 1.053
+     }
+    }
+   },
+   "missing": [
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": []
+  },
+  "cus_courier": {
+   "name": "Courier (denim jacket, parcels)",
+   "role": "customer",
+   "business": null,
+   "description": "Young man in denim jacket and chinos carrying parcels and a clipboard.",
+   "identity": "confirmed-same-sheet",
+   "states": {
+    "walk": {
+     "image": "cus_courier/walk.png",
+     "imageHalf": "cus_courier/walk@half.png",
+     "cell": [
+      96,
+      178
+     ],
+     "anchor": [
+      49,
+      165
+     ],
+     "dirs": {
+      "S": {
+       "row": 0,
+       "frames": 12,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ]
+      },
+      "N": {
+       "row": 1,
+       "frames": 12,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11
+       ]
+      },
+      "E": {
+       "row": 2,
+       "frames": 12,
+       "mirror": true,
+       "clip": "side_row3",
+       "source": "mirrored",
+       "reliability": "ok",
+       "neutral": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        9,
+        11
+       ]
+      },
+      "W": {
+       "row": 2,
+       "frames": 12,
+       "mirror": false,
+       "clip": "side_row3",
+       "source": "native",
+       "reliability": "ok",
+       "neutral": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        9,
+        11
+       ]
+      }
+     },
+     "cycleSeconds": 0.9,
+     "bakedShadow": true,
+     "rowScaleCorrection": {
+      "S": 1.0,
+      "N": 0.989,
+      "side_row3": 0.983,
+      "side_row4": 0.982
+     }
+    }
+   },
+   "missing": [
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": []
+  },
+  "cus_khaki_hat_floral": {
+   "name": "Man (khaki hat, floral shirt, satchel)",
+   "role": "customer",
+   "business": null,
+   "description": "Man in khaki bucket hat, cream floral shirt, cargo trousers, cross-body satchel.",
+   "identity": "confirmed-same-sheet",
+   "states": {
+    "walk": {
+     "image": "cus_khaki_hat_floral/walk.png",
+     "imageHalf": "cus_khaki_hat_floral/walk@half.png",
+     "cell": [
+      100,
+      178
+     ],
+     "anchor": [
+      49,
+      165
+     ],
+     "dirs": {
+      "S": {
+       "row": 0,
+       "frames": 12,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ]
+      },
+      "N": {
+       "row": 1,
+       "frames": 12,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ]
+      },
+      "E": {
+       "row": 3,
+       "frames": 12,
+       "mirror": false,
+       "clip": "side_row4",
+       "source": "native",
+       "reliability": "ok",
+       "neutral": [
+        0,
+        2,
+        6,
+        8
+       ]
+      },
+      "W": {
+       "row": 2,
+       "frames": 12,
+       "mirror": false,
+       "clip": "side_row3",
+       "source": "native",
+       "reliability": "ok",
+       "neutral": [
+        1,
+        3,
+        8,
+        9
+       ]
+      }
+     },
+     "cycleSeconds": 0.9,
+     "bakedShadow": true,
+     "rowScaleCorrection": {
+      "S": 1.0,
+      "N": 1.04,
+      "side_row3": 1.068,
+      "side_row4": 1.076
+     }
+    }
+   },
+   "missing": [
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": []
+  },
+  "cus_businesswoman": {
+   "name": "Businesswoman (navy suit, brown handbag)",
+   "role": "customer",
+   "business": null,
+   "description": "Woman with short natural hair, navy suit, tan handbag, phone.",
+   "identity": "confirmed-same-sheet",
+   "states": {
+    "walk": {
+     "image": "cus_businesswoman/walk.png",
+     "imageHalf": "cus_businesswoman/walk@half.png",
+     "cell": [
+      92,
+      180
+     ],
+     "anchor": [
+      46,
+      166
+     ],
+     "dirs": {
+      "S": {
+       "row": 0,
+       "frames": 10,
+       "mirror": false,
+       "neutral": [
+        0,
+        2,
+        5,
+        6,
+        8,
+        9
+       ]
+      },
+      "N": {
+       "row": 1,
+       "frames": 10,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ]
+      },
+      "E": {
+       "row": 2,
+       "frames": 10,
+       "mirror": true,
+       "clip": "side_row3",
+       "source": "mirrored",
+       "reliability": "mixed",
+       "neutral": [
+        2,
+        7
+       ]
+      },
+      "W": {
+       "row": 2,
+       "frames": 10,
+       "mirror": false,
+       "clip": "side_row3",
+       "source": "native",
+       "reliability": "mixed",
+       "neutral": [
+        2,
+        7
+       ]
+      }
+     },
+     "cycleSeconds": 0.9,
+     "bakedShadow": true,
+     "rowScaleCorrection": {
+      "S": 1.0,
+      "N": 1.016,
+      "side_row3": 1.162,
+      "side_row4": 1.146
+     }
+    }
+   },
+   "missing": [
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [
+    "walk E: facing mixed (side_row3)",
+    "walk W: facing mixed (side_row3)"
+   ]
+  },
+  "cus_construction_worker": {
+   "name": "Construction worker (yellow hard hat)",
+   "role": "customer",
+   "business": null,
+   "description": "Man in yellow hard hat, orange hi-vis vest, jeans, rolled plans.",
+   "identity": "confirmed-same-sheet",
+   "states": {
+    "walk": {
+     "image": "cus_construction_worker/walk.png",
+     "imageHalf": "cus_construction_worker/walk@half.png",
+     "cell": [
+      102,
+      176
+     ],
+     "anchor": [
+      51,
+      165
+     ],
+     "dirs": {
+      "S": {
+       "row": 0,
+       "frames": 12,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ]
+      },
+      "N": {
+       "row": 1,
+       "frames": 12,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ]
+      },
+      "E": {
+       "row": 2,
+       "frames": 12,
+       "mirror": false,
+       "clip": "side_row3",
+       "source": "native",
+       "reliability": "ok",
+       "neutral": [
+        0,
+        1,
+        3,
+        7,
+        8,
+        9,
+        10,
+        11
+       ]
+      },
+      "W": {
+       "row": 2,
+       "frames": 12,
+       "mirror": true,
+       "clip": "side_row3",
+       "source": "mirrored",
+       "reliability": "ok",
+       "neutral": [
+        0,
+        1,
+        3,
+        7,
+        8,
+        9,
+        10,
+        11
+       ]
+      }
+     },
+     "cycleSeconds": 0.9,
+     "bakedShadow": true,
+     "rowScaleCorrection": {
+      "S": 1.0,
+      "N": 1.003,
+      "side_row3": 1.016,
+      "side_row4": 1.016
+     }
+    }
+   },
+   "missing": [
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": []
+  },
+  "cus_varsity_bucket_hat": {
+   "name": "Youth (green varsity jacket, patterned bucket hat)",
+   "role": "customer",
+   "business": null,
+   "description": "Teen in patterned bucket hat, green and yellow varsity jacket, rolled jeans, colourful sneakers. Batch-1 art style (outlined).",
+   "identity": "confirmed-same-sheet",
+   "states": {
+    "walk": {
+     "image": "cus_varsity_bucket_hat/walk.png",
+     "imageHalf": "cus_varsity_bucket_hat/walk@half.png",
+     "cell": [
+      104,
+      170
+     ],
+     "anchor": [
+      51,
+      166
+     ],
+     "dirs": {
+      "S": {
+       "row": 0,
+       "frames": 4,
+       "mirror": false,
+       "neutral": [
+        1,
+        3
+       ]
+      },
+      "N": {
+       "row": 1,
+       "frames": 4,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      "E": {
+       "row": 3,
+       "frames": 4,
+       "mirror": false,
+       "clip": "side_row4",
+       "source": "native",
+       "reliability": "ok",
+       "neutral": [
+        1,
+        3
+       ]
+      },
+      "W": {
+       "row": 2,
+       "frames": 4,
+       "mirror": false,
+       "clip": "side_row3",
+       "source": "native",
+       "reliability": "ok",
+       "neutral": [
+        1,
+        3
+       ]
+      }
+     },
+     "cycleSeconds": 0.9,
+     "bakedShadow": true,
+     "rowScaleCorrection": {
+      "S": 1.0,
+      "N": 1.007,
+      "side_row3": 0.997,
+      "side_row4": 0.997
+     }
+    }
+   },
+   "missing": [
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [
+    "walk S has only 4 frames: choppy at 0.9 s cycle",
+    "walk N has only 4 frames: choppy at 0.9 s cycle",
+    "walk E has only 4 frames: choppy at 0.9 s cycle",
+    "walk W has only 4 frames: choppy at 0.9 s cycle"
+   ]
+  },
+  "cus_static_delivery_collector": {
+   "name": "Delivery collector (bucket hat, teal jacket)",
+   "role": "customer",
+   "business": null,
+   "description": "Man in bucket hat, teal/yellow jacket, phone and package.",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "static/cus_static_delivery_collector.png",
+     "imageHalf": "static/cus_static_delivery_collector@half.png",
+     "cell": [
+      94,
+      170
+     ],
+     "anchor": [
+      47,
+      162
+     ],
+     "frames": 1,
+     "bakedShadow": true
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": []
+  },
+  "cus_static_driver_lunch": {
+   "name": "Driver buying lunch (khaki hat)",
+   "role": "customer",
+   "business": null,
+   "description": "Man in khaki bucket hat, cream floral shirt, cargo trousers, holding lunch.",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "static/cus_static_driver_lunch.png",
+     "imageHalf": "static/cus_static_driver_lunch@half.png",
+     "cell": [
+      90,
+      172
+     ],
+     "anchor": [
+      55,
+      162
+     ],
+     "frames": 1,
+     "bakedShadow": true
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": []
+  },
+  "cus_static_kota_buyer_hat": {
+   "name": "Kota buyer (green camo hat and jacket)",
+   "role": "customer",
+   "business": null,
+   "description": "Man in camo bucket hat and green jacket carrying a kota.",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "static/cus_static_kota_buyer_hat.png",
+     "imageHalf": "static/cus_static_kota_buyer_hat@half.png",
+     "cell": [
+      86,
+      172
+     ],
+     "anchor": [
+      52,
+      162
+     ],
+     "frames": 1,
+     "bakedShadow": true
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": []
+  },
+  "cus_static_parent_food": {
+   "name": "Parent buying food (doek, orange skirt)",
+   "role": "customer",
+   "business": null,
+   "description": "Woman in orange head wrap, navy top, patterned skirt, bread bag and cola bottle.",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "static/cus_static_parent_food.png",
+     "imageHalf": "static/cus_static_parent_food@half.png",
+     "cell": [
+      90,
+      170
+     ],
+     "anchor": [
+      47,
+      162
+     ],
+     "frames": 1,
+     "bakedShadow": true
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": []
+  },
+  "cus_static_student_kota": {
+   "name": "Student buying kota (navy blazer)",
+   "role": "customer",
+   "business": null,
+   "description": "Boy in navy blazer and tie, backpack, holding a kota.",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "static/cus_static_student_kota.png",
+     "imageHalf": "static/cus_static_student_kota@half.png",
+     "cell": [
+      84,
+      170
+     ],
+     "anchor": [
+      34,
+      162
+     ],
+     "frames": 1,
+     "bakedShadow": true
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": []
+  },
+  "cus_static_worker_food": {
+   "name": "Worker buying food (hard hat)",
+   "role": "customer",
+   "business": null,
+   "description": "Man in yellow hard hat, orange vest, tool belt, holding lunch.",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "static/cus_static_worker_food.png",
+     "imageHalf": "static/cus_static_worker_food@half.png",
+     "cell": [
+      102,
+      170
+     ],
+     "anchor": [
+      33,
+      162
+     ],
+     "frames": 1,
+     "bakedShadow": true
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": []
+  },
+  "cus_static_professional_kota": {
+   "name": "Young professional (blazer, kota bag)",
+   "role": "customer",
+   "business": null,
+   "description": "Man in navy blazer and chinos with phone and takeaway bag.",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "static/cus_static_professional_kota.png",
+     "imageHalf": "static/cus_static_professional_kota@half.png",
+     "cell": [
+      86,
+      164
+     ],
+     "anchor": [
+      42,
+      162
+     ],
+     "frames": 1,
+     "bakedShadow": true
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": []
+  },
+  "cus_static_b1_student": {
+   "name": "Student (green blazer)",
+   "role": "customer",
+   "business": null,
+   "description": "Boy in green blazer and tie, backpack, books.",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "static/cus_static_b1_student.png",
+     "imageHalf": "static/cus_static_b1_student@half.png",
+     "cell": [
+      64,
+      172
+     ],
+     "anchor": [
+      34,
+      162
+     ],
+     "frames": 1,
+     "bakedShadow": true
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": []
+  },
+  "cus_static_b1_businesswoman": {
+   "name": "Businesswoman (braids, navy suit)",
+   "role": "customer",
+   "business": null,
+   "description": "Woman with long braids, navy suit, tan bag, phone.",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "static/cus_static_b1_businesswoman.png",
+     "imageHalf": "static/cus_static_b1_businesswoman@half.png",
+     "cell": [
+      70,
+      172
+     ],
+     "anchor": [
+      32,
+      162
+     ],
+     "frames": 1,
+     "bakedShadow": true
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": []
+  },
+  "cus_static_b1_mother_and_child": {
+   "name": "Mother and child (static)",
+   "role": "customer",
+   "business": null,
+   "description": "Woman in patterned dress with shopping bag and a toddler in yellow tee.",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "static/cus_static_b1_mother_and_child.png",
+     "imageHalf": "static/cus_static_b1_mother_and_child@half.png",
+     "cell": [
+      104,
+      172
+     ],
+     "anchor": [
+      55,
+      162
+     ],
+     "frames": 1,
+     "bakedShadow": true
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": []
+  },
+  "cus_static_b1_man_bucket_hat": {
+   "name": "Man (bucket hat, floral shirt)",
+   "role": "customer",
+   "business": null,
+   "description": "Man in beige bucket hat, floral shirt, jeans, keys.",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "static/cus_static_b1_man_bucket_hat.png",
+     "imageHalf": "static/cus_static_b1_man_bucket_hat@half.png",
+     "cell": [
+      68,
+      172
+     ],
+     "anchor": [
+      35,
+      162
+     ],
+     "frames": 1,
+     "bakedShadow": true
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": []
+  },
+  "cus_static_b1_young_man_cap_tablet": {
+   "name": "Young man (cap, tablet)",
+   "role": "customer",
+   "business": null,
+   "description": "Young man in cap and varsity jacket with tablet and satchel.",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "static/cus_static_b1_young_man_cap_tablet.png",
+     "imageHalf": "static/cus_static_b1_young_man_cap_tablet@half.png",
+     "cell": [
+      74,
+      172
+     ],
+     "anchor": [
+      45,
+      162
+     ],
+     "frames": 1,
+     "bakedShadow": true
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": []
+  },
+  "cus_static_b1_construction_worker": {
+   "name": "Worker (hi-vis, white hard hat)",
+   "role": "customer",
+   "business": null,
+   "description": "Man in white hard hat, blue hi-vis coverall, gloves, plans.",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "static/cus_static_b1_construction_worker.png",
+     "imageHalf": "static/cus_static_b1_construction_worker@half.png",
+     "cell": [
+      70,
+      172
+     ],
+     "anchor": [
+      39,
+      162
+     ],
+     "frames": 1,
+     "bakedShadow": true
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": []
+  },
+  "cus_static_b1_gogo_elder": {
+   "name": "Gogo (blue dress, stick)",
+   "role": "customer",
+   "business": null,
+   "description": "Elderly woman, blue headscarf and dress, beige cardigan, stick and handbag.",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "static/cus_static_b1_gogo_elder.png",
+     "imageHalf": "static/cus_static_b1_gogo_elder@half.png",
+     "cell": [
+      72,
+      172
+     ],
+     "anchor": [
+      36,
+      162
+     ],
+     "frames": 1,
+     "bakedShadow": true
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": []
+  },
+  "cus_static_b1_teen_shopper": {
+   "name": "Teen shopper (black bucket hat)",
+   "role": "customer",
+   "business": null,
+   "description": "Teen in black bucket hat, bomber jacket, cargo trousers, shopping bags.",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "static/cus_static_b1_teen_shopper.png",
+     "imageHalf": "static/cus_static_b1_teen_shopper@half.png",
+     "cell": [
+      72,
+      172
+     ],
+     "anchor": [
+      30,
+      162
+     ],
+     "frames": 1,
+     "bakedShadow": true
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": []
+  }
+ }
+}
