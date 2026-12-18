@@ -1,0 +1,236 @@
+// ═══════════════════════════════════════════════════════════════
+// Inventory ledger — stock, purchases, sales and daily accounts
+// ═══════════════════════════════════════════════════════════════
+// Business-agnostic: any shop-style business passes its own catalogue.
+// Pure module (no G, no DOM) so it can be tested in Node.
+//
+// All money is integer cents. Cash lives outside the ledger and is
+// passed in as a wallet `{ cents }`; every operation validates fully
+// before mutating anything, so a failed call changes neither the
+// wallet nor the stock.
+
+const DUPLICATE_WINDOW = 200;
+
+export function toCents(rands) {
+  return Math.round(Number(rands) * 100);
+}
+
+export function fromCents(cents) {
+  return cents / 100;
+}
+
+function emptyDay() {
+  return {
+    revenueCents: 0,
+    cogsCents: 0,
+    purchasesCents: 0,
+    sales: 0,
+    unitsSold: 0,
+    failedSales: 0,
+    lostSales: 0,
+  };
+}
+
+export function createLedger(def) {
+  const products = {};
+  for (const p of def.products) {
+    products[p.id] = { shelf: 0, store: 0, avgCostCents: toCents(p.wholesale), soldTotal: 0, warned: '' };
+  }
+  return {
+    businessId: def.id,
+    products,
+    today: emptyDay(),
+    yesterday: null,
+    lifetime: emptyDay(),
+    recentTx: [],
+    nextTxId: 1,
+  };
+}
+
+function productDef(def, id) {
+  return def.products.find(p => p.id === id) || null;
+}
+
+function isWholeQty(qty) {
+  return Number.isInteger(qty) && qty > 0;
+}
+
+function fail(reason) {
+  return { ok: false, reason };
+}
+
+export function storeroomSpace(def, ledger, id) {
+  const p = productDef(def, id);
+  const s = ledger.products[id];
+  if (!p || !s) return 0;
+  return Math.max(0, p.storeCap - s.store);
+}
+
+export function quotePurchase(def, ledger, id, qty) {
+  const p = productDef(def, id);
+  if (!p || !ledger.products[id]) return fail('unknown_product');
+  if (!isWholeQty(qty)) return fail('invalid_quantity');
+  const unitCents = toCents(p.wholesale);
+  if (!Number.isFinite(unitCents) || unitCents <= 0) return fail('invalid_price');
+  if (qty > storeroomSpace(def, ledger, id)) return fail('storeroom_full');
+  return { ok: true, costCents: unitCents * qty, unitCents };
+}
+
+// Ordered stock goes to the storeroom; cost is averaged into the unit cost
+// so COGS stays correct if wholesale prices change later.
+export function purchaseStock(def, ledger, wallet, id, qty) {
+  const q = quotePurchase(def, ledger, id, qty);
+  if (!q.ok) return q;
+  if (!Number.isInteger(wallet.cents) || wallet.cents < q.costCents) return fail('insufficient_funds');
+
+  const s = ledger.products[id];
+  const held = s.shelf + s.store;
+  s.avgCostCents = held > 0
+    ? Math.round((s.avgCostCents * held + q.costCents) / (held + qty))
+    : q.unitCents;
+  s.store += qty;
+  s.warned = '';
+  wallet.cents -= q.costCents;
+  ledger.today.purchasesCents += q.costCents;
+  ledger.lifetime.purchasesCents += q.costCents;
+  return { ok: true, qty, costCents: q.costCents };
+}
+
+// Largest order that fits both the storeroom and the wallet (0 if none).
+export function affordableQty(def, ledger, wallet, id, wanted) {
+  const p = productDef(def, id);
+  if (!p) return 0;
+  const unitCents = toCents(p.wholesale);
+  if (unitCents <= 0) return 0;
+  return Math.max(0, Math.min(wanted, storeroomSpace(def, ledger, id), Math.floor(wallet.cents / unitCents)));
+}
+
+export function restockShelf(def, ledger, id, maxUnits = Infinity) {
+  const p = productDef(def, id);
+  const s = ledger.products[id];
+  if (!p || !s) return 0;
+  const units = Math.max(0, Math.min(p.shelfCap - s.shelf, s.store, maxUnits));
+  s.shelf += units;
+  s.store -= units;
+  return units;
+}
+
+export function restockAll(def, ledger) {
+  let units = 0;
+  for (const p of def.products) units += restockShelf(def, ledger, p.id);
+  return units;
+}
+
+// Shelf slot that most needs filling (lowest fill ratio with storeroom stock).
+export function neediestShelf(def, ledger) {
+  let best = null, bestRatio = 1;
+  for (const p of def.products) {
+    const s = ledger.products[p.id];
+    if (s.store <= 0 || s.shelf >= p.shelfCap) continue;
+    const ratio = s.shelf / p.shelfCap;
+    if (ratio < bestRatio) { bestRatio = ratio; best = p.id; }
+  }
+  return best;
+}
+
+export function newTxId(ledger) {
+  return `${ledger.businessId}-${ledger.nextTxId++}`;
+}
+
+// All-or-nothing sale. `items` is [{ id, qty }]; quantities for the same
+// product are combined before checking shelf stock.
+export function sellBasket(def, ledger, wallet, txId, items) {
+  const reject = (reason) => {
+    ledger.today.failedSales++;
+    ledger.lifetime.failedSales++;
+    return fail(reason);
+  };
+  if (!txId || ledger.recentTx.includes(txId)) return fail('duplicate_transaction');
+  if (!Array.isArray(items) || items.length === 0) return reject('empty_basket');
+  if (!Number.isInteger(wallet.cents)) return reject('invalid_price');
+
+  const wanted = new Map();
+  for (const it of items) {
+    if (!it || !productDef(def, it.id) || !ledger.products[it.id]) return reject('unknown_product');
+    if (!isWholeQty(it.qty)) return reject('invalid_quantity');
+    wanted.set(it.id, (wanted.get(it.id) || 0) + it.qty);
+  }
+
+  let revenueCents = 0, cogsCents = 0, units = 0;
+  const lines = [];
+  for (const [id, qty] of wanted) {
+    const p = productDef(def, id);
+    const s = ledger.products[id];
+    const priceCents = toCents(p.price);
+    if (!Number.isFinite(priceCents) || priceCents <= 0) return reject('invalid_price');
+    if (s.shelf < qty) return reject('out_of_stock');
+    revenueCents += priceCents * qty;
+    cogsCents += s.avgCostCents * qty;
+    units += qty;
+    lines.push({ id, qty, priceCents });
+  }
+
+  for (const { id, qty } of lines) {
+    const s = ledger.products[id];
+    s.shelf -= qty;
+    s.soldTotal += qty;
+  }
+  wallet.cents += revenueCents;
+  ledger.recentTx.push(txId);
+  if (ledger.recentTx.length > DUPLICATE_WINDOW) ledger.recentTx.shift();
+
+  for (const day of [ledger.today, ledger.lifetime]) {
+    day.revenueCents += revenueCents;
+    day.cogsCents += cogsCents;
+    day.sales++;
+    day.unitsSold += units;
+  }
+  return { ok: true, txId, revenueCents, cogsCents, units, lines };
+}
+
+export function recordLostSale(ledger) {
+  ledger.today.lostSales++;
+  ledger.lifetime.lostSales++;
+}
+
+// Closes the trading day; `expensesCents` are the day's operating costs
+// (wages, rent, ...). Stock purchases are not expenses: they become
+// inventory and reach profit through COGS when sold.
+export function closeDay(ledger, expensesCents) {
+  const t = ledger.today;
+  const grossCents = t.revenueCents - t.cogsCents;
+  ledger.yesterday = { ...t, expensesCents, grossCents, netCents: grossCents - expensesCents };
+  ledger.today = emptyDay();
+  return ledger.yesterday;
+}
+
+export function inventoryValueCents(def, ledger) {
+  let total = 0;
+  for (const p of def.products) {
+    const s = ledger.products[p.id];
+    total += (s.shelf + s.store) * s.avgCostCents;
+  }
+  return total;
+}
+
+export function stockStatus(def, ledger, id) {
+  const p = productDef(def, id);
+  const s = ledger.products[id];
+  if (!p || !s) return 'unknown';
+  const held = s.shelf + s.store;
+  if (held === 0) return 'out';
+  if (s.shelf === 0) return 'shelf_empty';
+  if (held <= Math.ceil(p.shelfCap * def.lowStockFraction)) return 'low';
+  return 'ok';
+}
+
+export function lowStockProducts(def, ledger) {
+  return def.products.filter(p => {
+    const st = stockStatus(def, ledger, p.id);
+    return st === 'low' || st === 'out' || st === 'shelf_empty';
+  });
+}
+
+export function marginPercent(p) {
+  return p.price > 0 ? ((p.price - p.wholesale) / p.price) * 100 : 0;
+}
