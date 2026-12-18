@@ -1,0 +1,57 @@
+{
+  "_about": "Phase 4A production plan data (planning only, no art). Read by tools/asset-audit/p4-shot-checklist.py together with assets/characters/characters.json to write docs/CHARACTER_SHOT_CHECKLIST.md. Edit here, then re-run the script. wave: order of production (see docs/CHARACTER_ARTWORK_PRODUCTION_PLAN.md). accepted: shots below the frame target that the owner has accepted as they are. sit: whether a front sitting shot is required for this character's role (never added automatically). hold: reason the character is not scheduled until the owner decides.",
+  "targets": { "walk": 8, "idle": 4, "work": 4, "sit": 4 },
+  "waves": {
+    "1": "Spaza vertical slice (roadmap Milestone 3 / 5): the first business players run",
+    "2": "Kota takeaway: second business; kota building art already exported",
+    "3": "Diversify: car wash, barber chair, salon chair (roadmap tech tree 'diversify')",
+    "4": "Second hire per business: promote static employees to animated",
+    "5": "More customer variety: promote static customers to animated"
+  },
+  "characters": {
+    "emp_shop_assistant":      { "wave": 1, "accepted": ["walk", "idle", "work", "sit"], "sit": true,  "note": "Owner: existing animations acceptable." },
+    "emp_kota_cook":           { "wave": 2, "accepted": [], "sit": true, "note": "Owner: improve E and W walk (4 frames each). Idle has 3 frames (below the 4-frame standard)." },
+    "emp_barber":              { "wave": 3, "accepted": ["walk", "idle", "work", "sit"], "sit": true, "note": "Owner: existing animations acceptable (idle 3 frames accepted)." },
+    "emp_car_wash_attendant":  { "wave": 3, "accepted": ["walk", "work"], "sit": true, "note": "Owner: improve idle (2 frames) and add proper sit-down / stand-up transitions (sit has 3 frames, no transition)." },
+    "emp_hair_stylist":        { "wave": 3, "accepted": ["walk", "idle", "work", "sit"], "sit": true, "note": "Owner: existing animations acceptable (idle 3 frames accepted)." },
+    "emp_static_shop_attendant":     { "wave": 4, "order": 1, "sit": false, "note": "Second spaza till. Batch-1 style." },
+    "emp_kota_cook_2":               { "wave": 4, "order": 2, "sit": false, "note": "Second kota cook. Batch-2 painterly style (closest to the animated cast). Fictional 'KASI KOTA' apron print is allowed." },
+    "emp_static_kota_cook":          { "wave": 4, "order": 3, "sit": false, "note": "Third kota staff. Batch-1 style." },
+    "emp_static_barber":             { "wave": 4, "order": 4, "sit": false, "note": "Second barber. Batch-1 style." },
+    "emp_static_hair_stylist":       { "wave": 4, "order": 5, "sit": false, "note": "Second stylist. Batch-1 style." },
+    "emp_static_car_wash_attendant": { "wave": 4, "order": 6, "sit": false, "note": "Second car wash attendant. Batch-1 style." },
+
+    "cus_gogo_brown_shawl":    { "wave": 1, "sit": true,  "note": "Spaza and salon customer. Salon chair sit in wave 3." },
+    "cus_mother_child":        { "wave": 1, "sit": "blocked", "note": "Spaza, kota and salon customer. E/W walk is 3 frames (source frames dropped). Group sprite: two figures in one cell. Salon sit is blocked: owner to decide whether the mother sits with the child standing beside her in one sprite, or the group is removed from the salon cast." },
+    "cus_schoolgirl":          { "wave": 1, "sit": false, "note": "Spaza and kota customer." },
+    "cus_bucket_hat_rainbow":  { "wave": 1, "sit": false, "note": "Spaza customer." },
+    "cus_courier":             { "wave": 2, "sit": true,  "note": "Kota, barber and car wash customer. Barber chair sit in wave 3." },
+    "cus_khaki_hat_floral":    { "wave": 2, "sit": true,  "note": "Kota, barber and car wash customer. Barber chair sit in wave 3." },
+    "cus_construction_worker": { "wave": 2, "sit": true,  "note": "Kota and barber customer. Barber chair sit in wave 3." },
+    "cus_varsity_bucket_hat":  { "wave": 2, "sit": true,  "note": "Kota and barber customer. Every walk view has only 4 frames. Batch-1 outlined style: new frames must match it." },
+    "cus_businesswoman":       { "wave": 3, "sit": true,  "note": "Car wash and salon customer. Salon chair sit in wave 3." },
+
+    "cus_static_b1_student":              { "wave": 5, "order": 1,  "sit": false, "note": "Spaza customer. Batch-1 style." },
+    "cus_static_b1_mother_and_child":     { "wave": 5, "order": 2,  "sit": false, "note": "Spaza customer. Group sprite (woman and toddler in yellow tee). A different family from cus_mother_child." },
+    "cus_static_b1_gogo_elder":           { "wave": 5, "order": 3,  "sit": true,  "note": "Spaza and salon customer. A different person from cus_gogo_brown_shawl." },
+    "cus_static_b1_teen_shopper":         { "wave": 5, "order": 4,  "sit": false, "note": "Spaza customer." },
+    "cus_static_student_kota":            { "wave": 5, "order": 5,  "sit": false, "note": "Kota customer. Holds a kota: the kota is part of this character's look in every shot." },
+    "cus_static_kota_buyer_hat":          { "wave": 5, "order": 6,  "sit": false, "note": "Kota customer. Holds a kota." },
+    "cus_static_delivery_collector":      { "wave": 5, "order": 7,  "sit": false, "note": "Kota customer." },
+    "cus_static_parent_food":             { "wave": 5, "order": 8,  "sit": true,  "note": "Kota and salon customer. Not the mother from cus_mother_child (different top and skirt). Carries a red cola-style bottle: must stay unbranded." },
+    "cus_static_professional_kota":       { "wave": 5, "order": 9,  "sit": true,  "note": "Kota and barber customer." },
+    "cus_static_b1_man_bucket_hat":       { "wave": 5, "order": 10, "sit": true,  "note": "Barber and car wash customer. A different person from cus_khaki_hat_floral (jeans, batch-1 style)." },
+    "cus_static_b1_young_man_cap_tablet": { "wave": 5, "order": 11, "sit": true,  "note": "Barber customer." },
+    "cus_static_b1_construction_worker":  { "wave": 5, "order": 12, "sit": true,  "note": "Barber customer. White hard hat, blue coverall: a different person from cus_construction_worker." },
+    "cus_static_b1_businesswoman":        { "wave": 5, "order": 13, "sit": true,  "note": "Salon customer. Long braids: a different person from cus_businesswoman." },
+    "cus_static_driver_lunch":            { "wave": 5, "order": 14, "sit": false, "hold": "Probably the same person as cus_khaki_hat_floral (same khaki bucket hat, cream floral shirt, cargo trousers, satchel, same painterly style). Owner to decide: same identity (documented ID correction: this becomes an extra pose of cus_khaki_hat_floral) or a separate person (produce as normal).", "note": "Kota and car wash customer." },
+    "cus_static_worker_food":             { "wave": 5, "order": 15, "sit": false, "hold": "Probably the same person as cus_construction_worker (yellow hard hat, orange hi-vis vest, tool belt, jeans, same style). Owner to decide, as for cus_static_driver_lunch.", "note": "Kota customer." }
+  },
+  "polish": {
+    "work_full_body": ["emp_shop_assistant", "emp_kota_cook", "emp_barber", "emp_car_wash_attendant", "emp_hair_stylist"],
+    "side_redraw_native": ["emp_shop_assistant", "emp_barber", "emp_car_wash_attendant", "emp_hair_stylist", "cus_bucket_hat_rainbow", "cus_gogo_brown_shawl", "cus_courier", "cus_businesswoman"],
+    "front_back_more_motion": ["emp_kota_cook"],
+    "sit_stand_frame_without_seat": ["emp_shop_assistant", "emp_kota_cook", "emp_barber", "emp_car_wash_attendant", "emp_hair_stylist"],
+    "idle_to_4": ["emp_barber", "emp_hair_stylist"]
+  }
+}
