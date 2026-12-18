@@ -4,8 +4,8 @@
 // ═══════════════════════════════════════════════════════════════
 
 import { ECONOMY, COMPANY_TYPES, OFFICE_TYPES, COMMON_ROOMS } from './config.js';
-import { initEngine, setClickHandler, setBuildDragCallbacks, smoothZoom, toScreen, toTile, getZoom } from './engine.js';
-import { placeRoom, addCorridor, refreshDoors, getRoomInstances } from './map.js';
+import { initEngine, setClickHandler, setBuildDragCallbacks, smoothZoom, toScreen, toTile, getZoom, centerOn } from './engine.js';
+import { placeRoom, addCorridor, addCorridorLine, refreshDoors, getRoomInstances } from './map.js';
 import {
   initFloorPlan, pickRandomPlan, getActivePlan,
   getAllExpansions, isExpansionAvailable, isExpansionPurchased, purchaseExpansion,
@@ -29,6 +29,11 @@ import { resumeAudioCtx, sfxClick } from './sfx.js';
 import { showToast } from './ui/toast.js';
 import { initHudPopovers } from './ui/hud-popover.js';
 import { aiCeoTick, toggleAiCeo, enableAiCeo } from './ai-ceo.js';
+import { TOWNSHIP_WORLD } from './world-config.js';
+import { isTownshipEnabled, getTownshipPlan, buildTownshipMap, startTownship, updateWorld, selectWorld, getStartCamera } from './world.js';
+import { worldHitTest } from './renderer/world.js';
+import { showWorldPanel, hideWorldPanel, refreshWorldPanel } from './ui/world-panel.js';
+import { formatMoney } from './format.js';
 
 // roundRect polyfill
 const ctx = document.getElementById('game').getContext('2d');
@@ -70,35 +75,44 @@ setBuildDragCallbacks({
 });
 
 // ─── Floor Plan + Starting Layout ────────────────────────────
-const planKey = pickRandomPlan();
-const plan = initFloorPlan(planKey);
+const township = isTownshipEnabled();
+const plan = township
+  ? initFloorPlan('township', getTownshipPlan())
+  : initFloorPlan(pickRandomPlan());
 console.log(`Floor plan: ${plan.name}`);
 
 // Place lobby at plan-specified position
 const lp = plan.lobbyPos;
 placeRoom('lobby', lp.x, lp.y, 5, 3);
 
-// Main horizontal corridor
-for (let x = plan.corridorX[0]; x < plan.corridorX[1]; x++) {
-  addCorridor(x, plan.corridorY);
-  addCorridor(x, plan.corridorY - 1);
-}
+if (township) {
+  // Roads, yard path and the player's spaza
+  buildTownshipMap();
+  const cam = getStartCamera();
+  centerOn(cam.x, cam.y, cam.zoom);
+} else {
+  // Main horizontal corridor
+  for (let x = plan.corridorX[0]; x < plan.corridorX[1]; x++) {
+    addCorridor(x, plan.corridorY);
+    addCorridor(x, plan.corridorY - 1);
+  }
 
-// Entrance corridor connecting lobby to main corridor
-const lobbyMidX = lp.x + 2;
-const minY = Math.min(plan.corridorY - 1, lp.y);
-const maxY = Math.max(plan.corridorY, lp.y + 3);
-for (let y = minY; y <= maxY; y++) {
-  addCorridor(lobbyMidX, y);
-  addCorridor(lobbyMidX + 1, y);
-}
+  // Entrance corridor connecting lobby to main corridor
+  const lobbyMidX = lp.x + 2;
+  const minY = Math.min(plan.corridorY - 1, lp.y);
+  const maxY = Math.max(plan.corridorY, lp.y + 3);
+  for (let y = minY; y <= maxY; y++) {
+    addCorridor(lobbyMidX, y);
+    addCorridor(lobbyMidX + 1, y);
+  }
 
-// Extra corridors for plans that need them (e.g. U-shape)
-if (plan.extraCorridors) {
-  for (const seg of plan.extraCorridors) {
-    for (let x = seg.x1; x <= seg.x2; x++) {
-      addCorridor(x, seg.y);
-      addCorridor(x, seg.y - 1);
+  // Extra corridors for plans that need them (e.g. U-shape)
+  if (plan.extraCorridors) {
+    for (const seg of plan.extraCorridors) {
+      for (let x = seg.x1; x <= seg.x2; x++) {
+        addCorridor(x, seg.y);
+        addCorridor(x, seg.y - 1);
+      }
     }
   }
 }
@@ -113,7 +127,12 @@ const pickerBtn = document.getElementById('company-start-btn');
 // Build company picker cards
 if (pickerGrid) {
   const allRooms = { ...OFFICE_TYPES, ...COMMON_ROOMS };
-  for (const [typeKey, typeDef] of Object.entries(COMPANY_TYPES)) {
+  // The township starts with the spaza only; card copy comes from the world config.
+  const startTypes = township
+    ? Object.keys(TOWNSHIP_WORLD.startCompanies).filter(k => COMPANY_TYPES[k])
+    : Object.keys(COMPANY_TYPES);
+  for (const typeKey of startTypes) {
+    const typeDef = { ...COMPANY_TYPES[typeKey], ...(township ? TOWNSHIP_WORLD.startCompanies[typeKey] : null) };
     const officeIcons = typeDef.available.map(k => allRooms[k]?.icon || '').filter(Boolean).join('');
     const card = document.createElement('div');
     card.className = 'company-card';
@@ -161,6 +180,7 @@ if (pickerBtn) {
     G.companyType = selectedCompanyType;
     const companyDef = COMPANY_TYPES[selectedCompanyType];
     G.unlockedRooms = new Set(companyDef.startUnlocked);
+    if (township) startTownship();
 
     // Hide picker, start game
     pickerModal.style.display = 'none';
@@ -242,15 +262,19 @@ function showExpansionPopup(exp, sx, sy) {
       G.money -= exp.cost;
       purchaseExpansion(exp.id);
 
-      // Auto-build corridors through the new land
-      const midY = exp.y + Math.floor(exp.h / 2);
-      for (let x = exp.x; x < exp.x + exp.w; x++) {
-        addCorridor(x, midY);
-        addCorridor(x, midY - 1);
+      // Auto-build corridors through the new land (or the plan's own paths)
+      if (exp.corridors) {
+        for (const c of exp.corridors) addCorridorLine(...c);
+      } else {
+        const midY = exp.y + Math.floor(exp.h / 2);
+        for (let x = exp.x; x < exp.x + exp.w; x++) {
+          addCorridor(x, midY);
+          addCorridor(x, midY - 1);
+        }
       }
 
       sfxClick();
-      showToast(`Expanded: ${exp.name}! -$${exp.cost.toLocaleString()}`);
+      showToast(`Expanded: ${exp.name}! -${formatMoney(exp.cost)}`);
       G.uiDirty = true;
       popup.remove();
     });
@@ -287,6 +311,9 @@ function hitTestExpansion(sx, sy) {
 
 // ─── Click handler ─────────────────────────────────────────
 setClickHandler((sx, sy) => {
+  // A tap has no hover beforehand; refresh hover state at the tap point first.
+  updateHover();
+
   // Close any open expansion popup
   const existingPopup = document.getElementById('expansion-popup');
   if (existingPopup) { existingPopup.remove(); return; }
@@ -317,14 +344,27 @@ setClickHandler((sx, sy) => {
     const s = toScreen(agent.x, agent.y);
     const dx = sx - s.x, dy = sy - (s.y - 10 * zoom);
     if (Math.abs(dx) < 14 * zoom && Math.abs(dy) < 20 * zoom) {
+      selectWorld(null);
+      hideWorldPanel();
       selectAgent(agent);
       return;
     }
   }
 
+  // Township buildings, plots and landmarks
+  const hitWorld = worldHitTest(sx, sy);
+  if (hitWorld) {
+    sfxClick();
+    selectWorld(hitWorld);
+    showWorldPanel(hitWorld);
+    return;
+  }
+
   // Clicked empty space
   deselectAgent();
   hideEquipmentPanel();
+  selectWorld(null);
+  hideWorldPanel();
 });
 
 // ─── Keyboard ──────────────────────────────────────────────
@@ -492,6 +532,7 @@ function gameLoop(time) {
     updateUI();
     updateStrategyPanel();
     updateCashflowGraph();
+    if (township) { updateWorld(); refreshWorldPanel(); }
     // Refresh build panel affordability
     if (uiCounter % 60 === 0) {
       const panel = document.getElementById('build-panel');

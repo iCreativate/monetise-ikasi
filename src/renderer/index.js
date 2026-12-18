@@ -2,7 +2,7 @@
 //  BUSINESS TYCOON — Render Orchestrator (depth sorting, frame)
 // ═══════════════════════════════════════════════════════════════
 
-import { getCtx, getSize, getZoom, toScreen, toTile, getMouse } from '../engine.js';
+import { getCtx, getSize, getZoom, toScreen, toTile, getMouse, isHoverPointer } from '../engine.js';
 import { getCanvas } from '../engine.js';
 import { getRoomInstances } from '../map.js';
 import { getAllExpansions, isExpansionAvailable, isExpansionPurchased } from '../floorplan.js';
@@ -16,6 +16,7 @@ import { drawFurniture } from './furniture.js';
 import { drawAgent, drawVisitor, hoveredAgent, setHoveredAgent } from './agents.js';
 import { drawRoomActivity, drawParticles, drawEntrance, drawConstruction } from './effects.js';
 import { drawBuildGhost } from '../build-mode.js';
+import { drawWorldGround, drawWorldPlots, pushWorldRenderables, drawWorldItem, drawWorldBadges, worldHitTest } from './world.js';
 
 let gameOverOverlayShown = false;
 
@@ -63,10 +64,15 @@ export function updateHover() {
     }
   }
 
+  // Township buildings, plots and landmarks
+  const hoveredWorld = (!found && !foundFurniture && !hoveredExpansion && !G.buildMode && isHoverPointer())
+    ? worldHitTest(mouseX, mouseY) : null;
+
   setHoveredAgent(found);
   G._hoveredFurniture = foundFurniture;
   G._hoveredExpansion = hoveredExpansion;
-  getCanvas().classList.toggle('pointer', !!found || !!foundFurniture || !!hoveredExpansion || G.buildMode);
+  G._hoveredWorld = hoveredWorld;
+  getCanvas().classList.toggle('pointer', !!found || !!foundFurniture || !!hoveredExpansion || !!hoveredWorld || G.buildMode);
 }
 
 export function render() {
@@ -82,8 +88,10 @@ export function render() {
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
 
-  // Floor tiles + expansion zones + build grid overlay
+  // Township ground, floor tiles, plots + expansion zones + build grid overlay
+  drawWorldGround();
   drawFloor();
+  drawWorldPlots();
   drawExpansionZones();
   drawBuildGrid();
 
@@ -108,10 +116,12 @@ export function render() {
       renderables.push({ type: 'v', data: v, depth: v.x + v.y, y: v.y });
     }
   }
+  pushWorldRenderables(renderables);
   renderables.sort((a, b) => a.depth - b.depth || a.y - b.y);
 
   for (const r of renderables) {
     if (r.type === 'f') drawFurniture(r.data);
+    else if (r.type === 'w') drawWorldItem(r.data);
     else if (r.type === 'v') drawVisitor(r.data);
     else drawAgent(r.data);
   }
@@ -124,6 +134,7 @@ export function render() {
   drawRoomActivity();
   drawParticles();
   drawEntrance();
+  drawWorldBadges();
   drawBuildGhost();
 
   // Expansion hover tooltip

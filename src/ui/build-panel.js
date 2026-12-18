@@ -261,41 +261,46 @@ export function renderBuildPanel() {
         // Auto-build corridors through the new land
         // Place corridor at the edge CLOSEST to main corridor so the bulk of the
         // expansion is free for rooms (not split by the corridor).
-        const plan = getActivePlan();
-        const mainCorridorY = plan ? plan.corridorY : 22;
-        const expBottom = exp.y + exp.h - 1;
-        let corrY;
-        if (exp.y >= mainCorridorY) {
-          // Expansion is BELOW main corridor — corridor at top edge
-          corrY = exp.y + 1;
-        } else if (expBottom <= mainCorridorY) {
-          // Expansion is ABOVE main corridor — corridor at bottom edge
-          corrY = expBottom - 1;
+        // Expansions that list their own corridors (township) use those instead.
+        if (exp.corridors) {
+          for (const c of exp.corridors) addCorridorLine(...c);
         } else {
-          // Expansion straddles main corridor — align with it
-          corrY = mainCorridorY;
-        }
-        // Clamp within expansion bounds
-        corrY = Math.max(exp.y + 1, Math.min(corrY, expBottom - 1));
-        for (let x = exp.x; x < exp.x + exp.w; x++) {
-          addCorridor(x, corrY);
-          addCorridor(x, corrY - 1);
-        }
+          const plan = getActivePlan();
+          const mainCorridorY = plan ? plan.corridorY : 22;
+          const expBottom = exp.y + exp.h - 1;
+          let corrY;
+          if (exp.y >= mainCorridorY) {
+            // Expansion is BELOW main corridor — corridor at top edge
+            corrY = exp.y + 1;
+          } else if (expBottom <= mainCorridorY) {
+            // Expansion is ABOVE main corridor — corridor at bottom edge
+            corrY = expBottom - 1;
+          } else {
+            // Expansion straddles main corridor — align with it
+            corrY = mainCorridorY;
+          }
+          // Clamp within expansion bounds
+          corrY = Math.max(exp.y + 1, Math.min(corrY, expBottom - 1));
+          for (let x = exp.x; x < exp.x + exp.w; x++) {
+            addCorridor(x, corrY);
+            addCorridor(x, corrY - 1);
+          }
 
-        // Auto-build vertical connector to main corridor
-        const mainCorrX0 = plan ? plan.corridorX[0] : 0;
-        const mainCorrX1 = plan ? plan.corridorX[1] : 40;
-        // Pick connector X: prefer overlap with main corridor range, else use expansion edge
-        let connX = exp.x + 1;
-        if (exp.x < mainCorrX1 && exp.x + exp.w > mainCorrX0) {
-          // Expansion overlaps main corridor horizontally — connect in the overlap
-          connX = Math.max(exp.x + 1, mainCorrX0);
-        }
-        const fromY = Math.min(corrY - 1, mainCorridorY - 1);
-        const toY = Math.max(corrY, mainCorridorY);
-        for (let y = fromY; y <= toY; y++) {
-          addCorridor(connX, y);
-          addCorridor(connX + 1, y);
+          // Auto-build vertical connector to main corridor
+          const mainCorrX0 = plan ? plan.corridorX[0] : 0;
+          const mainCorrX1 = plan ? plan.corridorX[1] : 40;
+          // Pick connector X: prefer overlap with main corridor range, else use expansion edge
+          let connX = exp.x + 1;
+          if (exp.x < mainCorrX1 && exp.x + exp.w > mainCorrX0) {
+            // Expansion overlaps main corridor horizontally — connect in the overlap
+            connX = Math.max(exp.x + 1, mainCorrX0);
+          }
+          const fromY = Math.min(corrY - 1, mainCorridorY - 1);
+          const toY = Math.max(corrY, mainCorridorY);
+          for (let y = fromY; y <= toY; y++) {
+            addCorridor(connX, y);
+            addCorridor(connX + 1, y);
+          }
         }
 
         sfxBuild();

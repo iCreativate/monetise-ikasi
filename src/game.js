@@ -78,6 +78,9 @@ export const G = {
   // UI state
   selectedAgent: null,
   uiDirty: true,
+
+  // Township world: plot statuses by plot id, and the selected building/plot/landmark
+  world: { plots: {}, selected: null },
   buildMode: false,
 
   // Tutorial
@@ -259,6 +262,7 @@ export const G = {
     this.dayTicks = 0;
     this.selectedAgent = null;
     this.uiDirty = true;
+    this.world = { plots: {}, selected: null };
     this.buildMode = false;
     this.tutorialStep = 0;
     this.completedTriggers = new Set();

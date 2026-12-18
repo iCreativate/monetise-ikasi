@@ -107,8 +107,9 @@ let floorMask = null; // 2D boolean array [y][x]
 let activePlan = null;
 let purchasedExpansions = new Set();
 
-export function initFloorPlan(planKey) {
-  const plan = FLOOR_PLANS[planKey];
+// planDef lets a caller supply a plan that isn't in FLOOR_PLANS (e.g. the township).
+export function initFloorPlan(planKey, planDef = null) {
+  const plan = planDef || FLOOR_PLANS[planKey];
   if (!plan) return null;
 
   activePlan = plan;

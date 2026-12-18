@@ -13,6 +13,10 @@ export const START_MONEY = 10000;
 export const WIN_REVENUE = 1000000;
 export const BANKRUPTCY_THRESHOLD = -5000;
 
+// Shown before money amounts by formatMoney (src/format.js). Older UI code
+// still writes '$' directly; it moves to the helper with the currency change.
+export const CURRENCY_SYMBOL = '$';
+
 // ─── Room costs (per day rent) ─────────────────────────────
 export const ROOM_COSTS = {
   seo:        25,

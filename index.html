@@ -371,6 +371,48 @@
   }
   #minimap canvas { width: 100%; height: 100%; }
 
+  /* ── Township info card ── */
+  #game { touch-action: none; }
+  #world-panel {
+    position: fixed; top: 56px; left: 12px; z-index: 14;
+    width: min(320px, calc(100vw - 24px)); max-height: calc(100vh - 72px);
+    display: none; gap: 10px; align-items: flex-start;
+    padding: 10px 44px 10px 10px; border-radius: 12px;
+    background: var(--surface); border: 1px solid var(--border-bright);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5); backdrop-filter: blur(10px);
+    overflow-y: auto;
+  }
+  #world-panel.visible { display: flex; }
+  #world-panel .wp-close {
+    position: absolute; top: 4px; right: 4px; width: 40px; height: 40px;
+    display: flex; align-items: center; justify-content: center;
+    border: none; border-radius: 8px; background: transparent;
+    color: var(--text-dim); font-size: 18px; cursor: pointer;
+  }
+  #world-panel .wp-close:hover { background: var(--accent-glow); }
+  #world-panel .wp-close img { width: 22px; height: 22px; }
+  #world-panel .wp-art {
+    flex: 0 0 84px; height: 84px; border-radius: 8px;
+    background: rgba(255,255,255,0.04);
+    display: flex; align-items: flex-end; justify-content: center; overflow: hidden;
+  }
+  #world-panel .wp-art img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  #world-panel .wp-art img.pale { filter: grayscale(0.85) brightness(1.1); opacity: 0.75; }
+  #world-panel .wp-body { min-width: 0; }
+  #world-panel .wp-title { font-size: 15px; font-weight: 700; color: #f0d0a0; margin-bottom: 4px; }
+  #world-panel .wp-status {
+    display: inline-flex; align-items: center; gap: 5px; margin-bottom: 6px;
+    padding: 2px 9px 2px 3px; border-radius: 999px;
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  #world-panel .wp-status img { width: 18px; height: 18px; }
+  #world-panel .wp-status.owned { background: rgba(80,200,120,0.15); color: var(--success); }
+  #world-panel .wp-status.available { background: rgba(240,180,80,0.15); color: #f0b450; }
+  #world-panel .wp-status.locked { background: rgba(170,160,150,0.15); color: #b8aca0; }
+  #world-panel .wp-text { font-size: 12px; line-height: 1.45; color: var(--text); }
+  #world-panel .wp-meta { font-size: 11px; color: var(--text-faint); margin-top: 4px; }
+  #world-panel .wp-meta:empty { display: none; }
+
   /* ── Hints ── */
   #hints {
     position: fixed; bottom: 16px; left: 190px;

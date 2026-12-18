@@ -7,6 +7,7 @@ import { getCtx, toScreen, getZoom, getSize } from '../engine.js';
 import { getTileMap, getTileRoomId, getRoomInstances } from '../map.js';
 import { isOnFloor, getFloorMask, getAllExpansions, isExpansionAvailable, isExpansionPurchased } from '../floorplan.js';
 import { G } from '../game.js';
+import { isWorldGroundReady } from './world.js';
 
 // ─── Pattern-specific tile drawers ────────────────────────────
 
@@ -156,6 +157,8 @@ export function drawFloor() {
   const roomInstances = getRoomInstances();
   const floorMask = getFloorMask();
   const tw = TILE_W * zoom, th = TILE_H * zoom;
+  // With township ground art, corridors and empty land show the ground instead.
+  const worldGround = isWorldGroundReady();
 
   for (let y = 0; y < MAP_H; y++) {
     for (let x = 0; x < MAP_W; x++) {
@@ -169,7 +172,10 @@ export function drawFloor() {
       // Culling
       if (s.x < -tw || s.x > W + tw || s.y < -th * 3 || s.y > H + th) continue;
 
-      if (tileType === 0 && onFloor) {
+      if (worldGround && tileType === 1) continue;
+      if (worldGround && tileType === 0) {
+        // Ground art shows through; only the lot boundary is drawn below.
+      } else if (tileType === 0 && onFloor) {
         // Empty floor plan tile — slightly darker to make corridors pop
         const m = (x + y) % 2 === 0 ? 0 : 2;
         ctx.fillStyle = `rgb(${26 + m},${23 + m},${21 + m})`;
