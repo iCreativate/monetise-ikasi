@@ -13,6 +13,7 @@ Standards: `docs/CHARACTER_ANIMATION_STANDARDS.md`. Plan and order: `docs/CHARAC
 | required | Missing or below the target: must be produced. |
 | blocked | Needs an owner decision before it can be briefed. |
 | on hold | Identity question open (see the plan); not briefed until the owner decides. |
+| not needed | This ID is a pose of another character (same person), so it gets no animation of its own. |
 | optional | Polish, not needed to ship. |
 | future | Extra views for later engine work; not in this production phase. |
 
@@ -63,12 +64,12 @@ Standards: `docs/CHARACTER_ANIMATION_STANDARDS.md`. Plan and order: `docs/CHARAC
 | 2 | `cus_khaki_hat_floral` | customer | Kota takeaway, Barber shop, Car wash | walk | N | 12 | 8 | complete |
 | 2 | `cus_khaki_hat_floral` | customer | Kota takeaway, Barber shop, Car wash | walk | E | 12 | 8 | complete |
 | 2 | `cus_khaki_hat_floral` | customer | Kota takeaway, Barber shop, Car wash | walk | W | 12 | 8 | complete |
-| 2 | `cus_khaki_hat_floral` | customer | Kota takeaway, Barber shop, Car wash | idle | S | 0 | 4 | on hold |
+| 2 | `cus_khaki_hat_floral` | customer | Kota takeaway, Barber shop, Car wash | idle | S | 0 | 4 | required |
 | 2 | `cus_construction_worker` | customer | Kota takeaway, Barber shop | walk | S | 12 | 8 | complete |
 | 2 | `cus_construction_worker` | customer | Kota takeaway, Barber shop | walk | N | 12 | 8 | complete |
 | 2 | `cus_construction_worker` | customer | Kota takeaway, Barber shop | walk | E | 12 | 8 | complete |
 | 2 | `cus_construction_worker` | customer | Kota takeaway, Barber shop | walk | W | 12 | 8 | complete |
-| 2 | `cus_construction_worker` | customer | Kota takeaway, Barber shop | idle | S | 0 | 4 | on hold |
+| 2 | `cus_construction_worker` | customer | Kota takeaway, Barber shop | idle | S | 0 | 4 | required |
 | 2 | `cus_varsity_bucket_hat` | customer | Kota takeaway, Barber shop | walk | S | 4 | 8 | required |
 | 2 | `cus_varsity_bucket_hat` | customer | Kota takeaway, Barber shop | walk | N | 4 | 8 | required |
 | 2 | `cus_varsity_bucket_hat` | customer | Kota takeaway, Barber shop | walk | E | 4 | 8 | required |
@@ -77,8 +78,8 @@ Standards: `docs/CHARACTER_ANIMATION_STANDARDS.md`. Plan and order: `docs/CHARAC
 | 3 | `cus_gogo_brown_shawl` | customer | Hair salon, Spaza shop | sit | S | 0 | 4 | required |
 | 3 | `cus_mother_child` | customer | Kota takeaway, Spaza shop | sit | S | 0 | 4 | blocked |
 | 3 | `cus_courier` | customer | Kota takeaway, Barber shop, Car wash | sit | S | 0 | 4 | required |
-| 3 | `cus_khaki_hat_floral` | customer | Kota takeaway, Barber shop, Car wash | sit | S | 0 | 4 | on hold |
-| 3 | `cus_construction_worker` | customer | Kota takeaway, Barber shop | sit | S | 0 | 4 | on hold |
+| 3 | `cus_khaki_hat_floral` | customer | Kota takeaway, Barber shop, Car wash | sit | S | 0 | 4 | required |
+| 3 | `cus_construction_worker` | customer | Kota takeaway, Barber shop | sit | S | 0 | 4 | required |
 | 3 | `cus_varsity_bucket_hat` | customer | Kota takeaway, Barber shop | sit | S | 0 | 4 | required |
 | 3 | `emp_barber` | employee | Barber shop | walk | S | 10 | 8 | complete |
 | 3 | `emp_barber` | employee | Barber shop | walk | N | 10 | 8 | complete |
@@ -215,16 +216,16 @@ Standards: `docs/CHARACTER_ANIMATION_STANDARDS.md`. Plan and order: `docs/CHARAC
 | 5 | `cus_static_b1_businesswoman` | customer | Hair salon | walk | W | 0 | 8 | required |
 | 5 | `cus_static_b1_businesswoman` | customer | Hair salon | idle | S | 0 | 4 | required |
 | 5 | `cus_static_b1_businesswoman` | customer | Hair salon | sit | S | 0 | 4 | required |
-| 5 | `cus_static_driver_lunch` | customer | Kota takeaway, Car wash | walk | S | 0 | 8 | on hold |
-| 5 | `cus_static_driver_lunch` | customer | Kota takeaway, Car wash | walk | N | 0 | 8 | on hold |
-| 5 | `cus_static_driver_lunch` | customer | Kota takeaway, Car wash | walk | E | 0 | 8 | on hold |
-| 5 | `cus_static_driver_lunch` | customer | Kota takeaway, Car wash | walk | W | 0 | 8 | on hold |
-| 5 | `cus_static_driver_lunch` | customer | Kota takeaway, Car wash | idle | S | 0 | 4 | on hold |
-| 5 | `cus_static_worker_food` | customer | Kota takeaway | walk | S | 0 | 8 | on hold |
-| 5 | `cus_static_worker_food` | customer | Kota takeaway | walk | N | 0 | 8 | on hold |
-| 5 | `cus_static_worker_food` | customer | Kota takeaway | walk | E | 0 | 8 | on hold |
-| 5 | `cus_static_worker_food` | customer | Kota takeaway | walk | W | 0 | 8 | on hold |
-| 5 | `cus_static_worker_food` | customer | Kota takeaway | idle | S | 0 | 4 | on hold |
+| 5 | `cus_static_driver_lunch` | customer | Kota takeaway, Car wash | walk | S | 0 | 8 | required |
+| 5 | `cus_static_driver_lunch` | customer | Kota takeaway, Car wash | walk | N | 0 | 8 | required |
+| 5 | `cus_static_driver_lunch` | customer | Kota takeaway, Car wash | walk | E | 0 | 8 | required |
+| 5 | `cus_static_driver_lunch` | customer | Kota takeaway, Car wash | walk | W | 0 | 8 | required |
+| 5 | `cus_static_driver_lunch` | customer | Kota takeaway, Car wash | idle | S | 0 | 4 | required |
+| 5 | `cus_static_worker_food` | customer | Kota takeaway | walk | S | 0 | 8 | not needed |
+| 5 | `cus_static_worker_food` | customer | Kota takeaway | walk | N | 0 | 8 | not needed |
+| 5 | `cus_static_worker_food` | customer | Kota takeaway | walk | E | 0 | 8 | not needed |
+| 5 | `cus_static_worker_food` | customer | Kota takeaway | walk | W | 0 | 8 | not needed |
+| 5 | `cus_static_worker_food` | customer | Kota takeaway | idle | S | 0 | 4 | not needed |
 
 ### Totals of required shots by wave
 
@@ -233,11 +234,11 @@ Standards: `docs/CHARACTER_ANIMATION_STANDARDS.md`. Plan and order: `docs/CHARAC
 | Wave | Scope | Characters with required shots | Required shots | Frames to draw (at most) | On hold | Blocked |
 |---|---|---|---|---|---|---|
 | 1 | Spaza vertical slice (roadmap Milestone 3 / 5): the first business players run | 4 | 6 | 32 | 0 | 0 |
-| 2 | Kota takeaway: second business; kota building art already exported | 3 | 9 | 60 | 2 | 0 |
-| 3 | Diversify in confirmed release order: barber shop (3), car wash (4), hair salon (5) | 5 | 7 | 28 | 2 | 1 |
+| 2 | Kota takeaway: second business; kota building art already exported | 5 | 11 | 68 | 0 | 0 |
+| 3 | Diversify in confirmed release order: barber shop (3), car wash (4), hair salon (5) | 7 | 9 | 36 | 0 | 1 |
 | 4 | Second hire per business: promote static employees to animated | 6 | 36 | 240 | 0 | 0 |
-| 5 | More customer variety: promote static customers to animated | 13 | 72 | 496 | 10 | 0 |
-| all | | 31 | 130 | 856 | 14 | 1 |
+| 5 | More customer variety: promote static customers to animated | 14 | 77 | 532 | 0 | 0 |
+| all | | 36 | 139 | 908 | 0 | 1 |
 
 ## 2. Optional polish
 
@@ -266,6 +267,7 @@ Improves shots that already work. Not needed to ship. Existing assets stay in pl
 | `emp_hair_stylist` | sit | S | 4 | 4 | first (standing) sit frame shows the seat beside the figure; redraw without it | optional |
 | `emp_barber` | idle | S | 3 | 4 | idle has 3 frames, accepted by the owner; extend to 4 | optional |
 | `emp_hair_stylist` | idle | S | 3 | 4 | idle has 3 frames, accepted by the owner; extend to 4 | optional |
+| `cus_static_worker_food` | static | S | 1 | 1 | redraw this pose in the main version's outfit (see identity note) so the same person always looks the same | optional |
 | `emp_static_shop_attendant` | sit | S | 0 | 4 | only if staff breaks or seated work are designed | optional |
 | `emp_static_kota_cook` | sit | S | 0 | 4 | only if staff breaks or seated work are designed | optional |
 | `emp_static_barber` | sit | S | 0 | 4 | only if staff breaks or seated work are designed | optional |
@@ -327,7 +329,6 @@ The engine walks in four views, but idle, work and sit are front-only today. Tur
 | `cus_static_parent_food` | idle | N, E, W | 0 | 4 | future |
 | `cus_static_parent_food` | sit | N, E, W | 0 | 4 | future |
 | `cus_static_student_kota` | idle | N, E, W | 0 | 4 | future |
-| `cus_static_worker_food` | idle | N, E, W | 0 | 4 | future |
 | `cus_static_professional_kota` | idle | N, E, W | 0 | 4 | future |
 | `cus_static_professional_kota` | sit | N, E, W | 0 | 4 | future |
 | `cus_static_b1_student` | idle | N, E, W | 0 | 4 | future |
@@ -355,8 +356,8 @@ The engine walks in four views, but idle, work and sit are front-only today. Tur
 | `cus_schoolgirl` | 1 | Spaza and kota customer. |
 | `emp_kota_cook` | 2 | Owner: improve E and W walk (4 frames each). Idle has 3 frames (below the 4-frame standard). |
 | `cus_courier` | 2 | Kota, barber and car wash customer. Barber chair sit in wave 3. |
-| `cus_khaki_hat_floral` | 2 | Kota, barber and car wash customer. Barber chair sit in wave 3. **On hold:** Awaiting visual identity confirmation against cus_static_driver_lunch. Keep both IDs separate and on hold; do not merge, rename or share assets. |
-| `cus_construction_worker` | 2 | Kota and barber customer. Barber chair sit in wave 3. **On hold:** Awaiting visual identity confirmation against cus_static_worker_food. Keep both IDs separate and on hold; do not merge, rename or share assets. |
+| `cus_khaki_hat_floral` | 2 | Kota, barber and car wash customer. Barber chair sit in wave 3. **Identity:** Distinct person from cus_static_driver_lunch (owner decision, comparison A). |
+| `cus_construction_worker` | 2 | Kota and barber customer. Barber chair sit in wave 3. **Identity:** Main version of this person; cus_static_worker_food is his holding-lunch pose (owner decision, comparison B). Never on screen at the same time as `cus_static_worker_food`. |
 | `cus_varsity_bucket_hat` | 2 | Kota and barber customer. Every walk view has only 4 frames. Batch-1 outlined style: new frames must match it. |
 | `emp_barber` | 3 | Owner: existing animations acceptable (idle 3 frames accepted). |
 | `emp_car_wash_attendant` | 3 | Owner: improve idle (2 frames) and add proper sit-down / stand-up transitions (sit has 3 frames, no transition). |
@@ -381,6 +382,6 @@ The engine walks in four views, but idle, work and sit are front-only today. Tur
 | `cus_static_b1_young_man_cap_tablet` | 5 | Barber customer. |
 | `cus_static_b1_construction_worker` | 5 | Barber customer. White hard hat, blue coverall: a different person from cus_construction_worker. |
 | `cus_static_b1_businesswoman` | 5 | Salon customer. Long braids: a different person from cus_businesswoman. |
-| `cus_static_driver_lunch` | 5 | Kota and car wash customer. **On hold:** Awaiting visual identity confirmation against cus_khaki_hat_floral. Keep both IDs separate and on hold; do not merge, rename or share assets. |
-| `cus_static_worker_food` | 5 | Kota customer. **On hold:** Awaiting visual identity confirmation against cus_construction_worker. Keep both IDs separate and on hold; do not merge, rename or share assets. |
+| `cus_static_driver_lunch` | 5 | Kota and car wash customer. **Identity:** Distinct person from cus_khaki_hat_floral (owner decision, comparison A). |
+| `cus_static_worker_food` | 5 | Kota customer. **Identity:** Same person as cus_construction_worker, shown holding lunch (owner decision, comparison B). Not a separate customer. Never on screen at the same time as `cus_construction_worker`. |
 

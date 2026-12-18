@@ -35,9 +35,10 @@ Inputs read: `assets/characters/characters.json` (build `dcb74e8abe`), the P3 mi
 
 | Scope | Value |
 |-------|-------|
-| Mandatory shots required | 130 |
-| Frames to draw for them (at most) | 856 |
-| Shots on hold (awaiting visual identity confirmation) | 14 |
+| Mandatory shots required | 139 |
+| Frames to draw for them (at most) | 908 |
+| Shots on hold | 0 |
+| Shots not needed (`cus_static_worker_food` is a pose of `cus_construction_worker`) | 5 |
 | Shots blocked (blocked artwork requirement) | 1 |
 
 Optional polish and future views are listed separately in the checklist and are not counted in these totals.
@@ -90,29 +91,28 @@ These characters are on screen from the first minute.
 | 4 | `cus_bucket_hat_rainbow` | idle S 0 → 4 | Spaza customer. |
 | — | `emp_shop_assistant` | none | Owner accepted all existing shots. |
 
-### Wave 2: kota takeaway (9 shots, at most 60 frames; 2 on hold)
+### Wave 2: kota takeaway (11 shots, at most 68 frames)
 
 | Order | Character | Shots |
 |-------|-----------|-------|
 | 1 | `emp_kota_cook` | walk E, W 4 → 8 (owner request); idle S 3 → 4 |
 | 2 | `cus_varsity_bucket_hat` | walk S, N, E, W 4 → 8; idle S 0 → 4 |
 | 3 | `cus_courier` | idle S 0 → 4 |
-| on hold | `cus_khaki_hat_floral` | idle S 0 → 4 (awaiting visual identity confirmation against `cus_static_driver_lunch`) |
-| on hold | `cus_construction_worker` | idle S 0 → 4 (awaiting visual identity confirmation against `cus_static_worker_food`) |
+| 4 | `cus_khaki_hat_floral` | idle S 0 → 4 (distinct from `cus_static_driver_lunch`) |
+| 5 | `cus_construction_worker` | idle S 0 → 4 (main version; `cus_static_worker_food` is his lunch pose) |
 
-### Wave 3: barber shop, car wash, hair salon (7 shots, at most 28 frames; 2 on hold, 1 blocked)
+### Wave 3: barber shop, car wash, hair salon (9 shots, at most 36 frames; 1 blocked)
 
 Ordered by the confirmed release sequence: barber shop (3), car wash (4), hair salon (5).
 
 | Order | Character | Shots |
 |-------|-----------|-------|
-| 1 | Barber-chair sits, S 0 → 4 each | `cus_courier`, `cus_varsity_bucket_hat` |
+| 1 | Barber-chair sits, S 0 → 4 each | `cus_courier`, `cus_varsity_bucket_hat`, `cus_khaki_hat_floral`, `cus_construction_worker` |
 | — | `emp_barber` | none (owner accepted) |
 | 2 | `emp_car_wash_attendant` | idle S 2 → 4; sit S with proper sit-down and stand-up transitions, 3 → at least 4 (owner request) |
 | 3 | `cus_businesswoman` | idle S 0 → 4; salon-chair sit S 0 → 4 |
 | 4 | Salon-chair sit, S 0 → 4 | `cus_gogo_brown_shawl` |
 | — | `emp_hair_stylist` | none (owner accepted) |
-| on hold | Barber-chair sits, S 0 → 4 each | `cus_khaki_hat_floral`, `cus_construction_worker` (awaiting visual identity confirmation) |
 | blocked | `cus_mother_child` salon sit | Blocked artwork requirement: temporarily removed from hair salon cast; preferred future artwork is one coherent sprite showing the mother seated with the child standing beside her |
 
 ### Wave 4: second hire per business (36 shots, at most 240 frames)
@@ -134,7 +134,7 @@ Each character needs a model sheet first (they exist only as one front pose), th
 
 The static employees are batch-1 outlined art, a different cast and style from the animated employees. Per the approved art-style decision (`CHARACTER_DECISIONS.md` section 3), both styles are preserved; do not restyle or repaint them. Visual compatibility is maintained through consistent scale, ground alignment, shadows, lighting and rendering.
 
-### Wave 5: more customer variety (72 shots, at most 496 frames; 10 on hold)
+### Wave 5: more customer variety (77 shots, at most 532 frames)
 
 Each character needs a model sheet first, then:
 
@@ -157,8 +157,8 @@ Each character needs a model sheet first, then:
 | 11 | `cus_static_b1_young_man_cap_tablet` | Barber | yes |
 | 12 | `cus_static_b1_construction_worker` | Barber | yes |
 | 13 | `cus_static_b1_businesswoman` | Salon | yes |
-| on hold | `cus_static_driver_lunch` | Kota, car wash | — |
-| on hold | `cus_static_worker_food` | Kota | — |
+| 14 | `cus_static_driver_lunch` | Kota, car wash | no |
+| — | `cus_static_worker_food` | Kota | not needed: a pose of `cus_construction_worker`, no animation of its own |
 
 ## 5. Per-character identity lock
 
@@ -189,16 +189,16 @@ The brief for every shot must quote the identity line and attach the reference f
 | `cus_mother_child` | Woman in orange headwrap, orange top, patterned skirt, shopping bag, holding a toddler's hand (toddler: cream and orange tee, denim shorts). One sprite, two figures. Painterly, baked shadow. | `animations/customers/Character_walking_animation_spri__8595d254_2K.png` |
 | `cus_schoolgirl` | Schoolgirl with braids, navy blazer and pleated skirt, grey backpack, exercise book. Painterly. | `animations/customers/Create_walking_animation_sprite___08ee53f4_2K.png` |
 | `cus_courier` | Young man, denim jacket, chinos, parcels and clipboard. Painterly, baked shadow. | `animations/customers/Create_walking_animation_sprite___0b602ed8_2K.png` |
-| `cus_khaki_hat_floral` | Man, khaki bucket hat, cream floral shirt, cargo trousers, cross-body satchel. Painterly, baked shadow. | `animations/customers/Create_walking_animation_sprite___0c077635_2K.png` |
+| `cus_khaki_hat_floral` | Man with chin beard, plain beige bucket hat, cream floral shirt over cream tee, olive cargo trousers, brown cross-body satchel. Painterly, baked shadow. Not the same person as `cus_static_driver_lunch`. | `animations/customers/Create_walking_animation_sprite___0c077635_2K.png` |
 | `cus_businesswoman` | Woman, short natural hair, earrings, navy suit, tan handbag, phone. Painterly, baked shadow. | `animations/customers/Create_walking_animation_sprite___4a7b5fb8_2K.png` |
-| `cus_construction_worker` | Man, yellow hard hat, orange hi-vis vest, jeans, tool belt, rolled plans. Painterly, baked shadow. | `animations/customers/Create_walking_animation_sprite___618408d6_2K.png` |
+| `cus_construction_worker` | Man with beard, yellow hard hat, orange hi-vis vest with silver stripes, beige tee, denim bib overalls, tool belt, yellow work gloves, rolled plans. Painterly, baked shadow. Same person as `cus_static_worker_food`. | `animations/customers/Create_walking_animation_sprite___618408d6_2K.png` |
 | `cus_varsity_bucket_hat` | Teen, patterned bucket hat, green and yellow varsity jacket, rolled jeans, colourful sneakers. Batch-1 outlined. | `animations/Walking_animation_sprite.png` |
 | `cus_static_delivery_collector` | Man in bucket hat, teal and yellow jacket, phone and package. Painterly. | `customers/Character_sprite_collecting_deli__61afcc11_2K.png` |
-| `cus_static_driver_lunch` | Man in khaki bucket hat, cream floral shirt, cargo trousers, holding lunch. Painterly. | `customers/Driver_buying_lunch_illustration_8df4c9d5_2K.png` |
+| `cus_static_driver_lunch` | Man with full beard and moustache, camo-pattern bucket hat, cream floral shirt, olive cargo trousers, waist bag, holding lunch and cash. Painterly. Not the same person as `cus_khaki_hat_floral`. | `customers/Driver_buying_lunch_illustration_8df4c9d5_2K.png` |
 | `cus_static_kota_buyer_hat` | Man in camo bucket hat and green jacket, carrying a kota. Painterly. | `customers/Illustrated_character_sprite_for__a566c0b0_2K.png` |
 | `cus_static_parent_food` | Woman in orange head wrap, navy top, patterned skirt, bread bag, unbranded red bottle. Painterly. | `customers/Parent_buying_food_character_sprite_ad408b67_2K.png` |
 | `cus_static_student_kota` | Boy in navy blazer and tie, backpack, holding a kota. Painterly. | `customers/Student_buying_kota_takeaway_sprite_171e141c_2K.png` |
-| `cus_static_worker_food` | Man in yellow hard hat, orange vest, tool belt, holding lunch. Painterly. | `customers/Worker_buying_food_at_takeaway_7b55f16a_2K.png` |
+| `cus_static_worker_food` | Pose of `cus_construction_worker` holding lunch and cash (jeans with reflective knee bands in this drawing). Never on screen at the same time as him. Painterly. | `customers/Worker_buying_food_at_takeaway_7b55f16a_2K.png` |
 | `cus_static_professional_kota` | Man in navy blazer and chinos, phone and takeaway bag. Painterly. | `customers/Young_professional_collecting_ko__9b061907_2K.png` |
 | `cus_static_b1_student` | Boy in green blazer and tie, backpack, books. Batch-1 outlined. | `customers/A_character_sprite_collection.png` |
 | `cus_static_b1_businesswoman` | Woman with long braids, navy suit, tan bag, phone. Batch-1 outlined. | `customers/A_character_sprite_collection.png` |
@@ -213,10 +213,9 @@ The brief for every shot must quote the identity line and attach the reference f
 
 Full record: `CHARACTER_DECISIONS.md`.
 
-1. **Possible duplicate characters (open — awaiting visual identity confirmation).** Keep all four IDs separate and on hold for new production; do not merge, rename, share assets or assume they are the same person:
-   - `cus_static_driver_lunch` and `cus_khaki_hat_floral`
-   - `cus_static_worker_food` and `cus_construction_worker`
-   - 14 new shots are **on hold** across these four IDs until visual identity confirmation is recorded. Existing working walks remain preserved.
+1. **Possible duplicate characters (decided after side-by-side comparison).** All four IDs and their files stay as they are; nothing is renamed or merged in the data.
+   - A: `cus_static_driver_lunch` and `cus_khaki_hat_floral` are **different people**. Their shots are scheduled normally.
+   - B: `cus_static_worker_food` and `cus_construction_worker` are **the same person**. `cus_construction_worker` is the main version; `cus_static_worker_food` is his holding-lunch pose, gets no walk or idle of its own, and must never be on screen at the same time as him. Optional polish: redraw the pose in his overalls and gloves.
 2. **Checked and judged different people** (no action needed):
    - `cus_static_b1_man_bucket_hat` and `cus_khaki_hat_floral` (jeans, outlined style);
    - `cus_static_parent_food` and the mother in `cus_mother_child` (navy top, different skirt);

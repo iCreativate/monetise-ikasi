@@ -39,6 +39,8 @@ def existing(cid, state, d=None):
 
 def status(cid, state, have, target):
     p = P['characters'][cid]
+    if p.get('poseOf'):
+        return 'not needed'
     if have >= target:
         if state == 'sit' and not CH[cid]['states']['sit'].get('transition'):
             return 'on hold' if p.get('hold') else 'required'
@@ -76,6 +78,7 @@ POLISH_LABEL = {
     'front_back_more_motion': ('walk', 'S, N', 'front and back cycles show almost no stride; redraw with visible leg motion'),
     'sit_stand_frame_without_seat': ('sit', 'S', 'first (standing) sit frame shows the seat beside the figure; redraw without it'),
     'idle_to_4': ('idle', 'S', 'idle has 3 frames, accepted by the owner; extend to 4'),
+    'pose_outfit_match': ('static', 'S', 'redraw this pose in the main version\'s outfit (see identity note) so the same person always looks the same'),
 }
 
 
@@ -92,6 +95,7 @@ def main():
          '| required | Missing or below the target: must be produced. |',
          '| blocked | Needs an owner decision before it can be briefed. |',
          '| on hold | Identity question open (see the plan); not briefed until the owner decides. |',
+         '| not needed | This ID is a pose of another character (same person), so it gets no animation of its own. |',
          '| optional | Polish, not needed to ship. |',
          '| future | Extra views for later engine work; not in this production phase. |', '']
 
@@ -145,7 +149,7 @@ def main():
                 t = '/'.join(str(max(T['walk'], existing(cid, 'walk', x))) for x in dd)
             else:
                 h = str(existing(cid, state))
-                t = str(max(T[state], existing(cid, state)))
+                t = str(max(T.get(state, 1), existing(cid, state)))
             L.append('| `%s` | %s | %s | %s | %s | %s | optional |' % (cid, state, d, h, t, what))
     for cid in ids:
         if CH[cid]['role'] == 'employee' and not P['characters'][cid].get('sit'):
@@ -158,6 +162,8 @@ def main():
           '| Character ID | State | Direction | Existing frames | Target frames per view | Status |', '|---|---|---|---|---|---|']
     for cid in ids:
         p = P['characters'][cid]
+        if p.get('poseOf'):
+            continue
         states = ['idle']
         if CH[cid]['role'] == 'employee':
             states.append('work')
@@ -174,6 +180,10 @@ def main():
         n = p.get('note', '')
         if p.get('hold'):
             n += ' **On hold:** ' + p['hold']
+        if p.get('identity'):
+            n += ' **Identity:** ' + p['identity']
+        if p.get('exclusiveWith'):
+            n += ' Never on screen at the same time as ' + ', '.join('`%s`' % x for x in p['exclusiveWith']) + '.'
         L.append('| `%s` | %s | %s |' % (cid, p['wave'], n))
     L.append('')
     out = os.path.join(ROOT, 'docs/CHARACTER_SHOT_CHECKLIST.md')

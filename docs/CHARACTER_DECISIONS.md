@@ -8,7 +8,7 @@ No original artwork was modified, no character identities were merged, no images
 
 ## 1. Possible duplicate characters
 
-**Decision:** Keep all four character IDs separate and on hold for new production, grouped as two comparisons awaiting visual identity confirmation:
+**Initial decision (superseded by the confirmation below):** Keep all four character IDs separate and on hold for new production, grouped as two comparisons awaiting visual identity confirmation:
 
 - Comparison A: `cus_static_driver_lunch` and `cus_khaki_hat_floral`
 - Comparison B: `cus_static_worker_food` and `cus_construction_worker`
@@ -18,12 +18,21 @@ No original artwork was modified, no character identities were merged, no images
 - Existing working walk animations for `cus_khaki_hat_floral` and `cus_construction_worker` remain preserved and usable.
 - New shots for all four IDs (14 shots total in `CHARACTER_SHOT_CHECKLIST.md`: idle and sit for the two walking IDs; walk and idle for the two static IDs) remain **on hold** until visual identity confirmation is recorded.
 
-**Status:** Open — awaiting visual identity confirmation.
-
-**Comparison sheets:** `python3 tools/asset-audit/p4-identity-compare.py` writes `art-pipeline/p4/identity-compare-A.png` and `identity-compare-B.png` (git-ignored). Each sheet shows the static pose beside the walk front, back and side frames at equal height, with enlarged heads, built from the original 2K sources without modifying them. Observed differences, for the owner's decision:
+**Comparison sheets:** `python3 tools/asset-audit/p4-identity-compare.py` writes `art-pipeline/p4/identity-compare-A.png` and `identity-compare-B.png` (git-ignored). Each sheet shows the static pose beside the walk front, back and side frames at equal height, with enlarged heads, built from the original 2K sources without modifying them. Observed differences:
 
 - A: camo-pattern versus plain beige bucket hat; waist bag versus cross-body satchel; full beard and moustache versus chin beard. Shirt, trousers and shoes match.
 - B: jeans with reflective knee bands versus denim bib overalls; no gloves versus work gloves. Hard hat, hi-vis vest, tool belt and beard match.
+
+**Visual identity confirmation (owner, after reviewing the sheets):**
+
+- **Comparison A — different people.** `cus_static_driver_lunch` and `cus_khaki_hat_floral` are separate characters. The hold is released; their shots are scheduled normally (khaki: idle in wave 2, barber-chair sit in wave 3; driver: walk and idle in wave 5).
+- **Comparison B — same person.** `cus_construction_worker` is the main version. `cus_static_worker_food` is his holding-lunch pose, not a separate customer:
+  - both IDs and all files stay as they are; nothing is renamed, merged or deleted;
+  - `cus_static_worker_food` gets no walk or idle of its own (5 shots marked "not needed"); `cus_construction_worker` keeps idle (wave 2) and barber-chair sit (wave 3);
+  - the two must never be on screen at the same time (`exclusiveWith` in `tools/asset-audit/p4-production.json`). This is recorded for when characters are wired into the game; no game code was changed;
+  - optional polish: redraw the lunch pose in his overalls and gloves so he always looks the same.
+
+**Status:** Decided — 9 shots released from hold, 5 shots not needed, 0 on hold.
 
 ---
 

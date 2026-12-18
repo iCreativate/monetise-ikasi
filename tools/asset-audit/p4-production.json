@@ -1,5 +1,5 @@
 {
-  "_about": "Phase 4A production plan data (planning only, no art). Read by tools/asset-audit/p4-shot-checklist.py together with assets/characters/characters.json to write docs/CHARACTER_SHOT_CHECKLIST.md. Edit here, then re-run the script. wave: order of production (see docs/CHARACTER_ARTWORK_PRODUCTION_PLAN.md). accepted: shots below the frame target that the owner has accepted as they are. sit: whether a front sitting shot is required for this character's role (never added automatically). hold: reason the character is not scheduled until the owner decides.",
+  "_about": "Phase 4A production plan data (planning only, no art). Read by tools/asset-audit/p4-shot-checklist.py together with assets/characters/characters.json to write docs/CHARACTER_SHOT_CHECKLIST.md. Edit here, then re-run the script. wave: order of production (see docs/CHARACTER_ARTWORK_PRODUCTION_PLAN.md). accepted: shots below the frame target that the owner has accepted as they are. sit: whether a front sitting shot is required for this character's role (never added automatically). hold: reason the character is not scheduled until the owner decides. identity: recorded owner decision on who this character is. poseOf: this ID is a pose of another character, not a separate person, so it gets no walk or idle of its own. exclusiveWith: IDs that must never be on screen at the same time (same person).",
   "targets": { "walk": 8, "idle": 4, "work": 4, "sit": 4 },
   "waves": {
     "1": "Spaza vertical slice (roadmap Milestone 3 / 5): the first business players run",
@@ -26,8 +26,8 @@
     "cus_schoolgirl":          { "wave": 1, "sit": false, "note": "Spaza and kota customer." },
     "cus_bucket_hat_rainbow":  { "wave": 1, "sit": false, "note": "Spaza customer." },
     "cus_courier":             { "wave": 2, "sit": true,  "note": "Kota, barber and car wash customer. Barber chair sit in wave 3." },
-    "cus_khaki_hat_floral":    { "wave": 2, "sit": true,  "hold": "Awaiting visual identity confirmation against cus_static_driver_lunch. Keep both IDs separate and on hold; do not merge, rename or share assets.", "note": "Kota, barber and car wash customer. Barber chair sit in wave 3." },
-    "cus_construction_worker": { "wave": 2, "sit": true,  "hold": "Awaiting visual identity confirmation against cus_static_worker_food. Keep both IDs separate and on hold; do not merge, rename or share assets.", "note": "Kota and barber customer. Barber chair sit in wave 3." },
+    "cus_khaki_hat_floral":    { "wave": 2, "sit": true,  "identity": "Distinct person from cus_static_driver_lunch (owner decision, comparison A).", "note": "Kota, barber and car wash customer. Barber chair sit in wave 3." },
+    "cus_construction_worker": { "wave": 2, "sit": true,  "identity": "Main version of this person; cus_static_worker_food is his holding-lunch pose (owner decision, comparison B).", "exclusiveWith": ["cus_static_worker_food"], "note": "Kota and barber customer. Barber chair sit in wave 3." },
     "cus_varsity_bucket_hat":  { "wave": 2, "sit": true,  "note": "Kota and barber customer. Every walk view has only 4 frames. Batch-1 outlined style: new frames must match it." },
     "cus_businesswoman":       { "wave": 3, "sit": true,  "note": "Car wash and salon customer. Salon chair sit in wave 3." },
 
@@ -44,14 +44,15 @@
     "cus_static_b1_young_man_cap_tablet": { "wave": 5, "order": 11, "sit": true,  "note": "Barber customer." },
     "cus_static_b1_construction_worker":  { "wave": 5, "order": 12, "sit": true,  "note": "Barber customer. White hard hat, blue coverall: a different person from cus_construction_worker." },
     "cus_static_b1_businesswoman":        { "wave": 5, "order": 13, "sit": true,  "note": "Salon customer. Long braids: a different person from cus_businesswoman." },
-    "cus_static_driver_lunch":            { "wave": 5, "order": 14, "sit": false, "hold": "Awaiting visual identity confirmation against cus_khaki_hat_floral. Keep both IDs separate and on hold; do not merge, rename or share assets.", "note": "Kota and car wash customer." },
-    "cus_static_worker_food":             { "wave": 5, "order": 15, "sit": false, "hold": "Awaiting visual identity confirmation against cus_construction_worker. Keep both IDs separate and on hold; do not merge, rename or share assets.", "note": "Kota customer." }
+    "cus_static_driver_lunch":            { "wave": 5, "order": 14, "sit": false, "identity": "Distinct person from cus_khaki_hat_floral (owner decision, comparison A).", "note": "Kota and car wash customer." },
+    "cus_static_worker_food":             { "wave": 5, "order": 15, "sit": false, "identity": "Same person as cus_construction_worker, shown holding lunch (owner decision, comparison B). Not a separate customer.", "poseOf": "cus_construction_worker", "exclusiveWith": ["cus_construction_worker"], "note": "Kota customer." }
   },
   "polish": {
     "work_full_body": ["emp_shop_assistant", "emp_kota_cook", "emp_barber", "emp_car_wash_attendant", "emp_hair_stylist"],
     "side_redraw_native": ["emp_shop_assistant", "emp_barber", "emp_car_wash_attendant", "emp_hair_stylist", "cus_bucket_hat_rainbow", "cus_gogo_brown_shawl", "cus_courier", "cus_businesswoman"],
     "front_back_more_motion": ["emp_kota_cook"],
     "sit_stand_frame_without_seat": ["emp_shop_assistant", "emp_kota_cook", "emp_barber", "emp_car_wash_attendant", "emp_hair_stylist"],
-    "idle_to_4": ["emp_barber", "emp_hair_stylist"]
+    "idle_to_4": ["emp_barber", "emp_hair_stylist"],
+    "pose_outfit_match": ["cus_static_worker_food"]
   }
 }
