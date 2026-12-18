@@ -5,6 +5,8 @@
 import { getCtx, toScreen, getZoom } from '../engine.js';
 import { shadeColor } from './primitives.js';
 import { G } from '../game.js';
+import { characterLibrary, CharacterAnimator } from '../character-anim.js';
+import { CHARACTER_HEIGHT_PX } from '../character-config.js';
 
 export let hoveredAgent = null;
 
@@ -40,6 +42,54 @@ export function drawAgent(agent) {
   ctx.fillStyle = 'rgba(0,0,0,0.25)';
   ctx.beginPath(); ctx.ellipse(cx, cy + 2*z, 7*z, 3.5*z, 0, 0, Math.PI*2); ctx.fill();
 
+  const sprite = agent.characterId ? drawCharacterSprite(ctx, agent, cx, cy, z) : false;
+  if (!sprite) drawProceduralBody(ctx, agent, cx, cy, z, color, isWalking);
+  // Sprites stand taller than the procedural figure; lift what sits above the head.
+  const headY = sprite ? cy - SPRITE_LIFT * z : cy;
+
+  // State indicator
+  drawStateIndicator(ctx, agent, cx, headY, z);
+
+  // Energy bar (below feet, above name)
+  drawEnergyBar(ctx, agent, cx, cy, z);
+
+  // Speech bubble
+  if (agent.speech && agent.speechTimer > 0) {
+    drawSpeechBubble(ctx, cx, headY - 40*z, agent.speech, z, agent.speechTimer);
+  }
+
+  // Name tag
+  ctx.fillStyle = isSelected ? '#fff' : 'rgba(255,255,255,0.5)';
+  ctx.font = `${Math.max(8, 9*z)}px system-ui`;
+  ctx.textAlign = 'center';
+  ctx.fillText(agent.name, cx, cy + 12*z);
+}
+
+// Animators are presentation state, kept beside the agent rather than in G.
+const animators = new WeakMap();
+const SPRITE_LIFT = CHARACTER_HEIGHT_PX - 32;
+
+function drawCharacterSprite(ctx, agent, cx, cy, z) {
+  if (!characterLibrary.ready || !characterLibrary.has(agent.characterId)) return false;
+  let a = animators.get(agent);
+  const now = performance.now();
+  if (!a) {
+    a = { anim: new CharacterAnimator(agent.characterId), x: agent.x, y: agent.y, t: now };
+    animators.set(agent, a);
+  }
+  const dt = Math.min(0.1, (now - a.t) / 1000) * (G.gameSpeed || 0);
+  const dx = agent.x - a.x, dy = agent.y - a.y;
+  if (Math.abs(dx) + Math.abs(dy) > 0.001) a.anim.face(dx, dy);
+  a.x = agent.x; a.y = agent.y; a.t = now;
+
+  // Work clips can be waist-up busts that only read correctly behind a counter,
+  // so standing agents use idle (the assistant's idle already serves with a card machine).
+  a.anim.setState(agent.state === 'walking' ? 'walking' : 'idle');
+  a.anim.update(dt);
+  return a.anim.draw(ctx, cx, cy, z, { shadow: false });
+}
+
+function drawProceduralBody(ctx, agent, cx, cy, z, color, isWalking) {
   const legAnim = isWalking ? Math.sin(agent.frame * 0.5) * 3 * z : 0;
   const armAnim = isWalking ? Math.sin(agent.frame * 0.5 + Math.PI) * 2 * z : 0;
 
@@ -93,23 +143,6 @@ export function drawAgent(agent) {
 
   // Accessory
   drawAccessory(ctx, agent, cx, cy, z);
-
-  // State indicator
-  drawStateIndicator(ctx, agent, cx, cy, z);
-
-  // Energy bar (below feet, above name)
-  drawEnergyBar(ctx, agent, cx, cy, z);
-
-  // Speech bubble
-  if (agent.speech && agent.speechTimer > 0) {
-    drawSpeechBubble(ctx, cx, cy - 40*z, agent.speech, z, agent.speechTimer);
-  }
-
-  // Name tag
-  ctx.fillStyle = isSelected ? '#fff' : 'rgba(255,255,255,0.5)';
-  ctx.font = `${Math.max(8, 9*z)}px system-ui`;
-  ctx.textAlign = 'center';
-  ctx.fillText(agent.name, cx, cy + 12*z);
 }
 
 function drawAccessory(ctx, agent, cx, cy, z) {

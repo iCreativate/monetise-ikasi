@@ -3,6 +3,7 @@
 // ═══════════════════════════════════════════════════════════════
 
 import { findPath } from './pathfinding.js';
+import { customerDialogue, checkoutCustomer, customerLeaveSpeech, roomVisitorCapacity } from './business.js';
 import { getWalkable, getRoomInstances, findRoomByType, findAllRoomsByType } from './map.js';
 import {
   MAP_W, MAP_H,
@@ -39,10 +40,27 @@ const _occupiedStates = new Set([
   'entering_room', 'seated_waiting', 'agent_arriving', 'in_conversation',
 ]);
 
+// "Occupied" = no room for another visitor. Most rooms take one at a time;
+// a business counter can take one per customer spot.
 export function isRoomOccupiedByVisitor(room, visitors) {
-  return visitors.some(v =>
-    v.targetRoom === room && _occupiedStates.has(v.state)
-  );
+  const capacity = roomVisitorCapacity(room);
+  if (capacity > 1) {
+    // Shared counters are full when every customer spot is held (spots free up on leave()).
+    const holds = v => v.spot || v.claimedChair;
+    const held = visitors.filter(v => v.targetRoom === room && holds(v) && v.state !== 'gone').length;
+    const arriving = visitors.filter(v => v.targetRoom === room && !holds(v) && v.state === 'entering_room').length;
+    return held + arriving >= capacity;
+  }
+  let n = 0;
+  for (const v of visitors) {
+    if (v.targetRoom === room && _occupiedStates.has(v.state) && ++n >= capacity) return true;
+  }
+  return false;
+}
+
+function spotTaken(pos, self) {
+  return (Visitor._allVisitors || []).some(v =>
+    v !== self && v.state !== 'gone' && v.spot && v.spot.x === pos.x && v.spot.y === pos.y);
 }
 
 export class Visitor {
@@ -189,8 +207,11 @@ export class Visitor {
       const room = this.targetRoom;
       const walkable = getWalkable();
       let found = false;
-      for (const pos of [...(room.customerPositions || []), ...room.workPositions]) {
-        if (walkable[pos.y]?.[pos.x] && this.moveTo(pos.x, pos.y)) { found = true; break; }
+      // Staff spots are only a fallback for rooms without customer spots.
+      const spots = room.customerPositions?.length ? room.customerPositions : room.workPositions;
+      for (const pos of spots) {
+        if (spotTaken(pos, this)) continue;
+        if (walkable[pos.y]?.[pos.x] && this.moveTo(pos.x, pos.y)) { this.spot = pos; found = true; break; }
       }
       if (!found) {
         const cx = room.x + Math.floor(room.w / 2);
@@ -222,13 +243,15 @@ export class Visitor {
     if (this.patience > 0.7) this.satisfaction += 0.2;
 
     // Pick a dialogue sequence
+    const shopSeq = this.type === 'customer' ? customerDialogue(this) : null;
     const seqs = VISITOR_DIALOGUES[this.type];
-    this._dialogueSeq = seqs ? pick(seqs) : null;
+    this._dialogueSeq = shopSeq || (seqs ? pick(seqs) : null);
     this._linePause = 0;
   }
 
   leave(happy) {
     this.state = 'leaving';
+    this.spot = null;
     this.converted = happy && (this.type === 'customer' || this.type === 'client');
     // Release chair
     if (this.claimedChair) {
@@ -242,7 +265,10 @@ export class Visitor {
       this.assignedAgent._servingVisitor = null;
     }
     this.assignedAgent = null;
-    if (happy) {
+    const shopSpeech = this.type === 'customer' ? customerLeaveSpeech(this, happy) : null;
+    if (shopSpeech) {
+      this.say(shopSpeech, 120);
+    } else if (happy) {
       const happySpeech = this.type === 'customer'
         ? pick(['Great find! 🛍️', 'Love it! 👗', 'I\'ll be back!', 'Amazing style! ⭐'])
         : pick(['Thanks! 😊', 'Great! 👍', 'Nice office!', 'Impressed! ⭐']);
@@ -472,6 +498,10 @@ export class Visitor {
       this.state = 'wrapping_up';
       this.stateTimer = 0;
       this.seated = false;
+      if (this.type === 'customer' && this.basket) {
+        checkoutCustomer(this);
+        return;
+      }
       this.say(pick(['Goodbye!', 'Thanks for your time!', 'See you soon!']), 60);
       return;
     }

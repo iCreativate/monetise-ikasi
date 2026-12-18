@@ -1,0 +1,79 @@
+# Spaza Shop — first playable business
+
+The player's spaza in the township is a working shop: stock is bought at wholesale, refilled onto shelves, sold to customers at the counter, and every rand is accounted for. Office-style client projects are switched off for this business (`clientProjects: false`), so sales are the only income.
+
+## Starting conditions
+
+| Item | Value | Where |
+|------|-------|-------|
+| Starting cash | R5,000.00 | `SPAZA_BUSINESS.startCash` |
+| Opening stock budget | R1,500.00 (R1,421.00 spent with the default quantities) | `openingStockBudget`, each product's `openingQty` |
+| Shop premises | Owned: the prebuilt shopfront is not charged | `startTownship({ chargePrebuilt: false })` |
+| Shop assistant | Thandi, `emp_shop_assistant`, role `shop_assistant`, R100/day, posted at the shopfront counter | `SPAZA_BUSINESS.assistant` |
+
+Opening stock is a real purchase from the starting cash, so no money is created: the player starts with R3,579.00 cash and R1,421.00 of stock at cost.
+
+## Catalogue
+
+Rand values are balancing defaults, not supplier prices. All are in `src/business-config.js`.
+
+| Product | Cost | Price | Margin | Shelf | Storeroom | Order qty | Demand |
+|---------|------|-------|--------|-------|-----------|-----------|--------|
+| Cool drink 500 ml | R9.50 | R14.00 | 32% | 24 | 72 | 24 | high |
+| Bottled water 500 ml | R5.00 | R8.00 | 38% | 12 | 48 | 12 | medium |
+| Bread loaf | R15.50 | R19.00 | 18% | 12 | 24 | 10 | high |
+| Milk 1 L | R16.00 | R20.00 | 20% | 10 | 24 | 8 | high |
+| Eggs (6) | R19.00 | R25.00 | 24% | 8 | 18 | 6 | medium |
+| Chips packet | R6.50 | R10.00 | 35% | 24 | 60 | 20 | high |
+| Sweets pack | R4.00 | R6.00 | 33% | 24 | 60 | 20 | medium |
+| Chocolate bar | R9.00 | R13.00 | 31% | 16 | 36 | 12 | medium |
+| Cooking oil 750 ml | R28.00 | R35.00 | 20% | 6 | 12 | 4 | low |
+| Sugar 1 kg | R20.00 | R25.00 | 20% | 6 | 15 | 5 | low |
+| Rice 1 kg | R22.00 | R28.00 | 21% | 6 | 15 | 5 | low |
+| Household essentials | R12.00 | R16.00 | 25% | 10 | 24 | 8 | medium |
+
+Demand labels come from the `demand` weight (≥ 0.6 high, ≥ 0.35 medium).
+
+## Rules
+
+**Ledger (`src/inventory.js`).** Business-agnostic and free of game state, so other shop-style businesses can reuse it with their own catalogue. All money is integer cents. Every operation validates fully before changing anything, so a refused call leaves cash and stock exactly as they were.
+
+- *Purchase*: whole positive quantity, known product, fits the storeroom (`storeCap`), enough cash. Stock lands in the storeroom; unit cost is a weighted average so COGS stays right if wholesale prices change.
+- *Restock*: storeroom → shelf, up to `shelfCap`. Thandi tops up the emptiest shelf every 25 ticks (6 units); the dashboard's **Restock shelves** button fills everything at once.
+- *Sale*: all-or-nothing basket. Repeated lines for one product are combined before checking shelf stock; storeroom stock is not sellable. Cash rises by the selling price, revenue and COGS are recorded, and the transaction id is remembered so the same sale cannot be applied twice.
+- *Day close*: net profit = revenue − COGS − operating expenses (wages, rent). Stock purchases are not expenses; they become stock value and reach profit through COGS. The game's daily profit history uses the same formula.
+
+**Customers (`src/business.js`, `src/visitor.js`).** Arrivals: 20 a day at reputation 50, scaled by reputation, up to 14 on the map. Each customer picks 1–4 products by demand weight. At the counter they ask for what is on the shelf ("Molo! Bread loaf and milk 1 l, please."), the assistant quotes the real total, and the sale is committed when the conversation ends. If nothing they want is in stock they leave empty-handed, it counts as a walk-out and reputation drops by 0.4. Each complete sale adds 0.25 reputation (reputation is rounded daily after a 0.3 decay, so smaller gains vanish).
+
+The counter serves up to 3 customers at once (one per customer spot). Customers never stand on staff spots. The assistant waits at the counter instead of wandering, and serves from where she stands.
+
+**Warnings.** A toast fires once when a product runs low (shelf + storeroom ≤ 25% of shelf capacity) and once when it sells out; ordering resets the warning.
+
+## Dashboard
+
+**🏪 Shop** in the HUD opens the dashboard: cash, stock value at cost, today's revenue, COGS, gross profit, daily expenses (charged at day end), net profit, stock bought, sales and walk-outs, yesterday's closed figures, products running low, and every product with shelf/storeroom levels, cost, price, margin and demand. Each product has an **Order** button for its reorder quantity, trimmed to storeroom space and cash; it shows "Storeroom full" or "Not enough cash" when nothing can be ordered. Amounts use `formatMoney(…, { cents: true })`, e.g. `R1,250.00`. All labels are in `SPAZA_BUSINESS.strings`.
+
+## Measured balance
+
+Simulated in the browser with the real game code (`simulationTick` driven directly, rendering off):
+
+| Player | 20 days |
+|--------|---------|
+| Reorders when a product falls to half a shelf | 8–11 sales/day, net −R61 on day 1 then mostly positive, **+R309.50** total, reputation 35 → 72, no walk-outs |
+| Never reorders | Sells out by day 8, walk-outs rise to 10/day, reputation 39 → 20, losing R140/day |
+
+Sales are capped by counter speed (one assistant plus the owner), so higher reputation fills the queue rather than raising sales. Knobs: `customers.perDay`, `linePauses`, `walkSpeedMult`, `counterCapacity`, `assistant.dailyWage`, product prices.
+
+## Tests
+
+`node tools/business-ledger-test.mjs` — 25 checks: catalogue validity, opening stock within budget and paid from cash, purchases, insufficient funds, exact-funds purchase, storeroom limits, invalid quantities and products, restock limits, sales updating stock/cash/revenue/COGS, out-of-stock and storeroom-only stock, combined basket lines, duplicate transactions, invalid baskets and prices, a 5,000-step random run with no negative stock or cash, money conservation (cash + stock at cost changes only by gross profit), weighted average cost, day close, low/out status, and plain-data serialisation.
+
+## Not done yet
+
+- Save/load: `G.business` is plain data and ready for it, but nothing saves it.
+- Price setting, supplier choice, delivery delay, perishables (bread and milk do not spoil), theft and credit sales.
+- Hiring is still the office hire list; a second shop assistant can be hired but is not given a sprite or a counter post.
+- Older UI still writes `$` in places (project cards, events, loan modal, game-over, some analytics); the HUD, shop, build and hire costs, raise and loan toasts use Rand.
+- The level intro ("The Garage") and upstream tutorial hints are office-themed.
+- `tools/balance-sim.js` models the office economy only.
+- Assistant work clips are waist-up busts meant for behind-counter placement; she uses walk and idle (her idle already shows the card machine).

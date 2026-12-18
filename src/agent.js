@@ -163,6 +163,15 @@ export class Agent {
     return false;
   }
 
+  // stationRoom is a room type key; true when the agent is at (or heading to) one of its work positions.
+  returnToStation() {
+    const room = getRoomInstances().find(r => r.typeKey === this.stationRoom && r.constructionProgress >= 1);
+    if (!room) return false;
+    const tx = Math.round(this.x), ty = Math.round(this.y);
+    if (room.workPositions.some(p => p.x === tx && p.y === ty)) return true;
+    return this.moveToRoom(room.id);
+  }
+
   moveToRoom(roomId) {
     const rooms = getRoomInstances();
     const room = rooms[roomId];
@@ -423,6 +432,8 @@ export class Agent {
           const needsEnergyBreak = this.energy < 0.4 && Math.random() < 0.7;
           if (needsEnergyBreak || (this.mood < 0.5 && Math.random() < 0.5)) {
             this.startBreak();
+          } else if (this.stationRoom && this.returnToStation()) {
+            // Posted staff (e.g. the counter) wait at their station instead of wandering.
           } else if (Math.random() < 0.3) {
             const rooms = getRoomInstances();
             const br = rooms.find(r => r.typeKey === 'breakroom');

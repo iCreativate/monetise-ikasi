@@ -73,11 +73,12 @@ export function buildTownshipMap() {
 
 // Called once the player starts: the prebuilt shop is paid for at its
 // normal build cost, exactly as if the player had built it first.
-export function startTownship() {
+// A business that owns its premises (the spaza) skips the build charge.
+export function startTownship({ chargePrebuilt = true } = {}) {
   const all = { ...OFFICE_TYPES, ...COMMON_ROOMS };
   let total = 0;
   for (const pr of T.plan.prebuiltRooms) total += all[pr.type]?.cost || 0;
-  if (total > 0) {
+  if (chargePrebuilt && total > 0) {
     G.money -= total;
     G.uiDirty = true;
   }

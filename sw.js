@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v0.9';
+const CACHE_VERSION = 'v0.10';
 
 const PRECACHE_URLS = [
   './',
@@ -29,6 +29,10 @@ const PRECACHE_URLS = [
   './src/world-config.js',
   './src/world.js',
   './src/format.js',
+  './src/character-anim.js',
+  './src/business-config.js',
+  './src/inventory.js',
+  './src/business.js',
   './src/renderer/index.js',
   './src/renderer/props.js',
   './src/renderer/world.js',
@@ -52,6 +56,7 @@ const PRECACHE_URLS = [
   './src/ui/strategy-panel.js',
   './src/ui/loan.js',
   './src/ui/world-panel.js',
+  './src/ui/business-panel.js',
   './assets/office-bgm.mp3',
   './assets/jazz-bgm.mp3',
   './assets/chill-lobby-bgm.mp3',

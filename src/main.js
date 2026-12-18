@@ -31,6 +31,9 @@ import { initHudPopovers } from './ui/hud-popover.js';
 import { aiCeoTick, toggleAiCeo, enableAiCeo } from './ai-ceo.js';
 import { TOWNSHIP_WORLD } from './world-config.js';
 import { isTownshipEnabled, getTownshipPlan, buildTownshipMap, startTownship, updateWorld, selectWorld, getStartCamera } from './world.js';
+import { SPAZA_BUSINESS, startBusiness } from './business.js';
+import { loadCharacterLibrary, characterLibrary } from './character-anim.js';
+import { showBusinessButton, refreshBusinessPanel, showBusinessBriefing } from './ui/business-panel.js';
 import { worldHitTest } from './renderer/world.js';
 import { showWorldPanel, hideWorldPanel, refreshWorldPanel } from './ui/world-panel.js';
 import { formatMoney } from './format.js';
@@ -88,6 +91,7 @@ placeRoom('lobby', lp.x, lp.y, 5, 3);
 if (township) {
   // Roads, yard path and the player's spaza
   buildTownshipMap();
+  showBusinessBriefing(SPAZA_BUSINESS);
   const cam = getStartCamera();
   centerOn(cam.x, cam.y, cam.zoom);
 } else {
@@ -180,7 +184,8 @@ if (pickerBtn) {
     G.companyType = selectedCompanyType;
     const companyDef = COMPANY_TYPES[selectedCompanyType];
     G.unlockedRooms = new Set(companyDef.startUnlocked);
-    if (township) startTownship();
+    const business = township && SPAZA_BUSINESS.companyType === selectedCompanyType ? SPAZA_BUSINESS : null;
+    if (township) startTownship({ chargePrebuilt: !business });
 
     // Hide picker, start game
     pickerModal.style.display = 'none';
@@ -197,6 +202,10 @@ if (pickerBtn) {
     ceo.alignment = 1.0; // CEO always knows the vision
     G.agents.push(ceo);
     G.ceo = ceo;
+    if (business) {
+      startBusiness(business, { x: ceoLp.x + 3, y: ceoLp.y + 1 });
+      showBusinessButton();
+    }
 
     if (startWithAiCeo) {
       G.gameSpeed = 2;
@@ -236,7 +245,7 @@ function showExpansionPopup(exp, sx, sy) {
     <div style="font-size: 13px; font-weight: 700; margin-bottom: 4px;">🗺️ ${exp.name}</div>
     <div style="font-size: 11px; color: #a08870; margin-bottom: 10px;">${exp.w}×${exp.h} tiles of new land</div>
     <div style="font-size: 18px; font-weight: 800; margin-bottom: 12px; color: ${canAfford ? '#50c878' : '#e05050'}">
-      $${exp.cost.toLocaleString()}
+      ${formatMoney(exp.cost)}
     </div>
     <div style="display: flex; gap: 8px; justify-content: center;">
       <button id="exp-buy-btn" ${canAfford ? '' : 'disabled'} style="
@@ -533,6 +542,7 @@ function gameLoop(time) {
     updateStrategyPanel();
     updateCashflowGraph();
     if (township) { updateWorld(); refreshWorldPanel(); }
+    refreshBusinessPanel();
     // Refresh build panel affordability
     if (uiCounter % 60 === 0) {
       const panel = document.getElementById('build-panel');
@@ -545,6 +555,8 @@ function gameLoop(time) {
 }
 
 // ─── Start ─────────────────────────────────────────────────
+// Optional: without it, characters keep their procedural drawing.
+loadCharacterLibrary().then(ok => { if (ok) characterLibrary.preload([SPAZA_BUSINESS.assistant.characterId]); });
 updateUI();
 updateStrategyPanel();
 requestAnimationFrame(gameLoop);

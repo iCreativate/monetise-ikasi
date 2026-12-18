@@ -81,6 +81,8 @@ export const G = {
 
   // Township world: plot statuses by plot id, and the selected building/plot/landmark
   world: { plots: {}, selected: null },
+  // Playable business ledger (inventory.js createLedger); null when the run has none
+  business: null,
   buildMode: false,
 
   // Tutorial
@@ -263,6 +265,7 @@ export const G = {
     this.selectedAgent = null;
     this.uiDirty = true;
     this.world = { plots: {}, selected: null };
+    this.business = null;
     this.buildMode = false;
     this.tutorialStep = 0;
     this.completedTriggers = new Set();

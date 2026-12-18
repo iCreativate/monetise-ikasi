@@ -22,6 +22,7 @@
 | [CHARACTER_ANIMATION_STANDARDS.md](CHARACTER_ANIMATION_STANDARDS.md) | Delivery format, scale, baseline, walk/idle/work/sit rules and acceptance checks for new character art |
 | [SPAZA_INTERIOR.md](SPAZA_INTERIOR.md) | Spaza interior: integrated and missing prop art, layout, depth sorting, loading, what is not wired yet |
 | [TOWNSHIP_WORLD.md](TOWNSHIP_WORLD.md) | Township world: layout, plots and statuses, touch camera, selection, rendering and depth sorting, assets used and missing |
+| [SPAZA_BUSINESS.md](SPAZA_BUSINESS.md) | Spaza shop business: start conditions, catalogue, ledger rules, customers, dashboard, measured balance, tests, gaps |
 | [BUILDING_VARIANTS.md](BUILDING_VARIANTS.md) | Day / night / damaged / construction registration, scale factors and anchors; spaza dark-variant investigation |
 | [TRADEMARK_REPLACEMENTS.md](TRADEMARK_REPLACEMENTS.md) | Third-party marks found, blocked assets, fictional replacement references |
 | [PWA_ICON_REPORT.md](PWA_ICON_REPORT.md) | Launcher/PWA icon problem, masters reviewed, icons built, manifest changes |
