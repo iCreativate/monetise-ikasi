@@ -17,6 +17,7 @@
 | [CHARACTER_ANIMATION_REPORT.md](CHARACTER_ANIMATION_REPORT.md) | Character animation manager, state/direction coverage, missing and inconsistent animations, business mapping |
 | [CHARACTER_MISSING_SHOTS.md](CHARACTER_MISSING_SHOTS.md) | Every missing character state and view, and cycles that are too short (generated) |
 | [CHARACTER_ARTWORK_PRODUCTION_PLAN.md](CHARACTER_ARTWORK_PRODUCTION_PLAN.md) | Phase 4A: character art production order (waves), identity locks, owner decisions |
+| [CHARACTER_DECISIONS.md](CHARACTER_DECISIONS.md) | Approved character production decisions (duplicate holds, salon cast, art styles, release order) |
 | [CHARACTER_SHOT_CHECKLIST.md](CHARACTER_SHOT_CHECKLIST.md) | Every character, state and view: existing vs target frames, mandatory/optional/future status (generated) |
 | [CHARACTER_ANIMATION_STANDARDS.md](CHARACTER_ANIMATION_STANDARDS.md) | Delivery format, scale, baseline, walk/idle/work/sit rules and acceptance checks for new character art |
 | [BUILDING_VARIANTS.md](BUILDING_VARIANTS.md) | Day / night / damaged / construction registration, scale factors and anchors; spaza dark-variant investigation |

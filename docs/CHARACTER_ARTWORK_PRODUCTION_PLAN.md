@@ -4,6 +4,7 @@ Status: **planning only.** No artwork has been generated and no game code has ch
 
 Companion documents:
 
+- `CHARACTER_DECISIONS.md`: approved production decisions and remaining blocked items.
 - `CHARACTER_SHOT_CHECKLIST.md`: every character, state and view, with existing and target frame counts and status (generated).
 - `CHARACTER_ANIMATION_STANDARDS.md`: the rules every new frame must meet.
 - `CHARACTER_MISSING_SHOTS.md`, `CHARACTER_ANIMATION_REPORT.md`, `CHARACTER_MANIFEST.md`: the audit this plan builds on.
@@ -34,10 +35,10 @@ Inputs read: `assets/characters/characters.json` (build `dcb74e8abe`), the P3 mi
 
 | Scope | Value |
 |-------|-------|
-| Mandatory shots required | 134 |
-| Frames to draw for them (at most) | 872 |
-| Shots on hold (identity questions) | 10 |
-| Shots blocked (owner decision) | 1 |
+| Mandatory shots required | 130 |
+| Frames to draw for them (at most) | 856 |
+| Shots on hold (awaiting visual identity confirmation) | 14 |
+| Shots blocked (blocked artwork requirement) | 1 |
 
 Optional polish and future views are listed separately in the checklist and are not counted in these totals.
 
@@ -67,7 +68,15 @@ Kota, spaza and car wash customers do not sit.
 
 ## 4. Production order
 
-Order follows the roadmap. The spaza shop is the first playable business (Milestone 3, art in Milestone 5); the kota takeaway is next, since its building art is already exported. The car wash, barber chair and salon chair come with the "diversify" step of the tech tree; second hires and more customer variety come after.
+Order follows the confirmed business release order (`CHARACTER_DECISIONS.md` section 4):
+
+1. Spaza shop (Wave 1)
+2. Kota takeaway (Wave 2)
+3. Barber shop (Wave 3)
+4. Car wash (Wave 3)
+5. Hair salon (Wave 3)
+
+Waves 1 and 2 are locked in this order (do not swap spaza and kota). Second hires (Wave 4) and more customer variety (Wave 5) follow.
 
 ### Complete first: wave 1, spaza shop (6 shots, at most 32 frames)
 
@@ -75,32 +84,36 @@ These characters are on screen from the first minute.
 
 | Order | Character | Shots | Why first |
 |-------|-----------|-------|-----------|
-| 1 | `cus_mother_child` | walk E, W 3 → 8; idle S 0 → 4 | Visible defect today (3-frame side walk). In the spaza, kota and salon casts. |
+| 1 | `cus_mother_child` | walk E, W 3 → 8; idle S 0 → 4 | Visible defect today (3-frame side walk). In the spaza and kota casts (temporarily removed from hair salon). |
 | 2 | `cus_gogo_brown_shawl` | idle S 0 → 4 | Spaza regular; also in the salon cast. |
 | 3 | `cus_schoolgirl` | idle S 0 → 4 | Spaza and kota customer. |
 | 4 | `cus_bucket_hat_rainbow` | idle S 0 → 4 | Spaza customer. |
 | — | `emp_shop_assistant` | none | Owner accepted all existing shots. |
 
-### Wave 2: kota takeaway (11 shots, at most 68 frames)
+### Wave 2: kota takeaway (9 shots, at most 60 frames; 2 on hold)
 
 | Order | Character | Shots |
 |-------|-----------|-------|
 | 1 | `emp_kota_cook` | walk E, W 4 → 8 (owner request); idle S 3 → 4 |
 | 2 | `cus_varsity_bucket_hat` | walk S, N, E, W 4 → 8; idle S 0 → 4 |
 | 3 | `cus_courier` | idle S 0 → 4 |
-| 4 | `cus_khaki_hat_floral` | idle S 0 → 4 |
-| 5 | `cus_construction_worker` | idle S 0 → 4 |
+| on hold | `cus_khaki_hat_floral` | idle S 0 → 4 (awaiting visual identity confirmation against `cus_static_driver_lunch`) |
+| on hold | `cus_construction_worker` | idle S 0 → 4 (awaiting visual identity confirmation against `cus_static_worker_food`) |
 
-### Wave 3: car wash, barber chair, salon chair (9 shots, at most 36 frames; 1 blocked)
+### Wave 3: barber shop, car wash, hair salon (7 shots, at most 28 frames; 2 on hold, 1 blocked)
+
+Ordered by the confirmed release sequence: barber shop (3), car wash (4), hair salon (5).
 
 | Order | Character | Shots |
 |-------|-----------|-------|
-| 1 | `emp_car_wash_attendant` | idle S 2 → 4; sit S with proper sit-down and stand-up transitions, 3 → at least 4 (owner request) |
-| 2 | `cus_businesswoman` | idle S 0 → 4; salon-chair sit S 0 → 4 |
-| 3 | Barber-chair sits, S 0 → 4 each | `cus_khaki_hat_floral`, `cus_construction_worker`, `cus_courier`, `cus_varsity_bucket_hat` |
+| 1 | Barber-chair sits, S 0 → 4 each | `cus_courier`, `cus_varsity_bucket_hat` |
+| — | `emp_barber` | none (owner accepted) |
+| 2 | `emp_car_wash_attendant` | idle S 2 → 4; sit S with proper sit-down and stand-up transitions, 3 → at least 4 (owner request) |
+| 3 | `cus_businesswoman` | idle S 0 → 4; salon-chair sit S 0 → 4 |
 | 4 | Salon-chair sit, S 0 → 4 | `cus_gogo_brown_shawl` |
-| — | `emp_barber`, `emp_hair_stylist` | none (owner accepted) |
-| blocked | `cus_mother_child` sit | Owner decision needed (section 6) |
+| — | `emp_hair_stylist` | none (owner accepted) |
+| on hold | Barber-chair sits, S 0 → 4 each | `cus_khaki_hat_floral`, `cus_construction_worker` (awaiting visual identity confirmation) |
+| blocked | `cus_mother_child` salon sit | Blocked artwork requirement: temporarily removed from hair salon cast; preferred future artwork is one coherent sprite showing the mother seated with the child standing beside her |
 
 ### Wave 4: second hire per business (36 shots, at most 240 frames)
 
@@ -119,7 +132,7 @@ Each character needs a model sheet first (they exist only as one front pose), th
 | 5 | `emp_static_hair_stylist` | Hair salon |
 | 6 | `emp_static_car_wash_attendant` | Car wash |
 
-The static employees are batch-1 outlined art, a different cast and style from the animated employees. Producing them in their own style keeps their identity but mixes two styles on screen. Restyling them would change their identity, so it is not done without an owner decision (section 6).
+The static employees are batch-1 outlined art, a different cast and style from the animated employees. Per the approved art-style decision (`CHARACTER_DECISIONS.md` section 3), both styles are preserved; do not restyle or repaint them. Visual compatibility is maintained through consistent scale, ground alignment, shadows, lighting and rendering.
 
 ### Wave 5: more customer variety (72 shots, at most 496 frames; 10 on hold)
 
@@ -196,14 +209,14 @@ The brief for every shot must quote the identity line and attach the reference f
 | `cus_static_b1_gogo_elder` | Elderly woman, blue headscarf and dress, beige cardigan, walking stick and handbag. Batch-1 outlined. | `customers/A_character_sprite_collection.png` |
 | `cus_static_b1_teen_shopper` | Teen in black bucket hat, bomber jacket, cargo trousers, shopping bags. Batch-1 outlined. | `customers/A_character_sprite_collection.png` |
 
-## 6. Decisions needed from the owner
+## 6. Approved decisions and remaining open items
 
-1. **Possible duplicate identities.** These were compared side by side; nothing has been shared or merged.
-   - **`cus_static_driver_lunch` and `cus_khaki_hat_floral`:** same khaki bucket hat, cream floral shirt, cargo trousers and satchel, in the same painterly style.
-   - **`cus_static_worker_food` and `cus_construction_worker`:** same yellow hard hat, orange hi-vis vest, tool belt and jeans.
-   - **If they are the same person:** record an ID correction in `CHARACTER_MANIFEST.md`. The static pose becomes an extra pose of the walking character, so the walk is not borrowed but belongs to the same identity. The static ID stays as an alias.
-   - **If they are different people:** produce them as separate characters in wave 5.
-   - Until you decide, both static IDs are **on hold** (10 shots).
+Full record: `CHARACTER_DECISIONS.md`.
+
+1. **Possible duplicate characters (open — awaiting visual identity confirmation).** Keep all four IDs separate and on hold for new production; do not merge, rename, share assets or assume they are the same person:
+   - `cus_static_driver_lunch` and `cus_khaki_hat_floral`
+   - `cus_static_worker_food` and `cus_construction_worker`
+   - 14 new shots are **on hold** across these four IDs until visual identity confirmation is recorded. Existing working walks remain preserved.
 2. **Checked and judged different people** (no action needed):
    - `cus_static_b1_man_bucket_hat` and `cus_khaki_hat_floral` (jeans, outlined style);
    - `cus_static_parent_food` and the mother in `cus_mother_child` (navy top, different skirt);
@@ -211,13 +224,9 @@ The brief for every shot must quote the identity line and attach the reference f
    - `cus_static_b1_gogo_elder` and `cus_gogo_brown_shawl`;
    - `cus_static_b1_businesswoman` and `cus_businesswoman`;
    - `cus_static_b1_construction_worker` and `cus_construction_worker`.
-3. **Mother and child in the salon.** The salon cast includes `cus_mother_child`, which is a single two-person sprite. Either:
-   - she sits with the child standing beside her, in one new sit sprite; or
-   - the group is removed from the salon cast.
-
-   This sit is **blocked** until you decide.
-4. **Two art styles.** The static employees and the batch-1 customers are outlined; the animated cast is painterly. Producing each character in its own style keeps identity (the default in this plan). Restyling would change the characters and is not planned.
-5. **Order of waves.** The plan follows the roadmap (spaza, then kota, then diversify). If the kota takeaway ships first, swap waves 1 and 2; no shot changes.
+3. **Mother and child in the salon (blocked artwork requirement).** `cus_mother_child` has been temporarily removed from `BUSINESS_CAST.hair_salon.customers` in `src/character-config.js` and remains in `spaza_shop` and `kota_takeaway`. The preferred future artwork is one coherent character sprite showing the mother seated with the child standing beside her. Do not combine unrelated sprites or invent a replacement.
+4. **Art style preservation (approved).** Preserve both existing art styles: outlined for static employees and first-batch customers; painterly for the animated cast. Do not globally restyle, repaint or replace characters. Maintain compatibility through consistent scale, ground alignment, shadows, lighting and rendering.
+5. **Business release order (approved).** Confirmed initial release order: 1. Spaza shop, 2. Kota takeaway, 3. Barber shop, 4. Car wash, 5. Hair salon. Waves 1 and 2 are locked in this order.
 
 ## 7. IDs
 
