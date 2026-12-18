@@ -24,6 +24,7 @@ import {
   clearCandidatesForRole,
   hasHRStaff,
 } from '../recruitment.js';
+import { formatMoney } from '../format.js';
 
 let buildPanelEl = null;
 let selectedHireRole = null;
@@ -60,7 +61,7 @@ function renderRoomButton(key, def) {
       <span class="room-icon">${def.icon}</span>
       <span class="room-info">
         <span class="room-name">${def.name}</span>
-        <span class="room-cost ${canAfford ? '' : 'too-expensive'}">$${cost.toLocaleString()}${count > 0 ? ` (${count})` : ''}</span>
+        <span class="room-cost ${canAfford ? '' : 'too-expensive'}">${formatMoney(cost)}${count > 0 ? ` (${count})` : ''}</span>
         <span class="room-role">${roleText}</span>
       </span>
     </button>
@@ -119,7 +120,7 @@ function renderBuildSection() {
           <span class="room-icon">🗺️</span>
           <span class="room-info">
             <span class="room-name">${exp.name}</span>
-            <span class="room-cost ${canAfford ? '' : 'too-expensive'}">$${exp.cost.toLocaleString()}</span>
+            <span class="room-cost ${canAfford ? '' : 'too-expensive'}">${formatMoney(exp.cost)}</span>
             <span class="room-role">${statusText}</span>
           </span>
         </button>
@@ -135,7 +136,7 @@ function renderBuildSection() {
       <div class="budget-control">
         <input type="range" id="budget-slider" min="0" max="500" step="10" value="${G.marketingBudget}">
         <div class="budget-display">
-          <span class="budget-amount">$${G.marketingBudget}/day</span>
+          <span class="budget-amount">${formatMoney(G.marketingBudget)}/day</span>
         </div>
         <div class="budget-hint">Spend on ads to attract more clients</div>
       </div>
@@ -164,7 +165,7 @@ function renderCandidateCards(key, role, candidates) {
         </div>
         <div class="candidate-meta" style="color:${tierColor}">${stars} ${tier.label}</div>
         <div class="candidate-meta">Skill ${Math.round(c.skill * 100)}% · Mood ${Math.round(c.mood * 100)}% · <span style="color:${c.iq >= 1.3 ? '#f0d050' : c.iq >= 1.0 ? '#b0c8e8' : 'var(--text-dim)'}">🧠 ${getIQLabel(c.iq).label}</span></div>
-        <div class="candidate-meta">Salary $${c.salary}/day · Signing $${c.signingCost}</div>
+        <div class="candidate-meta">Salary ${formatMoney(c.salary)}/day · Signing ${formatMoney(c.signingCost)}</div>
         <button class="candidate-hire-btn" data-role="${key}" data-candidate-id="${c.id}">
           Hire Candidate
         </button>
@@ -202,7 +203,7 @@ function renderHireSection() {
         <span class="hire-emoji">${role.emoji}</span>
         <span class="hire-info">
           <span class="hire-title">${role.title}${hasCandidates ? ` <span style="color:var(--success);font-size:10px">● ${candidates.length} ready</span>` : ''}</span>
-          <span class="hire-salary">Base $${salary}/day${count > 0 ? ` · ${count} hired` : ''}</span>
+          <span class="hire-salary">Base ${formatMoney(salary)}/day${count > 0 ? ` · ${count} hired` : ''}</span>
         </span>
       </button>
     `;
@@ -252,7 +253,7 @@ export function renderBuildPanel() {
         if (!exp) return;
         if (G.money < exp.cost) {
           sfxError();
-          showToast(`Not enough funds! Need $${exp.cost.toLocaleString()}`);
+          showToast(`Not enough funds! Need ${formatMoney(exp.cost)}`);
           return;
         }
         G.money -= exp.cost;
@@ -304,7 +305,7 @@ export function renderBuildPanel() {
         }
 
         sfxBuild();
-        showToast(`Expanded: ${exp.name}! -$${exp.cost.toLocaleString()}`);
+        showToast(`Expanded: ${exp.name}! -${formatMoney(exp.cost)}`);
         G.uiDirty = true;
         renderBuildPanel();
       });
@@ -372,7 +373,7 @@ export function renderBuildPanel() {
     slider.addEventListener('input', (e) => {
       G.marketingBudget = parseInt(e.target.value, 10);
       const display = buildPanelEl.querySelector('.budget-amount');
-      if (display) display.textContent = `$${G.marketingBudget}/day`;
+      if (display) display.textContent = `${formatMoney(G.marketingBudget)}/day`;
     });
   }
 
@@ -415,7 +416,7 @@ function showOfficePopover(btn, key, def, guide) {
   if (!popoverEl || !def) return;
 
   const rent = ROOM_COSTS[key] || 0;
-  const rentLine = rent > 0 ? `<span style="color:var(--text-dim);font-size:10px;margin-left:auto">$${rent}/day rent</span>` : '';
+  const rentLine = rent > 0 ? `<span style="color:var(--text-dim);font-size:10px;margin-left:auto">${formatMoney(rent)}/day rent</span>` : '';
 
   let html = `
     <div class="office-popover-header">
