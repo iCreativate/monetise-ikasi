@@ -3,6 +3,7 @@
 // ═══════════════════════════════════════════════════════════════
 
 import { MAP_W, MAP_H, OFFICE_TYPES, COMMON_ROOMS } from './config.js';
+import { INTERIOR_THEMES, ACTIVE_INTERIOR_THEMES } from './interior-config.js';
 import { isOnFloor } from './floorplan.js';
 import { rotateOffset, allWallEdges, detectDoors } from './rotation.js';
 
@@ -28,8 +29,28 @@ let nextRoomId = 0;
 
 export function getRoomInstances() { return roomInstances; }
 
+const themedDefs = {};
+
+// A theme swaps only the look and layout; size, cost and the room key stay,
+// so every rule keyed on the room type keeps working.
 export function getRoomDef(typeKey) {
-  return OFFICE_TYPES[typeKey] || COMMON_ROOMS[typeKey];
+  const base = OFFICE_TYPES[typeKey] || COMMON_ROOMS[typeKey];
+  const themeKey = ACTIVE_INTERIOR_THEMES[typeKey];
+  const theme = themeKey && INTERIOR_THEMES[themeKey];
+  if (!base || !theme || theme.room !== typeKey) return base;
+  if (!themedDefs[typeKey]) {
+    themedDefs[typeKey] = {
+      ...base,
+      floorPattern: theme.floorPattern || base.floorPattern,
+      floorBase: theme.floorBase || base.floorBase,
+      wallBase: theme.wallBase || base.wallBase,
+      furniture: theme.furniture,
+      workTiles: theme.workTiles || base.workTiles,
+      customerTiles: theme.customerTiles,
+      interiorTheme: themeKey,
+    };
+  }
+  return themedDefs[typeKey];
 }
 
 export function placeRoom(typeKey, tx, ty, w, h, rot = 0) {
@@ -44,7 +65,7 @@ export function placeRoom(typeKey, tx, ty, w, h, rot = 0) {
 
   const room = {
     id: nextRoomId++, typeKey, type: typeDef, x: tx, y: ty, w, h,
-    rotation: rot, furnitureList: [], workPositions: [],
+    rotation: rot, furnitureList: [], workPositions: [], customerPositions: [],
     constructionProgress: instant ? 1 : 0,
     constructionTime: buildTicks,
     constructionTick: instant ? buildTicks : 0,
@@ -93,13 +114,14 @@ export function placeRoom(typeKey, tx, ty, w, h, rot = 0) {
     }
   }
 
-  // Work positions (rotate local offsets → absolute coords)
-  if (typeDef.workTiles) {
-    for (const [lx, ly] of typeDef.workTiles) {
+  // Work and customer positions (rotate local offsets → absolute coords)
+  for (const [tiles, out] of [[typeDef.workTiles, room.workPositions], [typeDef.customerTiles, room.customerPositions]]) {
+    if (!tiles) continue;
+    for (const [lx, ly] of tiles) {
       const r = rotateOffset(lx, ly, origW, origH, rot);
       const wx = tx + r.lx, wy = ty + r.ly;
       if (wx >= 0 && wx < MAP_W && wy >= 0 && wy < MAP_H && walkable[wy][wx]) {
-        room.workPositions.push({ x: wx, y: wy });
+        out.push({ x: wx, y: wy });
       }
     }
   }

@@ -185,11 +185,11 @@ export class Visitor {
       claimChair(chair);
       this.moveTo(chair.x, chair.y);
     } else {
-      // No chair — use workPosition or room center
+      // No chair — use a customer spot, then a workPosition, then room center
       const room = this.targetRoom;
       const walkable = getWalkable();
       let found = false;
-      for (const pos of room.workPositions) {
+      for (const pos of [...(room.customerPositions || []), ...room.workPositions]) {
         if (walkable[pos.y]?.[pos.x] && this.moveTo(pos.x, pos.y)) { found = true; break; }
       }
       if (!found) {

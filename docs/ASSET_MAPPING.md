@@ -203,7 +203,7 @@ Category → where the art lives → runtime copy → proposed engine hook. Hook
 | Business buildings | 12 day views | `assets/world/buildings/{spaza_l1,kota_shop,barber_shop}.png` (+ manifest anchors) | `src/renderer/furniture.js` (depth sort), `src/config.js` room/company defs | 3 ready; 3 ready after export (scale and anchor); 1 needs a decision; 5 blocked |
 | Building condition states | 24 night/damaged/construction | not exported | day/night cycle in `src/simulation.js`; `src/events.js` (damage); project phase | Ready after export; per-asset scale ±25% |
 | Residential houses / taxi rank | 8 houses, 1 rank | not exported | neighbourhood decoration, visitor spawn point (`src/visitor.js`) | Ready after export |
-| Spaza interior props | 11 props | not exported | `src/renderer/furniture.js`, `src/config.js` furniture catalog | Ready after export; counter and till missing |
+| Spaza interior props | 11 props | `assets/world/props/*.png` (11 + 11 small) + `props.json` | `src/renderer/props.js` via `src/renderer/furniture.js`; layout in `src/interior-config.js` | **In game** (shopfront themed as spaza, see `SPAZA_INTERIOR.md`); counter and till art missing |
 | Environment props | props sheet (58) + 4 load-shedding | not exported | `src/renderer/effects.js` / floor decoration | Sheet needs manual slicing; load-shedding ready after export |
 | Characters and employees | 2 sheets + 8 singles | not exported | `src/renderer/agents.js`, `src/agent.js`, `src/recruitment.js` (portraits) | Needs scale normalisation |
 | Character animations | 17 sheets | not exported | `src/renderer/agents.js` states: walk/idle/sit/work; `src/visitor.js` | 9 regular sheets ready after export; 8 need manual slicing; 4-direction only |

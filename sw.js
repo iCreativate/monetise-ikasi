@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v0.7';
+const CACHE_VERSION = 'v0.8';
 
 const PRECACHE_URLS = [
   './',
@@ -24,7 +24,10 @@ const PRECACHE_URLS = [
   './src/audio.js',
   './src/sfx.js',
   './src/ai-ceo.js',
+  './src/interior-config.js',
+  './src/character-config.js',
   './src/renderer/index.js',
+  './src/renderer/props.js',
   './src/renderer/floor.js',
   './src/renderer/walls.js',
   './src/renderer/furniture.js',
