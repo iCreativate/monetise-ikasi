@@ -83,7 +83,7 @@ export const BUSINESS_CAST = {
     customers: {
       cus_businesswoman: 'adult woman',
       cus_gogo_brown_shawl: 'elder woman',
-      cus_mother_child: 'adult woman',
+      // cus_mother_child temporarily removed pending blocked seated group artwork (see docs/CHARACTER_DECISIONS.md)
       cus_static_b1_businesswoman: 'adult woman',
       cus_static_b1_gogo_elder: 'elder woman',
       cus_static_parent_food: 'adult woman',
