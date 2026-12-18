@@ -20,6 +20,11 @@ No original artwork was modified, no character identities were merged, no images
 
 **Status:** Open — awaiting visual identity confirmation.
 
+**Comparison sheets:** `python3 tools/asset-audit/p4-identity-compare.py` writes `art-pipeline/p4/identity-compare-A.png` and `identity-compare-B.png` (git-ignored). Each sheet shows the static pose beside the walk front, back and side frames at equal height, with enlarged heads, built from the original 2K sources without modifying them. Observed differences, for the owner's decision:
+
+- A: camo-pattern versus plain beige bucket hat; waist bag versus cross-body satchel; full beard and moustache versus chin beard. Shirt, trousers and shoes match.
+- B: jeans with reflective knee bands versus denim bib overalls; no gloves versus work gloves. Hard hat, hi-vis vest, tool belt and beard match.
+
 ---
 
 ## 2. Mother and child — hair salon cast
