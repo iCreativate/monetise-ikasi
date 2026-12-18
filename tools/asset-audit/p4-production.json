@@ -4,7 +4,7 @@
   "waves": {
     "1": "Spaza vertical slice (roadmap Milestone 3 / 5): the first business players run",
     "2": "Kota takeaway: second business; kota building art already exported",
-    "3": "Diversify: car wash, barber chair, salon chair (roadmap tech tree 'diversify')",
+    "3": "Diversify in confirmed release order: barber shop (3), car wash (4), hair salon (5)",
     "4": "Second hire per business: promote static employees to animated",
     "5": "More customer variety: promote static customers to animated"
   },
@@ -22,12 +22,12 @@
     "emp_static_car_wash_attendant": { "wave": 4, "order": 6, "sit": false, "note": "Second car wash attendant. Batch-1 style." },
 
     "cus_gogo_brown_shawl":    { "wave": 1, "sit": true,  "note": "Spaza and salon customer. Salon chair sit in wave 3." },
-    "cus_mother_child":        { "wave": 1, "sit": "blocked", "note": "Spaza, kota and salon customer. E/W walk is 3 frames (source frames dropped). Group sprite: two figures in one cell. Salon sit is blocked: owner to decide whether the mother sits with the child standing beside her in one sprite, or the group is removed from the salon cast." },
+    "cus_mother_child":        { "wave": 1, "sit": "blocked", "note": "Spaza and kota customer; temporarily removed from the active hair salon cast. E/W walk is 3 frames (source frames dropped). Group sprite: two figures in one cell. Salon sit is a blocked artwork requirement: preferred future artwork is one coherent sprite showing the mother seated with the child standing beside her." },
     "cus_schoolgirl":          { "wave": 1, "sit": false, "note": "Spaza and kota customer." },
     "cus_bucket_hat_rainbow":  { "wave": 1, "sit": false, "note": "Spaza customer." },
     "cus_courier":             { "wave": 2, "sit": true,  "note": "Kota, barber and car wash customer. Barber chair sit in wave 3." },
-    "cus_khaki_hat_floral":    { "wave": 2, "sit": true,  "note": "Kota, barber and car wash customer. Barber chair sit in wave 3." },
-    "cus_construction_worker": { "wave": 2, "sit": true,  "note": "Kota and barber customer. Barber chair sit in wave 3." },
+    "cus_khaki_hat_floral":    { "wave": 2, "sit": true,  "hold": "Awaiting visual identity confirmation against cus_static_driver_lunch. Keep both IDs separate and on hold; do not merge, rename or share assets.", "note": "Kota, barber and car wash customer. Barber chair sit in wave 3." },
+    "cus_construction_worker": { "wave": 2, "sit": true,  "hold": "Awaiting visual identity confirmation against cus_static_worker_food. Keep both IDs separate and on hold; do not merge, rename or share assets.", "note": "Kota and barber customer. Barber chair sit in wave 3." },
     "cus_varsity_bucket_hat":  { "wave": 2, "sit": true,  "note": "Kota and barber customer. Every walk view has only 4 frames. Batch-1 outlined style: new frames must match it." },
     "cus_businesswoman":       { "wave": 3, "sit": true,  "note": "Car wash and salon customer. Salon chair sit in wave 3." },
 
@@ -44,8 +44,8 @@
     "cus_static_b1_young_man_cap_tablet": { "wave": 5, "order": 11, "sit": true,  "note": "Barber customer." },
     "cus_static_b1_construction_worker":  { "wave": 5, "order": 12, "sit": true,  "note": "Barber customer. White hard hat, blue coverall: a different person from cus_construction_worker." },
     "cus_static_b1_businesswoman":        { "wave": 5, "order": 13, "sit": true,  "note": "Salon customer. Long braids: a different person from cus_businesswoman." },
-    "cus_static_driver_lunch":            { "wave": 5, "order": 14, "sit": false, "hold": "Probably the same person as cus_khaki_hat_floral (same khaki bucket hat, cream floral shirt, cargo trousers, satchel, same painterly style). Owner to decide: same identity (documented ID correction: this becomes an extra pose of cus_khaki_hat_floral) or a separate person (produce as normal).", "note": "Kota and car wash customer." },
-    "cus_static_worker_food":             { "wave": 5, "order": 15, "sit": false, "hold": "Probably the same person as cus_construction_worker (yellow hard hat, orange hi-vis vest, tool belt, jeans, same style). Owner to decide, as for cus_static_driver_lunch.", "note": "Kota customer." }
+    "cus_static_driver_lunch":            { "wave": 5, "order": 14, "sit": false, "hold": "Awaiting visual identity confirmation against cus_khaki_hat_floral. Keep both IDs separate and on hold; do not merge, rename or share assets.", "note": "Kota and car wash customer." },
+    "cus_static_worker_food":             { "wave": 5, "order": 15, "sit": false, "hold": "Awaiting visual identity confirmation against cus_construction_worker. Keep both IDs separate and on hold; do not merge, rename or share assets.", "note": "Kota customer." }
   },
   "polish": {
     "work_full_body": ["emp_shop_assistant", "emp_kota_cook", "emp_barber", "emp_car_wash_attendant", "emp_hair_stylist"],

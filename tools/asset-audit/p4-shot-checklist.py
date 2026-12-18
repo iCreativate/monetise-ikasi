@@ -39,12 +39,12 @@ def existing(cid, state, d=None):
 
 def status(cid, state, have, target):
     p = P['characters'][cid]
-    if p.get('hold'):
-        return 'on hold'
     if have >= target:
         if state == 'sit' and not CH[cid]['states']['sit'].get('transition'):
-            return 'required'
+            return 'on hold' if p.get('hold') else 'required'
         return 'complete'
+    if p.get('hold'):
+        return 'on hold'
     if state in p.get('accepted', []):
         return 'accepted'
     return 'required'
