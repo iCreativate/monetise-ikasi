@@ -1,7 +1,7 @@
 {
  "source_folder": "new assets",
  "sources": {
-  "splash": "Splash.jpg",
+  "splash": "Township_transforming_into_busin…_db1c957d.jpg",
   "township": "Illustrated_township_environment…_1add7e3c.jpg",
   "journey": "Entrepreneur_business_journey_il…_173242ce.jpg",
   "spaza_shop": "Colourful_township_business_buil…_682c0cf1.jpg",
@@ -16,18 +16,18 @@
   {
    "file": "assets/brand/splash-1920.jpg",
    "size": [
-    1920,
-    1080
+    1376,
+    768
    ],
-   "bytes": 397193
+   "bytes": 313682
   },
   {
    "file": "assets/brand/splash-1280.jpg",
    "size": [
     1280,
-    720
+    714
    ],
-   "bytes": 198348
+   "bytes": 273508
   },
   {
    "file": "assets/brand/township-1280.jpg",
@@ -43,7 +43,7 @@
     1200,
     630
    ],
-   "bytes": 182344
+   "bytes": 252342
   },
   {
    "file": "assets/brand/journey-1280.jpg",
@@ -331,7 +331,7 @@
     1024,
     500
    ],
-   "bytes": 160868
+   "bytes": 224433
   },
   {
    "file": "assets/icons/android/splash-icon-1152.png",

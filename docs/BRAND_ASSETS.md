@@ -17,7 +17,8 @@ The "…" in the long names is a literal ellipsis character in the filename.
 
 | Filename | Intended use | Dimensions | Format | Transparency | Suitable? |
 |---|---|---|---|---|---|
-| `Splash.jpg` | Main splash screen background | 2720 × 1530 (16:9) | JPEG, RGB | No | **Yes.** Bright township street (spaza, kota takeaway, barber, salon, car wash). The top ~35 % is open sky, which holds the title without covering any art. |
+| `Township_transforming_into_busin…_db1c957d.jpg` | Main splash screen background | 1376 × 768 (16:9) | JPEG, RGB | No | **Yes.** Bright township-to-city street scene with the illustrated "MONETISE iKasi" title and "FROM LOCAL HUSTLE TO GLOBAL EMPIRE." banner baked into the top. |
+| `Splash.jpg` | Alternate township street background (unused) | 2720 × 1530 (16:9) | JPEG, RGB | No | Kept in `new assets/` as an alternate; replaced by `Township_transforming_into_busin…_db1c957d.jpg` for the splash. |
 | `Illustrated_township_environment…_1add7e3c.jpg` | Township environment illustration | 2720 × 1530 (16:9) | JPEG, RGB | No | **Yes**, as a full-screen background (loading screen). It is a flat illustration, not tiles, so it cannot replace the in-game world. |
 | `Colourful_township_business_buil…_682c0cf1.jpg` | Business building: spaza shop | 2720 × 1530 | JPEG, RGB | No (cream background) | **Yes**, for cards and panels (briefing header, picker card). **Not** for in-world sprites: there is no transparency and the view doesn't match the world. |
 | `Illustrated_township_takeaway_bu…_24fa76ac.jpg` | Business building: kota takeaway | 2720 × 1530 | JPEG, RGB | No | Yes, for cards and panels (exported, not yet shown). |
@@ -41,13 +42,13 @@ Three things for the owner to check at full resolution:
 
 | Runtime file | From | Size | Used by |
 |---|---|---|---|
-| `assets/brand/splash-1920.jpg` / `splash-1280.jpg` | `Splash.jpg` | 1920 × 1080 / 1280 × 720 | Splash screen (`index.html` `#mi-boot`, `<picture>`: 1280 at ≤ 1100 px wide) |
+| `assets/brand/splash-1920.jpg` / `splash-1280.jpg` | `Township_transforming_into_busin…_db1c957d.jpg` | 1376 × 768 / 1280 × 714 | Splash screen (`index.html` `#mi-boot`, `<picture>`: 1280 at ≤ 1100 px wide) |
 | `assets/brand/township-1280.jpg` | township environment | 1280 × 720 | Loading screen background |
 | `assets/brand/logo-badge-560.webp` | `game icon 1.png` | 509 × 560 | Loading screen logo (preloaded) |
 | `assets/brand/businesses/spaza_shop.jpg` | spaza building | 960 × 540 | Welcome briefing header, business picker card (`GAME_UI.boot.briefingArt`, `TOWNSHIP_WORLD.startCompanies.*.art`) |
 | `assets/brand/businesses/{kota_shop,barber_shop,car_wash,hair_salon}.jpg` | other buildings | 960 × 540 | Exported for business cards; not referenced yet |
 | `assets/brand/journey-1280.jpg` | journey illustration | 1280 × 720 | Exported; not referenced yet |
-| `assets/brand/og-image-1200x630.jpg` | `Splash.jpg` (cover crop) | 1200 × 630 | Link previews (`og:image`, `twitter:image`) |
+| `assets/brand/og-image-1200x630.jpg` | `Township_transforming_into_busin…_db1c957d.jpg` (cover crop) | 1200 × 630 | Link previews (`og:image`, `twitter:image`) |
 | `assets/brand/game-icon-256.png` | `game icon 2.png` | 256 × 256 | Spare in-game icon |
 | `assets/icons/app/icon-{16,32,48,96,144,192,256,512}.png` | `game icon 2.png` | square | Favicons (32, 48, 192), HUD logo (144, `GAME_UI.logo`), manifest `any` (192, 512) |
 | `assets/icons/app/icon-maskable-{192,512}.png` | `game icon 2.png` at 80 % on a blurred fill of itself | square | Manifest `maskable` (title stays inside the safe circle) |

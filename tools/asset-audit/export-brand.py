@@ -22,7 +22,7 @@ SRC = os.path.join(ROOT, 'new assets')
 
 # Actual filenames as supplied (the "…" is part of the name).
 FILES = {
-    'splash': 'Splash.jpg',
+    'splash': 'Township_transforming_into_busin…_db1c957d.jpg',
     'township': 'Illustrated_township_environment…_1add7e3c.jpg',
     'journey': 'Entrepreneur_business_journey_il…_173242ce.jpg',
     'spaza_shop': 'Colourful_township_business_buil…_682c0cf1.jpg',
