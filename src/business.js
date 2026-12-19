@@ -12,7 +12,7 @@ import { SPAZA_BUSINESS, BUSINESSES } from './business-config.js';
 import {
   toCents, fromCents, createLedger, purchaseStock, affordableQty, restockAll,
   restockShelf, neediestShelf, newTxId, sellBasket, recordLostSale, closeDay,
-  inventoryValueCents, stockStatus, lowStockProducts, quotePurchase,
+  inventoryValueCents, stockStatus, lowStockProducts, quotePurchase, storeroomSpace,
 } from './inventory.js';
 import { Agent } from './agent.js';
 import { toScreen } from './engine.js';
@@ -95,11 +95,13 @@ export function startBusiness(def, spawn) {
 
 // ─── Player actions ────────────────────────────────────────
 
-export function orderProduct(productId, qty) {
+// quiet: skip the per-order toast when the caller reports a batch itself.
+export function orderProduct(productId, qty, { quiet = false } = {}) {
   const def = getBusinessDef();
   if (!def) return { ok: false, reason: 'unknown_product' };
   const r = withWallet(w => purchaseStock(def, G.business, w, productId, qty));
   const p = def.products.find(x => x.id === productId);
+  if (quiet) return r;
   if (r.ok) {
     showToast(fill(def.strings.orderOk, { qty, name: p.name, amount: formatCents(r.costCents) }));
   } else {
@@ -114,6 +116,16 @@ export function suggestedOrder(productId) {
   const p = def?.products.find(x => x.id === productId);
   if (!p) return 0;
   return affordableQty(def, G.business, { cents: toCents(G.money) }, productId, p.reorderQty);
+}
+
+// How many units of a product can be bought right now, and why not more.
+export function orderLimits(productId) {
+  const def = getBusinessDef();
+  const p = def?.products.find(x => x.id === productId);
+  if (!p) return { space: 0, maxQty: 0, unitCents: 0 };
+  const space = storeroomSpace(def, G.business, productId);
+  const maxQty = space > 0 ? affordableQty(def, G.business, { cents: toCents(G.money) }, productId, space) : 0;
+  return { space, maxQty, unitCents: toCents(p.wholesale) };
 }
 
 export function restockShelvesNow() {

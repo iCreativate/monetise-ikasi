@@ -494,7 +494,7 @@ function processDayCycle(dt) {
     }
 
     // Check for level-up (driven by revenue/team/offices, not time)
-    showLevelIntro({ week: G.week, day: G.day });
+    if (officeTutorialEnabled()) showLevelIntro({ week: G.week, day: G.day });
 
     // Update analytics
     updateAnalyticsLevel();
@@ -825,7 +825,12 @@ const FIRST_HIRE_HINTS = {
 };
 const FIRST_HIRE_DEFAULT = 'Your agent needs projects! Build a Marketing HQ for paid traffic or Sales Office to close deals.';
 
+function officeTutorialEnabled() {
+  return !isBusinessActive() || getBusinessDef().officeTutorial !== false;
+}
+
 function showTutorialHint(trigger) {
+  if (!officeTutorialEnabled()) return false;
   let text = HINT_BY_TRIGGER[trigger];
   if (trigger === 'first_hire') text = FIRST_HIRE_HINTS[G.companyType] || FIRST_HIRE_DEFAULT;
   if (!text || G.shownHints.has(trigger)) return false;

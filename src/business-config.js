@@ -27,6 +27,9 @@ export const SPAZA_BUSINESS = {
 
   // Projects pay money with no stock behind them, so the spaza runs on sales only.
   clientProjects: false,
+  // Office-game tutorial tips and company "level" intros refer to rooms and
+  // systems the spaza does not have; the game UI has its own player level.
+  officeTutorial: false,
 
   assistant: {
     roleKey: 'shop_assistant',

@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v0.11';
+const CACHE_VERSION = 'v0.12';
 
 const PRECACHE_URLS = [
   './',
@@ -34,6 +34,11 @@ const PRECACHE_URLS = [
   './src/inventory.js',
   './src/customer.js',
   './src/business.js',
+  './src/ui-config.js',
+  './src/progress-config.js',
+  './src/progress.js',
+  './src/notices.js',
+  './src/expansion.js',
   './src/renderer/index.js',
   './src/renderer/props.js',
   './src/renderer/world.js',
@@ -58,6 +63,18 @@ const PRECACHE_URLS = [
   './src/ui/loan.js',
   './src/ui/world-panel.js',
   './src/ui/business-panel.js',
+  './src/ui/ui-kit.js',
+  './src/ui/sheet.js',
+  './src/ui/ui-settings.js',
+  './src/ui/game-ui.js',
+  './src/ui/game-panels/focus.js',
+  './src/ui/game-panels/businesses.js',
+  './src/ui/game-panels/inventory.js',
+  './src/ui/game-panels/build.js',
+  './src/ui/game-panels/missions.js',
+  './src/ui/game-panels/employees.js',
+  './src/ui/game-panels/more.js',
+  './styles/game-ui.css',
   './assets/office-bgm.mp3',
   './assets/jazz-bgm.mp3',
   './assets/chill-lobby-bgm.mp3',

@@ -5,10 +5,10 @@
 
 import { ECONOMY, COMPANY_TYPES, OFFICE_TYPES, COMMON_ROOMS } from './config.js';
 import { initEngine, setClickHandler, setBuildDragCallbacks, smoothZoom, toScreen, toTile, getZoom, centerOn } from './engine.js';
-import { placeRoom, addCorridor, addCorridorLine, refreshDoors, getRoomInstances } from './map.js';
+import { placeRoom, addCorridor, refreshDoors, getRoomInstances } from './map.js';
 import {
   initFloorPlan, pickRandomPlan, getActivePlan,
-  getAllExpansions, isExpansionAvailable, isExpansionPurchased, purchaseExpansion,
+  getAllExpansions, isExpansionAvailable, isExpansionPurchased,
 } from './floorplan.js';
 import { G, trackEvent } from './game.js';
 import { Agent } from './agent.js';
@@ -37,6 +37,10 @@ import { showBusinessButton, refreshBusinessPanel, showBusinessBriefing } from '
 import { worldHitTest } from './renderer/world.js';
 import { showWorldPanel, hideWorldPanel, refreshWorldPanel } from './ui/world-panel.js';
 import { formatMoney } from './format.js';
+import { buyExpansion } from './expansion.js';
+import {
+  enableGameUi, startGameUi, updateGameUi, isGameUiActive, toggleGameSection, showAgentInUi,
+} from './ui/game-ui.js';
 
 // roundRect polyfill
 const ctx = document.getElementById('game').getContext('2d');
@@ -89,6 +93,7 @@ const lp = plan.lobbyPos;
 placeRoom('lobby', lp.x, lp.y, 5, 3);
 
 if (township) {
+  enableGameUi();
   // Roads, yard path and the player's spaza
   buildTownshipMap();
   showBusinessBriefing(SPAZA_BUSINESS);
@@ -206,6 +211,7 @@ if (pickerBtn) {
       startBusiness(business, { x: ceoLp.x + 3, y: ceoLp.y + 1 });
       showBusinessButton();
     }
+    startGameUi();
 
     if (startWithAiCeo) {
       G.gameSpeed = 2;
@@ -268,23 +274,7 @@ function showExpansionPopup(exp, sx, sy) {
   if (buyBtn && canAfford) {
     buyBtn.addEventListener('click', () => {
       sfxClick();
-      G.money -= exp.cost;
-      purchaseExpansion(exp.id);
-
-      // Auto-build corridors through the new land (or the plan's own paths)
-      if (exp.corridors) {
-        for (const c of exp.corridors) addCorridorLine(...c);
-      } else {
-        const midY = exp.y + Math.floor(exp.h / 2);
-        for (let x = exp.x; x < exp.x + exp.w; x++) {
-          addCorridor(x, midY);
-          addCorridor(x, midY - 1);
-        }
-      }
-
-      sfxClick();
-      showToast(`Expanded: ${exp.name}! -${formatMoney(exp.cost)}`);
-      G.uiDirty = true;
+      if (buyExpansion(exp).ok) showToast(`Expanded: ${exp.name}! -${formatMoney(exp.cost)}`);
       popup.remove();
     });
   }
@@ -355,7 +345,8 @@ setClickHandler((sx, sy) => {
     if (Math.abs(dx) < 14 * zoom && Math.abs(dy) < 20 * zoom) {
       selectWorld(null);
       hideWorldPanel();
-      selectAgent(agent);
+      if (isGameUiActive()) showAgentInUi(agent);
+      else selectAgent(agent);
       return;
     }
   }
@@ -380,6 +371,7 @@ setClickHandler((sx, sy) => {
 initKeyboard({
   onDeselect: deselectAgent,
   onBuildModeToggle: () => {
+    if (isGameUiActive()) { G.buildMode = false; toggleGameSection('build'); return; }
     setBuildPanelMode('build');
     toggleBuildPanel(G.buildMode);
     if (!G.buildMode) { setSelectedRoomType(null); setCorridorMode(false); resetRotation(); }
@@ -404,6 +396,7 @@ initKeyboard({
     cycleRotation();
   },
   onHireModeToggle: () => {
+    if (isGameUiActive()) { toggleGameSection('employees'); return; }
     const panel = document.getElementById('build-panel');
     const hireButton = document.getElementById('hire-btn');
     const buildButton = document.getElementById('build-btn');
@@ -541,7 +534,7 @@ function gameLoop(time) {
     updateUI();
     updateStrategyPanel();
     updateCashflowGraph();
-    if (township) { updateWorld(); refreshWorldPanel(); }
+    if (township) { updateWorld(); refreshWorldPanel(); updateGameUi(); }
     refreshBusinessPanel();
     // Refresh build panel affordability
     if (uiCounter % 60 === 0) {

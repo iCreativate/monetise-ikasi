@@ -49,12 +49,22 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
   - **Routes and movement.** Street routes are cached while still walkable. Visitors snap onto path nodes instead of overshooting at 4× speed.
   - **Balance.** About 10% fewer sales per day than counter-only customers (7.6–7.9 against 8.6).
   - Service worker cache bumped to v0.11.
+- Main game UI for township runs (`docs/GAME_UI.md`):
+  - **Top HUD.** Logo, live cash, player level with XP bar, day with day-progress bar, pause and speed buttons, a notifications bell with an unread count, and settings.
+  - **Bottom navigation.** Businesses, Inventory, Build, Missions, Employees and More open panels in a side sheet docked on the right, so the township stays visible. Badges show low stock and missions ready to claim.
+  - **Panels.** Shop finances and locked sites with unlock progress. The stock list with item art, plus a buy-stock view (quantity stepper, cost, cash after, confirmation for large orders). Back-yard land purchase. Missions with claimable XP. Employee cards with portraits, status, energy and mood. Settings (music, sound effects, speed, text size, minimap, restart). Notification log, how to play, and about and credits (MIT attribution). Shop upgrades, new businesses, hiring, save game and achievements are labelled **In development**.
+  - **Player progression.** XP comes from real sales and takings plus claimed mission rewards; there are 15 levels and 10 missions (`src/progress-config.js`, `src/progress.js`). New plain-data state: `G.progress` and `G.notices`.
+  - **Modules.** `src/ui-config.js` (art, copy and limits), `src/ui/ui-kit.js`, `src/ui/sheet.js`, `src/ui/game-ui.js`, `src/ui/ui-settings.js`, `src/ui/game-panels/*`, `src/notices.js` and `styles/game-ui.css`.
+  - **Shared code.** `src/expansion.js` (`buyExpansion`) is used by both the land popup and the Build panel. `orderLimits()` and a `quiet` option for `orderProduct()` were added to `src/business.js`. `showToast()` reports every toast to listeners (`onToast`) with a tone.
+  - **Interaction.** Tapping a character opens their employee card; `B` opens Build and `H` opens Employees.
+  - Service worker cache bumped to v0.12.
 - Agents with a `characterId` are drawn with their sprite animation (walk and idle) when the character library has loaded, falling back to the procedural figure; the character library now loads at startup.
 - Agents can have a `stationRoom` they return to when idle instead of wandering; an agent already standing at a work position of a visitor's room serves from there.
 - Business counters can serve several customers at once (one per customer spot); customers no longer take staff spots in rooms that have customer spots. Other rooms still take one visitor at a time.
 - Service worker cache bumped to v0.10 with the new modules precached.
 
 ### Changed
+- Township runs hide the office HUD, side panel, keyboard hints, agent panel, old shop dashboard, build/hire panel and minimap; none of them is removed, and the minimap can be turned back on in Settings. The spaza turns off the office tutorial tips and company-level intro cards (`officeTutorial: false`). The building info card uses the new panel style.
 - Currency is the South African rand: `CURRENCY_SYMBOL` is `R` and `formatMoney(amount, { cents: true })` gives `R1,250.00` (grouping fixed to commas regardless of device locale). The HUD cash and revenue show cents; build and expansion costs, hire salaries and signing fees, marketing budget, rent, raise requests, the agent finance summary and debt use the helper. Older strings elsewhere (project cards, events, loan modal, game over, some analytics) still show `$`.
 - `trademark` / `excluded_from_build` flags in the three source asset manifests; `build_exclusions` in `assets/asset-manifest.json`.
 - `tools/asset-audit/build-asset-manifest.py` — dev-only script that regenerates the manifest (needs Python, Pillow, numpy, scipy).

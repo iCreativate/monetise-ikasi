@@ -83,6 +83,10 @@ export const G = {
   world: { plots: {}, selected: null },
   // Playable business ledger (inventory.js createLedger); null when the run has none
   business: null,
+  // Player progression (src/progress.js): mission ids by state, XP from claimed missions
+  progress: { level: 1, bonusXp: 0, completed: [], claimed: [] },
+  // Notification log, newest last: { id, text, kind, day }; `seen` = highest id read
+  notices: { items: [], nextId: 1, seen: 0 },
   buildMode: false,
 
   // Tutorial
@@ -266,6 +270,8 @@ export const G = {
     this.uiDirty = true;
     this.world = { plots: {}, selected: null };
     this.business = null;
+    this.progress = { level: 1, bonusXp: 0, completed: [], claimed: [] };
+    this.notices = { items: [], nextId: 1, seen: 0 };
     this.buildMode = false;
     this.tutorialStep = 0;
     this.completedTriggers = new Set();

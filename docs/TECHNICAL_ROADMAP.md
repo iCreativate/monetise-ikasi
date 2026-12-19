@@ -56,7 +56,7 @@ Deliverables:
 | Pinch zoom | `engine.js` |
 | Build/hire bottom sheets | `index.html`, `ui/build-panel.js` |
 | Touch-friendly hit targets (agents, expansions) | `main.js`, `renderer/index.js` |
-| Compact HUD; collapse side panel | CSS in `index.html` |
+| Compact HUD; collapse side panel | Done for township runs: `src/ui/game-ui.js`, `styles/game-ui.css` (see `GAME_UI.md`) |
 | Landscape hint overlay | `index.html` |
 
 **Exit criteria:** Place corridor/room and hire staff without a mouse; pan/zoom with touch.

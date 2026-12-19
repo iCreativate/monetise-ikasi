@@ -1,0 +1,110 @@
+# Main game UI
+
+The township HUD, bottom navigation and panels. Active in township runs only; the office game keeps its original UI.
+
+## Layout
+
+| Area | Where | Contents |
+|------|-------|----------|
+| Top HUD | Full width, transparent strip | Logo (name hidden below 900 px wide), cash, player level with XP bar, day with day-progress bar, pause / play, speed (1×, 2×, 4×), notifications bell, settings |
+| Bottom navigation | Floating bar, centred in the visible world | Businesses, Inventory, Build, Missions, Employees, More |
+| Side sheet | Docked right, up to 52% of the width | The open panel. The world stays visible and playable on the left |
+| Dialog | Centred, dimmed backdrop | Confirmation before purchases above the confirmation limits, land purchases, clearing notifications and restarting |
+
+The empty parts of the HUD strip let touches through to the world. Every other UI element sits on top of the canvas. The engine listens for pointer input on the canvas only, so taps on the UI never reach the world.
+
+Sizes are in `em` from one root size:
+- 14 px by default;
+- 12.5 px at heights of 520 px or less;
+- 11.5 px at 380 px or less;
+- 15 px on large desktop screens.
+
+The text-size setting multiplies that root size by 0.9, 1 or 1.12. Tested at 844×390, 740×360, 667×375 and 1024×600 (landscape).
+
+## Data sources (all live)
+
+| UI value | Source |
+|----------|--------|
+| Cash | `G.money` |
+| Level, XP bar | `src/progress.js` `getLevelInfo()`. XP is derived from the business ledger every time it is read: +10 per customer served, +1 per R10 of takings, plus claimed mission XP (`G.progress.bonusXp`). |
+| Day, day bar | `G.day`, `G.dayTicks / ECONOMY.day_ticks` |
+| Speed | `G.gameSpeed` through `setSpeed()` |
+| Bell count | `G.notices` unread items |
+| Inventory badge | Low, empty-shelf and sold-out products from `getDashboard()` |
+| Missions badge | Completed missions not yet claimed |
+
+## Panels
+
+| Panel | Status | What works |
+|-------|--------|-----------|
+| Businesses | Functional | Shop card, cash, stock value, reputation, staff, low-stock alert, today's and yesterday's profit and loss, locked sites with real unlock progress, "View shop" and "View site" camera jumps |
+| Inventory | Functional | Every product with item art, shelf bar, storeroom level and status. Restock shelves. Order all low stock (with confirmation). |
+| Buy stock | Functional | Quantity stepper, usual and max quick picks, total and cash after, buy through `orderProduct()`. Disabled with a reason when the storeroom is full or cash is short; large orders ask for confirmation. |
+| Build | Partly functional | Buy the back yard (confirmation, same code as tapping the land). Shop upgrades and opening new businesses are labelled **In development**. |
+| Missions | Functional | Level card, XP explanation, 10 missions with live progress, claim for XP |
+| Employees | Functional (hiring in development) | Everyone in `G.agents`: portrait (sprite characters), role, wage, live status, energy, mood, "Find on map". Tapping a character in the world opens their card. Hiring is labelled **In development**. |
+| More | Functional | Settings, Notifications, How to play, About & credits. Save game and Achievements are labelled **In development**. |
+| Settings | Functional | Music, sound effects, minimap, game speed, text size, restart (with confirmation). Text size and minimap are stored on the device (`localStorage`). |
+| Notifications | Functional | Every toast with its day and tone; unread marker; mark all read; clear (with confirmation) |
+
+Shortcuts: `B` opens Build, `H` opens Employees, `Esc` closes the dialog, then goes back or closes the sheet.
+
+## State
+
+All new game state is plain data in `G` and reset by `G.reset()`:
+- `G.progress = { level, bonusXp, completed[], claimed[] }`. Mission completion latches, so a one-day goal stays done.
+- `G.notices = { items[{ id, text, kind, day }], nextId, seen }`, capped at 60 items.
+
+## Files
+
+| File | Role |
+|------|------|
+| `src/ui-config.js` | Art paths, navigation, product-to-art map, confirmation limits, every UI string |
+| `src/progress-config.js` | XP rates, level thresholds and titles, missions |
+| `src/progress.js` | XP, levels, mission evaluation and claiming |
+| `src/notices.js` | Notification log fed by `onToast()` |
+| `src/expansion.js` | `buyExpansion()`, shared by the land popup and the Build panel |
+| `src/ui/ui-kit.js` | DOM helpers: buttons, bars, chips, stepper, switches, placeholders, confirmation dialog |
+| `src/ui/sheet.js` | Side sheet: panel registry, open, push and back, refresh |
+| `src/ui/game-ui.js` | HUD, navigation, start-up, throttled update |
+| `src/ui/ui-settings.js` | Device preferences (text size, minimap) |
+| `src/ui/game-panels/*.js` | One module per section, plus `focus.js` for camera jumps |
+| `styles/game-ui.css` | All styling; hides the office HUD, side panel, hints, agent panel, shop panel and minimap in township runs |
+
+Panels build their DOM once and update text in place; rebuilding buttons on each refresh would swallow taps (same rule as `business-panel.js`).
+
+## Hidden, not removed
+
+In township runs (body class `mi-ui`), these are hidden with CSS:
+- the office HUD (`#hud`);
+- the side panel (`#panel`);
+- keyboard hints;
+- the agent panel;
+- the old shop dashboard;
+- the build/hire panel;
+- the HUD popovers;
+- the minimap (which can be turned back on in Settings).
+
+The spaza business sets `officeTutorial: false`. This turns off the office tutorial tips ("Build a Data Lab…") and the office "company level" intro card, which referred to rooms the spaza does not have and clashed with the player level.
+
+## Art
+
+Only owner-supplied files under `assets/` are used:
+- **HUD and badges:**
+  - `rewards/springbok_coin` for cash;
+  - `hud/level` and `hud/date`, cropped to their badge;
+  - `controls/bell`;
+  - `nav/settings`.
+- **Navigation:** `nav/*`.
+- **Products:** `items/*`.
+- **Panel icons:** `icons/*`, `rewards/*` and `controls/*`.
+
+Buttons, bars and panel frames are drawn in CSS in the same palette. The art's button and frame images have no 9-slice margins yet, so they would distort when stretched. Missing art hides itself instead of showing a broken image.
+
+## Not done yet
+
+- **Save and load:** Milestone 4.
+- **Achievements:** no system yet.
+- **Hiring spaza staff:** no spaza hiring flow yet.
+- **Second businesses and shop upgrades:** no gameplay or approved art yet.
+- **Buying vacant plots:** not in the game yet.

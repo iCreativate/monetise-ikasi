@@ -71,7 +71,7 @@ index.html → src/main.js → all modules
 | Simulation | `src/simulation.js`, `src/economy.js`, `src/progression.js`, `src/events.js` | Day = 600 ticks; week = 5 days. |
 | Entities | `src/agent.js`, `src/visitor.js`, `src/project.js`, `src/recruitment.js` | Agent/visitor FSMs; projects are multi-phase work items. |
 | Rendering | `src/renderer/*` | Procedural Canvas 2D: floor → expansions → walls → depth-sorted (furniture/agents/visitors by `x+y`) → front walls → effects → ghost. |
-| UI | `index.html` (CSS + DOM), `src/ui/*` | Canvas + DOM overlays; panels are HTML positioned over canvas. |
+| UI | `index.html` (CSS + DOM), `src/ui/*`, `styles/game-ui.css` | Canvas + DOM overlays; panels are HTML positioned over canvas. Township runs use the game UI (`src/ui/game-ui.js`, `docs/GAME_UI.md`); copy and art paths in `src/ui-config.js`. |
 | Audio | `src/audio.js` (MP3 BGM), `src/sfx.js` (Web Audio procedural SFX) | |
 | PWA | `sw.js`, `manifest.json` | SW is **disabled on localhost**; production is cache-first. |
 | Tooling | `tools/balance-sim.js` | Node, no deps; inline copy of config numbers — keep in sync when balancing. |
