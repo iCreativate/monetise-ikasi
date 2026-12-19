@@ -10,6 +10,8 @@ import { G } from '../game.js';
 import { COMPANY_TYPES, GROWTH_MODELS } from '../config.js';
 import { calculateValuation, calculateMRR } from '../economy.js';
 import { getCeoNetWorth } from '../events.js';
+import { isBusinessActive, getBusinessDef } from '../business.js';
+import { GAME_UI } from '../ui-config.js';
 import { drawFloor, drawBuildGrid, drawExpansionZones } from './floor.js';
 import { drawBackWalls, drawFrontWalls, drawWallShadows } from './walls.js';
 import { drawFurniture } from './furniture.js';
@@ -197,6 +199,7 @@ function showGameOverOverlay() {
   if (existing) existing.remove();
 
   const isWin = G.gameWon;
+  const spaza = !isWin && isBusinessActive() ? getSpazaBankruptView() : null;
   const companyDef = COMPANY_TYPES[G.companyType] || { name: 'Company', icon: '🏢' };
   const growthModel = GROWTH_MODELS[G.companyType] || { model: 'linear', label: 'Linear' };
   const valuation = calculateValuation();
@@ -358,7 +361,7 @@ function showGameOverOverlay() {
         ${isWin ? 'YOU WIN!' : 'BANKRUPT'}
       </h2>
       <p class="go-subtitle">
-        ${companyDef.icon} ${companyDef.name} · ${growthModel.label} · ${G.week} weeks
+        ${spaza ? spaza.subtitle : `${companyDef.icon} ${companyDef.name} · ${growthModel.label} · ${G.week} weeks`}
       </p>
 
       ${isWin ? `
@@ -418,23 +421,20 @@ function showGameOverOverlay() {
 
       <!-- Stats -->
       <div class="go-stats">
+        ${(spaza ? spaza.stats : [
+          [G.day, 'Days'],
+          [G.completedLog.length, 'Projects'],
+          [G.agents.length, 'Team Size'],
+        ]).map(([val, lbl]) => `
         <div class="go-stat">
-          <div class="go-stat-val">${G.day}</div>
-          <div class="go-stat-lbl">Days</div>
-        </div>
-        <div class="go-stat">
-          <div class="go-stat-val">${G.completedLog.length}</div>
-          <div class="go-stat-lbl">Projects</div>
-        </div>
-        <div class="go-stat">
-          <div class="go-stat-val">${G.agents.length}</div>
-          <div class="go-stat-lbl">Team Size</div>
-        </div>
+          <div class="go-stat-val">${val}</div>
+          <div class="go-stat-lbl">${lbl}</div>
+        </div>`).join('')}
       </div>
 
       <!-- Lesson -->
       <div class="go-lesson">
-        ${isWin ? getValuationLesson(growthModel.model, ceoStake, roiMultiple) : getBankruptLesson()}
+        ${isWin ? getValuationLesson(growthModel.model, ceoStake, roiMultiple) : spaza ? spaza.lesson : getBankruptLesson()}
       </div>
 
       ${isWin ? `<button class="go-restart" id="keep-playing-btn" style="background:linear-gradient(135deg,#2a6b3a,#1a4a2a);margin-bottom:8px">Keep Playing</button>` : ''}
@@ -480,6 +480,31 @@ function getValuationLesson(model, ceoStake, roiMultiple) {
     tips.push(`<strong>${roiMultiple}x return</strong> from $10k starting capital — that\'s venture-grade performance.`);
   }
   return tips.join(' ');
+}
+
+// The office summary counts projects and team size; a spaza run is judged on
+// its shop ledger instead.
+function getSpazaBankruptView() {
+  const S = GAME_UI.strings.bankrupt;
+  const def = getBusinessDef();
+  const life = G.business?.lifetime || {};
+  const lost = (life.failedSales || 0) + (life.lostSales || 0);
+  const tips = [S.lessonIntro];
+  if (G.debt > 0) tips.push(S.lessonDebt);
+  if (lost > (life.sales || 0)) tips.push(S.lessonEmpty.replace('{lost}', lost));
+  else tips.push(S.lessonCosts);
+  return {
+    subtitle: S.subtitle
+      .replace('{icon}', '🏪')
+      .replace('{name}', def?.name || '')
+      .replace('{weeks}', G.week),
+    stats: [
+      [G.day, S.days],
+      [life.sales || 0, S.served],
+      [G.agents.length, S.staff],
+    ],
+    lesson: tips.join(' '),
+  };
 }
 
 function getBankruptLesson() {

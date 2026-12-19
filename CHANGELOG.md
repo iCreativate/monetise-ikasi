@@ -85,7 +85,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 
 ### Changed
 - Township runs hide the office HUD, side panel, keyboard hints, agent panel, old shop dashboard, build/hire panel and minimap; none of them is removed, and the minimap can be turned back on in Settings. The spaza turns off the office tutorial tips and company-level intro cards (`officeTutorial: false`). The building info card uses the new panel style.
-- Currency is the South African rand: `CURRENCY_SYMBOL` is `R` and `formatMoney(amount, { cents: true })` gives `R1,250.00` (grouping fixed to commas regardless of device locale). The HUD cash and revenue show cents; build and expansion costs, hire salaries and signing fees, marketing budget, rent, raise requests, the agent finance summary and debt use the helper. Older strings elsewhere (project cards, events, loan modal, game over, some analytics) still show `$`.
+- Currency is the South African rand: `CURRENCY_SYMBOL` is `R` and `formatMoney(amount, { cents: true })` gives `R1,250.00` (grouping fixed to commas regardless of device locale). The HUD cash and revenue show cents; build and expansion costs, hire salaries and signing fees, marketing budget, rent, raise requests, the agent finance summary and debt use the helper. Older strings elsewhere (project cards, events, the office game-over valuation, some analytics) still show `$`; the loan dialog and the spaza bankruptcy screen were moved to rands later (see Fixed).
 - `trademark` / `excluded_from_build` flags in the three source asset manifests; `build_exclusions` in `assets/asset-manifest.json`.
 - `tools/asset-audit/build-asset-manifest.py` — dev-only script that regenerates the manifest (needs Python, Pillow, numpy, scipy).
 
@@ -96,6 +96,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 ### Fixed
 - Spaza runs no longer fire the office game's random events (angel and VC offers, grants, floods, sweat-equity hires). They paused the game with an office dialog around day 13 and moved cash and staff outside the shop ledger. Set by `officeEvents: false` on the spaza; office runs keep them.
 - Spaza runs no longer show "Tech Tree: … unlocked!" toasts for office rooms that cannot be built there. The unlock bookkeeping itself still runs.
+- The loan dialog, its toasts and the win and bankruptcy toasts use rands via `formatMoney` and say "business" instead of "agency" or "company". The bankruptcy limit in the dialog comes from `BANKRUPTCY_THRESHOLD`.
+- The bankruptcy screen in a spaza run shows the shop's name, days, customers served and staff, with advice drawn from the shop ledger (lost customers, daily costs, loan debt), instead of the office "Fashion Store", project count and project advice. Office runs are unchanged. Strings live in `GAME_UI.strings.bankrupt`.
 
 ### Removed
 - None.

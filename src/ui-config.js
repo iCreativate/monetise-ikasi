@@ -454,5 +454,16 @@ export const GAME_UI = {
       credits: 'Monetise iKasi is built on Business Tycoon by TeamDay AI, used under the MIT licence.',
       licence: 'Copyright (c) 2026 TeamDay AI. Licensed under the MIT License.',
     },
+
+    bankrupt: {
+      subtitle: '{icon} {name} · {weeks} weeks',
+      days: 'Days',
+      served: 'Customers served',
+      staff: 'Staff',
+      lessonIntro: 'Going bankrupt is part of the learning.',
+      lessonEmpty: 'Customers left without buying {lost} times. <strong>Keep the shelves stocked</strong> so every visit turns into a sale.',
+      lessonCosts: 'Wages and rent are charged every day, even when sales are slow. <strong>Watch your daily costs against your takings.</strong>',
+      lessonDebt: 'Loan interest compounds every week. <strong>Repay debt early</strong> before it grows.',
+    },
   },
 };

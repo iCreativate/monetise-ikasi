@@ -2,7 +2,7 @@
 //  BUSINESS TYCOON — Simulation Tick Orchestrator
 // ═══════════════════════════════════════════════════════════════
 
-import { ECONOMY, CURRENCY_SYMBOL, PROJECT_TEMPLATES, TUTORIAL_HINTS, COMPANY_TYPES, OFFICE_TYPES, AGENT_ROLES, AGENT_SALARY, SPEECH_RAISE, SPEECH_QUIT, ALIGNMENT, SPEECH_QUIT_MISALIGNED, SPEECH_ALIGNED, SPEECH_TEAM_BUILDING, GROWTH_MODELS } from './config.js';
+import { ECONOMY, CURRENCY_SYMBOL, PROJECT_TEMPLATES, TUTORIAL_HINTS, COMPANY_TYPES, OFFICE_TYPES, AGENT_ROLES, AGENT_SALARY, SPEECH_RAISE, SPEECH_QUIT, ALIGNMENT, SPEECH_QUIT_MISALIGNED, SPEECH_ALIGNED, SPEECH_TEAM_BUILDING, GROWTH_MODELS, WIN_REVENUE } from './config.js';
 import { getRoomInstances, findRoomByType, findAllRoomsByType, countRoomsByType, updateConstruction } from './map.js';
 import { G, trackEvent } from './game.js';
 import { Project } from './project.js';
@@ -512,13 +512,13 @@ function processDayCycle(dt) {
     if (result === 'win') {
       sfxWin();
       const companyName = COMPANY_TYPES[G.companyType]?.name || 'company';
-      showToast(`🎉 $1M REVENUE! You built a thriving ${companyName.toLowerCase()}!`);
+      showToast(`🎉 ${formatMoney(WIN_REVENUE)} REVENUE! You built a thriving ${companyName.toLowerCase()}!`);
     } else if (result === 'need_loan') {
       G.gameSpeed = 0;
       showLoanModal();
     } else if (result === 'bankrupt') {
       sfxGameOver();
-      showToast('💀 BANKRUPT! Your company ran out of money.');
+      showToast('💀 BANKRUPT! Your business ran out of money.');
     }
 
     G.uiDirty = true;
