@@ -142,6 +142,7 @@ export const GAME_UI = {
       allStocked: 'All products are stocked',
       manageStock: 'Manage stock',
       viewShop: 'View shop',
+      debtLine: 'Loan debt {debt} · {rate}% interest a week, repaid automatically from spare cash each week',
       expansion: 'Grow your empire',
       expansionIntro: 'New businesses open in this order; each one needs the one before it.',
       states: { owned: 'Owned', ready: 'Ready to open', locked: 'Locked', coming_soon: 'Coming soon' },

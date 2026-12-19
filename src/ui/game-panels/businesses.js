@@ -57,6 +57,11 @@ function mount(view) {
   r.alertRow = alertRow;
   view.append(alertRow);
 
+  r.debtRow = el('div', 'mi-alert-row warn');
+  r.debtText = el('span', 'mi-alert-text');
+  r.debtRow.append(r.debtText);
+  view.append(r.debtRow);
+
   view.append(section(S.today));
   const today = keyValueList([
     ['revenue', S.revenue], ['cogs', S.cogs], ['gross', S.gross],
@@ -100,6 +105,10 @@ function refresh() {
   const low = d.lowStock.length;
   setText(r.lowText, low ? fill(S.lowStock, { n: low }) : S.allStocked);
   r.alertRow.classList.toggle('warn', low > 0);
+  r.debtRow.hidden = !(G.debt > 0);
+  if (G.debt > 0) {
+    setText(r.debtText, fill(S.debtLine, { debt: formatMoney(G.debt), rate: Math.round(G.loanInterestRate * 100) }));
+  }
 
   const t = d.today;
   setText(r.today.revenue, formatCents(t.revenueCents));

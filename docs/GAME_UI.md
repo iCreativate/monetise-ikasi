@@ -37,7 +37,7 @@ The text-size setting multiplies that root size by 0.9, 1 or 1.12. Tested at 844
 
 | Panel | Status | What works |
 |-------|--------|-----------|
-| Businesses | Functional | Shop card, cash, stock value, reputation, staff, low-stock alert, today's and yesterday's profit and loss, "View shop" camera jump. "Grow your empire" lists the five businesses in the approved order with Owned / Coming soon and the requirements still to meet |
+| Businesses | Functional | Shop card, cash, stock value, reputation, staff, low-stock alert, today's and yesterday's profit and loss, loan debt and weekly interest while in debt, "View shop" camera jump. "Grow your empire" lists the five businesses in the approved order with Owned / Coming soon and the requirements still to meet |
 | Business opportunity | Functional (read-only) | Opened by Details: building art or icon, Coming soon with what is still to come, plot with "View site", live unlock progress, cost to open, running costs, menu or services, stock it uses, staff, customers, upgrade path, artwork status (`docs/BUSINESS_FRAMEWORK.md`) |
 | Inventory | Functional | Every product with item art, shelf bar, storeroom level and status. Restock shelves. Order all low stock (with confirmation). |
 | Buy stock | Functional | Quantity stepper, usual and max quick picks, total and cash after, buy through `orderProduct()`. Disabled with a reason when the storeroom is full or cash is short; large orders ask for confirmation. |
