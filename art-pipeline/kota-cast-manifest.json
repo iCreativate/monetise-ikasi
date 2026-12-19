@@ -1,0 +1,1969 @@
+{
+ "version": 1,
+ "reference": {
+  "height_px": 325,
+  "runtime_scale": 0.5
+ },
+ "characters": [
+  {
+   "id": "emp_kota_fj_cook_cap",
+   "name": "Cook (navy cap, striped shirt, tongs)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Cook (navy cap, striped shirt, tongs)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "food_joint",
+    "jobRole": "cook",
+    "child": false
+   },
+   "runtime_dir": "kota/staff/food_joint/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.staff.food_joint",
+     "source_file": "monetise-ikasi-artwork/characters/animations/employees/Character_sprite_sheet_for_game_93f8a63c.png",
+     "file": "art-pipeline/processed/characters/kota/emp_kota_fj_cook_cap.png",
+     "character_height_source_px": 703.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.4697,
+     "runtime_factor": 0.2348,
+     "runtime_size": [
+      68,
+      170
+     ],
+     "runtime_anchor": [
+      37,
+      167
+     ]
+    }
+   }
+  },
+  {
+   "id": "emp_kota_fj_cook_headwrap",
+   "name": "Cook (print head wrap, green apron)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Cook (print head wrap, green apron)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "food_joint",
+    "jobRole": "cook",
+    "child": false
+   },
+   "runtime_dir": "kota/staff/food_joint/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.staff.food_joint",
+     "source_file": "monetise-ikasi-artwork/characters/animations/employees/Character_sprite_sheet_for_game_93f8a63c.png",
+     "file": "art-pipeline/processed/characters/kota/emp_kota_fj_cook_headwrap.png",
+     "character_height_source_px": 683.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.4697,
+     "runtime_factor": 0.2348,
+     "runtime_size": [
+      72,
+      166
+     ],
+     "runtime_anchor": [
+      39,
+      162
+     ]
+    }
+   }
+  },
+  {
+   "id": "emp_kota_fj_prep_gloves",
+   "name": "Prep assistant (blue apron, gloves)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Prep assistant (blue apron, gloves)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "food_joint",
+    "jobRole": "prep_assistant",
+    "child": false
+   },
+   "runtime_dir": "kota/staff/food_joint/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.staff.food_joint",
+     "source_file": "monetise-ikasi-artwork/characters/animations/employees/Character_sprite_sheet_for_game_93f8a63c.png",
+     "file": "art-pipeline/processed/characters/kota/emp_kota_fj_prep_gloves.png",
+     "character_height_source_px": 701.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.4697,
+     "runtime_factor": 0.2348,
+     "runtime_size": [
+      58,
+      170
+     ],
+     "runtime_anchor": [
+      31,
+      167
+     ]
+    }
+   }
+  },
+  {
+   "id": "emp_kota_fj_prep_braids",
+   "name": "Prep assistant (braids, maroon apron)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Prep assistant (braids, maroon apron)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "food_joint",
+    "jobRole": "prep_assistant",
+    "child": false
+   },
+   "runtime_dir": "kota/staff/food_joint/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.staff.food_joint",
+     "source_file": "monetise-ikasi-artwork/characters/animations/employees/Character_sprite_sheet_for_game_93f8a63c.png",
+     "file": "art-pipeline/processed/characters/kota/emp_kota_fj_prep_braids.png",
+     "character_height_source_px": 670.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.4697,
+     "runtime_factor": 0.2348,
+     "runtime_size": [
+      62,
+      162
+     ],
+     "runtime_anchor": [
+      29,
+      159
+     ]
+    }
+   }
+  },
+  {
+   "id": "emp_kota_fj_cashier_m",
+   "name": "Cashier (yellow polo)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Cashier (yellow polo)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "food_joint",
+    "jobRole": "cashier",
+    "child": false
+   },
+   "runtime_dir": "kota/staff/food_joint/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.staff.food_joint",
+     "source_file": "monetise-ikasi-artwork/characters/animations/employees/Character_sprite_sheet_for_game_93f8a63c.png",
+     "file": "art-pipeline/processed/characters/kota/emp_kota_fj_cashier_m.png",
+     "character_height_source_px": 703.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.4697,
+     "runtime_factor": 0.2348,
+     "runtime_size": [
+      56,
+      170
+     ],
+     "runtime_anchor": [
+      30,
+      167
+     ]
+    }
+   }
+  },
+  {
+   "id": "emp_kota_fj_cashier_f",
+   "name": "Cashier (yellow polo, locs, lanyard)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Cashier (yellow polo, locs, lanyard)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "food_joint",
+    "jobRole": "cashier",
+    "child": false
+   },
+   "runtime_dir": "kota/staff/food_joint/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.staff.food_joint",
+     "source_file": "monetise-ikasi-artwork/characters/animations/employees/Character_sprite_sheet_for_game_93f8a63c.png",
+     "file": "art-pipeline/processed/characters/kota/emp_kota_fj_cashier_f.png",
+     "character_height_source_px": 678.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.4697,
+     "runtime_factor": 0.2348,
+     "runtime_size": [
+      74,
+      164
+     ],
+     "runtime_anchor": [
+      45,
+      161
+     ]
+    }
+   }
+  },
+  {
+   "id": "emp_kota_fj_kitchen_beanie",
+   "name": "Kitchen assistant (beanie, cloth on shoulder)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Kitchen assistant (beanie, cloth on shoulder)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "food_joint",
+    "jobRole": "kitchen_assistant",
+    "child": false
+   },
+   "runtime_dir": "kota/staff/food_joint/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.staff.food_joint",
+     "source_file": "monetise-ikasi-artwork/characters/animations/employees/Character_sprite_sheet_for_game_93f8a63c.png",
+     "file": "art-pipeline/processed/characters/kota/emp_kota_fj_kitchen_beanie.png",
+     "character_height_source_px": 704.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.4697,
+     "runtime_factor": 0.2348,
+     "runtime_size": [
+      60,
+      170
+     ],
+     "runtime_anchor": [
+      29,
+      167
+     ]
+    }
+   }
+  },
+  {
+   "id": "emp_kota_fj_kitchen_scarf",
+   "name": "Kitchen assistant (head scarf, grey apron)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Kitchen assistant (head scarf, grey apron)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "food_joint",
+    "jobRole": "kitchen_assistant",
+    "child": false
+   },
+   "runtime_dir": "kota/staff/food_joint/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.staff.food_joint",
+     "source_file": "monetise-ikasi-artwork/characters/animations/employees/Character_sprite_sheet_for_game_93f8a63c.png",
+     "file": "art-pipeline/processed/characters/kota/emp_kota_fj_kitchen_scarf.png",
+     "character_height_source_px": 679.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.4697,
+     "runtime_factor": 0.2348,
+     "runtime_size": [
+      56,
+      164
+     ],
+     "runtime_anchor": [
+      30,
+      161
+     ]
+    }
+   }
+  },
+  {
+   "id": "emp_kota_mr_head_cook_m",
+   "name": "Head cook (chef hat, navy apron)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Head cook (chef hat, navy apron)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "mini_restaurant",
+    "jobRole": "head_cook",
+    "child": false
+   },
+   "runtime_dir": "kota/staff/mini_restaurant/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.staff.mini_restaurant",
+     "source_file": "monetise-ikasi-artwork/characters/animations/employees/Restaurant_employee_game_sprite_\u2026_d5ab6cb8.png",
+     "file": "art-pipeline/processed/characters/kota/emp_kota_mr_head_cook_m.png",
+     "character_height_source_px": 710.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.479,
+     "runtime_factor": 0.2395,
+     "runtime_size": [
+      78,
+      174
+     ],
+     "runtime_anchor": [
+      45,
+      172
+     ]
+    }
+   }
+  },
+  {
+   "id": "emp_kota_mr_head_cook_f",
+   "name": "Head cook (chef hat, striped apron)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Head cook (chef hat, striped apron)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "mini_restaurant",
+    "jobRole": "head_cook",
+    "child": false
+   },
+   "runtime_dir": "kota/staff/mini_restaurant/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.staff.mini_restaurant",
+     "source_file": "monetise-ikasi-artwork/characters/animations/employees/Restaurant_employee_game_sprite_\u2026_d5ab6cb8.png",
+     "file": "art-pipeline/processed/characters/kota/emp_kota_mr_head_cook_f.png",
+     "character_height_source_px": 674.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.479,
+     "runtime_factor": 0.2395,
+     "runtime_size": [
+      70,
+      166
+     ],
+     "runtime_anchor": [
+      33,
+      163
+     ]
+    }
+   }
+  },
+  {
+   "id": "emp_kota_mr_kitchen_green",
+   "name": "Kitchen assistant (green shirt, tan apron)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Kitchen assistant (green shirt, tan apron)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "mini_restaurant",
+    "jobRole": "kitchen_assistant",
+    "child": false
+   },
+   "runtime_dir": "kota/staff/mini_restaurant/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.staff.mini_restaurant",
+     "source_file": "monetise-ikasi-artwork/characters/animations/employees/Restaurant_employee_game_sprite_\u2026_d5ab6cb8.png",
+     "file": "art-pipeline/processed/characters/kota/emp_kota_mr_kitchen_green.png",
+     "character_height_source_px": 678.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.479,
+     "runtime_factor": 0.2395,
+     "runtime_size": [
+      60,
+      168
+     ],
+     "runtime_anchor": [
+      28,
+      164
+     ]
+    }
+   }
+  },
+  {
+   "id": "emp_kota_mr_kitchen_hairnet",
+   "name": "Kitchen assistant (hair net, yellow shirt)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Kitchen assistant (hair net, yellow shirt)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "mini_restaurant",
+    "jobRole": "kitchen_assistant",
+    "child": false
+   },
+   "runtime_dir": "kota/staff/mini_restaurant/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.staff.mini_restaurant",
+     "source_file": "monetise-ikasi-artwork/characters/animations/employees/Restaurant_employee_game_sprite_\u2026_d5ab6cb8.png",
+     "file": "art-pipeline/processed/characters/kota/emp_kota_mr_kitchen_hairnet.png",
+     "character_height_source_px": 659.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.479,
+     "runtime_factor": 0.2395,
+     "runtime_size": [
+      70,
+      162
+     ],
+     "runtime_anchor": [
+      36,
+      160
+     ]
+    }
+   }
+  },
+  {
+   "id": "emp_kota_mr_waiter",
+   "name": "Waiter (orange shirt, locs)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Waiter (orange shirt, locs)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "mini_restaurant",
+    "jobRole": "server",
+    "child": false
+   },
+   "runtime_dir": "kota/staff/mini_restaurant/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.staff.mini_restaurant",
+     "source_file": "monetise-ikasi-artwork/characters/animations/employees/Restaurant_employee_game_sprite_\u2026_d5ab6cb8.png",
+     "file": "art-pipeline/processed/characters/kota/emp_kota_mr_waiter.png",
+     "character_height_source_px": 710.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.479,
+     "runtime_factor": 0.2395,
+     "runtime_size": [
+      86,
+      174
+     ],
+     "runtime_anchor": [
+      31,
+      172
+     ]
+    }
+   }
+  },
+  {
+   "id": "emp_kota_mr_waitress",
+   "name": "Waitress (orange shirt, headband)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Waitress (orange shirt, headband)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "mini_restaurant",
+    "jobRole": "server",
+    "child": false
+   },
+   "runtime_dir": "kota/staff/mini_restaurant/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.staff.mini_restaurant",
+     "source_file": "monetise-ikasi-artwork/characters/animations/employees/Restaurant_employee_game_sprite_\u2026_d5ab6cb8.png",
+     "file": "art-pipeline/processed/characters/kota/emp_kota_mr_waitress.png",
+     "character_height_source_px": 678.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.479,
+     "runtime_factor": 0.2395,
+     "runtime_size": [
+      78,
+      168
+     ],
+     "runtime_anchor": [
+      55,
+      164
+     ]
+    }
+   }
+  },
+  {
+   "id": "emp_kota_mr_cashier_m",
+   "name": "Cashier (maroon polo, glasses)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Cashier (maroon polo, glasses)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "mini_restaurant",
+    "jobRole": "cashier",
+    "child": false
+   },
+   "runtime_dir": "kota/staff/mini_restaurant/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.staff.mini_restaurant",
+     "source_file": "monetise-ikasi-artwork/characters/animations/employees/Restaurant_employee_game_sprite_\u2026_d5ab6cb8.png",
+     "file": "art-pipeline/processed/characters/kota/emp_kota_mr_cashier_m.png",
+     "character_height_source_px": 692.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.479,
+     "runtime_factor": 0.2395,
+     "runtime_size": [
+      56,
+      170
+     ],
+     "runtime_anchor": [
+      26,
+      168
+     ]
+    }
+   }
+  },
+  {
+   "id": "emp_kota_mr_cashier_f",
+   "name": "Cashier (maroon polo, hair bun)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Cashier (maroon polo, hair bun)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "mini_restaurant",
+    "jobRole": "cashier",
+    "child": false
+   },
+   "runtime_dir": "kota/staff/mini_restaurant/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.staff.mini_restaurant",
+     "source_file": "monetise-ikasi-artwork/characters/animations/employees/Restaurant_employee_game_sprite_\u2026_d5ab6cb8.png",
+     "file": "art-pipeline/processed/characters/kota/emp_kota_mr_cashier_f.png",
+     "character_height_source_px": 679.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.479,
+     "runtime_factor": 0.2395,
+     "runtime_size": [
+      62,
+      168
+     ],
+     "runtime_anchor": [
+      28,
+      165
+     ]
+    }
+   }
+  },
+  {
+   "id": "emp_kota_fr_manager_m",
+   "name": "Restaurant manager (dark blazer)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Restaurant manager (dark blazer)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "full_restaurant",
+    "jobRole": "manager",
+    "child": false
+   },
+   "runtime_dir": "kota/staff/full_restaurant/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.staff.full_restaurant",
+     "source_file": "monetise-ikasi-artwork/characters/animations/employees/Create_restaurant_employee_sprit__b261120f.png",
+     "file": "art-pipeline/processed/characters/kota/emp_kota_fr_manager_m.png",
+     "character_height_source_px": 350.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.9299,
+     "runtime_factor": 0.4649,
+     "runtime_size": [
+      92,
+      168
+     ],
+     "runtime_anchor": [
+      37,
+      165
+     ]
+    }
+   }
+  },
+  {
+   "id": "emp_kota_fr_manager_f",
+   "name": "Restaurant manager (print blazer, braids)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Restaurant manager (print blazer, braids)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "full_restaurant",
+    "jobRole": "manager",
+    "child": false
+   },
+   "runtime_dir": "kota/staff/full_restaurant/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.staff.full_restaurant",
+     "source_file": "monetise-ikasi-artwork/characters/animations/employees/Create_restaurant_employee_sprit__b261120f.png",
+     "file": "art-pipeline/processed/characters/kota/emp_kota_fr_manager_f.png",
+     "character_height_source_px": 340.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.9299,
+     "runtime_factor": 0.4649,
+     "runtime_size": [
+      52,
+      164
+     ],
+     "runtime_anchor": [
+      32,
+      160
+     ]
+    }
+   }
+  },
+  {
+   "id": "emp_kota_fr_chef_m",
+   "name": "Senior chef (grey beard, check trousers)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Senior chef (grey beard, check trousers)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "full_restaurant",
+    "jobRole": "senior_chef",
+    "child": false
+   },
+   "runtime_dir": "kota/staff/full_restaurant/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.staff.full_restaurant",
+     "source_file": "monetise-ikasi-artwork/characters/animations/employees/Create_restaurant_employee_sprit__b261120f.png",
+     "file": "art-pipeline/processed/characters/kota/emp_kota_fr_chef_m.png",
+     "character_height_source_px": 351.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.9299,
+     "runtime_factor": 0.4649,
+     "runtime_size": [
+      56,
+      168
+     ],
+     "runtime_anchor": [
+      29,
+      165
+     ]
+    }
+   }
+  },
+  {
+   "id": "emp_kota_fr_chef_f",
+   "name": "Senior chef (head wrap, arms folded)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Senior chef (head wrap, arms folded)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "full_restaurant",
+    "jobRole": "senior_chef",
+    "child": false
+   },
+   "runtime_dir": "kota/staff/full_restaurant/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.staff.full_restaurant",
+     "source_file": "monetise-ikasi-artwork/characters/animations/employees/Create_restaurant_employee_sprit__b261120f.png",
+     "file": "art-pipeline/processed/characters/kota/emp_kota_fr_chef_f.png",
+     "character_height_source_px": 344.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.9299,
+     "runtime_factor": 0.4649,
+     "runtime_size": [
+      54,
+      164
+     ],
+     "runtime_anchor": [
+      30,
+      162
+     ]
+    }
+   }
+  },
+  {
+   "id": "emp_kota_fr_host_m",
+   "name": "Host (waistcoat)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Host (waistcoat)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "full_restaurant",
+    "jobRole": "host",
+    "child": false
+   },
+   "runtime_dir": "kota/staff/full_restaurant/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.staff.full_restaurant",
+     "source_file": "monetise-ikasi-artwork/characters/animations/employees/Create_restaurant_employee_sprit__b261120f.png",
+     "file": "art-pipeline/processed/characters/kota/emp_kota_fr_host_m.png",
+     "character_height_source_px": 349.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.9299,
+     "runtime_factor": 0.4649,
+     "runtime_size": [
+      88,
+      168
+     ],
+     "runtime_anchor": [
+      34,
+      164
+     ]
+    }
+   }
+  },
+  {
+   "id": "emp_kota_fr_host_f",
+   "name": "Host (waistcoat, clipboard)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Host (waistcoat, clipboard)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "full_restaurant",
+    "jobRole": "host",
+    "child": false
+   },
+   "runtime_dir": "kota/staff/full_restaurant/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.staff.full_restaurant",
+     "source_file": "monetise-ikasi-artwork/characters/animations/employees/Create_restaurant_employee_sprit__b261120f.png",
+     "file": "art-pipeline/processed/characters/kota/emp_kota_fr_host_f.png",
+     "character_height_source_px": 353.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.9299,
+     "runtime_factor": 0.4649,
+     "runtime_size": [
+      66,
+      170
+     ],
+     "runtime_anchor": [
+      29,
+      166
+     ]
+    }
+   }
+  },
+  {
+   "id": "emp_kota_fr_server_m",
+   "name": "Senior server (dark polo, notepad)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Senior server (dark polo, notepad)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "full_restaurant",
+    "jobRole": "senior_server",
+    "child": false
+   },
+   "runtime_dir": "kota/staff/full_restaurant/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.staff.full_restaurant",
+     "source_file": "monetise-ikasi-artwork/characters/animations/employees/Create_restaurant_employee_sprit__b261120f.png",
+     "file": "art-pipeline/processed/characters/kota/emp_kota_fr_server_m.png",
+     "character_height_source_px": 354.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.9299,
+     "runtime_factor": 0.4649,
+     "runtime_size": [
+      58,
+      170
+     ],
+     "runtime_anchor": [
+      32,
+      167
+     ]
+    }
+   }
+  },
+  {
+   "id": "emp_kota_fr_server_f",
+   "name": "Senior server (dark polo, braids)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Senior server (dark polo, braids)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "full_restaurant",
+    "jobRole": "senior_server",
+    "child": false
+   },
+   "runtime_dir": "kota/staff/full_restaurant/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.staff.full_restaurant",
+     "source_file": "monetise-ikasi-artwork/characters/animations/employees/Create_restaurant_employee_sprit__b261120f.png",
+     "file": "art-pipeline/processed/characters/kota/emp_kota_fr_server_f.png",
+     "character_height_source_px": 339.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.9299,
+     "runtime_factor": 0.4649,
+     "runtime_size": [
+      76,
+      162
+     ],
+     "runtime_anchor": [
+      25,
+      160
+     ]
+    }
+   }
+  },
+  {
+   "id": "emp_kota_fc_manager_m",
+   "name": "Branch manager (orange and navy shirt, tablet)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Branch manager (orange and navy shirt, tablet)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "franchise",
+    "jobRole": "branch_manager",
+    "child": false
+   },
+   "runtime_dir": "kota/staff/franchise/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.staff.franchise",
+     "source_file": "monetise-ikasi-artwork/characters/animations/employees/Character_sprite_sheet_creation_f5453d17.png",
+     "file": "art-pipeline/processed/characters/kota/emp_kota_fc_manager_m.png",
+     "character_height_source_px": 328.5,
+     "ground_baseline": "shadow-ellipse centre",
+     "scale_factor": 0.9909,
+     "runtime_factor": 0.4954,
+     "runtime_size": [
+      76,
+      176
+     ],
+     "runtime_anchor": [
+      36,
+      165
+     ]
+    }
+   }
+  },
+  {
+   "id": "emp_kota_fc_manager_f",
+   "name": "Branch manager (orange and navy blouse, lanyard)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Branch manager (orange and navy blouse, lanyard)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "franchise",
+    "jobRole": "branch_manager",
+    "child": false
+   },
+   "runtime_dir": "kota/staff/franchise/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.staff.franchise",
+     "source_file": "monetise-ikasi-artwork/characters/animations/employees/Character_sprite_sheet_creation_f5453d17.png",
+     "file": "art-pipeline/processed/characters/kota/emp_kota_fc_manager_f.png",
+     "character_height_source_px": 313.5,
+     "ground_baseline": "shadow-ellipse centre",
+     "scale_factor": 0.9909,
+     "runtime_factor": 0.4954,
+     "runtime_size": [
+      80,
+      168
+     ],
+     "runtime_anchor": [
+      43,
+      157
+     ]
+    }
+   }
+  },
+  {
+   "id": "emp_kota_fc_chef_m",
+   "name": "Franchise chef (orange-trim jacket, spatula)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Franchise chef (orange-trim jacket, spatula)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "franchise",
+    "jobRole": "franchise_chef",
+    "child": false
+   },
+   "runtime_dir": "kota/staff/franchise/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.staff.franchise",
+     "source_file": "monetise-ikasi-artwork/characters/animations/employees/Character_sprite_sheet_creation_f5453d17.png",
+     "file": "art-pipeline/processed/characters/kota/emp_kota_fc_chef_m.png",
+     "character_height_source_px": 327.5,
+     "ground_baseline": "shadow-ellipse centre",
+     "scale_factor": 0.9909,
+     "runtime_factor": 0.4954,
+     "runtime_size": [
+      74,
+      174
+     ],
+     "runtime_anchor": [
+      37,
+      164
+     ]
+    }
+   }
+  },
+  {
+   "id": "emp_kota_fc_chef_f",
+   "name": "Franchise chef (orange-trim jacket, tray)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Franchise chef (orange-trim jacket, tray)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "franchise",
+    "jobRole": "franchise_chef",
+    "child": false
+   },
+   "runtime_dir": "kota/staff/franchise/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.staff.franchise",
+     "source_file": "monetise-ikasi-artwork/characters/animations/employees/Character_sprite_sheet_creation_f5453d17.png",
+     "file": "art-pipeline/processed/characters/kota/emp_kota_fc_chef_f.png",
+     "character_height_source_px": 315.5,
+     "ground_baseline": "shadow-ellipse centre",
+     "scale_factor": 0.9909,
+     "runtime_factor": 0.4954,
+     "runtime_size": [
+      76,
+      168
+     ],
+     "runtime_anchor": [
+      36,
+      158
+     ]
+    }
+   }
+  },
+  {
+   "id": "emp_kota_fc_delivery_m",
+   "name": "Delivery rider (helmet, food box, phone)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Delivery rider (helmet, food box, phone)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "franchise",
+    "jobRole": "delivery",
+    "child": false
+   },
+   "runtime_dir": "kota/staff/franchise/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.staff.franchise",
+     "source_file": "monetise-ikasi-artwork/characters/animations/employees/Character_sprite_sheet_creation_f5453d17.png",
+     "file": "art-pipeline/processed/characters/kota/emp_kota_fc_delivery_m.png",
+     "character_height_source_px": 335.0,
+     "ground_baseline": "shadow-ellipse centre",
+     "scale_factor": 0.9909,
+     "runtime_factor": 0.4954,
+     "runtime_size": [
+      94,
+      178
+     ],
+     "runtime_anchor": [
+      46,
+      168
+     ]
+    }
+   }
+  },
+  {
+   "id": "emp_kota_fc_delivery_f",
+   "name": "Delivery rider (helmet, food box)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Delivery rider (helmet, food box)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "franchise",
+    "jobRole": "delivery",
+    "child": false
+   },
+   "runtime_dir": "kota/staff/franchise/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.staff.franchise",
+     "source_file": "monetise-ikasi-artwork/characters/animations/employees/Character_sprite_sheet_creation_f5453d17.png",
+     "file": "art-pipeline/processed/characters/kota/emp_kota_fc_delivery_f.png",
+     "character_height_source_px": 324.0,
+     "ground_baseline": "shadow-ellipse centre",
+     "scale_factor": 0.9909,
+     "runtime_factor": 0.4954,
+     "runtime_size": [
+      96,
+      174
+     ],
+     "runtime_anchor": [
+      45,
+      163
+     ]
+    }
+   }
+  },
+  {
+   "id": "cus_kota_fc_blazer_bag",
+   "name": "Customer (blazer, takeaway bag)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Customer (blazer, takeaway bag). On the franchise employee sheet but dressed as a customer and carrying a takeaway bag.",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "franchise",
+    "jobRole": null,
+    "child": false
+   },
+   "runtime_dir": "kota/customers/franchise/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.staff.franchise",
+     "source_file": "monetise-ikasi-artwork/characters/animations/employees/Character_sprite_sheet_creation_f5453d17.png",
+     "file": "art-pipeline/processed/characters/kota/cus_kota_fc_blazer_bag.png",
+     "character_height_source_px": 336.0,
+     "ground_baseline": "shadow-ellipse centre",
+     "scale_factor": 0.9909,
+     "runtime_factor": 0.4954,
+     "runtime_size": [
+      76,
+      180
+     ],
+     "runtime_anchor": [
+      38,
+      168
+     ]
+    }
+   }
+  },
+  {
+   "id": "cus_kota_fc_teen",
+   "name": "Teen (purple bucket hat, varsity jacket)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Teen (purple bucket hat, varsity jacket). On the franchise employee sheet but dressed as a customer.",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "franchise",
+    "jobRole": null,
+    "child": false
+   },
+   "runtime_dir": "kota/customers/franchise/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.staff.franchise",
+     "source_file": "monetise-ikasi-artwork/characters/animations/employees/Character_sprite_sheet_creation_f5453d17.png",
+     "file": "art-pipeline/processed/characters/kota/cus_kota_fc_teen.png",
+     "character_height_source_px": 329.0,
+     "ground_baseline": "shadow-ellipse centre",
+     "scale_factor": 0.9909,
+     "runtime_factor": 0.4954,
+     "runtime_size": [
+      78,
+      176
+     ],
+     "runtime_anchor": [
+      30,
+      165
+     ]
+    }
+   }
+  },
+  {
+   "id": "cus_kota_fj_hoodie",
+   "name": "Young man (mustard hoodie, waist bag)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Young man (mustard hoodie, waist bag)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "food_joint",
+    "jobRole": null,
+    "child": false
+   },
+   "runtime_dir": "kota/customers/food_joint/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.customers.food_joint",
+     "source_file": "monetise-ikasi-artwork/characters/animations/customers/Creating_game_character_sprite_s\u2026_a1495990.png",
+     "file": "art-pipeline/processed/characters/kota/cus_kota_fj_hoodie.png",
+     "character_height_source_px": 702.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.464,
+     "runtime_factor": 0.232,
+     "runtime_size": [
+      58,
+      168
+     ],
+     "runtime_anchor": [
+      31,
+      165
+     ]
+    }
+   }
+  },
+  {
+   "id": "cus_kota_fj_teal_jacket",
+   "name": "Young woman (teal jacket, braids)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Young woman (teal jacket, braids)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "food_joint",
+    "jobRole": null,
+    "child": false
+   },
+   "runtime_dir": "kota/customers/food_joint/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.customers.food_joint",
+     "source_file": "monetise-ikasi-artwork/characters/animations/customers/Creating_game_character_sprite_s\u2026_a1495990.png",
+     "file": "art-pipeline/processed/characters/kota/cus_kota_fj_teal_jacket.png",
+     "character_height_source_px": 682.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.464,
+     "runtime_factor": 0.232,
+     "runtime_size": [
+      72,
+      162
+     ],
+     "runtime_anchor": [
+      45,
+      160
+     ]
+    }
+   }
+  },
+  {
+   "id": "cus_kota_fj_hard_hat",
+   "name": "Construction worker (hard hat, hi-vis jacket)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Construction worker (hard hat, hi-vis jacket)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "food_joint",
+    "jobRole": null,
+    "child": false
+   },
+   "runtime_dir": "kota/customers/food_joint/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.customers.food_joint",
+     "source_file": "monetise-ikasi-artwork/characters/animations/customers/Creating_game_character_sprite_s\u2026_a1495990.png",
+     "file": "art-pipeline/processed/characters/kota/cus_kota_fj_hard_hat.png",
+     "character_height_source_px": 708.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.464,
+     "runtime_factor": 0.232,
+     "runtime_size": [
+      64,
+      168
+     ],
+     "runtime_anchor": [
+      30,
+      166
+     ]
+    }
+   }
+  },
+  {
+   "id": "cus_kota_fj_office",
+   "name": "Office worker (blue shirt, lanyard, satchel)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Office worker (blue shirt, lanyard, satchel)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "food_joint",
+    "jobRole": null,
+    "child": false
+   },
+   "runtime_dir": "kota/customers/food_joint/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.customers.food_joint",
+     "source_file": "monetise-ikasi-artwork/characters/animations/customers/Creating_game_character_sprite_s\u2026_a1495990.png",
+     "file": "art-pipeline/processed/characters/kota/cus_kota_fj_office.png",
+     "character_height_source_px": 700.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.464,
+     "runtime_factor": 0.232,
+     "runtime_size": [
+      60,
+      168
+     ],
+     "runtime_anchor": [
+      28,
+      164
+     ]
+    }
+   }
+  },
+  {
+   "id": "cus_kota_fj_student",
+   "name": "Student (maroon varsity jacket, backpack)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Student (maroon varsity jacket, backpack)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "food_joint",
+    "jobRole": null,
+    "child": false
+   },
+   "runtime_dir": "kota/customers/food_joint/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.customers.food_joint",
+     "source_file": "monetise-ikasi-artwork/characters/animations/customers/Creating_game_character_sprite_s\u2026_a1495990.png",
+     "file": "art-pipeline/processed/characters/kota/cus_kota_fj_student.png",
+     "character_height_source_px": 701.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.464,
+     "runtime_factor": 0.232,
+     "runtime_size": [
+      62,
+      168
+     ],
+     "runtime_anchor": [
+      34,
+      165
+     ]
+    }
+   }
+  },
+  {
+   "id": "cus_kota_fj_uncle",
+   "name": "Older man (print shirt)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Older man (print shirt)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "food_joint",
+    "jobRole": null,
+    "child": false
+   },
+   "runtime_dir": "kota/customers/food_joint/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.customers.food_joint",
+     "source_file": "monetise-ikasi-artwork/characters/animations/customers/Creating_game_character_sprite_s\u2026_a1495990.png",
+     "file": "art-pipeline/processed/characters/kota/cus_kota_fj_uncle.png",
+     "character_height_source_px": 702.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.464,
+     "runtime_factor": 0.232,
+     "runtime_size": [
+      62,
+      168
+     ],
+     "runtime_anchor": [
+      35,
+      165
+     ]
+    }
+   }
+  },
+  {
+   "id": "cus_kota_fj_mama",
+   "name": "Woman (head wrap, print dress, bag)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Woman (head wrap, print dress, bag)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "food_joint",
+    "jobRole": null,
+    "child": false
+   },
+   "runtime_dir": "kota/customers/food_joint/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.customers.food_joint",
+     "source_file": "monetise-ikasi-artwork/characters/animations/customers/Creating_game_character_sprite_s\u2026_a1495990.png",
+     "file": "art-pipeline/processed/characters/kota/cus_kota_fj_mama.png",
+     "character_height_source_px": 690.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.464,
+     "runtime_factor": 0.232,
+     "runtime_size": [
+      60,
+      164
+     ],
+     "runtime_anchor": [
+      35,
+      162
+     ]
+    }
+   }
+  },
+  {
+   "id": "cus_kota_fj_elder",
+   "name": "Elder (hat, cardigan)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Elder (hat, cardigan)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "food_joint",
+    "jobRole": null,
+    "child": false
+   },
+   "runtime_dir": "kota/customers/food_joint/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.customers.food_joint",
+     "source_file": "monetise-ikasi-artwork/characters/animations/customers/Creating_game_character_sprite_s\u2026_a1495990.png",
+     "file": "art-pipeline/processed/characters/kota/cus_kota_fj_elder.png",
+     "character_height_source_px": 687.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.464,
+     "runtime_factor": 0.232,
+     "runtime_size": [
+      56,
+      164
+     ],
+     "runtime_anchor": [
+      27,
+      161
+     ]
+    }
+   }
+  },
+  {
+   "id": "cus_kota_mr_bucket_hat",
+   "name": "Young man (print bucket hat, denim jacket)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Young man (print bucket hat, denim jacket)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "mini_restaurant",
+    "jobRole": null,
+    "child": false
+   },
+   "runtime_dir": "kota/customers/mini_restaurant/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.customers.mini_restaurant",
+     "source_file": "monetise-ikasi-artwork/characters/animations/customers/Creating_video_game_customer_spr\u2026_dc5327a1.png",
+     "file": "art-pipeline/processed/characters/kota/cus_kota_mr_bucket_hat.png",
+     "character_height_source_px": 704.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.4779,
+     "runtime_factor": 0.239,
+     "runtime_size": [
+      60,
+      172
+     ],
+     "runtime_anchor": [
+      33,
+      170
+     ]
+    }
+   }
+  },
+  {
+   "id": "cus_kota_mr_bright_jacket",
+   "name": "Young woman (bright jacket, braids)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Young woman (bright jacket, braids)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "mini_restaurant",
+    "jobRole": null,
+    "child": false
+   },
+   "runtime_dir": "kota/customers/mini_restaurant/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.customers.mini_restaurant",
+     "source_file": "monetise-ikasi-artwork/characters/animations/customers/Creating_video_game_customer_spr\u2026_dc5327a1.png",
+     "file": "art-pipeline/processed/characters/kota/cus_kota_mr_bright_jacket.png",
+     "character_height_source_px": 669.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.4779,
+     "runtime_factor": 0.239,
+     "runtime_size": [
+      64,
+      164
+     ],
+     "runtime_anchor": [
+      29,
+      162
+     ]
+    }
+   }
+  },
+  {
+   "id": "cus_kota_mr_headphones",
+   "name": "Student (locs, headphones, varsity jacket)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Student (locs, headphones, varsity jacket)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "mini_restaurant",
+    "jobRole": null,
+    "child": false
+   },
+   "runtime_dir": "kota/customers/mini_restaurant/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.customers.mini_restaurant",
+     "source_file": "monetise-ikasi-artwork/characters/animations/customers/Creating_video_game_customer_spr\u2026_dc5327a1.png",
+     "file": "art-pipeline/processed/characters/kota/cus_kota_mr_headphones.png",
+     "character_height_source_px": 700.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.4779,
+     "runtime_factor": 0.239,
+     "runtime_size": [
+      70,
+      172
+     ],
+     "runtime_anchor": [
+      37,
+      169
+     ]
+    }
+   }
+  },
+  {
+   "id": "cus_kota_mr_businesswoman",
+   "name": "Businesswoman (navy suit, brown bag)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Businesswoman (navy suit, brown bag)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "mini_restaurant",
+    "jobRole": null,
+    "child": false
+   },
+   "runtime_dir": "kota/customers/mini_restaurant/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.customers.mini_restaurant",
+     "source_file": "monetise-ikasi-artwork/characters/animations/customers/Creating_video_game_customer_spr\u2026_dc5327a1.png",
+     "file": "art-pipeline/processed/characters/kota/cus_kota_mr_businesswoman.png",
+     "character_height_source_px": 680.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.4779,
+     "runtime_factor": 0.239,
+     "runtime_size": [
+      68,
+      168
+     ],
+     "runtime_anchor": [
+      32,
+      164
+     ]
+    }
+   }
+  },
+  {
+   "id": "cus_kota_mr_glasses",
+   "name": "Man (glasses, patterned shirt)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Man (glasses, patterned shirt)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "mini_restaurant",
+    "jobRole": null,
+    "child": false
+   },
+   "runtime_dir": "kota/customers/mini_restaurant/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.customers.mini_restaurant",
+     "source_file": "monetise-ikasi-artwork/characters/animations/customers/Creating_video_game_customer_spr\u2026_dc5327a1.png",
+     "file": "art-pipeline/processed/characters/kota/cus_kota_mr_glasses.png",
+     "character_height_source_px": 712.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.4779,
+     "runtime_factor": 0.239,
+     "runtime_size": [
+      64,
+      174
+     ],
+     "runtime_anchor": [
+      37,
+      172
+     ]
+    }
+   }
+  },
+  {
+   "id": "cus_kota_mr_mother",
+   "name": "Woman (head scarf, basket bag)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Woman (head scarf, basket bag)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "mini_restaurant",
+    "jobRole": null,
+    "child": false
+   },
+   "runtime_dir": "kota/customers/mini_restaurant/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.customers.mini_restaurant",
+     "source_file": "monetise-ikasi-artwork/characters/animations/customers/Creating_video_game_customer_spr\u2026_dc5327a1.png",
+     "file": "art-pipeline/processed/characters/kota/cus_kota_mr_mother.png",
+     "character_height_source_px": 675.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.4779,
+     "runtime_factor": 0.239,
+     "runtime_size": [
+      68,
+      166
+     ],
+     "runtime_anchor": [
+      31,
+      163
+     ]
+    }
+   }
+  },
+  {
+   "id": "cus_kota_mr_child",
+   "name": "Child (cap, yellow T-shirt)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Child (cap, yellow T-shirt)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "mini_restaurant",
+    "jobRole": null,
+    "child": true
+   },
+   "runtime_dir": "kota/customers/mini_restaurant/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.customers.mini_restaurant",
+     "source_file": "monetise-ikasi-artwork/characters/animations/customers/Creating_video_game_customer_spr\u2026_dc5327a1.png",
+     "file": "art-pipeline/processed/characters/kota/cus_kota_mr_child.png",
+     "character_height_source_px": 559.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.4779,
+     "runtime_factor": 0.239,
+     "runtime_size": [
+      46,
+      138
+     ],
+     "runtime_anchor": [
+      23,
+      136
+     ]
+    }
+   }
+  },
+  {
+   "id": "cus_kota_mr_gogo",
+   "name": "Gogo (head wrap, orange dress)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Gogo (head wrap, orange dress)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "mini_restaurant",
+    "jobRole": null,
+    "child": false
+   },
+   "runtime_dir": "kota/customers/mini_restaurant/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.customers.mini_restaurant",
+     "source_file": "monetise-ikasi-artwork/characters/animations/customers/Creating_video_game_customer_spr\u2026_dc5327a1.png",
+     "file": "art-pipeline/processed/characters/kota/cus_kota_mr_gogo.png",
+     "character_height_source_px": 673.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.4779,
+     "runtime_factor": 0.239,
+     "runtime_size": [
+      58,
+      166
+     ],
+     "runtime_anchor": [
+      32,
+      163
+     ]
+    }
+   }
+  },
+  {
+   "id": "cus_kota_fr_father",
+   "name": "Man (print shirt)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Man (print shirt)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "full_restaurant",
+    "jobRole": null,
+    "child": false
+   },
+   "runtime_dir": "kota/customers/full_restaurant/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.customers.full_restaurant",
+     "source_file": "monetise-ikasi-artwork/characters/animations/customers/Create_restaurant_customer_sprit__aad80ecc.png",
+     "file": "art-pipeline/processed/characters/kota/cus_kota_fr_father.png",
+     "character_height_source_px": 356.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.9053,
+     "runtime_factor": 0.4526,
+     "runtime_size": [
+      68,
+      166
+     ],
+     "runtime_anchor": [
+      35,
+      163
+     ]
+    }
+   }
+  },
+  {
+   "id": "cus_kota_fr_mother",
+   "name": "Woman (denim jacket, print dress)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Woman (denim jacket, print dress)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "full_restaurant",
+    "jobRole": null,
+    "child": false
+   },
+   "runtime_dir": "kota/customers/full_restaurant/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.customers.full_restaurant",
+     "source_file": "monetise-ikasi-artwork/characters/animations/customers/Create_restaurant_customer_sprit__aad80ecc.png",
+     "file": "art-pipeline/processed/characters/kota/cus_kota_fr_mother.png",
+     "character_height_source_px": 355.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.9053,
+     "runtime_factor": 0.4526,
+     "runtime_size": [
+      72,
+      166
+     ],
+     "runtime_anchor": [
+      39,
+      163
+     ]
+    }
+   }
+  },
+  {
+   "id": "cus_kota_fr_child",
+   "name": "Child (yellow hoodie)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Child (yellow hoodie)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "full_restaurant",
+    "jobRole": null,
+    "child": true
+   },
+   "runtime_dir": "kota/customers/full_restaurant/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.customers.full_restaurant",
+     "source_file": "monetise-ikasi-artwork/characters/animations/customers/Create_restaurant_customer_sprit__aad80ecc.png",
+     "file": "art-pipeline/processed/characters/kota/cus_kota_fr_child.png",
+     "character_height_source_px": 309.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.9053,
+     "runtime_factor": 0.4526,
+     "runtime_size": [
+      78,
+      144
+     ],
+     "runtime_anchor": [
+      40,
+      142
+     ]
+    }
+   }
+  },
+  {
+   "id": "cus_kota_fr_teen_girl",
+   "name": "Teen (denim jacket, braids, backpack)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Teen (denim jacket, braids, backpack)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "full_restaurant",
+    "jobRole": null,
+    "child": false
+   },
+   "runtime_dir": "kota/customers/full_restaurant/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.customers.full_restaurant",
+     "source_file": "monetise-ikasi-artwork/characters/animations/customers/Create_restaurant_customer_sprit__aad80ecc.png",
+     "file": "art-pipeline/processed/characters/kota/cus_kota_fr_teen_girl.png",
+     "character_height_source_px": 331.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.9053,
+     "runtime_factor": 0.4526,
+     "runtime_size": [
+      72,
+      154
+     ],
+     "runtime_anchor": [
+      45,
+      152
+     ]
+    }
+   }
+  },
+  {
+   "id": "cus_kota_fr_bucket_hat",
+   "name": "Young man (bucket hat, colour-block jacket)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Young man (bucket hat, colour-block jacket)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "full_restaurant",
+    "jobRole": null,
+    "child": false
+   },
+   "runtime_dir": "kota/customers/full_restaurant/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.customers.full_restaurant",
+     "source_file": "monetise-ikasi-artwork/characters/animations/customers/Create_restaurant_customer_sprit__aad80ecc.png",
+     "file": "art-pipeline/processed/characters/kota/cus_kota_fr_bucket_hat.png",
+     "character_height_source_px": 367.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.9053,
+     "runtime_factor": 0.4526,
+     "runtime_size": [
+      66,
+      172
+     ],
+     "runtime_anchor": [
+      35,
+      168
+     ]
+    }
+   }
+  },
+  {
+   "id": "cus_kota_fr_tracksuit",
+   "name": "Young woman (bright tracksuit, braids)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Young woman (bright tracksuit, braids)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "full_restaurant",
+    "jobRole": null,
+    "child": false
+   },
+   "runtime_dir": "kota/customers/full_restaurant/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.customers.full_restaurant",
+     "source_file": "monetise-ikasi-artwork/characters/animations/customers/Create_restaurant_customer_sprit__aad80ecc.png",
+     "file": "art-pipeline/processed/characters/kota/cus_kota_fr_tracksuit.png",
+     "character_height_source_px": 365.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.9053,
+     "runtime_factor": 0.4526,
+     "runtime_size": [
+      60,
+      170
+     ],
+     "runtime_anchor": [
+      30,
+      167
+     ]
+    }
+   }
+  },
+  {
+   "id": "cus_kota_fr_grandpa",
+   "name": "Grandfather (flat cap, glasses)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Grandfather (flat cap, glasses)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "full_restaurant",
+    "jobRole": null,
+    "child": false
+   },
+   "runtime_dir": "kota/customers/full_restaurant/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.customers.full_restaurant",
+     "source_file": "monetise-ikasi-artwork/characters/animations/customers/Create_restaurant_customer_sprit__aad80ecc.png",
+     "file": "art-pipeline/processed/characters/kota/cus_kota_fr_grandpa.png",
+     "character_height_source_px": 365.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.9053,
+     "runtime_factor": 0.4526,
+     "runtime_size": [
+      62,
+      170
+     ],
+     "runtime_anchor": [
+      36,
+      167
+     ]
+    }
+   }
+  },
+  {
+   "id": "cus_kota_fr_grandma",
+   "name": "Grandmother (head wrap, blue dress)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Grandmother (head wrap, blue dress)",
+   "link_confidence": "static-only",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "kota": {
+    "stage": "full_restaurant",
+    "jobRole": null,
+    "child": false
+   },
+   "runtime_dir": "kota/customers/full_restaurant/",
+   "states": {
+    "static": {
+     "type": "static",
+     "source_sheet_id": "kota.customers.full_restaurant",
+     "source_file": "monetise-ikasi-artwork/characters/animations/customers/Create_restaurant_customer_sprit__aad80ecc.png",
+     "file": "art-pipeline/processed/characters/kota/cus_kota_fr_grandma.png",
+     "character_height_source_px": 359.0,
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "scale_factor": 0.9053,
+     "runtime_factor": 0.4526,
+     "runtime_size": [
+      70,
+      168
+     ],
+     "runtime_anchor": [
+      38,
+      164
+     ]
+    }
+   }
+  }
+ ]
+}

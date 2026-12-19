@@ -1,0 +1,110 @@
+{
+  "note": "Kota cast cut list (p8-kota-cast.py). One entry per source sheet; figures are listed in reading order (top row left to right, then bottom row). Every figure is a single static front-view pose: none of these sheets holds walk, work or sit frames. stage: food_joint | mini_restaurant | full_restaurant | franchise. child: true keeps the figure at its drawn size relative to the sheet's adults (it is not stretched to adult height). confirm: classification to be confirmed by the owner.",
+  "sheets": [
+    {
+      "id": "kota.staff.food_joint",
+      "file": "monetise-ikasi-artwork/characters/animations/employees/Character_sprite_sheet_for_game_93f8a63c.png",
+      "kind": "employee", "stage": "food_joint", "rows": 2, "cols": 4,
+      "figures": [
+        { "id": "emp_kota_fj_cook_cap",       "jobRole": "cook",              "name": "Cook (navy cap, striped shirt, tongs)" },
+        { "id": "emp_kota_fj_cook_headwrap",  "jobRole": "cook",              "name": "Cook (print head wrap, green apron)" },
+        { "id": "emp_kota_fj_prep_gloves",    "jobRole": "prep_assistant",    "name": "Prep assistant (blue apron, gloves)" },
+        { "id": "emp_kota_fj_prep_braids",    "jobRole": "prep_assistant",    "name": "Prep assistant (braids, maroon apron)" },
+        { "id": "emp_kota_fj_cashier_m",      "jobRole": "cashier",           "name": "Cashier (yellow polo)" },
+        { "id": "emp_kota_fj_cashier_f",      "jobRole": "cashier",           "name": "Cashier (yellow polo, locs, lanyard)" },
+        { "id": "emp_kota_fj_kitchen_beanie", "jobRole": "kitchen_assistant", "name": "Kitchen assistant (beanie, cloth on shoulder)" },
+        { "id": "emp_kota_fj_kitchen_scarf",  "jobRole": "kitchen_assistant", "name": "Kitchen assistant (head scarf, grey apron)" }
+      ]
+    },
+    {
+      "id": "kota.staff.mini_restaurant",
+      "file": "monetise-ikasi-artwork/characters/animations/employees/Restaurant_employee_game_sprite_…_d5ab6cb8.png",
+      "kind": "employee", "stage": "mini_restaurant", "rows": 2, "cols": 4,
+      "figures": [
+        { "id": "emp_kota_mr_head_cook_m",     "jobRole": "head_cook",         "name": "Head cook (chef hat, navy apron)" },
+        { "id": "emp_kota_mr_head_cook_f",     "jobRole": "head_cook",         "name": "Head cook (chef hat, striped apron)" },
+        { "id": "emp_kota_mr_kitchen_green",   "jobRole": "kitchen_assistant", "name": "Kitchen assistant (green shirt, tan apron)" },
+        { "id": "emp_kota_mr_kitchen_hairnet", "jobRole": "kitchen_assistant", "name": "Kitchen assistant (hair net, yellow shirt)" },
+        { "id": "emp_kota_mr_waiter",          "jobRole": "server",            "name": "Waiter (orange shirt, locs)" },
+        { "id": "emp_kota_mr_waitress",        "jobRole": "server",            "name": "Waitress (orange shirt, headband)" },
+        { "id": "emp_kota_mr_cashier_m",       "jobRole": "cashier",           "name": "Cashier (maroon polo, glasses)" },
+        { "id": "emp_kota_mr_cashier_f",       "jobRole": "cashier",           "name": "Cashier (maroon polo, hair bun)" }
+      ]
+    },
+    {
+      "id": "kota.staff.full_restaurant",
+      "file": "monetise-ikasi-artwork/characters/animations/employees/Create_restaurant_employee_sprit__b261120f.png",
+      "kind": "employee", "stage": "full_restaurant", "rows": 2, "cols": 4,
+      "figures": [
+        { "id": "emp_kota_fr_manager_m", "jobRole": "manager",       "name": "Restaurant manager (dark blazer)" },
+        { "id": "emp_kota_fr_manager_f", "jobRole": "manager",       "name": "Restaurant manager (print blazer, braids)" },
+        { "id": "emp_kota_fr_chef_m",    "jobRole": "senior_chef",   "name": "Senior chef (grey beard, check trousers)" },
+        { "id": "emp_kota_fr_chef_f",    "jobRole": "senior_chef",   "name": "Senior chef (head wrap, arms folded)" },
+        { "id": "emp_kota_fr_host_m",    "jobRole": "host",          "name": "Host (waistcoat)" },
+        { "id": "emp_kota_fr_host_f",    "jobRole": "host",          "name": "Host (waistcoat, clipboard)" },
+        { "id": "emp_kota_fr_server_m",  "jobRole": "senior_server", "name": "Senior server (dark polo, notepad)" },
+        { "id": "emp_kota_fr_server_f",  "jobRole": "senior_server", "name": "Senior server (dark polo, braids)" }
+      ]
+    },
+    {
+      "id": "kota.staff.franchise",
+      "file": "monetise-ikasi-artwork/characters/animations/employees/Character_sprite_sheet_creation_f5453d17.png",
+      "kind": "employee", "stage": "franchise", "rows": 2, "cols": 4,
+      "figures": [
+        { "id": "emp_kota_fc_manager_m",  "jobRole": "branch_manager", "name": "Branch manager (orange and navy shirt, tablet)" },
+        { "id": "emp_kota_fc_manager_f",  "jobRole": "branch_manager", "name": "Branch manager (orange and navy blouse, lanyard)" },
+        { "id": "emp_kota_fc_chef_m",     "jobRole": "franchise_chef", "name": "Franchise chef (orange-trim jacket, spatula)" },
+        { "id": "emp_kota_fc_chef_f",     "jobRole": "franchise_chef", "name": "Franchise chef (orange-trim jacket, tray)" },
+        { "id": "emp_kota_fc_delivery_m", "jobRole": "delivery",       "name": "Delivery rider (helmet, food box, phone)" },
+        { "id": "emp_kota_fc_delivery_f", "jobRole": "delivery",       "name": "Delivery rider (helmet, food box)" },
+        { "id": "cus_kota_fc_blazer_bag", "kind": "customer", "name": "Customer (blazer, takeaway bag)", "confirm": "On the franchise employee sheet but dressed as a customer and carrying a takeaway bag." },
+        { "id": "cus_kota_fc_teen",       "kind": "customer", "name": "Teen (purple bucket hat, varsity jacket)", "confirm": "On the franchise employee sheet but dressed as a customer." }
+      ]
+    },
+    {
+      "id": "kota.customers.food_joint",
+      "file": "monetise-ikasi-artwork/characters/animations/customers/Creating_game_character_sprite_s…_a1495990.png",
+      "kind": "customer", "stage": "food_joint", "rows": 2, "cols": 4,
+      "figures": [
+        { "id": "cus_kota_fj_hoodie",      "name": "Young man (mustard hoodie, waist bag)" },
+        { "id": "cus_kota_fj_teal_jacket", "name": "Young woman (teal jacket, braids)" },
+        { "id": "cus_kota_fj_hard_hat",    "name": "Construction worker (hard hat, hi-vis jacket)" },
+        { "id": "cus_kota_fj_office",      "name": "Office worker (blue shirt, lanyard, satchel)" },
+        { "id": "cus_kota_fj_student",     "name": "Student (maroon varsity jacket, backpack)" },
+        { "id": "cus_kota_fj_uncle",       "name": "Older man (print shirt)" },
+        { "id": "cus_kota_fj_mama",        "name": "Woman (head wrap, print dress, bag)" },
+        { "id": "cus_kota_fj_elder",       "name": "Elder (hat, cardigan)" }
+      ]
+    },
+    {
+      "id": "kota.customers.mini_restaurant",
+      "file": "monetise-ikasi-artwork/characters/animations/customers/Creating_video_game_customer_spr…_dc5327a1.png",
+      "kind": "customer", "stage": "mini_restaurant", "rows": 2, "cols": 4,
+      "figures": [
+        { "id": "cus_kota_mr_bucket_hat",    "name": "Young man (print bucket hat, denim jacket)" },
+        { "id": "cus_kota_mr_bright_jacket", "name": "Young woman (bright jacket, braids)" },
+        { "id": "cus_kota_mr_headphones",    "name": "Student (locs, headphones, varsity jacket)" },
+        { "id": "cus_kota_mr_businesswoman", "name": "Businesswoman (navy suit, brown bag)" },
+        { "id": "cus_kota_mr_glasses",       "name": "Man (glasses, patterned shirt)" },
+        { "id": "cus_kota_mr_mother",        "name": "Woman (head scarf, basket bag)" },
+        { "id": "cus_kota_mr_child",         "name": "Child (cap, yellow T-shirt)", "child": true },
+        { "id": "cus_kota_mr_gogo",          "name": "Gogo (head wrap, orange dress)" }
+      ]
+    },
+    {
+      "id": "kota.customers.full_restaurant",
+      "file": "monetise-ikasi-artwork/characters/animations/customers/Create_restaurant_customer_sprit__aad80ecc.png",
+      "kind": "customer", "stage": "full_restaurant", "rows": 2, "cols": 4,
+      "figures": [
+        { "id": "cus_kota_fr_father",     "name": "Man (print shirt)" },
+        { "id": "cus_kota_fr_mother",     "name": "Woman (denim jacket, print dress)" },
+        { "id": "cus_kota_fr_child",      "name": "Child (yellow hoodie)", "child": true },
+        { "id": "cus_kota_fr_teen_girl",  "name": "Teen (denim jacket, braids, backpack)" },
+        { "id": "cus_kota_fr_bucket_hat", "name": "Young man (bucket hat, colour-block jacket)" },
+        { "id": "cus_kota_fr_tracksuit",  "name": "Young woman (bright tracksuit, braids)" },
+        { "id": "cus_kota_fr_grandpa",    "name": "Grandfather (flat cap, glasses)" },
+        { "id": "cus_kota_fr_grandma",    "name": "Grandmother (head wrap, blue dress)" }
+      ]
+    }
+  ]
+}

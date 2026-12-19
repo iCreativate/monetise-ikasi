@@ -1,6 +1,6 @@
 {
  "version": 1,
- "build": "dcb74e8abe",
+ "build": "7213103cf0",
  "reference": {
   "figureHeightPx": 162.5,
   "note": "Every animated figure is normalised to this height at atlas (runtime) scale; draw scale = wanted height / figureHeightPx."
@@ -888,7 +888,7 @@
       162
      ],
      "frames": 1,
-     "bakedShadow": true
+     "bakedShadow": false
     }
    },
    "missing": [
@@ -918,7 +918,7 @@
       163
      ],
      "frames": 1,
-     "bakedShadow": true
+     "bakedShadow": false
     }
    },
    "missing": [
@@ -948,7 +948,7 @@
       162
      ],
      "frames": 1,
-     "bakedShadow": true
+     "bakedShadow": false
     }
    },
    "missing": [
@@ -978,7 +978,7 @@
       162
      ],
      "frames": 1,
-     "bakedShadow": true
+     "bakedShadow": false
     }
    },
    "missing": [
@@ -1008,7 +1008,7 @@
       162
      ],
      "frames": 1,
-     "bakedShadow": true
+     "bakedShadow": false
     }
    },
    "missing": [
@@ -2157,7 +2157,7 @@
       162
      ],
      "frames": 1,
-     "bakedShadow": true
+     "bakedShadow": false
     }
    },
    "missing": [
@@ -2407,6 +2407,1966 @@
     "sit"
    ],
    "warnings": []
+  },
+  "emp_kota_fj_cook_cap": {
+   "name": "Cook (navy cap, striped shirt, tongs)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Cook (navy cap, striped shirt, tongs)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/staff/food_joint/emp_kota_fj_cook_cap.png",
+     "imageHalf": "kota/staff/food_joint/emp_kota_fj_cook_cap@half.png",
+     "cell": [
+      68,
+      170
+     ],
+     "anchor": [
+      37,
+      167
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "food_joint",
+    "jobRole": "cook",
+    "child": false
+   }
+  },
+  "emp_kota_fj_cook_headwrap": {
+   "name": "Cook (print head wrap, green apron)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Cook (print head wrap, green apron)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/staff/food_joint/emp_kota_fj_cook_headwrap.png",
+     "imageHalf": "kota/staff/food_joint/emp_kota_fj_cook_headwrap@half.png",
+     "cell": [
+      72,
+      166
+     ],
+     "anchor": [
+      39,
+      162
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "food_joint",
+    "jobRole": "cook",
+    "child": false
+   }
+  },
+  "emp_kota_fj_prep_gloves": {
+   "name": "Prep assistant (blue apron, gloves)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Prep assistant (blue apron, gloves)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/staff/food_joint/emp_kota_fj_prep_gloves.png",
+     "imageHalf": "kota/staff/food_joint/emp_kota_fj_prep_gloves@half.png",
+     "cell": [
+      58,
+      170
+     ],
+     "anchor": [
+      31,
+      167
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "food_joint",
+    "jobRole": "prep_assistant",
+    "child": false
+   }
+  },
+  "emp_kota_fj_prep_braids": {
+   "name": "Prep assistant (braids, maroon apron)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Prep assistant (braids, maroon apron)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/staff/food_joint/emp_kota_fj_prep_braids.png",
+     "imageHalf": "kota/staff/food_joint/emp_kota_fj_prep_braids@half.png",
+     "cell": [
+      62,
+      162
+     ],
+     "anchor": [
+      29,
+      159
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "food_joint",
+    "jobRole": "prep_assistant",
+    "child": false
+   }
+  },
+  "emp_kota_fj_cashier_m": {
+   "name": "Cashier (yellow polo)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Cashier (yellow polo)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/staff/food_joint/emp_kota_fj_cashier_m.png",
+     "imageHalf": "kota/staff/food_joint/emp_kota_fj_cashier_m@half.png",
+     "cell": [
+      56,
+      170
+     ],
+     "anchor": [
+      30,
+      167
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "food_joint",
+    "jobRole": "cashier",
+    "child": false
+   }
+  },
+  "emp_kota_fj_cashier_f": {
+   "name": "Cashier (yellow polo, locs, lanyard)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Cashier (yellow polo, locs, lanyard)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/staff/food_joint/emp_kota_fj_cashier_f.png",
+     "imageHalf": "kota/staff/food_joint/emp_kota_fj_cashier_f@half.png",
+     "cell": [
+      74,
+      164
+     ],
+     "anchor": [
+      45,
+      161
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "food_joint",
+    "jobRole": "cashier",
+    "child": false
+   }
+  },
+  "emp_kota_fj_kitchen_beanie": {
+   "name": "Kitchen assistant (beanie, cloth on shoulder)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Kitchen assistant (beanie, cloth on shoulder)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/staff/food_joint/emp_kota_fj_kitchen_beanie.png",
+     "imageHalf": "kota/staff/food_joint/emp_kota_fj_kitchen_beanie@half.png",
+     "cell": [
+      60,
+      170
+     ],
+     "anchor": [
+      29,
+      167
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "food_joint",
+    "jobRole": "kitchen_assistant",
+    "child": false
+   }
+  },
+  "emp_kota_fj_kitchen_scarf": {
+   "name": "Kitchen assistant (head scarf, grey apron)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Kitchen assistant (head scarf, grey apron)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/staff/food_joint/emp_kota_fj_kitchen_scarf.png",
+     "imageHalf": "kota/staff/food_joint/emp_kota_fj_kitchen_scarf@half.png",
+     "cell": [
+      56,
+      164
+     ],
+     "anchor": [
+      30,
+      161
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "food_joint",
+    "jobRole": "kitchen_assistant",
+    "child": false
+   }
+  },
+  "emp_kota_mr_head_cook_m": {
+   "name": "Head cook (chef hat, navy apron)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Head cook (chef hat, navy apron)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/staff/mini_restaurant/emp_kota_mr_head_cook_m.png",
+     "imageHalf": "kota/staff/mini_restaurant/emp_kota_mr_head_cook_m@half.png",
+     "cell": [
+      78,
+      174
+     ],
+     "anchor": [
+      45,
+      172
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "mini_restaurant",
+    "jobRole": "head_cook",
+    "child": false
+   }
+  },
+  "emp_kota_mr_head_cook_f": {
+   "name": "Head cook (chef hat, striped apron)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Head cook (chef hat, striped apron)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/staff/mini_restaurant/emp_kota_mr_head_cook_f.png",
+     "imageHalf": "kota/staff/mini_restaurant/emp_kota_mr_head_cook_f@half.png",
+     "cell": [
+      70,
+      166
+     ],
+     "anchor": [
+      33,
+      163
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "mini_restaurant",
+    "jobRole": "head_cook",
+    "child": false
+   }
+  },
+  "emp_kota_mr_kitchen_green": {
+   "name": "Kitchen assistant (green shirt, tan apron)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Kitchen assistant (green shirt, tan apron)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/staff/mini_restaurant/emp_kota_mr_kitchen_green.png",
+     "imageHalf": "kota/staff/mini_restaurant/emp_kota_mr_kitchen_green@half.png",
+     "cell": [
+      60,
+      168
+     ],
+     "anchor": [
+      28,
+      164
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "mini_restaurant",
+    "jobRole": "kitchen_assistant",
+    "child": false
+   }
+  },
+  "emp_kota_mr_kitchen_hairnet": {
+   "name": "Kitchen assistant (hair net, yellow shirt)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Kitchen assistant (hair net, yellow shirt)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/staff/mini_restaurant/emp_kota_mr_kitchen_hairnet.png",
+     "imageHalf": "kota/staff/mini_restaurant/emp_kota_mr_kitchen_hairnet@half.png",
+     "cell": [
+      70,
+      162
+     ],
+     "anchor": [
+      36,
+      160
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "mini_restaurant",
+    "jobRole": "kitchen_assistant",
+    "child": false
+   }
+  },
+  "emp_kota_mr_waiter": {
+   "name": "Waiter (orange shirt, locs)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Waiter (orange shirt, locs)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/staff/mini_restaurant/emp_kota_mr_waiter.png",
+     "imageHalf": "kota/staff/mini_restaurant/emp_kota_mr_waiter@half.png",
+     "cell": [
+      86,
+      174
+     ],
+     "anchor": [
+      31,
+      172
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "mini_restaurant",
+    "jobRole": "server",
+    "child": false
+   }
+  },
+  "emp_kota_mr_waitress": {
+   "name": "Waitress (orange shirt, headband)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Waitress (orange shirt, headband)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/staff/mini_restaurant/emp_kota_mr_waitress.png",
+     "imageHalf": "kota/staff/mini_restaurant/emp_kota_mr_waitress@half.png",
+     "cell": [
+      78,
+      168
+     ],
+     "anchor": [
+      55,
+      164
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "mini_restaurant",
+    "jobRole": "server",
+    "child": false
+   }
+  },
+  "emp_kota_mr_cashier_m": {
+   "name": "Cashier (maroon polo, glasses)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Cashier (maroon polo, glasses)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/staff/mini_restaurant/emp_kota_mr_cashier_m.png",
+     "imageHalf": "kota/staff/mini_restaurant/emp_kota_mr_cashier_m@half.png",
+     "cell": [
+      56,
+      170
+     ],
+     "anchor": [
+      26,
+      168
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "mini_restaurant",
+    "jobRole": "cashier",
+    "child": false
+   }
+  },
+  "emp_kota_mr_cashier_f": {
+   "name": "Cashier (maroon polo, hair bun)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Cashier (maroon polo, hair bun)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/staff/mini_restaurant/emp_kota_mr_cashier_f.png",
+     "imageHalf": "kota/staff/mini_restaurant/emp_kota_mr_cashier_f@half.png",
+     "cell": [
+      62,
+      168
+     ],
+     "anchor": [
+      28,
+      165
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "mini_restaurant",
+    "jobRole": "cashier",
+    "child": false
+   }
+  },
+  "emp_kota_fr_manager_m": {
+   "name": "Restaurant manager (dark blazer)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Restaurant manager (dark blazer)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/staff/full_restaurant/emp_kota_fr_manager_m.png",
+     "imageHalf": "kota/staff/full_restaurant/emp_kota_fr_manager_m@half.png",
+     "cell": [
+      92,
+      168
+     ],
+     "anchor": [
+      37,
+      165
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "full_restaurant",
+    "jobRole": "manager",
+    "child": false
+   }
+  },
+  "emp_kota_fr_manager_f": {
+   "name": "Restaurant manager (print blazer, braids)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Restaurant manager (print blazer, braids)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/staff/full_restaurant/emp_kota_fr_manager_f.png",
+     "imageHalf": "kota/staff/full_restaurant/emp_kota_fr_manager_f@half.png",
+     "cell": [
+      52,
+      164
+     ],
+     "anchor": [
+      32,
+      160
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "full_restaurant",
+    "jobRole": "manager",
+    "child": false
+   }
+  },
+  "emp_kota_fr_chef_m": {
+   "name": "Senior chef (grey beard, check trousers)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Senior chef (grey beard, check trousers)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/staff/full_restaurant/emp_kota_fr_chef_m.png",
+     "imageHalf": "kota/staff/full_restaurant/emp_kota_fr_chef_m@half.png",
+     "cell": [
+      56,
+      168
+     ],
+     "anchor": [
+      29,
+      165
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "full_restaurant",
+    "jobRole": "senior_chef",
+    "child": false
+   }
+  },
+  "emp_kota_fr_chef_f": {
+   "name": "Senior chef (head wrap, arms folded)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Senior chef (head wrap, arms folded)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/staff/full_restaurant/emp_kota_fr_chef_f.png",
+     "imageHalf": "kota/staff/full_restaurant/emp_kota_fr_chef_f@half.png",
+     "cell": [
+      54,
+      164
+     ],
+     "anchor": [
+      30,
+      162
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "full_restaurant",
+    "jobRole": "senior_chef",
+    "child": false
+   }
+  },
+  "emp_kota_fr_host_m": {
+   "name": "Host (waistcoat)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Host (waistcoat)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/staff/full_restaurant/emp_kota_fr_host_m.png",
+     "imageHalf": "kota/staff/full_restaurant/emp_kota_fr_host_m@half.png",
+     "cell": [
+      88,
+      168
+     ],
+     "anchor": [
+      34,
+      164
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "full_restaurant",
+    "jobRole": "host",
+    "child": false
+   }
+  },
+  "emp_kota_fr_host_f": {
+   "name": "Host (waistcoat, clipboard)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Host (waistcoat, clipboard)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/staff/full_restaurant/emp_kota_fr_host_f.png",
+     "imageHalf": "kota/staff/full_restaurant/emp_kota_fr_host_f@half.png",
+     "cell": [
+      66,
+      170
+     ],
+     "anchor": [
+      29,
+      166
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "full_restaurant",
+    "jobRole": "host",
+    "child": false
+   }
+  },
+  "emp_kota_fr_server_m": {
+   "name": "Senior server (dark polo, notepad)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Senior server (dark polo, notepad)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/staff/full_restaurant/emp_kota_fr_server_m.png",
+     "imageHalf": "kota/staff/full_restaurant/emp_kota_fr_server_m@half.png",
+     "cell": [
+      58,
+      170
+     ],
+     "anchor": [
+      32,
+      167
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "full_restaurant",
+    "jobRole": "senior_server",
+    "child": false
+   }
+  },
+  "emp_kota_fr_server_f": {
+   "name": "Senior server (dark polo, braids)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Senior server (dark polo, braids)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/staff/full_restaurant/emp_kota_fr_server_f.png",
+     "imageHalf": "kota/staff/full_restaurant/emp_kota_fr_server_f@half.png",
+     "cell": [
+      76,
+      162
+     ],
+     "anchor": [
+      25,
+      160
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "full_restaurant",
+    "jobRole": "senior_server",
+    "child": false
+   }
+  },
+  "emp_kota_fc_manager_m": {
+   "name": "Branch manager (orange and navy shirt, tablet)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Branch manager (orange and navy shirt, tablet)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/staff/franchise/emp_kota_fc_manager_m.png",
+     "imageHalf": "kota/staff/franchise/emp_kota_fc_manager_m@half.png",
+     "cell": [
+      76,
+      176
+     ],
+     "anchor": [
+      36,
+      165
+     ],
+     "frames": 1,
+     "bakedShadow": true
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "franchise",
+    "jobRole": "branch_manager",
+    "child": false
+   }
+  },
+  "emp_kota_fc_manager_f": {
+   "name": "Branch manager (orange and navy blouse, lanyard)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Branch manager (orange and navy blouse, lanyard)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/staff/franchise/emp_kota_fc_manager_f.png",
+     "imageHalf": "kota/staff/franchise/emp_kota_fc_manager_f@half.png",
+     "cell": [
+      80,
+      168
+     ],
+     "anchor": [
+      43,
+      157
+     ],
+     "frames": 1,
+     "bakedShadow": true
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "franchise",
+    "jobRole": "branch_manager",
+    "child": false
+   }
+  },
+  "emp_kota_fc_chef_m": {
+   "name": "Franchise chef (orange-trim jacket, spatula)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Franchise chef (orange-trim jacket, spatula)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/staff/franchise/emp_kota_fc_chef_m.png",
+     "imageHalf": "kota/staff/franchise/emp_kota_fc_chef_m@half.png",
+     "cell": [
+      74,
+      174
+     ],
+     "anchor": [
+      37,
+      164
+     ],
+     "frames": 1,
+     "bakedShadow": true
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "franchise",
+    "jobRole": "franchise_chef",
+    "child": false
+   }
+  },
+  "emp_kota_fc_chef_f": {
+   "name": "Franchise chef (orange-trim jacket, tray)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Franchise chef (orange-trim jacket, tray)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/staff/franchise/emp_kota_fc_chef_f.png",
+     "imageHalf": "kota/staff/franchise/emp_kota_fc_chef_f@half.png",
+     "cell": [
+      76,
+      168
+     ],
+     "anchor": [
+      36,
+      158
+     ],
+     "frames": 1,
+     "bakedShadow": true
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "franchise",
+    "jobRole": "franchise_chef",
+    "child": false
+   }
+  },
+  "emp_kota_fc_delivery_m": {
+   "name": "Delivery rider (helmet, food box, phone)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Delivery rider (helmet, food box, phone)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/staff/franchise/emp_kota_fc_delivery_m.png",
+     "imageHalf": "kota/staff/franchise/emp_kota_fc_delivery_m@half.png",
+     "cell": [
+      94,
+      178
+     ],
+     "anchor": [
+      46,
+      168
+     ],
+     "frames": 1,
+     "bakedShadow": true
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "franchise",
+    "jobRole": "delivery",
+    "child": false
+   }
+  },
+  "emp_kota_fc_delivery_f": {
+   "name": "Delivery rider (helmet, food box)",
+   "role": "employee",
+   "business": "kota takeaway",
+   "description": "Delivery rider (helmet, food box)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/staff/franchise/emp_kota_fc_delivery_f.png",
+     "imageHalf": "kota/staff/franchise/emp_kota_fc_delivery_f@half.png",
+     "cell": [
+      96,
+      174
+     ],
+     "anchor": [
+      45,
+      163
+     ],
+     "frames": 1,
+     "bakedShadow": true
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "franchise",
+    "jobRole": "delivery",
+    "child": false
+   }
+  },
+  "cus_kota_fc_blazer_bag": {
+   "name": "Customer (blazer, takeaway bag)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Customer (blazer, takeaway bag). On the franchise employee sheet but dressed as a customer and carrying a takeaway bag.",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/customers/franchise/cus_kota_fc_blazer_bag.png",
+     "imageHalf": "kota/customers/franchise/cus_kota_fc_blazer_bag@half.png",
+     "cell": [
+      76,
+      180
+     ],
+     "anchor": [
+      38,
+      168
+     ],
+     "frames": 1,
+     "bakedShadow": true
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "franchise",
+    "jobRole": null,
+    "child": false
+   }
+  },
+  "cus_kota_fc_teen": {
+   "name": "Teen (purple bucket hat, varsity jacket)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Teen (purple bucket hat, varsity jacket). On the franchise employee sheet but dressed as a customer.",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/customers/franchise/cus_kota_fc_teen.png",
+     "imageHalf": "kota/customers/franchise/cus_kota_fc_teen@half.png",
+     "cell": [
+      78,
+      176
+     ],
+     "anchor": [
+      30,
+      165
+     ],
+     "frames": 1,
+     "bakedShadow": true
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "franchise",
+    "jobRole": null,
+    "child": false
+   }
+  },
+  "cus_kota_fj_hoodie": {
+   "name": "Young man (mustard hoodie, waist bag)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Young man (mustard hoodie, waist bag)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/customers/food_joint/cus_kota_fj_hoodie.png",
+     "imageHalf": "kota/customers/food_joint/cus_kota_fj_hoodie@half.png",
+     "cell": [
+      58,
+      168
+     ],
+     "anchor": [
+      31,
+      165
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "food_joint",
+    "jobRole": null,
+    "child": false
+   }
+  },
+  "cus_kota_fj_teal_jacket": {
+   "name": "Young woman (teal jacket, braids)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Young woman (teal jacket, braids)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/customers/food_joint/cus_kota_fj_teal_jacket.png",
+     "imageHalf": "kota/customers/food_joint/cus_kota_fj_teal_jacket@half.png",
+     "cell": [
+      72,
+      162
+     ],
+     "anchor": [
+      45,
+      160
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "food_joint",
+    "jobRole": null,
+    "child": false
+   }
+  },
+  "cus_kota_fj_hard_hat": {
+   "name": "Construction worker (hard hat, hi-vis jacket)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Construction worker (hard hat, hi-vis jacket)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/customers/food_joint/cus_kota_fj_hard_hat.png",
+     "imageHalf": "kota/customers/food_joint/cus_kota_fj_hard_hat@half.png",
+     "cell": [
+      64,
+      168
+     ],
+     "anchor": [
+      30,
+      166
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "food_joint",
+    "jobRole": null,
+    "child": false
+   }
+  },
+  "cus_kota_fj_office": {
+   "name": "Office worker (blue shirt, lanyard, satchel)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Office worker (blue shirt, lanyard, satchel)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/customers/food_joint/cus_kota_fj_office.png",
+     "imageHalf": "kota/customers/food_joint/cus_kota_fj_office@half.png",
+     "cell": [
+      60,
+      168
+     ],
+     "anchor": [
+      28,
+      164
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "food_joint",
+    "jobRole": null,
+    "child": false
+   }
+  },
+  "cus_kota_fj_student": {
+   "name": "Student (maroon varsity jacket, backpack)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Student (maroon varsity jacket, backpack)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/customers/food_joint/cus_kota_fj_student.png",
+     "imageHalf": "kota/customers/food_joint/cus_kota_fj_student@half.png",
+     "cell": [
+      62,
+      168
+     ],
+     "anchor": [
+      34,
+      165
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "food_joint",
+    "jobRole": null,
+    "child": false
+   }
+  },
+  "cus_kota_fj_uncle": {
+   "name": "Older man (print shirt)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Older man (print shirt)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/customers/food_joint/cus_kota_fj_uncle.png",
+     "imageHalf": "kota/customers/food_joint/cus_kota_fj_uncle@half.png",
+     "cell": [
+      62,
+      168
+     ],
+     "anchor": [
+      35,
+      165
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "food_joint",
+    "jobRole": null,
+    "child": false
+   }
+  },
+  "cus_kota_fj_mama": {
+   "name": "Woman (head wrap, print dress, bag)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Woman (head wrap, print dress, bag)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/customers/food_joint/cus_kota_fj_mama.png",
+     "imageHalf": "kota/customers/food_joint/cus_kota_fj_mama@half.png",
+     "cell": [
+      60,
+      164
+     ],
+     "anchor": [
+      35,
+      162
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "food_joint",
+    "jobRole": null,
+    "child": false
+   }
+  },
+  "cus_kota_fj_elder": {
+   "name": "Elder (hat, cardigan)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Elder (hat, cardigan)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/customers/food_joint/cus_kota_fj_elder.png",
+     "imageHalf": "kota/customers/food_joint/cus_kota_fj_elder@half.png",
+     "cell": [
+      56,
+      164
+     ],
+     "anchor": [
+      27,
+      161
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "food_joint",
+    "jobRole": null,
+    "child": false
+   }
+  },
+  "cus_kota_mr_bucket_hat": {
+   "name": "Young man (print bucket hat, denim jacket)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Young man (print bucket hat, denim jacket)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/customers/mini_restaurant/cus_kota_mr_bucket_hat.png",
+     "imageHalf": "kota/customers/mini_restaurant/cus_kota_mr_bucket_hat@half.png",
+     "cell": [
+      60,
+      172
+     ],
+     "anchor": [
+      33,
+      170
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "mini_restaurant",
+    "jobRole": null,
+    "child": false
+   }
+  },
+  "cus_kota_mr_bright_jacket": {
+   "name": "Young woman (bright jacket, braids)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Young woman (bright jacket, braids)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/customers/mini_restaurant/cus_kota_mr_bright_jacket.png",
+     "imageHalf": "kota/customers/mini_restaurant/cus_kota_mr_bright_jacket@half.png",
+     "cell": [
+      64,
+      164
+     ],
+     "anchor": [
+      29,
+      162
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "mini_restaurant",
+    "jobRole": null,
+    "child": false
+   }
+  },
+  "cus_kota_mr_headphones": {
+   "name": "Student (locs, headphones, varsity jacket)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Student (locs, headphones, varsity jacket)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/customers/mini_restaurant/cus_kota_mr_headphones.png",
+     "imageHalf": "kota/customers/mini_restaurant/cus_kota_mr_headphones@half.png",
+     "cell": [
+      70,
+      172
+     ],
+     "anchor": [
+      37,
+      169
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "mini_restaurant",
+    "jobRole": null,
+    "child": false
+   }
+  },
+  "cus_kota_mr_businesswoman": {
+   "name": "Businesswoman (navy suit, brown bag)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Businesswoman (navy suit, brown bag)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/customers/mini_restaurant/cus_kota_mr_businesswoman.png",
+     "imageHalf": "kota/customers/mini_restaurant/cus_kota_mr_businesswoman@half.png",
+     "cell": [
+      68,
+      168
+     ],
+     "anchor": [
+      32,
+      164
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "mini_restaurant",
+    "jobRole": null,
+    "child": false
+   }
+  },
+  "cus_kota_mr_glasses": {
+   "name": "Man (glasses, patterned shirt)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Man (glasses, patterned shirt)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/customers/mini_restaurant/cus_kota_mr_glasses.png",
+     "imageHalf": "kota/customers/mini_restaurant/cus_kota_mr_glasses@half.png",
+     "cell": [
+      64,
+      174
+     ],
+     "anchor": [
+      37,
+      172
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "mini_restaurant",
+    "jobRole": null,
+    "child": false
+   }
+  },
+  "cus_kota_mr_mother": {
+   "name": "Woman (head scarf, basket bag)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Woman (head scarf, basket bag)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/customers/mini_restaurant/cus_kota_mr_mother.png",
+     "imageHalf": "kota/customers/mini_restaurant/cus_kota_mr_mother@half.png",
+     "cell": [
+      68,
+      166
+     ],
+     "anchor": [
+      31,
+      163
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "mini_restaurant",
+    "jobRole": null,
+    "child": false
+   }
+  },
+  "cus_kota_mr_child": {
+   "name": "Child (cap, yellow T-shirt)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Child (cap, yellow T-shirt)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/customers/mini_restaurant/cus_kota_mr_child.png",
+     "imageHalf": "kota/customers/mini_restaurant/cus_kota_mr_child@half.png",
+     "cell": [
+      46,
+      138
+     ],
+     "anchor": [
+      23,
+      136
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "mini_restaurant",
+    "jobRole": null,
+    "child": true
+   }
+  },
+  "cus_kota_mr_gogo": {
+   "name": "Gogo (head wrap, orange dress)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Gogo (head wrap, orange dress)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/customers/mini_restaurant/cus_kota_mr_gogo.png",
+     "imageHalf": "kota/customers/mini_restaurant/cus_kota_mr_gogo@half.png",
+     "cell": [
+      58,
+      166
+     ],
+     "anchor": [
+      32,
+      163
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "mini_restaurant",
+    "jobRole": null,
+    "child": false
+   }
+  },
+  "cus_kota_fr_father": {
+   "name": "Man (print shirt)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Man (print shirt)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/customers/full_restaurant/cus_kota_fr_father.png",
+     "imageHalf": "kota/customers/full_restaurant/cus_kota_fr_father@half.png",
+     "cell": [
+      68,
+      166
+     ],
+     "anchor": [
+      35,
+      163
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "full_restaurant",
+    "jobRole": null,
+    "child": false
+   }
+  },
+  "cus_kota_fr_mother": {
+   "name": "Woman (denim jacket, print dress)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Woman (denim jacket, print dress)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/customers/full_restaurant/cus_kota_fr_mother.png",
+     "imageHalf": "kota/customers/full_restaurant/cus_kota_fr_mother@half.png",
+     "cell": [
+      72,
+      166
+     ],
+     "anchor": [
+      39,
+      163
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "full_restaurant",
+    "jobRole": null,
+    "child": false
+   }
+  },
+  "cus_kota_fr_child": {
+   "name": "Child (yellow hoodie)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Child (yellow hoodie)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/customers/full_restaurant/cus_kota_fr_child.png",
+     "imageHalf": "kota/customers/full_restaurant/cus_kota_fr_child@half.png",
+     "cell": [
+      78,
+      144
+     ],
+     "anchor": [
+      40,
+      142
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "full_restaurant",
+    "jobRole": null,
+    "child": true
+   }
+  },
+  "cus_kota_fr_teen_girl": {
+   "name": "Teen (denim jacket, braids, backpack)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Teen (denim jacket, braids, backpack)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/customers/full_restaurant/cus_kota_fr_teen_girl.png",
+     "imageHalf": "kota/customers/full_restaurant/cus_kota_fr_teen_girl@half.png",
+     "cell": [
+      72,
+      154
+     ],
+     "anchor": [
+      45,
+      152
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "full_restaurant",
+    "jobRole": null,
+    "child": false
+   }
+  },
+  "cus_kota_fr_bucket_hat": {
+   "name": "Young man (bucket hat, colour-block jacket)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Young man (bucket hat, colour-block jacket)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/customers/full_restaurant/cus_kota_fr_bucket_hat.png",
+     "imageHalf": "kota/customers/full_restaurant/cus_kota_fr_bucket_hat@half.png",
+     "cell": [
+      66,
+      172
+     ],
+     "anchor": [
+      35,
+      168
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "full_restaurant",
+    "jobRole": null,
+    "child": false
+   }
+  },
+  "cus_kota_fr_tracksuit": {
+   "name": "Young woman (bright tracksuit, braids)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Young woman (bright tracksuit, braids)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/customers/full_restaurant/cus_kota_fr_tracksuit.png",
+     "imageHalf": "kota/customers/full_restaurant/cus_kota_fr_tracksuit@half.png",
+     "cell": [
+      60,
+      170
+     ],
+     "anchor": [
+      30,
+      167
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "full_restaurant",
+    "jobRole": null,
+    "child": false
+   }
+  },
+  "cus_kota_fr_grandpa": {
+   "name": "Grandfather (flat cap, glasses)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Grandfather (flat cap, glasses)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/customers/full_restaurant/cus_kota_fr_grandpa.png",
+     "imageHalf": "kota/customers/full_restaurant/cus_kota_fr_grandpa@half.png",
+     "cell": [
+      62,
+      170
+     ],
+     "anchor": [
+      36,
+      167
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "full_restaurant",
+    "jobRole": null,
+    "child": false
+   }
+  },
+  "cus_kota_fr_grandma": {
+   "name": "Grandmother (head wrap, blue dress)",
+   "role": "customer",
+   "business": "kota takeaway",
+   "description": "Grandmother (head wrap, blue dress)",
+   "identity": "static-only",
+   "states": {
+    "static": {
+     "image": "kota/customers/full_restaurant/cus_kota_fr_grandma.png",
+     "imageHalf": "kota/customers/full_restaurant/cus_kota_fr_grandma@half.png",
+     "cell": [
+      70,
+      168
+     ],
+     "anchor": [
+      38,
+      164
+     ],
+     "frames": 1,
+     "bakedShadow": false
+    }
+   },
+   "missing": [
+    "walk",
+    "idle",
+    "work",
+    "sit"
+   ],
+   "warnings": [],
+   "kota": {
+    "stage": "full_restaurant",
+    "jobRole": null,
+    "child": false
+   }
   }
  }
 }

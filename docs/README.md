@@ -15,6 +15,7 @@
 | [ASSET_CORRECTION_REPORT.md](ASSET_CORRECTION_REPORT.md) | Phase 2 outcome: what was corrected, what needs manual work, what is missing, validation results |
 | [CHARACTER_MANIFEST.md](CHARACTER_MANIFEST.md) | Character identities, roles, scale factors, animation states and source sheets |
 | [CHARACTER_ANIMATION_REPORT.md](CHARACTER_ANIMATION_REPORT.md) | Character animation manager, state/direction coverage, missing and inconsistent animations, business mapping |
+| [KOTA_CAST.md](KOTA_CAST.md) | Kota staff and customer sheets: inventory, cut list, stage assignment and states of the 56 static figures (generated) |
 | [CHARACTER_MISSING_SHOTS.md](CHARACTER_MISSING_SHOTS.md) | Every missing character state and view, and cycles that are too short (generated) |
 | [CHARACTER_ARTWORK_PRODUCTION_PLAN.md](CHARACTER_ARTWORK_PRODUCTION_PLAN.md) | Phase 4A: character art production order (waves), identity locks, owner decisions |
 | [CHARACTER_DECISIONS.md](CHARACTER_DECISIONS.md) | Approved character production decisions (duplicate holds, salon cast, art styles, release order) |

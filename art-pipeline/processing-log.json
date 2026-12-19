@@ -1215,9 +1215,27 @@
   "time": "2026-12-17T03:17:04"
  },
  {
+  "op": "cut",
+  "inputs": [
+   "monetise-ikasi-artwork/characters/animations/employees/Character_sprite_sheet_for_game_93f8a63c.png",
+   "monetise-ikasi-artwork/characters/animations/employees/Restaurant_employee_game_sprite_\u2026_d5ab6cb8.png",
+   "monetise-ikasi-artwork/characters/animations/employees/Create_restaurant_employee_sprit__b261120f.png",
+   "monetise-ikasi-artwork/characters/animations/employees/Character_sprite_sheet_creation_f5453d17.png",
+   "monetise-ikasi-artwork/characters/animations/customers/Creating_game_character_sprite_s\u2026_a1495990.png",
+   "monetise-ikasi-artwork/characters/animations/customers/Creating_video_game_customer_spr\u2026_dc5327a1.png",
+   "monetise-ikasi-artwork/characters/animations/customers/Create_restaurant_customer_sprit__aad80ecc.png"
+  ],
+  "outputs": [
+   "art-pipeline/processed/characters/kota/"
+  ],
+  "result": "56 figures, 0 problems",
+  "step": "p8-kota-cast",
+  "time": "2026-12-19T21:54:48"
+ },
+ {
   "file": "assets/characters/characters.json",
-  "note": "35 characters",
+  "note": "91 characters",
   "step": "p3-export",
-  "time": "2026-12-17T19:56:01"
+  "time": "2026-12-19T21:55:00"
  }
 ]

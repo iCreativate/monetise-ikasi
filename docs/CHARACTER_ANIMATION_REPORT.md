@@ -8,7 +8,7 @@ Scope: the 35 existing character images (see `CHARACTER_MANIFEST.md`). No charac
 
 | Item | File |
 |------|------|
-| Runtime atlases (full + `@half` LOD) and data | `assets/characters/**`, `assets/characters/characters.json` (about 18 MB) |
+| Runtime atlases (full + `@half` LOD) and data | `assets/characters/**`, `assets/characters/characters.json` (about 19 MB). The 56 static Kota figures are in `assets/characters/kota/{staff,customers}/<stage>/` (`docs/KOTA_CAST.md`) |
 | Animation manager (`CharacterLibrary`, `CharacterAnimator`, `dirFromDelta`, `sortByDepth`, `drawCharactersSorted`) | `src/character-anim.js` |
 | Timing, business cast, provisional on-screen height | `src/character-config.js` |
 | Exporter, analysis, validation | `tools/asset-audit/p3-export.py`, `p3-analyze.py`, `p3-validate.py` |

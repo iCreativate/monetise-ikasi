@@ -34,6 +34,10 @@ os.chdir(ROOT)
 PIPE = 'art-pipeline/'
 OUT = 'assets/characters/'
 M = json.load(open(PIPE + 'character-manifest.json'))
+# Kota cast (p8-kota-cast.py): static figures cut from the Kota staff and customer sheets.
+KOTA_CAST = PIPE + 'kota-cast-manifest.json'
+if os.path.exists(KOTA_CAST):
+    M['characters'] = M['characters'] + json.load(open(KOTA_CAST))['characters']
 _FACING_CFG = json.load(open('tools/asset-audit/p3-facing.json'))
 FACING = dict(_FACING_CFG['manual'])           # characters whose side clips are read by hand
 CLASS_A = _FACING_CFG['classA']                # side frames are sorted into two looks (A / b); this says which way A faces
@@ -529,10 +533,11 @@ def export_static(c):
     cid = c['id']
     im = Image.open(ROOT + '/' + s['file']).convert('RGBA')
     CW, CH = even(im.width), even(im.height)
-    save_png(padded(im, CW, CH), OUT + 'static/' + cid + '.png')
-    save_png(half(padded(im, CW, CH)), OUT + 'static/' + cid + '@half.png')
-    return dict(image='static/%s.png' % cid, imageHalf='static/%s@half.png' % cid, cell=[CW, CH],
-                anchor=s['runtime_anchor'], frames=1, bakedShadow='shadow' in s['ground_baseline'])
+    d = c.get('runtime_dir', 'static/')
+    save_png(padded(im, CW, CH), OUT + d + cid + '.png')
+    save_png(half(padded(im, CW, CH)), OUT + d + cid + '@half.png')
+    return dict(image='%s%s.png' % (d, cid), imageHalf='%s%s@half.png' % (d, cid), cell=[CW, CH],
+                anchor=s['runtime_anchor'], frames=1, bakedShadow=s['ground_baseline'].startswith('shadow'))
 
 
 # ── main ─────────────────────────────────────────────────────────────────────
@@ -546,6 +551,8 @@ def main():
         st = c['states']
         entry = dict(name=c['name'], role=c['role'], business=c.get('business'), description=c['description'],
                      identity=c.get('link_confidence'), states={}, missing=[], warnings=[])
+        if 'kota' in c:
+            entry['kota'] = c['kota']
         rep = {}
         idle_frames = None
         if 'walk' in st:

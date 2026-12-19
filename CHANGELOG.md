@@ -127,6 +127,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - **Drawn from the owner's image 1** (`assets/world/scenes/kota_1_building.png`, exported by `tools/asset-audit/p7-scenes-export.py`), placed on the site like a world building with the cook seen through the hatch.
 - **Save version 6** adds `ledgers` and staff `businessId`; older saves load with every employee at the spaza. After a reload the Kota's staff start at its door. The Kota does not trade while the player is away but its daily costs are charged. Service worker cache bumped to v0.22.
 
+### Kota cast (stages 2–5)
+- **56 Kota staff and customer figures** cut from the seven new character sheets with `tools/asset-audit/p8-kota-cast.py` (cut list `p8-kota-cast.json`; figures found from the alpha channel, one uniform scale per sheet, children kept at their drawn size, masters unchanged) and added to `assets/characters/characters.json` by `p3-export.py` as static-only characters under `assets/characters/kota/{staff,customers}/<stage>/`, each tagged with its stage and job role. They are registered, not yet used in play: every sheet has one standing pose per person, so none can walk, work or sit. Inventory, cut list, stage assignment and states in `docs/KOTA_CAST.md`; missing shots in `docs/CHARACTER_MISSING_SHOTS.md`.
+- `p3-export.py`: a static figure is marked as carrying a baked ground shadow only when it has one. Figures with no shadow were wrongly marked, so the game would have drawn none under them (5 existing static staff are corrected).
+
 ### Balance
 - The spaza lost about R25–37 a day even when run well. Customers walk 50% faster (`walkSpeedMult` 1.8 → 2.7), because walking, not the counter, limited how many were served, and selling prices are 10% higher, rounded to 50c (bread R19.00 → R21.00). Over 73 simulated days a reordering player now gains about R24 a day. Ledger and customer tests read prices from the config instead of fixed amounts. Details in `docs/SPAZA_BUSINESS.md`. Service worker cache bumped to v0.16 so installed copies get the new prices.
 

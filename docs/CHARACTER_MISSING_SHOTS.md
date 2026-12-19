@@ -19,6 +19,36 @@ A missing shot is **never borrowed from another character**. The manager falls b
 | `emp_static_car_wash_attendant` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
 | `emp_static_hair_stylist` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
 | `emp_kota_cook_2` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `emp_kota_fj_cook_cap` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `emp_kota_fj_cook_headwrap` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `emp_kota_fj_prep_gloves` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `emp_kota_fj_prep_braids` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `emp_kota_fj_cashier_m` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `emp_kota_fj_cashier_f` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `emp_kota_fj_kitchen_beanie` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `emp_kota_fj_kitchen_scarf` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `emp_kota_mr_head_cook_m` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `emp_kota_mr_head_cook_f` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `emp_kota_mr_kitchen_green` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `emp_kota_mr_kitchen_hairnet` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `emp_kota_mr_waiter` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `emp_kota_mr_waitress` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `emp_kota_mr_cashier_m` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `emp_kota_mr_cashier_f` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `emp_kota_fr_manager_m` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `emp_kota_fr_manager_f` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `emp_kota_fr_chef_m` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `emp_kota_fr_chef_f` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `emp_kota_fr_host_m` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `emp_kota_fr_host_f` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `emp_kota_fr_server_m` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `emp_kota_fr_server_f` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `emp_kota_fc_manager_m` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `emp_kota_fc_manager_f` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `emp_kota_fc_chef_m` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `emp_kota_fc_chef_f` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `emp_kota_fc_delivery_m` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `emp_kota_fc_delivery_f` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
 
 ## Customers
 
@@ -48,12 +78,38 @@ A missing shot is **never borrowed from another character**. The manager falls b
 | `cus_static_b1_construction_worker` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
 | `cus_static_b1_gogo_elder` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
 | `cus_static_b1_teen_shopper` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `cus_kota_fc_blazer_bag` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `cus_kota_fc_teen` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `cus_kota_fj_hoodie` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `cus_kota_fj_teal_jacket` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `cus_kota_fj_hard_hat` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `cus_kota_fj_office` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `cus_kota_fj_student` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `cus_kota_fj_uncle` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `cus_kota_fj_mama` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `cus_kota_fj_elder` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `cus_kota_mr_bucket_hat` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `cus_kota_mr_bright_jacket` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `cus_kota_mr_headphones` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `cus_kota_mr_businesswoman` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `cus_kota_mr_glasses` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `cus_kota_mr_mother` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `cus_kota_mr_child` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `cus_kota_mr_gogo` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `cus_kota_fr_father` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `cus_kota_fr_mother` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `cus_kota_fr_child` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `cus_kota_fr_teen_girl` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `cus_kota_fr_bucket_hat` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `cus_kota_fr_tracksuit` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `cus_kota_fr_grandpa` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `cus_kota_fr_grandma` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
 
 ## Counts
 
-- Characters: 35. With walking: 14. Without any walk (static only): 21.
-- Missing walk shots: 84 (4 views x 21 characters).
-- Missing idle/work/sit shots (counted per state): 90.
+- Characters: 91. With walking: 14. Without any walk (static only): 77.
+- Missing walk shots: 308 (4 views x 77 characters).
+- Missing idle/work/sit shots (counted per state): 258.
 - Not counted above: idle, work and sit have no back (N) or side (E, W) views for any character; they are front-only for all 5 animated employees.
 
 ## By business
@@ -84,7 +140,7 @@ Suggested casts from `BUSINESS_CAST`. "Cannot walk" means the character has no w
 ### Hair salon
 
 - Employee `emp_hair_stylist`: missing nothing; too short: nothing.
-- Customers that can walk: `cus_businesswoman`, `cus_gogo_brown_shawl`, `cus_mother_child`.
+- Customers that can walk: `cus_businesswoman`, `cus_gogo_brown_shawl`.
 - Customers that cannot walk (static only): `cus_static_b1_businesswoman`, `cus_static_b1_gogo_elder`, `cus_static_parent_food`.
 - Static employee look-alikes (cannot walk): `emp_static_hair_stylist`.
 
