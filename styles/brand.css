@@ -1,0 +1,282 @@
+/* ═══════════════════════════════════════════════════════════════
+   MONETISE iKASI — Brand tokens, loading screen and splash screen
+   ═══════════════════════════════════════════════════════════════
+   Colours are taken from the Google Flow artwork (icon, splash) so the UI
+   sits with the township art instead of competing with it. The game UI
+   (styles/game-ui.css) reads the same tokens. */
+
+:root {
+  /* Palette */
+  --mi-orange: #f08a24;          /* primary */
+  --mi-orange-deep: #c9621a;
+  --mi-gold: #ffc53d;            /* golden yellow */
+  --mi-gold-deep: #d9930f;
+  --mi-green: #2f8f3e;           /* rich green */
+  --mi-green-deep: #1f6a2c;
+  --mi-teal: #1f9e9a;            /* teal */
+  --mi-turquoise: #3cc8bd;
+  --mi-teal-deep: #136f6c;
+  --mi-cream: #fff6e2;           /* warm cream */
+  --mi-cream-2: #fbe9c4;
+  --mi-ink: #2e1d10;             /* dark contrasting text */
+  --mi-ink-soft: #7a5b3a;
+  --mi-line: #f0d9ad;
+  --mi-rim: #e9b766;
+  --mi-rim-dark: #c98d3a;
+  --mi-good: #23863a;
+  --mi-bad: #c62f2f;
+
+  /* Type */
+  --mi-font: 'Nunito', 'Trebuchet MS', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mi-font-display: 'Lilita One', 'Arial Rounded MT Bold', 'Trebuchet MS', system-ui, sans-serif;
+
+  /* Shape and depth */
+  --mi-radius-s: 0.5em;
+  --mi-radius: 0.9em;
+  --mi-radius-l: 1.2em;
+  --mi-shadow-ledge: 0 0.18em 0 var(--mi-rim-dark);
+  --mi-shadow-soft: 0 0.5em 1.4em rgba(74, 40, 10, 0.22);
+
+  /* Spacing */
+  --mi-space-1: 0.35em;
+  --mi-space-2: 0.6em;
+  --mi-space-3: 1em;
+  --mi-space-4: 1.6em;
+}
+
+/* Keyboard focus is visible everywhere the brand styles reach. */
+.mi-boot button:focus-visible,
+.mi-root button:focus-visible,
+body.mi-ui #mission-modal button:focus-visible,
+body.mi-ui #company-picker-modal button:focus-visible,
+body.mi-ui .company-card:focus-visible {
+  outline: 0.18em solid var(--mi-teal);
+  outline-offset: 0.15em;
+}
+
+/* ─── Boot: loading screen, then splash ─────────────────────────── */
+
+.mi-boot {
+  position: fixed; inset: 0; z-index: 400;
+  background: var(--mi-cream);
+  font-family: var(--mi-font);
+  color: var(--mi-ink);
+  overflow: hidden;
+  -webkit-user-select: none; user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.mi-boot.is-leaving { opacity: 0; transform: scale(1.04); pointer-events: none; }
+.mi-boot[hidden] { display: none; }
+
+.mi-boot-layer {
+  position: absolute; inset: 0;
+  transition: opacity 0.55s ease;
+}
+.mi-boot-art {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0; transition: opacity 0.5s ease;
+}
+.mi-boot-art.is-loaded { opacity: 1; }
+
+/* Loading screen */
+.mi-loading { display: flex; align-items: center; justify-content: center; }
+.mi-loading-card {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center;
+  gap: clamp(8px, 2.2vh, 18px);
+}
+.mi-loading-logo {
+  height: clamp(150px, 52vh, 420px); width: auto;
+  filter: drop-shadow(0 0.6em 1.2em rgba(74, 40, 10, 0.35));
+  animation: mi-bob 3.2s ease-in-out infinite;
+}
+.mi-loading-status {
+  width: min(420px, 74vw);
+  padding: 10px 16px 11px;
+  border-radius: 999px;
+  background: rgba(255, 246, 226, 0.94);
+  border: 2px solid var(--mi-rim);
+  box-shadow: var(--mi-shadow-ledge), var(--mi-shadow-soft);
+  text-align: center;
+}
+.mi-progress {
+  height: 12px; border-radius: 999px;
+  background: #f1dcb2;
+  box-shadow: inset 0 2px 3px rgba(74, 40, 10, 0.25);
+  overflow: hidden;
+}
+.mi-progress > i {
+  display: block; height: 100%; width: 0%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--mi-teal), var(--mi-turquoise));
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45);
+  transition: width 0.3s ease;
+}
+.mi-loading-msg {
+  margin-top: 6px;
+  font-size: clamp(12px, 2.4vh, 15px); font-weight: 800;
+  color: var(--mi-ink-soft);
+  min-height: 1.3em;
+}
+.mi-loading-msg b { color: var(--mi-ink); }
+
+@keyframes mi-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+/* Splash screen */
+.mi-splash { opacity: 0; pointer-events: none; }
+.mi-boot[data-state='splash'] .mi-splash { opacity: 1; pointer-events: auto; }
+.mi-boot[data-state='splash'] .mi-loading { opacity: 0; pointer-events: none; }
+.mi-splash .mi-boot-art { object-position: 50% 30%; }
+
+.mi-splash-head {
+  position: absolute; left: 0; right: 0;
+  top: max(3.5vh, env(safe-area-inset-top, 0px));
+  display: flex; flex-direction: column; align-items: center;
+  gap: clamp(4px, 1.4vh, 12px);
+  padding: 0 16px;
+  text-align: center;
+}
+.mi-title {
+  margin: 0;
+  font-family: var(--mi-font-display);
+  font-weight: 900;
+  font-size: clamp(34px, 11.5vh, 104px);
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  filter: drop-shadow(0 0.06em 0 #5a2a06) drop-shadow(0 0.12em 0.18em rgba(74, 40, 10, 0.35));
+}
+.mi-title span {
+  -webkit-text-stroke: 0.075em #5a2a06;
+  paint-order: stroke fill;
+}
+.mi-title .mi-title-a { color: var(--mi-gold); }
+.mi-title .mi-title-b { color: var(--mi-turquoise); text-transform: none; }
+.mi-tagline {
+  margin: 0;
+  padding: 0.3em 0.95em 0.35em;
+  border-radius: 999px;
+  background: rgba(255, 246, 226, 0.92);
+  border: 2px solid var(--mi-rim);
+  box-shadow: var(--mi-shadow-ledge);
+  font-size: clamp(12px, 3.1vh, 22px);
+  font-weight: 900;
+  color: var(--mi-ink);
+  letter-spacing: 0.02em;
+}
+.mi-splash-actions { margin-top: clamp(6px, 2vh, 18px); display: flex; gap: 12px; }
+.mi-btn.mi-btn-play {
+  font-size: clamp(15px, 3.8vh, 26px);
+  min-width: 7.5em; min-height: 2.4em;
+  padding: 0.3em 1.4em;
+  border-radius: 999px;
+  letter-spacing: 0.03em;
+  animation: mi-pulse 2.4s ease-in-out infinite;
+}
+.mi-btn.mi-btn-play:active { animation: none; }
+@keyframes mi-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .mi-loading-logo, .mi-btn.mi-btn-play { animation: none; }
+  .mi-boot, .mi-boot-layer, .mi-boot-art { transition: none; }
+}
+
+/* ─── Welcome briefing and business picker (township runs) ─────── */
+/* The markup is the upstream office modal with inline styles, so these
+   overrides need !important. The office version is unchanged. */
+
+body.mi-ui #mission-modal,
+body.mi-ui #company-picker-modal {
+  background: rgba(255, 238, 205, 0.28) !important;
+  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+  font-family: var(--mi-font);
+}
+body.mi-ui #mission-modal > div,
+body.mi-ui #company-picker-modal > div {
+  background: var(--mi-cream) !important;
+  border: 3px solid var(--mi-rim) !important;
+  border-radius: var(--mi-radius-l) !important;
+  box-shadow: 0 0.3em 0 var(--mi-rim-dark), var(--mi-shadow-soft) !important;
+  color: var(--mi-ink);
+  max-height: 94vh; overflow-y: auto;
+}
+body.mi-ui #mission-modal > div { padding: 0 0 18px !important; max-width: 520px !important; overflow-x: hidden; }
+body.mi-ui #mission-modal > div > :not(#mission-icon) { margin-left: 22px; margin-right: 22px; }
+body.mi-ui #mission-icon {
+  margin: 0 0 12px !important;
+  font-size: 0 !important; line-height: 0;
+}
+body.mi-ui #mission-icon img {
+  width: 100%; height: clamp(84px, 24vh, 190px); object-fit: cover; object-position: 50% 42%;
+  display: block;
+  border-bottom: 3px solid var(--mi-rim);
+}
+body.mi-ui #mission-modal h1,
+body.mi-ui #company-picker-modal h1 {
+  font-family: var(--mi-font-display);
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+  color: var(--mi-orange-deep);
+  font-size: 1.5rem !important;
+  letter-spacing: 0.01em;
+}
+body.mi-ui #mission-subtitle,
+body.mi-ui #company-picker-modal h1 + p { color: var(--mi-ink-soft) !important; }
+body.mi-ui #mission-modal #mission-subtitle + div {
+  background: #fffdf6 !important;
+  border: 2px solid var(--mi-line) !important;
+  border-radius: var(--mi-radius) !important;
+}
+body.mi-ui #mission-desc { color: var(--mi-ink) !important; }
+body.mi-ui #mission-desc strong { color: var(--mi-green) !important; }
+body.mi-ui #mission-goal { color: var(--mi-orange-deep) !important; }
+body.mi-ui #mission-steps { color: var(--mi-ink-soft) !important; }
+body.mi-ui #mission-tip { color: var(--mi-ink-soft) !important; }
+body.mi-ui .mi-upstream-links { display: none !important; }
+
+body.mi-ui #mission-start-btn,
+body.mi-ui #company-start-btn {
+  background: linear-gradient(#ffc06a, var(--mi-orange)) !important;
+  border-radius: 999px !important;
+  box-shadow: inset 0 0.12em 0 rgba(255, 255, 255, 0.4), 0 0.22em 0 var(--mi-orange-deep) !important;
+  text-shadow: 0 0.08em 0 rgba(120, 50, 0, 0.45);
+  font-family: var(--mi-font); font-weight: 900 !important;
+}
+body.mi-ui #mission-ai-btn {
+  background: linear-gradient(#7fe3d8, var(--mi-teal)) !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 999px !important;
+  box-shadow: inset 0 0.12em 0 rgba(255, 255, 255, 0.4), 0 0.22em 0 var(--mi-teal-deep) !important;
+  text-shadow: 0 0.08em 0 rgba(0, 60, 60, 0.4);
+}
+body.mi-ui #mission-start-btn:active,
+body.mi-ui #company-start-btn:active:not(:disabled),
+body.mi-ui #mission-ai-btn:active { transform: translateY(0.12em); }
+
+body.mi-ui .company-picker-grid { display: flex !important; flex-wrap: wrap; justify-content: center; }
+body.mi-ui .company-card {
+  background: #fffdf6 !important;
+  border: 3px solid var(--mi-line) !important;
+  border-radius: var(--mi-radius) !important;
+  color: var(--mi-ink) !important;
+  box-shadow: 0 0.18em 0 #ecd2a0;
+  overflow: hidden; padding: 0 0 10px !important;
+  max-width: 300px;
+}
+body.mi-ui .company-card:hover { border-color: var(--mi-rim) !important; }
+body.mi-ui .company-card.selected {
+  border-color: var(--mi-orange) !important;
+  box-shadow: 0 0.18em 0 var(--mi-orange-deep), 0 0 0.8em rgba(240, 138, 36, 0.45);
+}
+body.mi-ui .company-card .company-art {
+  display: block; width: 100%; height: clamp(80px, 30vh, 170px); object-fit: cover; object-position: 50% 60%;
+  border-bottom: 2px solid var(--mi-line);
+  margin-bottom: 8px;
+}
+body.mi-ui .company-card .company-icon { display: none; }
+body.mi-ui .company-card .company-name { color: var(--mi-ink) !important; padding: 0 12px; }
+body.mi-ui .company-card .company-tagline { color: var(--mi-ink-soft) !important; padding: 0 12px; }
+body.mi-ui .company-card .company-offices { display: none !important; }

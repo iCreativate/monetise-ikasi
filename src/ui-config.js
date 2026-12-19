@@ -8,7 +8,20 @@
 const UI = 'assets/ui/';
 
 export const GAME_UI = {
-  logo: 'assets/brand/logo.png',
+  logo: 'assets/icons/app/icon-144.png',
+
+  // Start-up screens (index.html #mi-boot, src/ui/boot.js) and the welcome
+  // briefing. Art is exported from the owner's artwork by
+  // tools/asset-audit/export-brand.py; see docs/BRAND_ASSETS.md.
+  boot: {
+    briefingArt: 'assets/brand/businesses/spaza_shop.jpg',
+    // The splash waits for loads to stop arriving for this long, so assets
+    // requested in a chain (manifest, then images) count as one load.
+    settleMs: 300,
+    // If something never answers, the game still opens.
+    failsafeMs: 20000,
+    messageMs: 1600,
+  },
 
   art: {
     cash: UI + 'rewards/springbok_coin.png',
@@ -107,6 +120,27 @@ export const GAME_UI = {
 
   strings: {
     brand: 'Monetise iKasi',
+    tagline: 'From Local Hustle to Global Empire.',
+    boot: {
+      play: 'Play',
+      continue: 'Continue',
+      loadingDone: 'Ready!',
+      // {pct} is the share of files loaded so far.
+      progress: '{pct}%',
+      messages: [
+        'Opening the spaza…',
+        'Stocking the shelves…',
+        'Sweeping the stoep…',
+        'Counting the float…',
+        'Waving to the neighbours…',
+      ],
+    },
+    briefingSubtitle: 'Welcome to the kasi',
+    picker: {
+      title: 'Choose your first business',
+      subtitle: 'Every empire starts with one shop.',
+      choose: 'Pick a business to start',
+    },
     levelShort: 'Lv',
     xpLine: '{xp} / {next} XP',
     xpMax: 'Max level',

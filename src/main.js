@@ -40,6 +40,7 @@ import { worldHitTest } from './renderer/world.js';
 import { showWorldPanel, hideWorldPanel, refreshWorldPanel } from './ui/world-panel.js';
 import { formatMoney } from './format.js';
 import { buyExpansion } from './expansion.js';
+import { initBoot, markBootReady, brandStartScreens } from './ui/boot.js';
 import {
   enableGameUi, startGameUi, updateGameUi, isGameUiActive, toggleGameSection, showAgentInUi,
 } from './ui/game-ui.js';
@@ -98,6 +99,7 @@ if (township) {
   enableGameUi();
   // Roads, yard path and the player's spaza
   buildTownshipMap();
+  brandStartScreens();
   showBusinessBriefing(SPAZA_BUSINESS);
   const cam = getStartCamera();
   centerOn(cam.x, cam.y, cam.zoom);
@@ -149,6 +151,7 @@ if (pickerGrid) {
     card.className = 'company-card';
     card.dataset.type = typeKey;
     card.innerHTML = `
+      ${typeDef.art ? `<img class="company-art" src="${typeDef.art}" alt="" decoding="async">` : ''}
       <div class="company-icon">${typeDef.icon}</div>
       <div class="company-name">${typeDef.name}</div>
       <div class="company-tagline">${typeDef.tagline}</div>
@@ -580,18 +583,24 @@ loadCharacterLibrary().then(ok => {
   // Customers only ever walk or stand on their own neutral walk frame.
   characterLibrary.preload(SPAZA_BUSINESS.customers.roster.map(r => r.characterId), ['walk']);
 });
-// A saved township game skips the welcome and picker and carries on.
-if (township) {
-  const saved = readSavedGame();
-  if (saved.save) {
-    const restored = applySavedState(saved.save);
-    beginRun(restored.companyType, restored);
-  }
-  showLoadNotice(saved.status);
-}
+// A saved township game skips the welcome and picker: the save is applied
+// now so the world behind the splash is the player's, and the run (and the
+// clock, including time away) starts when they tap Continue.
+const saved = township ? readSavedGame() : null;
+const restored = saved?.save ? applySavedState(saved.save) : null;
+initBoot({
+  hasSave: !!restored,
+  onStart: () => {
+    resumeAudioCtx();
+    sfxClick();
+    if (restored) beginRun(restored.companyType, restored);
+    if (saved) showLoadNotice(saved.status);
+  },
+});
 updateUI();
 updateStrategyPanel();
 requestAnimationFrame(gameLoop);
+markBootReady();
 
-console.log('🎬 Business Tycoon v4.0 loaded — by TeamDay.ai');
+console.log('Monetise iKasi loaded — built on Business Tycoon by TeamDay.ai (MIT)');
 console.log('B = Build mode | C = Corridor tool | R = Rotate | Drag = Pan | Scroll = Zoom');

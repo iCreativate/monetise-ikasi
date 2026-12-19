@@ -93,6 +93,17 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - Game start (township on): the company picker offers only the spaza; the spaza is prebuilt on the lot and charged its normal build cost (1200) at start; the camera opens on it. The office entrance marker is hidden. Expansions can list their own corridors. The equipment panel closes on `pointerdown` so taps work. Service worker cache bumped to v0.9.
 - `manifest.json`: icons now point to real PNG files (`assets/icons/`, purposes `any` and `maskable`) instead of the 1200x630 `og-image.jpg` declared as 192 and 512. No game code, `LICENSE` or `README.md` changes.
 
+### Visual identity
+- New start-up for every run, using the Monetise iKasi artwork from `new assets/` (originals not committed; runtime copies made by `tools/asset-audit/export-brand.py`, mapping in `docs/BRAND_ASSETS.md`):
+  - A **loading screen** shows the logo badge over the township illustration. Its progress bar counts real file loads (character, prop and world manifests and images, tracked by `src/loading.js`) and shows short loading messages. It hands over as soon as loading stops, with no minimum time; if something never answers, the game opens anyway after 20 s.
+  - A **splash screen** shows the township street art with the "Monetise iKasi" title, the tagline "From Local Hustle to Global Empire." and Play (Continue when there is a save), with no dark overlay. It fades into the game.
+- A saved game is still put back at start-up, but its clock (and the time-away summary) starts when the player taps Continue instead of behind the splash.
+- The welcome briefing and business picker in township runs are restyled to cream panels with the spaza illustration. The title is now "Monetise iKasi", with new copy, and the upstream GitHub/Discord links are hidden (not removed).
+- Branding: page title, description, Open Graph/Twitter tags and share image, favicons and the Apple touch icon, theme colour, the office HUD label, the HUD logo (new game icon) and the console banner. In `manifest.json`: name, short name, description, colours, landscape orientation and the new icon set (`assets/icons/app/`, `any` and `maskable`). The TeamDay canonical URL and `og:url` were removed, since the game's own domain is not known yet.
+- Design tokens in `styles/brand.css` (orange, golden yellow, rich green, teal/turquoise, warm cream, dark ink, fonts, radii, shadows, spacing). `styles/game-ui.css` uses them, and has new `mi-btn-teal` and `mi-btn-green` buttons and a visible keyboard focus ring.
+- Android launcher, adaptive icon, Play Store and splash-icon images were prepared in `assets/icons/android/` for when an Android project exists.
+- Service worker cache bumped to v0.17, with the new screens, styles and brand images precached.
+
 ### Balance
 - The spaza lost about R25–37 a day even when run well. Customers walk 50% faster (`walkSpeedMult` 1.8 → 2.7), because walking, not the counter, limited how many were served, and selling prices are 10% higher, rounded to 50c (bread R19.00 → R21.00). Over 73 simulated days a reordering player now gains about R24 a day. Ledger and customer tests read prices from the config instead of fixed amounts. Details in `docs/SPAZA_BUSINESS.md`. Service worker cache bumped to v0.16 so installed copies get the new prices.
 

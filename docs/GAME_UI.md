@@ -74,6 +74,9 @@ All new game state is plain data in `G` and reset by `G.reset()`:
 | `src/ui/game-ui.js` | HUD, navigation, start-up, throttled update |
 | `src/ui/ui-settings.js` | Device preferences (text size, minimap) |
 | `src/ui/game-panels/*.js` | One module per section, plus `focus.js` for camera jumps |
+| `src/ui/boot.js` | Loading screen and splash (`#mi-boot` in `index.html`), brand header and copy on the welcome briefing and picker |
+| `src/loading.js` | Counts real file loads for the loading bar (`trackLoad`, `trackImage`) |
+| `styles/brand.css` | Brand tokens (colours, fonts, shadows, spacing), loading and splash styles, briefing and picker restyle |
 | `styles/game-ui.css` | All styling; hides the office HUD, side panel, hints, agent panel, shop panel and minimap in township runs |
 
 Panels build their DOM once and update text in place; rebuilding buttons on each refresh would swallow taps (same rule as `business-panel.js`).
@@ -93,6 +96,10 @@ In township runs (body class `mi-ui`), these are hidden with CSS:
 The spaza business sets `officeTutorial: false`. This turns off the office tutorial tips ("Build a Data Lab…") and the office "company level" intro card, which referred to rooms the spaza does not have and clashed with the player level.
 
 It also sets `officeEvents: false`, which turns off the office random events (investor offers, grants, disasters). The "Tech Tree: … unlocked!" toasts for office rooms are silent in spaza runs. The loan dialog and the bankruptcy screen still come from the office game but show rands, and the bankruptcy screen shows shop figures in a spaza run.
+
+## Start-up
+
+Every run opens with the loading screen, then the splash, then (on a new game) the welcome briefing and picker. The briefing and picker are the upstream modals restyled for township runs. With a save, Continue starts the saved run directly. See `docs/BRAND_ASSETS.md` for the art.
 
 ## Art
 

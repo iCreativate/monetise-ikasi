@@ -13,24 +13,15 @@
   --mi-safe-r: env(safe-area-inset-right, 0px);
   --mi-safe-b: env(safe-area-inset-bottom, 0px);
 
-  --mi-ink: #2e1d10;
-  --mi-ink-soft: #7a5b3a;
-  --mi-cream: #fff6e2;
-  --mi-cream-2: #fbe9c4;
-  --mi-line: #f0d9ad;
-  --mi-rim: #e9b766;
-  --mi-rim-dark: #c98d3a;
-  --mi-orange: #f08a24;
+  /* Brand colours, fonts and shadows come from styles/brand.css. */
   --mi-pill: #24202e;
-  --mi-good: #23863a;
-  --mi-bad: #c62f2f;
 }
 @media (max-height: 520px) { :root { --mi-base: 12.5px; } }
 @media (max-height: 380px) { :root { --mi-base: 11.5px; } }
 @media (min-width: 1200px) and (min-height: 760px) { :root { --mi-base: 15px; } }
 
 .mi-root {
-  font-family: 'Nunito', 'Trebuchet MS', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: var(--mi-font);
   font-size: var(--mi-unit);
   color: var(--mi-ink);
   -webkit-tap-highlight-color: transparent;
@@ -62,7 +53,7 @@ body.mi-ui #world-panel {
   left: calc(8px + var(--mi-safe-l));
   width: min(calc(var(--mi-unit) * 22), calc(100vw - 24px));
   max-height: calc(100vh - var(--mi-hud-h) - var(--mi-unit) * 5.4 - 24px);
-  font-family: 'Nunito', 'Trebuchet MS', system-ui, sans-serif;
+  font-family: var(--mi-font);
   background: var(--mi-cream); color: var(--mi-ink);
   border: 2px solid var(--mi-rim); border-radius: 14px;
   box-shadow: 0 3px 0 var(--mi-rim-dark), 0 8px 20px rgba(0, 0, 0, 0.35);
@@ -87,7 +78,7 @@ body.mi-ui #toast-container {
 body.mi-ui #toast-container .toast:nth-last-child(n+4) { display: none; }
 body.mi-ui.mi-sheet-open #toast-container { left: calc((100vw - var(--mi-sheet-w)) / 2); }
 body.mi-ui .toast {
-  font-family: 'Nunito', 'Trebuchet MS', system-ui, sans-serif;
+  font-family: var(--mi-font);
   background: var(--mi-cream); color: var(--mi-ink);
   border: 2px solid var(--mi-rim); border-left-width: 6px;
   border-radius: 12px; padding: 7px 14px;
@@ -357,6 +348,9 @@ body.mi-sheet-open .mi-nav {
 .mi-btn-red { --b-top: #ff8a80; --b-bot: #d43a3a; --b-dark: #9a2222; }
 .mi-btn-cream { --b-top: #fffaf0; --b-bot: #f4dfb5; --b-dark: #cfa462; color: #6b3a10; text-shadow: none; }
 .mi-btn-cream:disabled { color: #a39788; }
+.mi-btn-teal { --b-top: #7fe3d8; --b-bot: #1f9e9a; --b-dark: #136f6c; }
+.mi-btn-green { --b-top: #8fdc7a; --b-bot: #2f8f3e; --b-dark: #1f6a2c; }
+.mi-btn:focus-visible { outline: 0.16em solid var(--mi-teal); outline-offset: 0.14em; }
 .mi-btn-sm { font-size: 0.78em; min-height: 2.45em; padding: 0.35em 0.75em; border-radius: 0.7em; }
 .mi-btn-wide { width: 100%; min-height: 3em; font-size: 1em; }
 .mi-btn-ico { width: 1.45em; height: 1.45em; object-fit: contain; margin: -0.2em 0; }

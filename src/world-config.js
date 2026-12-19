@@ -78,7 +78,7 @@ export const TOWNSHIP_WORLD = {
   // Company types offered at the start, with the card copy shown for them.
   // The type keys and their balance are unchanged.
   startCompanies: {
-    fashion_retail: { name: 'Spaza Shop', icon: '🏪', tagline: 'Run the corner spaza: stock, customers and the till' },
+    fashion_retail: { name: 'Spaza Shop', icon: '🏪', art: 'assets/brand/businesses/spaza_shop.jpg', tagline: 'Run the corner spaza: stock, customers and the till' },
   },
 
   // Land with an ownership state. status: owned | available | locked.

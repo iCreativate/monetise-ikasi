@@ -13,6 +13,7 @@ import { getCtx, getSize, getZoom, getCam, toScreen } from '../engine.js';
 import { getTileMap } from '../map.js';
 import { TOWNSHIP_WORLD as T } from '../world-config.js';
 import { spriteSmoothing } from '../ui/ui-settings.js';
+import { trackLoad, trackImage } from '../loading.js';
 import { G } from '../game.js';
 import { isTownshipEnabled, isRoadTile, getPlotStatus, worldObjectAtTile, getWorldRect } from '../world.js';
 
@@ -42,7 +43,7 @@ const lastGeom = new Map(); // building id -> screen geometry from the last fram
 
 function loadManifest() {
   manifestState = 'loading';
-  fetch(T.baseUrl + 'township.json', { cache: 'no-cache' })
+  trackLoad(fetch(T.baseUrl + 'township.json', { cache: 'no-cache' }))
     .then(r => (r.ok ? r.json() : Promise.reject(new Error(r.status))))
     .then(data => { manifest = data; manifestState = 'ready'; })
     .catch(err => { manifestState = 'failed'; console.warn('[world] township.json unavailable; buildings and props hidden', err); });
@@ -57,6 +58,7 @@ function imageEntry(url) {
     img.onload = () => { e.ok = true; };
     img.onerror = () => { e.failed = true; console.warn('[world] image failed', url); };
     img.src = url;
+    trackImage(img);
   }
   return e;
 }

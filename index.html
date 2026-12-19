@@ -12,31 +12,27 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Business Tycoon — Free AI Office Simulator Game | TeamDay.ai</title>
+<title>Monetise iKasi — From Local Hustle to Global Empire</title>
 
 <!-- SEO Meta -->
-<meta name="description" content="Build and manage your dream AI startup in this free browser game. Hire AI agents, furnish your office, complete projects, and grow your company from a tiny studio to a tech empire.">
-<meta name="keywords" content="AI game, business simulator, tycoon game, free browser game, AI startup game, office simulator, TeamDay">
+<meta name="description" content="Run a township spaza shop, serve your customers, keep the shelves stocked and grow from a local hustle to a global empire. A South African business game.">
+<meta name="keywords" content="Monetise iKasi, township business game, spaza shop game, South African game, business simulation, idle game">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://tycoon.teamday.ai/">
 
-<!-- Open Graph -->
-<meta property="og:site_name" content="TeamDay.ai">
-<meta property="og:title" content="Business Tycoon — Free AI Office Simulator Game">
-<meta property="og:description" content="Build and manage your dream AI startup. Hire AI agents, furnish your office, complete projects, and grow from a tiny studio to a tech empire. Free to play in your browser.">
+<!-- Open Graph (image path is relative until the game has its own domain) -->
+<meta property="og:site_name" content="Monetise iKasi">
+<meta property="og:title" content="Monetise iKasi — From Local Hustle to Global Empire">
+<meta property="og:description" content="Run a township spaza shop and grow from a local hustle to a global empire.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://tycoon.teamday.ai/">
-<meta property="og:image" content="https://tycoon.teamday.ai/og-image.jpg">
+<meta property="og:image" content="assets/brand/og-image-1200x630.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@teamdayai">
-<meta name="twitter:creator" content="@teamdayai">
-<meta name="twitter:title" content="Business Tycoon — Free AI Office Simulator Game">
-<meta name="twitter:description" content="Build and manage your dream AI startup. Hire AI agents, complete projects, grow your company. Free browser game by TeamDay.ai">
-<meta name="twitter:image" content="https://tycoon.teamday.ai/og-image.jpg">
+<meta name="twitter:title" content="Monetise iKasi — From Local Hustle to Global Empire">
+<meta name="twitter:description" content="Run a township spaza shop and grow from a local hustle to a global empire.">
+<meta name="twitter:image" content="assets/brand/og-image-1200x630.jpg">
 
 <!-- Umami Analytics -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="9c33e23d-70c3-4b7b-9382-87d070d3aa7e"></script>
@@ -44,13 +40,19 @@
 <!-- Fathom Analytics -->
 <script src="https://cdn.usefathom.com/script.js" data-site="NZHVZTLY" defer></script>
 
-<!-- Favicon -->
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏢</text></svg>">
+<!-- Icons -->
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/app/icon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/icons/app/icon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icons/app/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icons/app/apple-touch-icon-180.png">
 
 <!-- PWA -->
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#e07030">
+<meta name="apple-mobile-web-app-title" content="Monetise iKasi">
+<meta name="application-name" content="Monetise iKasi">
+<meta name="theme-color" content="#f08a24">
+<link rel="preload" as="image" href="assets/brand/logo-badge-560.webp">
 <style>
   :root {
     --side-panel-width: 360px;
@@ -879,15 +881,43 @@
     background: rgba(255,255,255,0.04); border-radius: 3px;
   }
 </style>
+<link rel="stylesheet" href="styles/brand.css">
 <link rel="stylesheet" href="styles/game-ui.css">
 </head>
 <body>
+
+<!-- Loading screen, then splash. Shown from the first paint; src/ui/boot.js runs it. -->
+<div id="mi-boot" class="mi-boot" data-state="loading">
+  <section class="mi-boot-layer mi-loading" aria-label="Loading">
+    <img class="mi-boot-art" src="assets/brand/township-1280.jpg" alt="" decoding="async" onload="this.classList.add('is-loaded')">
+    <div class="mi-loading-card">
+      <img class="mi-loading-logo" src="assets/brand/logo-badge-560.webp" alt="Monetise iKasi" width="509" height="560">
+      <div class="mi-loading-status" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="mi-loading-bar">
+        <div class="mi-progress"><i id="mi-loading-fill"></i></div>
+        <div class="mi-loading-msg" id="mi-loading-msg" aria-live="polite">Loading…</div>
+      </div>
+    </div>
+  </section>
+  <section class="mi-boot-layer mi-splash" aria-label="Monetise iKasi">
+    <picture>
+      <source media="(max-width: 1100px)" srcset="assets/brand/splash-1280.jpg">
+      <img class="mi-boot-art" src="assets/brand/splash-1920.jpg" alt="A busy township street with a spaza shop, kota takeaway, barber, hair salon and car wash" decoding="async" onload="this.classList.add('is-loaded')">
+    </picture>
+    <div class="mi-splash-head">
+      <h1 class="mi-title"><span class="mi-title-a">Monetise</span> <span class="mi-title-b">iKasi</span></h1>
+      <p class="mi-tagline" id="mi-tagline">From Local Hustle to Global Empire.</p>
+      <div class="mi-splash-actions">
+        <button type="button" class="mi-btn mi-btn-orange mi-btn-play" id="mi-play-btn" disabled>Play</button>
+      </div>
+    </div>
+  </section>
+</div>
 
 <canvas id="game"></canvas>
 
 <!-- HUD -->
 <div id="hud">
-  <div class="hud-logo">TeamDay Tycoon</div>
+  <div class="hud-logo">Monetise iKasi</div>
   <div class="hud-divider"></div>
   <div class="hud-stat" data-hud-tip="cash"><span class="label">💰</span><span class="val" id="hud-money">R5,000.00</span></div>
   <div class="hud-stat" data-hud-tip="revenue"><span class="label">📈</span><span class="val" id="hud-revenue">R0.00</span></div>
@@ -1075,12 +1105,12 @@
     border-radius: 16px; padding: 24px 28px; text-align: center;
     max-width: 760px; width: 95%; position: relative;
   ">
-    <h1 style="font-size: 18px; font-weight: 800; margin-bottom: 3px;
+    <h1 id="company-picker-title" style="font-size: 18px; font-weight: 800; margin-bottom: 3px;
       background: linear-gradient(135deg, #f0a050, #e06030);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
       🏗️ Choose Your Company
     </h1>
-    <p style="color: #a08870; font-size: 11px; margin-bottom: 12px">
+    <p id="company-picker-subtitle" style="color: #a08870; font-size: 11px; margin-bottom: 12px">
       Each type unlocks different offices, projects, and growth strategies
     </p>
     <div class="company-picker-grid" id="company-picker-grid"></div>
@@ -1108,7 +1138,7 @@
     <h1 style="font-size: 22px; font-weight: 800; margin-bottom: 4px;
       background: linear-gradient(135deg, #f0a050, #e06030);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
-      BUSINESS TYCOON
+      MONETISE iKASI
     </h1>
     <p style="color: #a08870; font-size: 12px; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px" id="mission-subtitle">
       Director Briefing
@@ -1135,7 +1165,7 @@
     <p style="color: #665848; font-size: 11px; margin-bottom: 14px" id="mission-tip">
       💡 First office is rent-free for 7 days! Build a Data Lab to unlock analytics.
     </p>
-    <div style="display:flex;gap:12px;justify-content:center;margin-bottom:18px">
+    <div class="mi-upstream-links" style="display:flex;gap:12px;justify-content:center;margin-bottom:18px">
       <a href="https://github.com/TeamDay-AI/business-tycoon" target="_blank" rel="noopener" style="
         display:inline-flex;align-items:center;gap:5px;color:#a08870;font-size:11px;
         text-decoration:none;padding:4px 10px;border-radius:6px;

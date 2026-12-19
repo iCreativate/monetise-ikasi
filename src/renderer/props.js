@@ -10,6 +10,7 @@ import { TILE_H } from '../config.js';
 import { PROP_TYPES, PROP_BASE_URL, PROP_REFERENCE_HEIGHT_PX, PROP_WALL_PUSH } from '../interior-config.js';
 import { rotateOffset } from '../rotation.js';
 import { spriteSmoothing } from '../ui/ui-settings.js';
+import { trackLoad, trackImage } from '../loading.js';
 
 let manifest = null;      // props.json once loaded
 let manifestState = 'idle'; // idle | loading | ready | failed
@@ -17,7 +18,7 @@ const images = {};        // url -> { img, ok }
 
 function loadManifest() {
   manifestState = 'loading';
-  fetch(PROP_BASE_URL + 'props.json', { cache: 'no-cache' })
+  trackLoad(fetch(PROP_BASE_URL + 'props.json', { cache: 'no-cache' }))
     .then(r => (r.ok ? r.json() : Promise.reject(new Error(r.status))))
     .then(data => { manifest = data; manifestState = 'ready'; })
     .catch(err => { manifestState = 'failed'; console.warn('[props] manifest unavailable, using procedural furniture', err); });
@@ -33,6 +34,7 @@ function getImage(file) {
     img.onload = () => { entry.ok = true; };
     img.onerror = () => { console.warn('[props] image failed', url); };
     img.src = url;
+    trackImage(img);
   }
   return entry.ok ? entry.img : null;
 }

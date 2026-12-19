@@ -17,6 +17,7 @@
 
 import { CHARACTER_BASE_URL, CHARACTER_HEIGHT_PX, CHARACTER_TIMING } from './character-config.js';
 import { spriteSmoothing } from './ui/ui-settings.js';
+import { trackLoad, trackImage } from './loading.js';
 
 export const CHARACTER_STATES = ['idle', 'working', 'sitting', 'walking'];
 
@@ -47,7 +48,7 @@ export class CharacterLibrary {
 
   async load(baseUrl = CHARACTER_BASE_URL) {
     try {
-      const res = await fetch(baseUrl + 'characters.json', { cache: 'no-cache' });
+      const res = await trackLoad(fetch(baseUrl + 'characters.json', { cache: 'no-cache' }));
       if (!res.ok) throw new Error('HTTP ' + res.status);
       this.setData(await res.json(), baseUrl);
       return true;
@@ -93,6 +94,7 @@ export class CharacterLibrary {
         img.onload = () => { e.ok = true; };
         img.onerror = () => { e.ok = false; e.failed = true; console.warn('[characters] could not load', path); };
         img.src = this.baseUrl + path + (this.data && this.data.build ? '?v=' + this.data.build : '');   // build hash defeats stale cached atlases
+        trackImage(img);
         e.img = img;
       }
     }
