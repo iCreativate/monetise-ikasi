@@ -462,6 +462,19 @@ body.mi-sheet-open .mi-nav {
 .mi-reward { display: inline-flex; align-items: center; gap: 0.15em; font-size: 0.8em; font-weight: 900; color: #a86e00; white-space: nowrap; }
 .mi-reward-ico { width: 1.6em; height: 1.6em; object-fit: contain; }
 
+.mi-level-next { opacity: 0.8; font-size: 0.72em; }
+
+/* ── Achievements ── */
+.mi-achievement .mi-card-art img { filter: grayscale(0.9); opacity: 0.55; }
+.mi-achievement.is-earned .mi-card-art img { filter: none; opacity: 1; }
+.mi-achievement.is-earned { border-color: #f5c14a; box-shadow: 0 0.15em 0 #e0a52a; }
+.mi-earned { color: var(--mi-good); font-weight: 800; }
+
+/* ── Save and away summary ── */
+.mi-save-warning { color: var(--mi-bad); font-weight: 800; }
+.mi-away { display: flex; flex-direction: column; gap: 0.5em; min-width: min(22em, 70vw); }
+.mi-away-note { font-weight: 800; color: #a65f00; }
+
 /* ── Employees ── */
 .mi-employees { display: flex; flex-direction: column; gap: 0.45em; }
 .mi-portrait { border-radius: 50%; background: radial-gradient(circle, #fff7e4, #f6d9a0); overflow: hidden; border: 0.12em solid var(--mi-rim); }
@@ -531,7 +544,8 @@ body.mi-sheet-open .mi-nav {
 
 /* ═══ Confirmation dialog ═══ */
 .mi-dialog-scrim {
-  position: fixed; inset: 0; z-index: 90;
+  /* Above the welcome and picker modals (100, 101): a load warning can open over them. */
+  position: fixed; inset: 0; z-index: 150;
   display: grid; place-items: center; padding: 12px;
   background: rgba(20, 12, 6, 0.55);
   animation: miFade 0.15s ease;

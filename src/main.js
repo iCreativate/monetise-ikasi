@@ -31,7 +31,9 @@ import { initHudPopovers } from './ui/hud-popover.js';
 import { aiCeoTick, toggleAiCeo, enableAiCeo } from './ai-ceo.js';
 import { TOWNSHIP_WORLD } from './world-config.js';
 import { isTownshipEnabled, getTownshipPlan, buildTownshipMap, startTownship, updateWorld, selectWorld, getStartCamera } from './world.js';
-import { SPAZA_BUSINESS, startBusiness } from './business.js';
+import { SPAZA_BUSINESS, startBusiness, restoreBusiness } from './business.js';
+import { readSavedGame, applySavedState, startSaving, discardSave } from './save.js';
+import { showAwaySummary, showLoadNotice } from './ui/game-panels/save.js';
 import { loadCharacterLibrary, characterLibrary } from './character-anim.js';
 import { showBusinessButton, refreshBusinessPanel, showBusinessBriefing } from './ui/business-panel.js';
 import { worldHitTest } from './renderer/world.js';
@@ -178,40 +180,62 @@ if (missionBtn) {
   });
 }
 
+// ─── Run start (new game or saved game) ───────────────────
+// `restored` comes from applySavedState(): the business continues from the
+// save instead of buying opening stock.
+function beginRun(companyType, restored = null) {
+  G.companyType = companyType;
+  const companyDef = COMPANY_TYPES[companyType];
+  G.unlockedRooms = new Set(companyDef.startUnlocked);
+  const business = township && SPAZA_BUSINESS.companyType === companyType ? SPAZA_BUSINESS : null;
+  if (township) startTownship({ chargePrebuilt: !business && !restored });
+
+  missionModal.style.display = 'none';
+  pickerModal.style.display = 'none';
+  G.gameSpeed = 1;
+  G.missionDismissed = true;
+  if (!restored) trackEvent('game-start', { company: G.companyType });
+
+  // Spawn CEO
+  const ceoLp = getActivePlan()?.lobbyPos || { x: 10, y: 18 };
+  const ceo = new Agent('ceo', ceoLp.x + 2, ceoLp.y + 1);
+  ceo.name = startWithAiCeo ? 'AI CEO' : 'You';
+  ceo.mood = 0.9;
+  ceo.skill = 0.5;
+  ceo.alignment = 1.0; // CEO always knows the vision
+  G.agents.push(ceo);
+  G.ceo = ceo;
+  const staffSpawn = { x: ceoLp.x + 3, y: ceoLp.y + 1 };
+  if (business && restored?.business) {
+    restoreBusiness(restored.business, restored.staff, staffSpawn);
+    showBusinessButton();
+  } else if (business) {
+    startBusiness(business, staffSpawn);
+    showBusinessButton();
+  }
+  startGameUi();
+
+  if (business) {
+    const away = startSaving({ onAway: showTimeAway });
+    if (away) showTimeAway(away);
+  }
+}
+
+// Pauses while the summary is open so nothing happens behind it.
+async function showTimeAway(summary) {
+  const speed = G.gameSpeed || 1;
+  G.gameSpeed = 0;
+  await showAwaySummary(summary);
+  G.gameSpeed = speed;
+}
+
 // ─── Company Picker (shown after welcome) ─────────────────────────────────
 if (pickerBtn) {
   pickerBtn.addEventListener('click', () => {
     if (!selectedCompanyType) return;
     resumeAudioCtx();
     sfxClick();
-
-    // Apply company type
-    G.companyType = selectedCompanyType;
-    const companyDef = COMPANY_TYPES[selectedCompanyType];
-    G.unlockedRooms = new Set(companyDef.startUnlocked);
-    const business = township && SPAZA_BUSINESS.companyType === selectedCompanyType ? SPAZA_BUSINESS : null;
-    if (township) startTownship({ chargePrebuilt: !business });
-
-    // Hide picker, start game
-    pickerModal.style.display = 'none';
-    G.gameSpeed = 1;
-    G.missionDismissed = true;
-    trackEvent('game-start', { company: G.companyType });
-
-    // Spawn CEO
-    const ceoLp = getActivePlan()?.lobbyPos || { x: 10, y: 18 };
-    const ceo = new Agent('ceo', ceoLp.x + 2, ceoLp.y + 1);
-    ceo.name = startWithAiCeo ? 'AI CEO' : 'You';
-    ceo.mood = 0.9;
-    ceo.skill = 0.5;
-    ceo.alignment = 1.0; // CEO always knows the vision
-    G.agents.push(ceo);
-    G.ceo = ceo;
-    if (business) {
-      startBusiness(business, { x: ceoLp.x + 3, y: ceoLp.y + 1 });
-      showBusinessButton();
-    }
-    startGameUi();
+    beginRun(selectedCompanyType);
 
     if (startWithAiCeo) {
       G.gameSpeed = 2;
@@ -494,6 +518,7 @@ if (missionAiBtn) {
 
 // ─── Restart Handler ──────────────────────────────────────
 window.addEventListener('studio-tycoon-restart', () => {
+  discardSave();
   // Reset game state
   G.reset();
 
@@ -555,6 +580,15 @@ loadCharacterLibrary().then(ok => {
   // Customers only ever walk or stand on their own neutral walk frame.
   characterLibrary.preload(SPAZA_BUSINESS.customers.roster.map(r => r.characterId), ['walk']);
 });
+// A saved township game skips the welcome and picker and carries on.
+if (township) {
+  const saved = readSavedGame();
+  if (saved.save) {
+    const restored = applySavedState(saved.save);
+    beginRun(restored.companyType, restored);
+  }
+  showLoadNotice(saved.status);
+}
 updateUI();
 updateStrategyPanel();
 requestAnimationFrame(gameLoop);

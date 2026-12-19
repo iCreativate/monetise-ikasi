@@ -1,0 +1,169 @@
+// ═══════════════════════════════════════════════════════════════
+//  MONETISE iKASI — Save file format, checksum and migrations
+// ═══════════════════════════════════════════════════════════════
+// Pure module (no G, no DOM, no storage) so it can be tested in Node.
+// A save is a JSON envelope around plain game data:
+//   { format, version, savedAt, lastActiveAt, sessionId, checksum, data }
+// The checksum covers the data JSON, so a truncated or hand-edited save
+// is detected and the backup is used instead. Field list: docs/SAVE_SYSTEM.md.
+
+export const SAVE_FORMAT = 'monetise-ikasi-save';
+export const SAVE_VERSION = 2;
+
+// FNV-1a 32-bit. Detects damage, not tampering.
+export function checksum(text) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) {
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return (h >>> 0).toString(16).padStart(8, '0');
+}
+
+export function encodeSave(data, { savedAt, lastActiveAt, sessionId }) {
+  const body = JSON.stringify(data);
+  return JSON.stringify({
+    format: SAVE_FORMAT,
+    version: SAVE_VERSION,
+    savedAt,
+    lastActiveAt,
+    sessionId,
+    checksum: checksum(body),
+    data: JSON.parse(body),
+  });
+}
+
+// Each step takes data of version N and returns version N + 1.
+export const MIGRATIONS = {
+  // v1 had no achievements, day stats or live demand counters.
+  1(d) {
+    const progress = { ...d.progress, achievements: {} };
+    const business = d.business
+      ? {
+        ...d.business,
+        stats: { daysClosed: Math.max(0, (d.day || 1) - 1), profitableDays: 0 },
+        demand: { ticks: 0, arrivals: 0 },
+      }
+      : null;
+    return { ...d, progress, business };
+  },
+};
+
+export function migrate(data, fromVersion) {
+  let d = data;
+  for (let v = fromVersion; v < SAVE_VERSION; v++) {
+    const step = MIGRATIONS[v];
+    if (!step) throw new Error(`no migration from v${v}`);
+    d = step(d);
+  }
+  return d;
+}
+
+const isObj = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
+const isNum = (x) => typeof x === 'number' && Number.isFinite(x);
+const isStrArray = (x) => Array.isArray(x) && x.every(s => typeof s === 'string');
+
+// Shape check for the current version; returns a list of problems.
+export function validateData(d) {
+  const errors = [];
+  const need = (ok, what) => { if (!ok) errors.push(what); };
+  need(isObj(d), 'data');
+  if (!isObj(d)) return errors;
+  need(typeof d.companyType === 'string' && d.companyType.length > 0, 'companyType');
+  for (const k of ['money', 'totalRevenue', 'reputation', 'day', 'dayTicks', 'debt']) need(isNum(d[k]), k);
+  need(d.day >= 1, 'day');
+
+  const b = d.business;
+  if (b !== null) {
+    need(isObj(b) && isObj(b.products), 'business.products');
+    if (isObj(b) && isObj(b.products)) {
+      for (const [id, p] of Object.entries(b.products)) {
+        need(isObj(p) && [p.shelf, p.store, p.avgCostCents].every(n => Number.isInteger(n) && n >= 0), `business.products.${id}`);
+      }
+      for (const k of ['today', 'lifetime']) need(isObj(b[k]) && isNum(b[k].revenueCents) && isNum(b[k].sales), `business.${k}`);
+      need(Number.isInteger(b.nextTxId) && b.nextTxId >= 1, 'business.nextTxId');
+      need(isObj(b.stats) && isObj(b.demand), 'business.stats');
+    }
+  }
+
+  const p = d.progress;
+  need(isObj(p) && isNum(p.bonusXp) && isStrArray(p.completed) && isStrArray(p.claimed) && isObj(p.achievements), 'progress');
+  need(Array.isArray(d.staff), 'staff');
+  need(isObj(d.world) && isObj(d.world.plots) && isStrArray(d.world.expansions), 'world');
+  return errors;
+}
+
+const DAY_FIELDS = ['revenueCents', 'cogsCents', 'purchasesCents', 'sales', 'unitsSold', 'failedSales', 'lostSales'];
+const LOST_REASONS = ['nothing', 'too_dear', 'just_looking', 'walk_out', 'impatient'];
+const count = (x) => (Number.isFinite(x) && x > 0 ? Math.floor(x) : 0);
+const cents = (x) => (Number.isFinite(x) ? Math.round(x) : 0);
+
+function cleanDay(d) {
+  const out = {};
+  for (const k of DAY_FIELDS) out[k] = k.endsWith('Cents') ? cents(d?.[k]) : count(d?.[k]);
+  return out;
+}
+
+// Fits a saved ledger to the current catalogue (`def` from business-config):
+// new products start empty, removed products are dropped, a shelf over its
+// capacity spills into the storeroom, and missing counters start at zero.
+export function normaliseBusiness(def, b) {
+  const products = {};
+  for (const p of def.products) {
+    const s = b.products?.[p.id];
+    const shelf = count(s?.shelf);
+    const onShelf = Math.min(shelf, p.shelfCap);
+    products[p.id] = {
+      shelf: onShelf,
+      store: count(s?.store) + (shelf - onShelf),
+      avgCostCents: s?.avgCostCents > 0 ? Math.round(s.avgCostCents) : Math.round(p.wholesale * 100),
+      soldTotal: count(s?.soldTotal),
+      warned: typeof s?.warned === 'string' ? s.warned : '',
+    };
+  }
+  const yesterday = isObj(b.yesterday)
+    ? { ...cleanDay(b.yesterday), expensesCents: cents(b.yesterday.expensesCents), grossCents: cents(b.yesterday.grossCents), netCents: cents(b.yesterday.netCents) }
+    : null;
+  const lost = {};
+  for (const k of LOST_REASONS) lost[k] = count(b.customerStats?.lost?.[k]);
+  return {
+    businessId: def.id,
+    products,
+    today: cleanDay(b.today),
+    yesterday,
+    lifetime: cleanDay(b.lifetime),
+    recentTx: Array.isArray(b.recentTx) ? b.recentTx.filter(t => typeof t === 'string').slice(-200) : [],
+    nextTxId: Math.max(1, count(b.nextTxId)),
+    openingStockCents: cents(b.openingStockCents),
+    customerStats: { arrived: count(b.customerStats?.arrived), paid: count(b.customerStats?.paid), lost },
+    stats: { daysClosed: count(b.stats?.daysClosed), profitableDays: count(b.stats?.profitableDays) },
+    demand: { ticks: Math.max(0, Number(b.demand?.ticks) || 0), arrivals: count(b.demand?.arrivals) },
+  };
+}
+
+// Returns { ok: true, save, migratedFrom } or { ok: false, reason } where
+// reason is 'missing', 'corrupt', 'too_new' or 'invalid'.
+export function decodeSave(text) {
+  if (typeof text !== 'string' || text.length === 0) return { ok: false, reason: 'missing' };
+  let env;
+  try { env = JSON.parse(text); } catch { return { ok: false, reason: 'corrupt' }; }
+  if (!isObj(env) || env.format !== SAVE_FORMAT || !isObj(env.data)) return { ok: false, reason: 'corrupt' };
+  if (env.checksum !== checksum(JSON.stringify(env.data))) return { ok: false, reason: 'corrupt' };
+  if (!Number.isInteger(env.version) || env.version < 1) return { ok: false, reason: 'corrupt' };
+  if (env.version > SAVE_VERSION) return { ok: false, reason: 'too_new' };
+
+  let data;
+  try { data = migrate(env.data, env.version); } catch { return { ok: false, reason: 'invalid' }; }
+  if (validateData(data).length > 0) return { ok: false, reason: 'invalid' };
+  return {
+    ok: true,
+    migratedFrom: env.version < SAVE_VERSION ? env.version : null,
+    save: {
+      version: SAVE_VERSION,
+      savedAt: isNum(env.savedAt) ? env.savedAt : 0,
+      lastActiveAt: isNum(env.lastActiveAt) ? env.lastActiveAt : (isNum(env.savedAt) ? env.savedAt : 0),
+      sessionId: typeof env.sessionId === 'string' ? env.sessionId : '',
+      data,
+    },
+  };
+}

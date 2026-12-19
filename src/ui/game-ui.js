@@ -26,6 +26,8 @@ import { buildPanel } from './game-panels/build.js';
 import { missionsPanel } from './game-panels/missions.js';
 import { employeesPanel } from './game-panels/employees.js';
 import { morePanel, settingsPanel, notificationsPanel, helpPanel, aboutPanel } from './game-panels/more.js';
+import { savePanel } from './game-panels/save.js';
+import { achievementsPanel } from './game-panels/achievements.js';
 
 const S = GAME_UI.strings;
 const A = GAME_UI.art;
@@ -158,7 +160,7 @@ function updateHud() {
   const info = getLevelInfo();
   setText(hud.levelVal, `${S.levelShort} ${info.level}`);
   hud.xpBar.set(info.fraction);
-  hud.level.title = info.next ? fill(S.xpLine, { xp: info.xp, next: info.next }) : S.xpMax;
+  hud.level.title = `${info.title} · ${info.next ? fill(S.xpLine, { xp: info.xp, next: info.next }) : S.xpMax}`;
   setCount(hud.levelDot, readyMissionCount());
 
   setText(hud.dayVal, fill(S.dayLabel, { day: G.day }));
@@ -190,7 +192,7 @@ export function startGameUi() {
   buildHud();
   initSheet();
   for (const p of [businessesPanel, inventoryPanel, orderPanel, buildPanel, missionsPanel, employeesPanel,
-    morePanel, settingsPanel, notificationsPanel, helpPanel, aboutPanel]) {
+    morePanel, settingsPanel, notificationsPanel, helpPanel, aboutPanel, savePanel, achievementsPanel]) {
     registerPanel(p);
   }
   buildNav();

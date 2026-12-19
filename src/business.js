@@ -20,6 +20,7 @@ import { showToast } from './ui/toast.js';
 import { formatMoney } from './format.js';
 import { createParticle } from './simulation.js';
 import { characterLibrary } from './character-anim.js';
+import { requestSave } from './save-events.js';
 import { TOWNSHIP_WORLD } from './world-config.js';
 import {
   pickCustomerProfile, rollBudgetCents, chooseWants, fillBasket, decideAtShelf, trimToShelf, basketTotalCents,
@@ -78,18 +79,60 @@ export function startBusiness(def, spawn) {
   ledger.today.purchasesCents = 0;
   ledger.openingStockCents = spent;
   ledger.customerStats = emptyCustomerStats();
+  Object.assign(ledger, emptyBusinessExtras());
   restockAll(def, ledger);
 
   const a = def.assistant;
-  const assistant = new Agent(a.roleKey, spawn.x, spawn.y, { name: a.name, salary: a.dailyWage });
-  assistant.characterId = a.characterId;
-  assistant.stationRoom = a.stationRoom;
-  G.agents.push(assistant);
-  assistant.returnToStation();
+  spawnStaff({
+    roleKey: a.roleKey, name: a.name, salary: a.dailyWage,
+    characterId: a.characterId, stationRoom: a.stationRoom,
+  }, spawn);
 
   showToast(fill(def.strings.openingStock, {
     amount: formatCents(spent),
     budget: formatMoney(def.openingStockBudget, { cents: true }),
+  }));
+}
+
+// Day stats feed achievements; demand counts live play only, so idle
+// income is based on what the shop attracted while the player was there.
+export function emptyBusinessExtras() {
+  return {
+    stats: { daysClosed: 0, profitableDays: 0 },
+    demand: { ticks: 0, arrivals: 0 },
+  };
+}
+
+function spawnStaff(s, spawn) {
+  const agent = new Agent(s.roleKey, spawn.x, spawn.y, {
+    name: s.name, salary: s.salary, mood: s.mood, energy: s.energy, skill: s.skill,
+  });
+  if (s.characterId) agent.characterId = s.characterId;
+  if (s.stationRoom) agent.stationRoom = s.stationRoom;
+  G.agents.push(agent);
+  if (agent.stationRoom) agent.returnToStation();
+  return agent;
+}
+
+// Continues a saved business: the ledger (already checked against the
+// catalogue by save-format.js) and the saved staff. No opening stock.
+export function restoreBusiness(ledger, staff, spawn) {
+  G.business = ledger;
+  for (const s of staff) spawnStaff(s, spawn);
+  G.uiDirty = true;
+}
+
+// Plain-data snapshot of the staff (the owner is recreated on load).
+export function staffSnapshot() {
+  return G.agents.filter(a => a.roleKey !== 'ceo').map(a => ({
+    roleKey: a.roleKey,
+    name: a.name,
+    characterId: a.characterId || null,
+    stationRoom: a.stationRoom || null,
+    salary: a.salary,
+    mood: a.mood,
+    energy: a.energy,
+    skill: a.skill,
   }));
 }
 
@@ -101,6 +144,7 @@ export function orderProduct(productId, qty, { quiet = false } = {}) {
   if (!def) return { ok: false, reason: 'unknown_product' };
   const r = withWallet(w => purchaseStock(def, G.business, w, productId, qty));
   const p = def.products.find(x => x.id === productId);
+  if (r.ok) requestSave('stock_order');
   if (quiet) return r;
   if (r.ok) {
     showToast(fill(def.strings.orderOk, { qty, name: p.name, amount: formatCents(r.costCents) }));
@@ -207,6 +251,7 @@ export function prepareCustomer(v) {
   v.patienceDrain = 1 / (c.patienceTicks * (profile.patience || 1));
   v.speed *= def.customers.walkSpeedMult * (profile.speed || 1);
   if (G.business.customerStats) G.business.customerStats.arrived++;
+  if (G.business.demand) G.business.demand.arrivals++;
   return true;
 }
 
@@ -335,6 +380,7 @@ export function tickBusiness(dt) {
   const def = getBusinessDef();
   if (!def) return;
 
+  if (G.business.demand) G.business.demand.ticks += dt;
   restockTimer += dt;
   if (restockTimer >= def.restock.intervalTicks) {
     restockTimer = 0;
@@ -361,6 +407,12 @@ export function tickBusiness(dt) {
 export function closeBusinessDay(expensesRands) {
   if (!G.business) return 0;
   const day = closeDay(G.business, toCents(expensesRands));
+  const stats = G.business.stats;
+  if (stats) {
+    stats.daysClosed++;
+    if (day.netCents > 0) stats.profitableDays++;
+  }
+  requestSave('day_close');
   return fromCents(day.cogsCents);
 }
 

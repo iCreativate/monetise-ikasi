@@ -257,15 +257,23 @@ export function confirmDialog({ title, body, confirmLabel = S.confirm, cancelLab
     const head = el('div', 'mi-dialog-head');
     if (art) head.append(icon(art, 'mi-dialog-art'));
     head.append(el('div', 'mi-dialog-title', title));
-    const text = el('div', 'mi-dialog-body', body);
+    const text = el('div', 'mi-dialog-body');
+    if (body instanceof Node) text.append(body);
+    else text.textContent = body;
     const actions = el('div', 'mi-dialog-actions');
-    const cancel = button(cancelLabel, { variant: 'cream', onClick: () => closeDialog(false) });
+    const info = cancelLabel === null;
+    if (!info) actions.append(button(cancelLabel, { variant: 'cream', onClick: () => closeDialog(false) }));
     const ok = button(confirmLabel, { variant: tone, onClick: () => closeDialog(true) });
-    actions.append(cancel, ok);
+    actions.append(ok);
     box.append(head, text, actions);
     scrim.append(box);
-    scrim.addEventListener('click', (e) => { if (e.target === scrim) closeDialog(false); });
+    scrim.addEventListener('click', (e) => { if (e.target === scrim) closeDialog(info); });
     document.body.append(scrim);
     ok.focus({ preventScroll: true });
   });
+}
+
+// One-button notice; `body` may be text or a DOM node. Resolves when dismissed.
+export function infoDialog({ title, body, okLabel, art = null, tone = 'green' }) {
+  return confirmDialog({ title, body, confirmLabel: okLabel, cancelLabel: null, tone, art });
 }

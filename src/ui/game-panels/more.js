@@ -8,7 +8,9 @@ import { toggleMusic, isPlaying } from '../../audio.js';
 import { toggleSfx, isSfxEnabled, resumeAudioCtx } from '../../sfx.js';
 import { setSpeed } from '../speed.js';
 import { getNotices, unreadCount, markAllRead, clearNotices } from '../../notices.js';
-import { el, icon, button, card, chip, section, toggleRow, segmented, setText, fill, confirmDialog, devPlaceholder } from '../ui-kit.js';
+import { el, icon, button, card, chip, section, toggleRow, segmented, setText, fill, confirmDialog } from '../ui-kit.js';
+import { achievementCount } from '../../progress.js';
+import { ACHIEVEMENTS } from '../../progress-config.js';
 import { openPanel } from '../sheet.js';
 import { getUiSettings, setUiSetting } from '../ui-settings.js';
 
@@ -34,13 +36,15 @@ function mountMore(view) {
   const notes = menuCard(M.notifications, A.noticeBell, () => openPanel('notifications', null, { push: true }));
   more.unread = chip('', 'bad');
   notes.tail.prepend(more.unread);
+  const ach = menuCard(M.achievements, GAME_UI.achievementArt.gold, () => openPanel('achievements', null, { push: true }));
+  more.achievements = ach.sub;
   view.append(
     menuCard(M.settings, A.gears, () => openPanel('settings', null, { push: true })).root,
     notes.root,
+    ach.root,
+    menuCard(M.save, A.chest, () => openPanel('save', null, { push: true })).root,
     menuCard(M.help, A.help, () => openPanel('help', null, { push: true })).root,
     menuCard(M.about, A.info, () => openPanel('about', null, { push: true })).root,
-    devPlaceholder(M.save.title, M.save.text, A.chest),
-    devPlaceholder(M.achievements.title, M.achievements.text, A.trophy),
   );
 }
 
@@ -49,6 +53,7 @@ function refreshMore() {
   const n = unreadCount();
   more.unread.hidden = n === 0;
   setText(more.unread, n > 99 ? '99+' : n);
+  setText(more.achievements, fill(S.more.items.achievements.text, { n: achievementCount(), total: ACHIEVEMENTS.length }));
 }
 
 export const morePanel = {

@@ -159,6 +159,11 @@ export function isExpansionPurchased(expansionId) {
   return purchasedExpansions.has(expansionId);
 }
 
+// Purchase order, for saving.
+export function getPurchasedExpansionIds() {
+  return [...purchasedExpansions];
+}
+
 export function getAvailableExpansions() {
   if (!activePlan?.expansions) return [];
   return activePlan.expansions.filter(e => isExpansionAvailable(e));

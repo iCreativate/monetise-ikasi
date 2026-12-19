@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v0.12';
+const CACHE_VERSION = 'v0.13';
 
 const PRECACHE_URLS = [
   './',
@@ -38,6 +38,11 @@ const PRECACHE_URLS = [
   './src/progress-config.js',
   './src/progress.js',
   './src/notices.js',
+  './src/save-config.js',
+  './src/save-format.js',
+  './src/save-events.js',
+  './src/save.js',
+  './src/offline.js',
   './src/expansion.js',
   './src/renderer/index.js',
   './src/renderer/props.js',
@@ -74,6 +79,8 @@ const PRECACHE_URLS = [
   './src/ui/game-panels/missions.js',
   './src/ui/game-panels/employees.js',
   './src/ui/game-panels/more.js',
+  './src/ui/game-panels/save.js',
+  './src/ui/game-panels/achievements.js',
   './styles/game-ui.css',
   './assets/office-bgm.mp3',
   './assets/jazz-bgm.mp3',

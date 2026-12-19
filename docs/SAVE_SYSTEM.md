@@ -1,0 +1,275 @@
+# Save system, idle income and player progression
+
+Township runs save to the device and continue on the next visit. While the game is closed, the spaza keeps trading on the stock it holds. Players earn XP from real trading, missions and achievements, and climb five ranks.
+
+## Modules
+
+| File | Role |
+|------|------|
+| `src/save-config.js` | Storage keys, autosave interval, idle-income settings (`OFFLINE`) |
+| `src/save-format.js` | Pure: envelope, checksum, version migrations, shape validation, ledger fitting (`normaliseBusiness`) |
+| `src/offline.js` | Pure: time-away window, away demand, `tradeWhileAway()` simulation |
+| `src/save.js` | Connects `G` to `localStorage`: snapshot, write with backup, read with fallback, restore, settle time away, autosave and tab handling |
+| `src/save-events.js` | `requestSave(reason)`: gameplay modules ask for a save without importing storage code |
+| `src/progress-config.js` | XP rates, level thresholds, ranks, missions, achievements |
+| `src/progress.js` | XP, level, rank, mission and achievement evaluation, rewards |
+| `src/ui/game-panels/save.js` | Save panel, load warnings, "Welcome back" summary |
+| `src/ui/game-panels/achievements.js` | Achievements panel |
+| `tools/save-test.mjs` | Node tests (22) for the pure modules |
+
+## Save structure
+
+One `localStorage` entry, `monetise-ikasi.save`, holds a JSON envelope:
+
+```
+{ format: 'monetise-ikasi-save', version: 2, savedAt, lastActiveAt, sessionId, checksum, data }
+```
+
+- `savedAt` and `lastActiveAt` are milliseconds since 1970 (device clock).
+- `sessionId` identifies the browser tab that wrote the save.
+- `checksum` is FNV-1a over the `data` JSON. It detects damage, not cheating: the save is on the player's own device.
+
+`data` (version 2):
+
+| Field | Contents |
+|-------|----------|
+| `companyType` | Business type picked at start |
+| `money`, `totalRevenue`, `reputation`, `debt`, `loanCount`, `gameWon` | Economy |
+| `day`, `dayTicks`, `week` | Calendar, including progress through the current day |
+| `business` | Spaza ledger: per product `shelf`, `store`, `avgCostCents`, `soldTotal`; `today`, `yesterday`, `lifetime` accounts; `recentTx`, `nextTxId` (duplicate-sale protection keeps working after a load); `openingStockCents`; `customerStats`; `stats { daysClosed, profitableDays }`; `demand { ticks, arrivals }` (live play only) |
+| `staff` | Every employee except the owner: `roleKey`, `name`, `characterId`, `stationRoom`, `salary`, `mood`, `energy`, `skill` |
+| `world` | `plots` (plot statuses) and `expansions` (land bought, in purchase order) |
+| `progress` | `level`, `bonusXp`, `completed[]`, `claimed[]` (missions), `achievements { id: day earned }` |
+| `notices` | Notification log (last 60) |
+| `firedEventIds` | One-off random events already seen |
+
+**Not saved** (rebuilt or temporary): customers on the map, particles, camera position and zoom, selection, open panels, game speed, and the owner's figure (recreated). Rooms are not saved: township rooms come from the fixed plan, and the township UI cannot place new ones. **Business upgrades** have no gameplay yet (Build panel: "In development"); when they arrive they need a field and a migration.
+
+On load, the ledger is fitted to the current catalogue:
+- products added since the save start empty;
+- products no longer sold are dropped;
+- a shelf above its capacity spills into the storeroom;
+- missing counters start at zero.
+
+## Versions and migrations
+
+`SAVE_VERSION` is 2. `MIGRATIONS[n]` turns version *n* data into *n + 1*, and loading applies every step in order. A save from a **newer** version is never loaded or overwritten; this tab then runs without saving and tells the player.
+
+| Version | Change |
+|---------|--------|
+| 1 | First format: the state of commit `9c79a6b` (missions without achievements, ledger without day stats or demand counters). No version-1 save was ever written by a released build; it is kept as the reference migration and tested. |
+| 2 | Adds `progress.achievements`, `business.stats` (days closed are rebuilt as `day − 1`) and `business.demand` |
+
+To change the format:
+1. bump `SAVE_VERSION`;
+2. add `MIGRATIONS[old]`;
+3. extend `validateData()`;
+4. add a test in `tools/save-test.mjs`.
+
+## When the game saves
+
+| Trigger | How |
+|---------|-----|
+| Start of a run, and right after settling time away | Immediately |
+| Every 30 seconds | Interval |
+| Tab hidden, app sent to background, page closed | `visibilitychange`, `pagehide` |
+| Stock order, land bought, mission claimed, achievement or level earned, day closed | `requestSave()`, written 1.5 s later so a burst writes once |
+| "Save now" in More → Save game | Immediately |
+
+Every write first copies the previous readable save to `monetise-ikasi.save.backup`.
+
+## Damaged, missing and conflicting saves
+
+| Situation | Result |
+|-----------|--------|
+| No save | Normal start: welcome screen, then business picker |
+| Main save damaged (bad JSON, checksum mismatch, wrong shape) | Damaged text kept in `monetise-ikasi.save.corrupt`; the backup is loaded; warning toast |
+| Main save and backup both damaged | New game; a dialog explains; damaged copy kept |
+| Save from a newer version | New game without saving; the newer save is not touched; a dialog explains |
+| Browser blocks storage (some private modes) | Game runs; Save panel and a toast say progress will be lost |
+| Write fails (storage full) | Game keeps running; the Save panel shows the problem; the next save retries |
+| Same game opened in a second tab | The older tab sees the other tab's save, stops saving and shows a warning, so the two never overwrite each other |
+| Bankruptcy | The save is deleted: the run is over |
+| Restart (Settings or Save panel, with confirmation) | Save and backup deleted, saving stopped, page reloaded |
+
+## Idle income
+
+### Rules
+
+1. **Time away** is now minus `lastActiveAt`:
+   - It is never negative: if the clock moved back, it counts as 0.
+   - At most **8 hours** count (`OFFLINE.maxHours`).
+   - Absences under 2 minutes are not settled.
+2. **Game time:** each real hour away is one game day (`gameDaysPerHour`). Live play runs a day in about 10 seconds at 1×, so being away always earns far less per real minute than playing.
+3. **Customers per day away** are based on the shop's own live demand, measured only during live play:
+   - The base rate is `demand.arrivals / live days`.
+   - It is capped at the arrival rate the current reputation allows (`perDay × max(0.2, reputation / 50)`).
+   - It is multiplied by `awayEfficiency` 0.75.
+   - Until there is one live day of history, the base rate is the fallback of 6, so 4.5 customers a day.
+   - Arrivals are spread evenly through the day; there is no random flat amount.
+4. **Each customer** goes through the same code as a live customer:
+   - Thandi first refills the shelves from the storeroom.
+   - Profile, budget and wish list are chosen as live (`customer.js`).
+   - The shelf decision is the live one (`decideAtShelf`). Customers can find nothing, find it too dear, only browse, or walk out because something is missing.
+   - A sale is the ledger's all-or-nothing `sellBasket`. **No stock, no sale.**
+5. **Each day that ends while away** goes through the live day-cycle steps:
+   - the day number advances;
+   - wages and rent are charged (`calculateDailyCosts()`, including the first-room grace period);
+   - the day's accounts close (`closeDay`), and day stats count it;
+   - every fifth day the week advances and loan interest is added to debt.
+6. **The shop closes early**, and nothing more happens until the player is back, when:
+   - shelves and storeroom are empty;
+   - a whole day inside the absence ends without a single sale (the stock left is not what customers want), which limits wasted wages to one day;
+   - cash is at or below zero after paying a day.
+7. Reputation does not change while away.
+8. Unchanged while away: random events, staff mood and energy, and stock orders. The player buys stock; the shop never orders it.
+
+XP from sales made while away comes automatically from the ledger, like live XP. Missions and achievements reached while away are recorded when play resumes.
+
+### Duplicate earnings
+
+Time away is always measured from `lastActiveAt`, and `lastActiveAt` only moves forward:
+- It is stamped with the current time on every save while playing.
+- It is set to "now" in the same write that records a settlement.
+
+Consequences:
+- Reopening the game straight after a settlement finds nothing to pay.
+- A hidden tab doesn't run the game loop. Its hidden time is settled once on return, and the save on hiding stamps the start of the absence.
+- Winding the clock back does not move the stamp back, so the same hours cannot be paid twice.
+- Winding the clock forward pays at most 8 hours, and only through real sales of stock the player bought.
+- A second tab cannot double-pay either. It loads the save, settles and saves; the first tab then becomes read-only.
+
+### Summary
+
+On return, a "Welcome back!" dialog pauses the game and shows:
+- time away (with "only 8 h count" when capped);
+- how long the shop traded and how many days closed;
+- customers served and lost;
+- takings;
+- wages and rent;
+- loan interest (if any);
+- cash change;
+- profit after the cost of the stock sold;
+- XP earned;
+- why the shop closed, if it did.
+
+Profit is shown as well as cash because selling stock that was already paid for raises cash even on a loss-making day.
+
+### Measured (spaza catalogue, reputation 33, 40 seeded runs each, `tools/save-test.mjs` helpers)
+
+| Away | Stock at start | Served | Takings | Wages & rent | Cash change | Profit after stock used |
+|------|----------------|--------|---------|--------------|-------------|-------------------------|
+| 1 h | Opening stock | 5.8 | R327 | R120 | +R207 | −R36 |
+| 8 h | Opening stock | 37 | R1,664 | R960 | +R704 | −R512 |
+| 8 h | Full storeroom | 44 | R2,482 | R960 | +R1,522 | −R321 |
+
+In the browser, 3 hours away from a part-stocked shop paid 9 customers, R306 takings and R360 wages (cash −R54). The 30-hour test counted 8 hours, and the shop closed when it sold out.
+
+## Player progression
+
+**XP** is derived from the ledger every time it is read, plus stored reward XP:
+- +5 per customer served;
+- +1 per R10 of takings;
+- mission rewards (claimed by the player);
+- achievement rewards (paid automatically).
+
+A typical spaza customer is worth about 9 XP. Rewards are XP only, never cash, so they can't inflate the economy.
+
+**Levels** need `[0, 100, 250, 500, 850, 1300, 1900, 2700, 3800, 5200, 7000, 9500, 12500, 16500, 21500]` total XP.
+
+**Ranks:**
+
+| Rank | From level |
+|------|-----------|
+| Hustler | 1 |
+| Entrepreneur | 4 |
+| Business Owner | 7 |
+| Mogul | 10 |
+| Tycoon | 13 |
+
+The new rank is announced on level-up and shown on the Missions level card (with the next rank) and in the HUD level tooltip.
+
+**Missions** (11) are claimed by the player:
+- first customer;
+- first wholesale order;
+- 10 customers;
+- first profitable day;
+- R500 in one day;
+- hold R2,500 of stock;
+- 50 customers;
+- R5,000 takings;
+- buy the back yard;
+- 100 customers;
+- R25,000 total revenue (kota site).
+
+Completion latches, so a goal met for a moment stays done.
+
+**Achievements** (14) are awarded automatically, once, in bronze, silver and gold tiers:
+- customers served: 25, 250 and 1,000;
+- takings: R10k, R50k and R250k;
+- profitable days: 3, 10 and 30;
+- days traded: 7, 30 and 100;
+- stock held: R4,000 and R5,500 (the maximum the spaza can hold is about R5,950).
+
+Each is stored as `achievements[id] = day earned`, and the XP is added in the same step.
+
+**Rewards once:**
+- A mission pays only if it is completed and not yet in `claimed`.
+- An achievement pays only if its id is not yet in `achievements`.
+- Both lists are saved, and a reload re-evaluates without paying again (tested in the browser).
+- `progress.level` only rises, so a level-up message cannot repeat.
+
+### Pace (browser, shop kept stocked, missions claimed at once)
+
+| Day | Level | Rank | Served | Daily net |
+|-----|-------|------|--------|-----------|
+| 6 | 4 | Entrepreneur | 30 | +R14 (first profitable day) |
+| 9 | 5 | Entrepreneur | 50 | +R7 |
+| 16 | 6 | Entrepreneur | 93 | −R37 |
+
+Business Owner (level 7, 1,900 XP) follows around day 22 at that rate. Mogul and Tycoon need about 5,200 and 12,500 XP; the spaza alone gets there only after a very long run, so they are meant for the later businesses.
+
+## Tests
+
+`node tools/save-test.mjs` runs 22 tests:
+- **Format:**
+  - round trip of every field;
+  - missing save;
+  - truncated, edited and foreign saves rejected;
+  - newer version refused;
+  - malformed data rejected;
+  - v1 → v2 migration;
+  - ledger fitted to the catalogue;
+  - restored ledger keeps rejecting old transaction ids.
+- **Idle:**
+  - 8-hour cap (20 h pays exactly what 8 h pays);
+  - clock backwards and short breaks pay nothing;
+  - no stock means no revenue and no wages;
+  - stock, COGS and cash add up exactly;
+  - days are charged and counted;
+  - part days carry over;
+  - closes on no cash, on selling out, and after a day without sales (but not on a part day);
+  - away demand follows live demand;
+  - deterministic with a seed.
+- **Duplicates:**
+  - save → load → settle → save → load pays once;
+  - clock wound back and forward cannot repeat a payment.
+
+Browser checks (headless Chrome, no console errors):
+- New game writes a save.
+- Reload restores cash, day, ledger, staff (Thandi), the back yard, missions, claims, achievements and notices, and skips the welcome screens.
+- 3 hours away shows the summary with the game paused, and an immediate reload pays nothing more.
+- 30 hours away counts 8.
+- A damaged main save loads the backup.
+- Both damaged starts a new game.
+- A v1 save loads and is re-saved as v2.
+- A second tab makes this tab read-only.
+- Restart deletes the save.
+- An achievement pays 20 XP once across repeated checks and a reload.
+
+## Limitations
+
+- Saves live on one device and browser. Clearing site data deletes them; there is no cloud save or export yet.
+- The device clock is trusted. Moving it forward earns at most 8 hours of real trading per move, limited by the stock the player bought.
+- Speed is not saved: a loaded game starts at 1×.
+- The office (non-township) game is not saved.

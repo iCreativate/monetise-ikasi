@@ -26,7 +26,7 @@ The text-size setting multiplies that root size by 0.9, 1 or 1.12. Tested at 844
 | UI value | Source |
 |----------|--------|
 | Cash | `G.money` |
-| Level, XP bar | `src/progress.js` `getLevelInfo()`. XP is derived from the business ledger every time it is read: +10 per customer served, +1 per R10 of takings, plus claimed mission XP (`G.progress.bonusXp`). |
+| Level, XP bar | `src/progress.js` `getLevelInfo()`. XP is derived from the business ledger every time it is read: +5 per customer served, +1 per R10 of takings, plus mission and achievement XP (`G.progress.bonusXp`). The tooltip shows the rank. Rules: `docs/SAVE_SYSTEM.md`. |
 | Day, day bar | `G.day`, `G.dayTicks / ECONOMY.day_ticks` |
 | Speed | `G.gameSpeed` through `setSpeed()` |
 | Bell count | `G.notices` unread items |
@@ -41,10 +41,13 @@ The text-size setting multiplies that root size by 0.9, 1 or 1.12. Tested at 844
 | Inventory | Functional | Every product with item art, shelf bar, storeroom level and status. Restock shelves. Order all low stock (with confirmation). |
 | Buy stock | Functional | Quantity stepper, usual and max quick picks, total and cash after, buy through `orderProduct()`. Disabled with a reason when the storeroom is full or cash is short; large orders ask for confirmation. |
 | Build | Partly functional | Buy the back yard (confirmation, same code as tapping the land). Shop upgrades and opening new businesses are labelled **In development**. |
-| Missions | Functional | Level card, XP explanation, 10 missions with live progress, claim for XP |
+| Missions | Functional | Level card with rank and next rank, XP explanation, 11 missions with live progress, claim for XP |
 | Employees | Functional (hiring in development) | Everyone in `G.agents`: portrait (sprite characters), role, wage, live status, energy, mood, "Find on map". Tapping a character in the world opens their card. Hiring is labelled **In development**. |
-| More | Functional | Settings, Notifications, How to play, About & credits. Save game and Achievements are labelled **In development**. |
-| Settings | Functional | Music, sound effects, minimap, game speed, text size, restart (with confirmation). Text size and minimap are stored on the device (`localStorage`). |
+| More | Functional | Settings, Notifications, Achievements, Save game, How to play, About & credits |
+| Achievements | Functional | 14 badges with tier, progress and the day earned; awarded automatically |
+| Save game | Functional | Last saved, Save now, warnings (storage blocked, write failed, other tab), idle-income rules, start a new game (deletes the save) |
+| Welcome back | Functional | Dialog after time away: time away, trading, customers, takings, costs, cash, profit, XP; pauses the game |
+| Settings | Functional | Music, sound effects, minimap, game speed, text size, restart (with confirmation; deletes the save). Text size and minimap are stored on the device (`localStorage`). |
 | Notifications | Functional | Every toast with its day and tone; unread marker; mark all read; clear (with confirmation) |
 
 Shortcuts: `B` opens Build, `H` opens Employees, `Esc` closes the dialog, then goes back or closes the sheet.
@@ -52,7 +55,8 @@ Shortcuts: `B` opens Build, `H` opens Employees, `Esc` closes the dialog, then g
 ## State
 
 All new game state is plain data in `G` and reset by `G.reset()`:
-- `G.progress = { level, bonusXp, completed[], claimed[] }`. Mission completion latches, so a one-day goal stays done.
+- `G.progress = { level, bonusXp, completed[], claimed[], achievements{} }`. Mission completion latches, so a one-day goal stays done; `achievements` maps id to the day earned.
+- Everything listed in `docs/SAVE_SYSTEM.md` is saved to the device.
 - `G.notices = { items[{ id, text, kind, day }], nextId, seen }`, capped at 60 items.
 
 ## Files
@@ -60,11 +64,11 @@ All new game state is plain data in `G` and reset by `G.reset()`:
 | File | Role |
 |------|------|
 | `src/ui-config.js` | Art paths, navigation, product-to-art map, confirmation limits, every UI string |
-| `src/progress-config.js` | XP rates, level thresholds and titles, missions |
-| `src/progress.js` | XP, levels, mission evaluation and claiming |
+| `src/progress-config.js` | XP rates, level thresholds, ranks, missions, achievements |
+| `src/progress.js` | XP, levels, ranks, mission and achievement evaluation and rewards |
 | `src/notices.js` | Notification log fed by `onToast()` |
 | `src/expansion.js` | `buyExpansion()`, shared by the land popup and the Build panel |
-| `src/ui/ui-kit.js` | DOM helpers: buttons, bars, chips, stepper, switches, placeholders, confirmation dialog |
+| `src/ui/ui-kit.js` | DOM helpers: buttons, bars, chips, stepper, switches, placeholders, confirmation and information dialogs |
 | `src/ui/sheet.js` | Side sheet: panel registry, open, push and back, refresh |
 | `src/ui/game-ui.js` | HUD, navigation, start-up, throttled update |
 | `src/ui/ui-settings.js` | Device preferences (text size, minimap) |
@@ -103,8 +107,6 @@ Buttons, bars and panel frames are drawn in CSS in the same palette. The art's b
 
 ## Not done yet
 
-- **Save and load:** Milestone 4.
-- **Achievements:** no system yet.
 - **Hiring spaza staff:** no spaza hiring flow yet.
 - **Second businesses and shop upgrades:** no gameplay or approved art yet.
 - **Buying vacant plots:** not in the game yet.

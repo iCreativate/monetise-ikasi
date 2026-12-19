@@ -24,7 +24,8 @@ function mount(view) {
   r.levelTitle = el('div', 'mi-level-title');
   r.levelName = el('div', 'mi-level-name');
   r.xpBar = progressBar('gold');
-  body.append(r.levelTitle, r.levelName, r.xpBar.root);
+  r.nextRank = el('div', 'mi-level-name mi-level-next');
+  body.append(r.levelTitle, r.levelName, r.xpBar.root, r.nextRank);
   lvl.append(body);
   view.append(lvl);
   view.append(el('div', 'mi-note', fill(S.xpHow, { perSale: PLAYER_XP.perSale, randsPerXp: formatMoney(PLAYER_XP.randsPerXp) })));
@@ -63,7 +64,8 @@ function refresh() {
   if (!r) return;
   const info = getLevelInfo();
   setText(r.levelTitle, fill(S.levelTitle, { level: info.level }));
-  setText(r.levelName, info.title);
+  setText(r.levelName, fill(S.rankLine, { title: info.title }));
+  setText(r.nextRank, info.nextRank ? fill(S.nextRank, { title: info.nextRank.title, level: info.nextRank.minLevel }) : S.topRank);
   r.xpBar.set(info.fraction, info.next ? fill(GAME_UI.strings.xpLine, { xp: info.xp, next: info.next }) : GAME_UI.strings.xpMax);
 
   let ready = 0, open = 0;

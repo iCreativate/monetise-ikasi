@@ -63,7 +63,7 @@ index.html → src/main.js → all modules
 
 | Area | Files | Notes |
 |------|-------|-------|
-| State | `src/game.js` | `G` singleton — nearly every module imports it. No save/load exists yet. |
+| State | `src/game.js` | `G` singleton — nearly every module imports it. Township runs save to `localStorage` (`src/save.js`, `docs/SAVE_SYSTEM.md`); new lasting state must be added to the save and given a migration. |
 | Engine | `src/engine.js` | Canvas, camera (`camX/camY/zoom 0.4–2.5`), `toScreen`/`toTile`, **mouse + keyboard only** (no touch yet). |
 | Config | `src/config.js` | Tile sizes, map size, balance, room/furniture defs, company types, project templates, speech. |
 | World | `src/map.js`, `src/floorplan.js`, `src/rotation.js`, `src/build-mode.js` | Tile map (0 void / 1 corridor / 2 room), `walkable[][]`, floor mask, expansions, placement. |

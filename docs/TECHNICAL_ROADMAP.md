@@ -95,6 +95,8 @@ Deliverables:
 
 **Exit criteria:** Kill tab → reopen → progress restored; offline elapsed time yields capped income.
 
+**Status:** Implemented for township runs (`docs/SAVE_SYSTEM.md`): versioned `localStorage` save with backup and migrations, autosave (interval, background, transactions, day close), idle trading capped at 8 hours and simulated from real stock and measured demand, ranks, achievements. Not done: export/import, cloud save, saving the office game.
+
 ---
 
 ## Milestone 5 — Art integration

@@ -1,0 +1,331 @@
+// Save format, migration and idle-income tests for src/save-format.js and
+// src/offline.js against the spaza catalogue.
+// Run: node tools/save-test.mjs
+
+import assert from 'node:assert/strict';
+import { SPAZA_BUSINESS as DEF } from '../src/business-config.js';
+import { OFFLINE } from '../src/save-config.js';
+import {
+  SAVE_FORMAT, SAVE_VERSION, checksum, encodeSave, decodeSave, normaliseBusiness,
+} from '../src/save-format.js';
+import { awayWindow, awayCustomersPerDay, tradeWhileAway } from '../src/offline.js';
+import {
+  toCents, createLedger, purchaseStock, restockAll, sellBasket, newTxId, inventoryValueCents,
+} from '../src/inventory.js';
+
+const HOUR = 3600 * 1000;
+const DAY_TICKS = 600;
+const T0 = Date.UTC(2026, 11, 19, 8, 0, 0);
+
+let passed = 0;
+const results = [];
+function test(name, fn) {
+  try { fn(); passed++; results.push(`  ok   ${name}`); }
+  catch (e) { results.push(`  FAIL ${name}\n       ${e.message}`); }
+}
+
+function seeded(seed) {
+  let s = seed >>> 0;
+  return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+}
+
+function business({ stocked = true, liveDays = 3, arrivals = 30 } = {}) {
+  const b = createLedger(DEF);
+  b.openingStockCents = 0;
+  b.customerStats = { arrived: 0, paid: 0, lost: { nothing: 0, too_dear: 0, just_looking: 0, walk_out: 0, impatient: 0 } };
+  b.stats = { daysClosed: 0, profitableDays: 0 };
+  b.demand = { ticks: liveDays * DAY_TICKS, arrivals };
+  if (stocked) {
+    const w = { cents: toCents(100000) };
+    for (const p of DEF.products) purchaseStock(DEF, b, w, p.id, p.storeCap);
+    restockAll(DEF, b);
+  }
+  return b;
+}
+
+function gameData(overrides = {}) {
+  return {
+    companyType: 'fashion_retail',
+    money: 3500, totalRevenue: 1200, reputation: 40, day: 4, dayTicks: 120, week: 1,
+    debt: 0, loanCount: 0, gameWon: false,
+    business: business(),
+    staff: [{ roleKey: 'shop_assistant', name: 'Thandi', characterId: 'emp_shop_assistant', stationRoom: 'shopfront', salary: 100, mood: 0.8, energy: 0.9, skill: 0.4 }],
+    world: { plots: { kota_site: 'available' }, expansions: ['spaza_backyard'] },
+    progress: { level: 2, bonusXp: 65, completed: ['first_sale', 'first_order'], claimed: ['first_sale'], achievements: { regulars: 3 } },
+    notices: { items: [{ id: 1, text: 'hi', kind: 'info', day: 1 }], nextId: 2, seen: 1 },
+    firedEventIds: ['ev1'],
+    ...overrides,
+  };
+}
+
+const COSTS_PER_DAY = toCents(120);
+
+function trade(b, walletCents, countedMs, { seed = 7, startDayTicks = 0, perDay = null, endDay = () => COSTS_PER_DAY, def = DEF } = {}) {
+  return tradeWhileAway({
+    def, ledger: b, walletCents, countedMs,
+    customersPerDay: perDay ?? awayCustomersPerDay(DEF, b, 50, OFFLINE, DAY_TICKS),
+    startDayTicks, dayTicks: DAY_TICKS, endDay, cfg: OFFLINE, rng: seeded(seed),
+  });
+}
+
+function units(b) {
+  let n = 0;
+  for (const id in b.products) n += b.products[id].shelf + b.products[id].store;
+  return n;
+}
+
+// Mirrors src/save.js: load, settle time since lastActiveAt, save with
+// lastActiveAt moved forward (never back).
+function loadSettleSave(text, now, seed = 3) {
+  const d = decodeSave(text);
+  assert.ok(d.ok, d.reason);
+  const data = d.save.data;
+  data.business = normaliseBusiness(DEF, data.business);
+  const win = awayWindow(d.save.lastActiveAt, now, OFFLINE);
+  let summary = null;
+  if (!win.tooShort) {
+    const r = trade(data.business, toCents(data.money), win.countedMs, { seed, startDayTicks: data.dayTicks });
+    data.money = r.walletCents / 100;
+    data.dayTicks = r.endDayTicks;
+    data.day += r.summary.daysClosed;
+    summary = r.summary;
+  }
+  const lastActiveAt = Math.max(d.save.lastActiveAt, now);
+  return { text: encodeSave(data, { savedAt: now, lastActiveAt, sessionId: 's' }), summary, data };
+}
+
+// ─── Save format ───────────────────────────────────────────
+
+test('round trip keeps every saved field', () => {
+  const data = gameData();
+  const d = decodeSave(encodeSave(data, { savedAt: T0, lastActiveAt: T0, sessionId: 'abc' }));
+  assert.ok(d.ok, d.reason);
+  assert.deepEqual(d.save.data, JSON.parse(JSON.stringify(data)));
+  assert.equal(d.save.lastActiveAt, T0);
+  assert.equal(d.save.sessionId, 'abc');
+  assert.equal(d.migratedFrom, null);
+});
+
+test('missing or empty save is reported as missing', () => {
+  assert.equal(decodeSave(null).reason, 'missing');
+  assert.equal(decodeSave('').reason, 'missing');
+});
+
+test('truncated, edited or foreign saves are rejected as corrupt', () => {
+  const text = encodeSave(gameData(), { savedAt: T0, lastActiveAt: T0, sessionId: 'a' });
+  assert.equal(decodeSave(text.slice(0, text.length - 20)).reason, 'corrupt');
+  assert.equal(decodeSave(text.replace('"money":3500', '"money":9999999')).reason, 'corrupt');
+  assert.equal(decodeSave(JSON.stringify({ format: 'other', version: 1, data: {} })).reason, 'corrupt');
+  assert.equal(decodeSave('{"format":"monetise-ikasi-save"}').reason, 'corrupt');
+});
+
+test('a save from a newer version is refused, not overwritten', () => {
+  const data = gameData();
+  const body = JSON.stringify(data);
+  const env = { format: SAVE_FORMAT, version: SAVE_VERSION + 1, savedAt: T0, lastActiveAt: T0, checksum: checksum(body), data };
+  assert.equal(decodeSave(JSON.stringify(env)).reason, 'too_new');
+});
+
+test('checksummed but malformed data is rejected as invalid', () => {
+  for (const bad of [{ money: null }, { day: 0 }, { companyType: '' }, { staff: 'x' }, { world: { plots: {} } }]) {
+    const data = { ...gameData(), ...bad };
+    const text = encodeSave(data, { savedAt: T0, lastActiveAt: T0, sessionId: 'a' });
+    assert.equal(decodeSave(text).reason, 'invalid', JSON.stringify(bad));
+  }
+  const data = gameData();
+  data.business.products.bread.shelf = -3;
+  assert.equal(decodeSave(encodeSave(data, { savedAt: T0, lastActiveAt: T0, sessionId: 'a' })).reason, 'invalid');
+});
+
+test('v1 save migrates to the current version', () => {
+  const v1 = gameData();
+  delete v1.progress.achievements;
+  delete v1.business.stats;
+  delete v1.business.demand;
+  const body = JSON.stringify(v1);
+  const env = { format: SAVE_FORMAT, version: 1, savedAt: T0, checksum: checksum(body), data: v1 };
+  const d = decodeSave(JSON.stringify(env));
+  assert.ok(d.ok, d.reason);
+  assert.equal(d.migratedFrom, 1);
+  assert.equal(d.save.version, SAVE_VERSION);
+  assert.deepEqual(d.save.data.progress.achievements, {});
+  assert.deepEqual(d.save.data.business.stats, { daysClosed: 3, profitableDays: 0 });
+  assert.deepEqual(d.save.data.business.demand, { ticks: 0, arrivals: 0 });
+  assert.equal(d.save.lastActiveAt, T0, 'v1 had no lastActiveAt: savedAt is used');
+  assert.deepEqual(d.save.data.progress.claimed, ['first_sale']);
+});
+
+test('ledger is fitted to the current catalogue on load', () => {
+  const b = JSON.parse(JSON.stringify(business()));
+  delete b.products.rice;
+  b.products.caviar = { shelf: 5, store: 5, avgCostCents: 100, soldTotal: 0, warned: '' };
+  b.products.bread.shelf = 999;
+  b.products.milk.store = 2.7;
+  delete b.customerStats;
+  const n = normaliseBusiness(DEF, b);
+  assert.deepEqual(Object.keys(n.products).sort(), DEF.products.map(p => p.id).sort());
+  assert.equal(n.products.rice.shelf + n.products.rice.store, 0);
+  const bread = DEF.products.find(p => p.id === 'bread');
+  assert.equal(n.products.bread.shelf, bread.shelfCap);
+  assert.equal(n.products.bread.store, b.products.bread.store + 999 - bread.shelfCap, 'overflow goes to the storeroom');
+  assert.equal(n.products.milk.store, 2);
+  assert.equal(n.customerStats.arrived, 0);
+  assert.equal(n.customerStats.lost.too_dear, 0);
+});
+
+test('a restored ledger keeps trading and still rejects old transaction ids', () => {
+  const b = business();
+  const wallet = { cents: 0 };
+  const first = sellBasket(DEF, b, wallet, newTxId(b), [{ id: 'bread', qty: 1 }]);
+  assert.ok(first.ok);
+  const text = encodeSave(gameData({ business: b }), { savedAt: T0, lastActiveAt: T0, sessionId: 'a' });
+  const loaded = normaliseBusiness(DEF, decodeSave(text).save.data.business);
+  assert.equal(sellBasket(DEF, loaded, wallet, first.txId, [{ id: 'bread', qty: 1 }]).reason, 'duplicate_transaction');
+  const next = sellBasket(DEF, loaded, wallet, newTxId(loaded), [{ id: 'bread', qty: 1 }]);
+  assert.ok(next.ok);
+  assert.notEqual(next.txId, first.txId);
+});
+
+// ─── Time away ─────────────────────────────────────────────
+
+test('time away is capped at 8 hours', () => {
+  const w = awayWindow(T0, T0 + 20 * HOUR, OFFLINE);
+  assert.equal(w.countedMs, 8 * HOUR);
+  assert.ok(w.capped);
+  assert.ok(!w.tooShort);
+  const a = trade(business(), toCents(5000), awayWindow(T0, T0 + 20 * HOUR, OFFLINE).countedMs);
+  const b = trade(business(), toCents(5000), 8 * HOUR);
+  assert.deepEqual(a.summary, b.summary, '20 h away pays exactly what 8 h pays');
+});
+
+test('clock moved backwards or a short break earns nothing', () => {
+  const back = awayWindow(T0, T0 - 5 * HOUR, OFFLINE);
+  assert.equal(back.countedMs, 0);
+  assert.ok(back.tooShort);
+  assert.ok(awayWindow(T0, T0 + 60 * 1000, OFFLINE).tooShort);
+  assert.ok(awayWindow(NaN, T0, OFFLINE).tooShort);
+});
+
+test('no stock: no customers served, no revenue, no wages charged', () => {
+  const b = business({ stocked: false });
+  const r = trade(b, toCents(5000), 8 * HOUR);
+  assert.equal(r.summary.revenueCents, 0);
+  assert.equal(r.summary.served, 0);
+  assert.equal(r.summary.expensesCents, 0);
+  assert.equal(r.walletCents, toCents(5000));
+  assert.equal(r.stopped, 'sold_out');
+});
+
+test('takings come only from stock actually sold, and cash adds up exactly', () => {
+  const b = business();
+  const before = { units: units(b), value: inventoryValueCents(DEF, b), revenue: b.lifetime.revenueCents };
+  const wallet = toCents(5000);
+  const r = trade(b, wallet, 8 * HOUR);
+  const s = r.summary;
+  assert.ok(s.served > 0 && s.revenueCents > 0);
+  assert.equal(before.units - units(b), s.unitsSold, 'every unit sold left the shop');
+  assert.equal(before.value - inventoryValueCents(DEF, b), s.cogsCents, 'COGS equals stock value used');
+  assert.equal(b.lifetime.revenueCents - before.revenue, s.revenueCents);
+  assert.equal(r.walletCents - wallet, s.revenueCents - s.expensesCents);
+  assert.equal(s.netCashCents, s.revenueCents - s.expensesCents);
+  assert.equal(s.customers, s.served + s.lost);
+  assert.equal(b.customerStats.arrived, s.customers);
+});
+
+test('every day that closes is charged wages and rent and counted', () => {
+  const b = business();
+  let calls = 0;
+  const r = trade(b, toCents(5000), 8 * HOUR, { endDay: () => { calls++; return COSTS_PER_DAY; } });
+  assert.equal(r.summary.daysClosed, 8, 'one game day per hour away');
+  assert.equal(calls, 8);
+  assert.equal(r.summary.expensesCents, 8 * COSTS_PER_DAY);
+  assert.equal(b.stats.daysClosed, 8);
+  assert.ok(b.yesterday && b.yesterday.expensesCents === COSTS_PER_DAY);
+  assert.equal(r.endDayTicks, 0);
+});
+
+test('a part day carries over into the live day', () => {
+  const r = trade(business(), toCents(5000), 2.5 * HOUR, { startDayTicks: 0 });
+  assert.equal(r.summary.daysClosed, 2);
+  assert.ok(Math.abs(r.endDayTicks - 300) < 1e-6);
+  const r2 = trade(business(), toCents(5000), 0.5 * HOUR, { startDayTicks: 450 });
+  assert.equal(r2.summary.daysClosed, 1, 'a day already 3/4 done closes');
+  assert.ok(Math.abs(r2.endDayTicks - 150) < 1e-6);
+});
+
+test('the shop closes when cash runs out', () => {
+  const r = trade(business(), toCents(50), 8 * HOUR, { perDay: 0 });
+  assert.equal(r.stopped, 'no_cash');
+  assert.equal(r.summary.daysClosed, 1);
+  assert.equal(r.walletCents, toCents(50) - COSTS_PER_DAY);
+});
+
+test('the shop stops trading when it sells out mid-way', () => {
+  const b = business({ stocked: false });
+  const w = { cents: toCents(1000) };
+  purchaseStock(DEF, b, w, 'bread', 3);
+  const r = trade(b, toCents(5000), 8 * HOUR, { perDay: 40 });
+  assert.equal(r.stopped, 'sold_out');
+  assert.ok(r.summary.unitsSold <= 3);
+  assert.ok(r.summary.tradedHours < 8);
+  assert.equal(units(b), 0);
+});
+
+test('a whole day without a sale closes the shop', () => {
+  // Stock on the shelves, but every customer only browses.
+  const browsers = { ...DEF, customers: { ...DEF.customers, justLookingChance: 1 } };
+  const r = trade(business(), toCents(5000), 8 * HOUR, { perDay: 6, def: browsers });
+  assert.equal(r.stopped, 'no_sales');
+  assert.equal(r.summary.daysClosed, 1);
+  assert.equal(r.summary.served, 0);
+  assert.equal(r.summary.expensesCents, COSTS_PER_DAY, 'one day of wages, not eight');
+});
+
+test('a part day at the start cannot close the shop for no sales', () => {
+  const browsers = { ...DEF, customers: { ...DEF.customers, justLookingChance: 1 } };
+  const r = trade(business(), toCents(5000), 8 * HOUR, { startDayTicks: 599, perDay: 6, def: browsers });
+  assert.equal(r.stopped, 'no_sales');
+  assert.equal(r.summary.daysClosed, 2, 'the part day closes, then one full day without sales');
+});
+
+test('away demand follows measured live demand, below live play', () => {
+  const b = business({ liveDays: 4, arrivals: 40 });           // 10 a day live
+  assert.equal(awayCustomersPerDay(DEF, b, 50, OFFLINE, DAY_TICKS), 10 * OFFLINE.awayEfficiency);
+  const busy = business({ liveDays: 1, arrivals: 500 });       // capped by reputation
+  assert.equal(awayCustomersPerDay(DEF, busy, 25, OFFLINE, DAY_TICKS), DEF.customers.perDay * 0.5 * OFFLINE.awayEfficiency);
+  const fresh = business({ liveDays: 0.2, arrivals: 9 });      // too little history
+  assert.equal(awayCustomersPerDay(DEF, fresh, 50, OFFLINE, DAY_TICKS), OFFLINE.fallbackPerDay * OFFLINE.awayEfficiency);
+});
+
+test('same seed, same result (settlement is deterministic given the rng)', () => {
+  assert.deepEqual(trade(business(), 0, 5 * HOUR, { seed: 99 }).summary, trade(business(), 0, 5 * HOUR, { seed: 99 }).summary);
+});
+
+// ─── Duplicate settlement ──────────────────────────────────
+
+test('save → load → settle → save → load pays time away once', () => {
+  const start = encodeSave(gameData({ money: 3000 }), { savedAt: T0, lastActiveAt: T0, sessionId: 'a' });
+  const first = loadSettleSave(start, T0 + 3 * HOUR);
+  assert.ok(first.summary && first.summary.revenueCents > 0);
+  const money1 = first.data.money;
+  // Reload at once (app restart): nothing more to pay.
+  const second = loadSettleSave(first.text, T0 + 3 * HOUR + 30 * 1000);
+  assert.equal(second.summary, null);
+  assert.equal(second.data.money, money1);
+  // The settlement and the new stamp are in the same save.
+  assert.equal(decodeSave(first.text).save.lastActiveAt, T0 + 3 * HOUR);
+});
+
+test('clock wound back and forward again cannot repeat a payment', () => {
+  const start = encodeSave(gameData(), { savedAt: T0, lastActiveAt: T0, sessionId: 'a' });
+  const real = loadSettleSave(start, T0 + 8 * HOUR);                  // genuine 8 h
+  const back = loadSettleSave(real.text, T0 + 1 * HOUR);              // clock set back 7 h
+  assert.equal(back.summary, null);
+  assert.equal(decodeSave(back.text).save.lastActiveAt, T0 + 8 * HOUR, 'stamp never moves back');
+  const forward = loadSettleSave(back.text, T0 + 8 * HOUR + 60 * 1000); // clock restored
+  assert.equal(forward.summary, null, 'the same 8 hours are not paid again');
+});
+
+console.log(results.join('\n'));
+console.log(`\n${passed}/${results.length} passed`);
+if (passed !== results.length) process.exit(1);
