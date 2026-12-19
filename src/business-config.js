@@ -30,6 +30,10 @@ export const SPAZA_BUSINESS = {
   // Office-game tutorial tips and company "level" intros refer to rooms and
   // systems the spaza does not have; the game UI has its own player level.
   officeTutorial: false,
+  // The office game's random events (VC and angel money, grants, floods,
+  // sweat-equity hires) add cash and staff outside the ledger and pause the
+  // game with an office dialog. A township event pack is roadmap Milestone 6.
+  officeEvents: false,
 
   assistant: {
     roleKey: 'shop_assistant',

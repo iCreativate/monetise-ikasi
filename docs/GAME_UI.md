@@ -92,6 +92,8 @@ In township runs (body class `mi-ui`), these are hidden with CSS:
 
 The spaza business sets `officeTutorial: false`. This turns off the office tutorial tips ("Build a Data Lab…") and the office "company level" intro card, which referred to rooms the spaza does not have and clashed with the player level.
 
+It also sets `officeEvents: false`, which turns off the office random events (investor offers, grants, disasters). The "Tech Tree: … unlocked!" toasts for office rooms are silent in spaza runs.
+
 ## Art
 
 Only owner-supplied files under `assets/` are used:

@@ -479,7 +479,7 @@ function processDayCycle(dt) {
     tickDailyEventBuffs();
     G.eventTimer++;
     // Fire events roughly every 10-20 days (random spread)
-    if (G.eventTimer >= 10 && Math.random() < 0.12) {
+    if (officeEventsEnabled() && G.eventTimer >= 10 && Math.random() < 0.12) {
       G.eventTimer = 0;
       tryFireEvent();
     }
@@ -501,7 +501,8 @@ function processDayCycle(dt) {
 
     // Unlock progression
     const newlyUnlocked = syncRoomUnlocks();
-    for (const roomKey of newlyUnlocked) {
+    // Office rooms are not buildable in the spaza, so their unlocks stay silent.
+    for (const roomKey of isBusinessActive() ? [] : newlyUnlocked) {
       sfxUnlock();
       showToast(`🧪 Tech Tree: ${getRoomLabel(roomKey)} unlocked!`);
     }
@@ -824,6 +825,10 @@ const FIRST_HIRE_HINTS = {
   staffing_agency: 'Your agent needs projects! Build an HR Office to start placing candidates.',
 };
 const FIRST_HIRE_DEFAULT = 'Your agent needs projects! Build a Marketing HQ for paid traffic or Sales Office to close deals.';
+
+function officeEventsEnabled() {
+  return !isBusinessActive() || getBusinessDef().officeEvents !== false;
+}
 
 function officeTutorialEnabled() {
   return !isBusinessActive() || getBusinessDef().officeTutorial !== false;

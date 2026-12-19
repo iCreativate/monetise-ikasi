@@ -93,6 +93,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - Game start (township on): the company picker offers only the spaza; the spaza is prebuilt on the lot and charged its normal build cost (1200) at start; the camera opens on it. The office entrance marker is hidden. Expansions can list their own corridors. The equipment panel closes on `pointerdown` so taps work. Service worker cache bumped to v0.9.
 - `manifest.json`: icons now point to real PNG files (`assets/icons/`, purposes `any` and `maskable`) instead of the 1200x630 `og-image.jpg` declared as 192 and 512. No game code, `LICENSE` or `README.md` changes.
 
+### Fixed
+- Spaza runs no longer fire the office game's random events (angel and VC offers, grants, floods, sweat-equity hires). They paused the game with an office dialog around day 13 and moved cash and staff outside the shop ledger. Set by `officeEvents: false` on the spaza; office runs keep them.
+- Spaza runs no longer show "Tech Tree: … unlocked!" toasts for office rooms that cannot be built there. The unlock bookkeeping itself still runs.
+
 ### Removed
 - None.
 
