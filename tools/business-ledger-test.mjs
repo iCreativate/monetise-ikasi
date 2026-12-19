@@ -31,7 +31,8 @@ test('catalogue: every product has valid numbers and a positive margin', () => {
   }
 });
 
-test('opening stock fits the R1,500 budget and is paid from cash', () => {
+test('new game starts with empty shelves and starter stock fits startCash', () => {
+  assert.equal(DEF.openingStockBudget, 0, 'no auto-bought opening stock');
   const { ledger, wallet } = fresh(DEF.startCash);
   let spent = 0;
   for (const p of DEF.products) {
@@ -39,7 +40,7 @@ test('opening stock fits the R1,500 budget and is paid from cash', () => {
     assert.ok(r.ok, p.id);
     spent += r.costCents;
   }
-  assert.ok(spent <= toCents(DEF.openingStockBudget), `spent ${spent / 100}`);
+  assert.ok(spent <= toCents(DEF.startCash), `spent ${spent / 100}`);
   assert.equal(wallet.cents, toCents(DEF.startCash) - spent, 'cash fell by exactly the stock cost');
   assert.equal(inventoryValueCents(DEF, ledger), spent, 'stock value equals what was paid');
 });

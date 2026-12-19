@@ -105,6 +105,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - Service worker cache bumped to v0.17, with the new screens, styles and brand images precached.
 
 ### Balance
+- New games now start with **R2,500** cash and an **empty spaza shop** (`openingStockBudget: 0`), so the player's first move is buying stock in Inventory. Service worker cache bumped to v0.19.
 - The spaza lost about R25–37 a day even when run well. Customers walk 50% faster (`walkSpeedMult` 1.8 → 2.7), because walking, not the counter, limited how many were served, and selling prices are 10% higher, rounded to 50c (bread R19.00 → R21.00). Over 73 simulated days a reordering player now gains about R24 a day. Ledger and customer tests read prices from the config instead of fixed amounts. Details in `docs/SPAZA_BUSINESS.md`. Service worker cache bumped to v0.16 so installed copies get the new prices.
 
 ### Performance

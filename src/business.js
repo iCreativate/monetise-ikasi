@@ -71,13 +71,15 @@ export function startBusiness(def, spawn) {
   registerOwnedBusiness(def.id, getCatalogEntry(def.id)?.location.plotId || null);
   const ledger = G.business;
 
-  let budgetLeft = toCents(def.openingStockBudget);
+  let budgetLeft = toCents(def.openingStockBudget || 0);
   let spent = 0;
-  for (const p of def.products) {
-    const q = quotePurchase(def, ledger, p.id, p.openingQty);
-    if (!q.ok || q.costCents > budgetLeft) continue;
-    const r = withWallet(w => purchaseStock(def, ledger, w, p.id, p.openingQty));
-    if (r.ok) { budgetLeft -= r.costCents; spent += r.costCents; }
+  if (budgetLeft > 0) {
+    for (const p of def.products) {
+      const q = quotePurchase(def, ledger, p.id, p.openingQty);
+      if (!q.ok || q.costCents > budgetLeft) continue;
+      const r = withWallet(w => purchaseStock(def, ledger, w, p.id, p.openingQty));
+      if (r.ok) { budgetLeft -= r.costCents; spent += r.costCents; }
+    }
   }
   // Opening stock is part of setting up, not a trading-day purchase.
   ledger.today.purchasesCents = 0;
@@ -92,10 +94,14 @@ export function startBusiness(def, spawn) {
     characterId: a.characterId, stationRoom: a.stationRoom,
   }, spawn);
 
-  showToast(fill(def.strings.openingStock, {
-    amount: formatCents(spent),
-    budget: formatMoney(def.openingStockBudget, { cents: true }),
-  }));
+  if (spent > 0) {
+    showToast(fill(def.strings.openingStock, {
+      amount: formatCents(spent),
+      budget: formatMoney(def.openingStockBudget, { cents: true }),
+    }));
+  } else if (def.strings.emptyStart) {
+    showToast(def.strings.emptyStart);
+  }
 }
 
 // Day stats feed achievements; demand counts live play only, so idle
