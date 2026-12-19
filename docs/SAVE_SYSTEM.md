@@ -29,7 +29,7 @@ One `localStorage` entry, `monetise-ikasi.save`, holds a JSON envelope:
 - `sessionId` identifies the browser tab that wrote the save.
 - `checksum` is FNV-1a over the `data` JSON. It detects damage, not cheating: the save is on the player's own device.
 
-`data` (version 4):
+`data` (version 5):
 
 | Field | Contents |
 |-------|----------|
@@ -40,11 +40,11 @@ One `localStorage` entry, `monetise-ikasi.save`, holds a JSON envelope:
 | `staff` | Every employee except the owner: `roleKey`, `name`, `characterId`, `stationRoom`, `salary`, `mood`, `energy`, `skill` |
 | `world` | `plots` (plot statuses) and `expansions` (land bought, in purchase order) |
 | `progress` | `level`, `bonusXp`, `completed[]`, `claimed[]` (missions), `achievements { id: day earned }` |
-| `empire` | Owned businesses: `businesses { id: { plotId, status ('setup' / 'operational' / 'closed'), purchasedDay, openedDay (null until opened), upgrades[], equipment[], costs { purchaseCents, setupCents, upgradesCents } } }` and `log[]` (last 100 purchases, hires, openings and closings) (`src/empire.js`, `docs/BUSINESS_FRAMEWORK.md`) |
+| `empire` | Owned businesses: `businesses { id: { plotId, status ('setup' / 'operational' / 'closed'), purchasedDay, openedDay (null until opened), level (premises level, 1 if unknown), upgrades[], equipment[], costs { purchaseCents, setupCents, upgradesCents, premisesCents } } }` and `log[]` (last 100 purchases, hires, openings and closings) (`src/empire.js`, `docs/BUSINESS_FRAMEWORK.md`) |
 | `notices` | Notification log (last 60) |
 | `firedEventIds` | One-off random events already seen |
 
-**Not saved** (rebuilt or temporary): customers on the map, particles, camera position and zoom, selection, open panels, game speed, and the owner's figure (recreated). Rooms are not saved: township rooms come from the fixed plan, and the township UI cannot place new ones.
+**Not saved** (rebuilt or temporary): customers on the map, particles, camera position and zoom, selection, open panels, game speed, and the owner's figure (recreated). Rooms are not saved: township rooms come from the fixed plan, and the township UI cannot place new ones. The premises room is rebuilt from the saved premises level on load (`syncAllPremisesLayouts`, `docs/SPAZA_PREMISES.md`).
 
 On load, ownership is restored first (upgrades set shelf and storeroom capacities) and fitted to the business catalogue: unknown businesses, upgrades and equipment are dropped, and so is an upgrade whose prerequisite is missing (`normaliseEmpire`). A save with no business (a new game before the first purchase) loads with cash only. Idle income is settled only for an operational business.
 
@@ -56,7 +56,7 @@ Then the ledger is fitted to the current catalogue, using the definition with th
 
 ## Versions and migrations
 
-`SAVE_VERSION` is 4. `MIGRATIONS[n]` turns version *n* data into *n + 1*, and loading applies every step in order. A save from a **newer** version is never loaded or overwritten; this tab then runs without saving and tells the player.
+`SAVE_VERSION` is 5. `MIGRATIONS[n]` turns version *n* data into *n + 1*, and loading applies every step in order. A save from a **newer** version is never loaded or overwritten; this tab then runs without saving and tells the player.
 
 | Version | Change |
 |---------|--------|
@@ -64,6 +64,7 @@ Then the ledger is fitted to the current catalogue, using the definition with th
 | 2 | Adds `progress.achievements`, `business.stats` (days closed are rebuilt as `day − 1`) and `business.demand` |
 | 3 | Adds `empire`: the running business becomes an owned business on its catalogue plot with no upgrades |
 | 4 | Business lifecycle. An existing owner keeps the business **open**, with every item of equipment, its plot marked owned, cash, stock and staff unchanged, and zero recorded purchase costs (the game gave it to them). Adds `empire.log`. Only new games start with R5,000 and no business |
+| 5 | Premises levels. Every owned business starts at `level: 1` with `costs.premisesCents: 0`; nothing else changes |
 
 To change the format:
 1. bump `SAVE_VERSION`;
@@ -236,7 +237,7 @@ Business Owner (level 7, 1,900 XP) follows around day 22 at that rate. Mogul and
 
 ## Tests
 
-`node tools/save-test.mjs` runs 24 tests:
+`node tools/save-test.mjs` runs 30 tests:
 - **Format:**
   - round trip of every field;
   - missing save;
@@ -244,6 +245,7 @@ Business Owner (level 7, 1,900 XP) follows around day 22 at that rate. Mogul and
   - newer version refused;
   - malformed data rejected;
   - v1, v2 and v3 → v4 migrations (an existing spaza owner keeps the open, equipped shop);
+  - v4 → v5 migration (premises level 1, nothing spent on premises); premises level round-trips and an unknown level falls back to 1;
   - a new game with nothing bought, and a business under setup, round-trip;
   - ownership fitted to the catalogue;
   - ledger fitted to the catalogue;

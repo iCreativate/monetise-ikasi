@@ -68,10 +68,20 @@ export const TOWNSHIP_WORLD = {
       { id: 'taxi_route_north', x: 22, y: 28, weight: 1.5 },
     ],
     // Placed when the map is built and charged at its normal build cost when
-    // the game starts, as if the player had built it first.
+    // the game starts, as if the player had built it first. premisesOf: the
+    // room is that business's premises; its footprint and theme follow the
+    // premises level (catalogue `premises[].layout`).
     prebuiltRooms: [
-      { type: 'shopfront', x: 25, y: 28, w: 7, h: 5, rot: 0 },
+      { type: 'shopfront', premisesOf: 'spaza_shop' },
     ],
+    // Footprints of the spaza premises on the lot. The kiosk's window faces
+    // Main Road (customers queue on the pavement row y 33); the larger shops
+    // open onto the road, the yard path (x 32) and the taxi route.
+    premisesLayouts: {
+      kiosk:  { theme: 'spaza_kiosk',  x: 28, y: 31, w: 3, h: 2 },
+      shop:   { theme: 'spaza',        x: 25, y: 28, w: 7, h: 5 },
+      market: { theme: 'spaza_market', x: 24, y: 26, w: 8, h: 7 },
+    },
     startCamera: { x: 31, y: 29, zoom: 1.1, mobileZoom: 0.85 },
   },
 

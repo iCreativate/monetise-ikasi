@@ -30,7 +30,7 @@ import { showToast } from './ui/toast.js';
 import { initHudPopovers } from './ui/hud-popover.js';
 import { aiCeoTick, toggleAiCeo, enableAiCeo } from './ai-ceo.js';
 import { TOWNSHIP_WORLD } from './world-config.js';
-import { isTownshipEnabled, getTownshipPlan, buildTownshipMap, startTownship, updateWorld, selectWorld, getStartCamera } from './world.js';
+import { isTownshipEnabled, getTownshipPlan, buildTownshipMap, startTownship, updateWorld, selectWorld, getStartCamera, syncAllPremisesLayouts } from './world.js';
 import { SPAZA_BUSINESS, restoreBusiness } from './business.js';
 import { NEW_GAME } from './new-game-config.js';
 import { readSavedGame, applySavedState, startSaving, discardSave } from './save.js';
@@ -597,6 +597,8 @@ loadCharacterLibrary().then(ok => {
 // clock, including time away) starts when they tap Continue.
 const saved = township ? readSavedGame() : null;
 const restored = saved?.save ? applySavedState(saved.save) : null;
+// The shop stands on the footprint of its saved premises level.
+if (restored) syncAllPremisesLayouts();
 initBoot({
   hasSave: !!restored,
   onStart: () => {

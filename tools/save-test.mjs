@@ -44,11 +44,11 @@ function business({ stocked = true, liveDays = 3, arrivals = 30 } = {}) {
 }
 
 const SPAZA_EQUIPMENT = ['shelving', 'counter_till', 'drinks_fridge'];
-const ZERO_COSTS = { purchaseCents: 0, setupCents: 0, upgradesCents: 0 };
+const ZERO_COSTS = { purchaseCents: 0, setupCents: 0, upgradesCents: 0, premisesCents: 0 };
 
 function spazaRecord(overrides = {}) {
   return {
-    plotId: 'lot_spaza', status: 'operational', purchasedDay: 1, openedDay: 1,
+    plotId: 'lot_spaza', status: 'operational', purchasedDay: 1, openedDay: 1, level: 1,
     upgrades: [], equipment: [...SPAZA_EQUIPMENT], costs: { ...ZERO_COSTS }, ...overrides,
   };
 }
@@ -217,10 +217,35 @@ test('v4 new game with nothing bought round-trips', () => {
   assert.equal(d.save.data.money, 5000);
 });
 
+test('v4 owner keeps their shop at premises level 1 with nothing spent on premises', () => {
+  const rec = spazaRecord({ costs: { purchaseCents: 120000, setupCents: 35000, upgradesCents: 0 } });
+  delete rec.level;
+  const v4 = gameData({ empire: { businesses: { spaza_shop: rec }, log: [] } });
+  const body = JSON.stringify(v4);
+  const d = decodeSave(JSON.stringify({ format: SAVE_FORMAT, version: 4, savedAt: T0, lastActiveAt: T0, checksum: checksum(body), data: v4 }));
+  assert.ok(d.ok, d.reason);
+  assert.equal(d.migratedFrom, 4);
+  const r = d.save.data.empire.businesses.spaza_shop;
+  assert.equal(r.level, 1);
+  assert.deepEqual(r.costs, { purchaseCents: 120000, setupCents: 35000, upgradesCents: 0, premisesCents: 0 });
+});
+
+test('premises level and its cost round-trip; an unknown level falls back to 1', () => {
+  const rec = spazaRecord({ level: 3, costs: { ...ZERO_COSTS, premisesCents: 2500000 } });
+  const data = gameData({ empire: { businesses: { spaza_shop: rec }, log: [] } });
+  const d = decodeSave(encodeSave(data, { savedAt: T0, lastActiveAt: T0, sessionId: 'p' }));
+  assert.ok(d.ok, d.reason);
+  assert.deepEqual(normaliseEmpire(d.save.data.empire).businesses.spaza_shop, rec);
+  for (const level of [0, 9, '3', null]) {
+    const e = normaliseEmpire({ businesses: { spaza_shop: { ...rec, level } } });
+    assert.equal(e.businesses.spaza_shop.level, 1, String(level));
+  }
+});
+
 test('a business under setup round-trips with its status, equipment and costs', () => {
   const rec = spazaRecord({
     status: 'setup', purchasedDay: 3, openedDay: null, equipment: ['shelving'],
-    costs: { purchaseCents: 120000, setupCents: 35000, upgradesCents: 0 },
+    costs: { purchaseCents: 120000, setupCents: 35000, upgradesCents: 0, premisesCents: 0 },
   });
   const log = [
     { day: 3, businessId: 'spaza_shop', kind: 'purchase', amountCents: -120000, label: 'Spaza Shop' },
@@ -249,7 +274,7 @@ test('ownership is fitted to the catalogue on load', () => {
   assert.deepEqual(e.businesses.spaza_shop.equipment, ['shelving'], 'unknown equipment dropped');
   const ok = normaliseEmpire({ businesses: { spaza_shop: { upgrades: ['second_fridge', 'storeroom_racks'] } } });
   assert.deepEqual(ok.businesses.spaza_shop, {
-    plotId: 'lot_spaza', status: 'setup', purchasedDay: 1, openedDay: null,
+    plotId: 'lot_spaza', status: 'setup', purchasedDay: 1, openedDay: null, level: 1,
     upgrades: ['storeroom_racks', 'second_fridge'], equipment: [], costs: { ...ZERO_COSTS },
   });
   assert.deepEqual(ok.log, []);

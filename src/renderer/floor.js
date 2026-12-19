@@ -5,6 +5,7 @@
 import { TILE_W, TILE_H, MAP_W, MAP_H } from '../config.js';
 import { getCtx, toScreen, getZoom, getSize } from '../engine.js';
 import { getTileMap, getTileRoomId, getRoomInstances } from '../map.js';
+import { isSceneRoom } from './scene.js';
 import { isOnFloor, getFloorMask, getAllExpansions, isExpansionAvailable, isExpansionPurchased } from '../floorplan.js';
 import { G } from '../game.js';
 import { isWorldGroundReady } from './world.js';
@@ -186,7 +187,9 @@ export function drawFloor() {
       } else {
         // Room tile — use pattern from room type
         const room = roomInstances[tileRoomId[y][x]];
-        if (room) {
+        if (room && isSceneRoom(room)) {
+          // The building art is the floor.
+        } else if (room) {
           const pattern = room.type.floorPattern || 'carpet';
           const drawer = patternDrawers[pattern];
           if (drawer) {

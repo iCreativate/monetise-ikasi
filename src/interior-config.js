@@ -76,6 +76,60 @@ export const INTERIOR_THEMES = {
     // Each customer takes the free tile nearest the display of what they want.
     browseTiles: [[1, 1], [3, 1], [1, 2], [3, 2]],
   },
+
+  // Small spaza (premises levels 1-2): the cut-away building art is the
+  // room (src/scene-config.js), so nothing procedural is drawn. The shop is
+  // served through the barred window: staff stand inside, customers stay on
+  // the street in front of the window. Room-local 3 x 2, front wall at ly 1.
+  //   walkableTiles: the only floor tiles inside (walls are part of the art)
+  //   doors:         fixed doors [lx, ly, edge] instead of corridor detection
+  spaza_kiosk: {
+    room: 'shopfront',
+    scene: 'spaza_small',
+    furniture: [],
+    walkableTiles: [[0, 1], [1, 1], [2, 1]],
+    doors: [[0, 1, 'bottom']],
+    workTiles: [[1, 1], [2, 1]],
+    // On the street, in front of the window (outside the room).
+    customerTiles: [[2, 2], [1, 2]],
+    browseTiles: [],
+  },
+
+  // Supermarket floor (premises level 5) built from the same prop art while
+  // the supermarket cut-aways are unusable (docs/BUSINESS_ART_AUDIT.md).
+  // Room-local 8 x 7. Doors open at (3, 6) on the road and (7, 3) on the yard
+  // path, and (0, 3) towards the taxi route, so those stay clear.
+  spaza_market: {
+    room: 'shopfront',
+    floorPattern: 'tile',
+    floorBase: [92, 80, 64],
+    wallBase: [104, 84, 64],
+    furniture: [
+      { type: 'spaza_drinks_fridge',   lx: 0, ly: 0 },
+      { type: 'spaza_drinks_fridge',   lx: 1, ly: 0 },
+      { type: 'spaza_wall_shelves',    lx: 2, ly: 0 },
+      { type: 'spaza_wall_shelves',    lx: 3, ly: 0 },
+      { type: 'spaza_wall_shelves',    lx: 4, ly: 0 },
+      { type: 'spaza_snack_rack',      lx: 5, ly: 0 },
+      { type: 'spaza_water_rack',      lx: 6, ly: 0 },
+      { type: 'spaza_chest_freezer',   lx: 0, ly: 1 },
+      { type: 'spaza_chest_freezer',   lx: 0, ly: 2 },
+      { type: 'spaza_bread_rack',      lx: 0, ly: 4 },
+      { type: 'spaza_storage_boxes',   lx: 0, ly: 5 },
+      { type: 'spaza_display_rack',    lx: 2, ly: 2 },
+      { type: 'spaza_display_rack',    lx: 3, ly: 2 },
+      { type: 'spaza_display_rack',    lx: 2, ly: 4 },
+      { type: 'spaza_display_rack',    lx: 3, ly: 4 },
+      { type: 'register', lx: 5, ly: 2, interactive: true, configKey: 'pricing_strategy', label: 'Pricing Strategy', role: 'payment_point' },
+      { type: 'spaza_weighing_scale',  lx: 5, ly: 2 },
+      { type: 'register', lx: 5, ly: 4, role: 'payment_point' },
+      { type: 'spaza_shopping_baskets', lx: 2, ly: 5 },
+      { type: 'spaza_soda_crates',     lx: 5, ly: 5 },
+    ],
+    workTiles: [[6, 2], [6, 4], [6, 1]],
+    customerTiles: [[4, 2], [4, 4], [4, 3]],
+    browseTiles: [[1, 1], [3, 1], [1, 2], [1, 4], [2, 3], [3, 3], [1, 5], [3, 5]],
+  },
 };
 
 // Which theme each room type uses. Remove an entry to restore the original

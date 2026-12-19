@@ -9,8 +9,9 @@
 //
 // G.empire = {
 //   businesses: { [id]: { plotId, status: 'setup' | 'operational' | 'closed',
-//     purchasedDay, openedDay (null until first opened), upgrades: [ids],
-//     equipment: [ids], costs: { purchaseCents, setupCents, upgradesCents } } },
+//     purchasedDay, openedDay (null until first opened), level (premises
+//     level, 1 = as bought), upgrades: [ids], equipment: [ids],
+//     costs: { purchaseCents, setupCents, upgradesCents, premisesCents } } },
 //   log: [{ day, businessId, kind, amountCents, label }]   // newest last
 // }
 
@@ -20,7 +21,8 @@ import { TOWNSHIP_WORLD } from './world-config.js';
 import {
   getCatalog, getCatalogEntry, applyUpgrades, upgradeUpkeepPerDay, upgradeCheck,
   opportunityState, plotPurchaseCheck, businessForPlot, hiringSlots,
-  setupSteps, businessStatus, equipmentCost,
+  setupSteps, businessStatus, equipmentCost, applyPremises, premisesLevel, premisesUpkeepPerDay,
+  premisesUpgradeCheck,
 } from './business-registry.js';
 import { inventoryValueCents } from './inventory.js';
 import { levelForXp, earnedXp } from './progress.js';
@@ -64,9 +66,10 @@ export function newBusinessRecord(plotId, purchaseCents) {
     status: 'setup',
     purchasedDay: G.day,
     openedDay: null,
+    level: 1,
     upgrades: [],
     equipment: [],
-    costs: { purchaseCents, setupCents: 0, upgradesCents: 0 },
+    costs: { purchaseCents, setupCents: 0, upgradesCents: 0, premisesCents: 0 },
   };
 }
 
@@ -107,27 +110,46 @@ export function isOperational(id) {
   return record(id)?.status === 'operational';
 }
 
-// The definition the live systems use: the base definition with this
-// business's owned upgrades applied. Cached until the upgrades change.
+// Premises level of a business (1 when not owned).
+export function premisesLevelOf(id) {
+  return record(id)?.level || 1;
+}
+
+// The premises level's definition (stage, access, layout, effects).
+export function getPremises(id) {
+  return premisesLevel(getCatalogEntry(id), premisesLevelOf(id));
+}
+
+// The definition the live systems use: the base definition at this
+// business's premises level, with its owned upgrades applied. Cached until
+// the level or the upgrades change.
 export function resolveBusinessDef(id) {
   const base = BUSINESSES[id];
   if (!base) return null;
+  const entry = getCatalogEntry(id);
   const upgrades = ownedUpgrades(id);
-  const key = upgrades.join(',');
+  const level = premisesLevelOf(id);
+  const key = `${level}|${upgrades.join(',')}`;
   const hit = resolved.get(id);
   if (hit && hit.key === key && hit.base === base) return hit.def;
-  const def = applyUpgrades(base, getCatalogEntry(id), upgrades);
+  const def = applyUpgrades(applyPremises(base, premisesLevel(entry, level)), entry, upgrades);
   resolved.set(id, { key, base, def });
   return def;
 }
 
-// Running cost of owned upgrades, added to the daily costs (economy.js).
+// Running cost of owned upgrades and premises, added to the daily costs (economy.js).
 export function empireUpkeepPerDay() {
   let total = 0;
   for (const id of Object.keys(G.empire?.businesses || {})) {
-    total += upgradeUpkeepPerDay(getCatalogEntry(id), ownedUpgrades(id));
+    const entry = getCatalogEntry(id);
+    total += upgradeUpkeepPerDay(entry, ownedUpgrades(id));
+    total += premisesUpkeepPerDay(entry, premisesLevelOf(id));
   }
   return total;
+}
+
+export function checkPremisesUpgrade(id) {
+  return premisesUpgradeCheck(getCatalogEntry(id), { record: record(id), money: G.money, facts: empireFacts() });
 }
 
 // ─── Facts for the registry ────────────────────────────────
@@ -238,6 +260,7 @@ export function getPortfolio() {
     const expensesCents = ledger?.stats?.expensesCents || 0;
     const stockCents = def && ledger ? inventoryValueCents(def, ledger) : 0;
     const c = rec.costs || { purchaseCents: 0, setupCents: 0, upgradesCents: 0 };
+    const invested = c.purchaseCents + c.setupCents + c.upgradesCents + (c.premisesCents || 0);
     return {
       id,
       entry,
@@ -245,8 +268,9 @@ export function getPortfolio() {
       status: getBusinessStatus(id),
       setup: getSetup(id),
       purchaseCents: c.purchaseCents,
-      investedCents: c.purchaseCents + c.setupCents + c.upgradesCents,
-      valueCents: c.purchaseCents + c.setupCents + c.upgradesCents + stockCents,
+      investedCents: invested,
+      valueCents: invested + stockCents,
+      premises: premisesLevel(entry, rec.level || 1),
       stockCents,
       revenueCents,
       expensesCents: cogsCents + expensesCents,

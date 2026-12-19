@@ -14,7 +14,7 @@ const isNum = (x) => typeof x === 'number' && Number.isFinite(x);
 const isStrArray = (x) => Array.isArray(x) && x.every(s => typeof s === 'string');
 
 export const SAVE_FORMAT = 'monetise-ikasi-save';
-export const SAVE_VERSION = 4;
+export const SAVE_VERSION = 5;
 
 // FNV-1a 32-bit. Detects damage, not tampering.
 export function checksum(text) {
@@ -81,6 +81,14 @@ export const MIGRATIONS = {
     const plots = { ...(d.world?.plots || {}) };
     for (const r of Object.values(businesses)) if (r.plotId) plots[r.plotId] = 'owned';
     return { ...d, world: { ...d.world, plots }, empire: { businesses, log: [] } };
+  },
+  // v4 had no premises levels: every business was the level it was bought at.
+  4(d) {
+    const businesses = {};
+    for (const [id, r] of Object.entries(d.empire?.businesses || {})) {
+      businesses[id] = { ...r, level: 1, costs: { ...(r.costs || {}), premisesCents: 0 } };
+    }
+    return { ...d, empire: { ...d.empire, businesses } };
   },
 };
 
@@ -155,15 +163,20 @@ export function normaliseEmpire(e) {
       if (r.upgrades.includes(u.id) && (!u.requires || upgrades.includes(u.requires))) upgrades.push(u.id);
     }
     const equipment = (entry.equipment || []).map(x => x.id).filter(x => r.equipment?.includes(x));
+    const levels = (entry.premises || []).map(p => p.level);
     const c = r.costs || {};
     businesses[id] = {
       plotId: typeof r.plotId === 'string' ? r.plotId : entry.location.plotId,
       status: BUSINESS_STATUSES.includes(r.status) ? r.status : 'setup',
       purchasedDay: isNum(r.purchasedDay) ? r.purchasedDay : 1,
       openedDay: isNum(r.openedDay) ? r.openedDay : null,
+      level: levels.includes(r.level) ? r.level : 1,
       upgrades,
       equipment,
-      costs: { purchaseCents: cents(c.purchaseCents), setupCents: cents(c.setupCents), upgradesCents: cents(c.upgradesCents) },
+      costs: {
+        purchaseCents: cents(c.purchaseCents), setupCents: cents(c.setupCents),
+        upgradesCents: cents(c.upgradesCents), premisesCents: cents(c.premisesCents),
+      },
     };
   }
   const log = (Array.isArray(e?.log) ? e.log : [])

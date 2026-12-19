@@ -15,10 +15,11 @@ import {
 } from './business-registry.js';
 import {
   empireFacts, ownsBusiness, getBusinessRecord, plotStatus, plotDef, newBusinessRecord,
-  emptyEmpire, logTransaction, getSetup, getBusinessStatus, resolveBusinessDef,
+  emptyEmpire, logTransaction, getSetup, getBusinessStatus, resolveBusinessDef, checkPremisesUpgrade,
 } from './empire.js';
 import { createBusinessLedger, hireAssistant, hasStaffRole } from './business.js';
 import { getActivePlan } from './floorplan.js';
+import { syncPremisesLayout } from './world.js';
 import { requestSave } from './save-events.js';
 
 // Everything the purchase sheet needs to explain whether a business can be bought.
@@ -124,6 +125,23 @@ export function openBusiness(id) {
   G.uiDirty = true;
   requestSave('business_open');
   return { ok: true, first };
+}
+
+// The next premises level: pays for it and rebuilds the shop on its new
+// footprint. Customers stay away while the builders work (the room's
+// construction time); stock, staff and the till carry over.
+export function upgradePremises(id) {
+  const check = checkPremisesUpgrade(id);
+  if (!check.ok) return check;
+  const rec = getBusinessRecord(id);
+  G.money -= check.next.cost;
+  rec.level = check.next.level;
+  rec.costs.premisesCents = (rec.costs.premisesCents || 0) + Math.round(check.next.cost * 100);
+  logTransaction(id, 'premises', -check.next.cost * 100, check.next.title);
+  syncPremisesLayout(id, { renovate: true });
+  G.uiDirty = true;
+  requestSave('premises');
+  return { ok: true, premises: check.next };
 }
 
 // Temporarily closed: no customers and no sales; wages and rent still run.

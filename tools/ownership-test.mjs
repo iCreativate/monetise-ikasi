@@ -11,7 +11,9 @@ import { TOWNSHIP_WORLD } from '../src/world-config.js';
 import {
   getCatalogEntry, isPlayable, checkRequirements, opportunityState, purchasePrice, startupCost,
   businessPurchaseCheck, setupSteps, businessStatus, equipmentCheck, equipmentCost, plannedRunningCost,
+  premisesLevels, premisesLevel, applyPremises, premisesUpkeepPerDay, premisesUpgradeCheck,
 } from '../src/business-registry.js';
+import { INTERIOR_THEMES } from '../src/interior-config.js';
 
 let passed = 0;
 const results = [];
@@ -176,6 +178,64 @@ test('equipment: bought once, only for an owned business, only with the cash', (
   const r = equipmentCheck(SPAZA, 'drinks_fridge', { ...base, money: fridge.cost - 1 });
   assert.equal(r.reason, 'cant_afford');
   assert.equal(r.shortfall, 1);
+});
+
+// ─── Premises levels ─────────────────────────────────────────
+
+const LEVELS = premisesLevels(SPAZA);
+const layouts = () => TOWNSHIP_WORLD.plan.premisesLayouts;
+
+test('spaza premises: counter service at levels 1–2, walk-in from level 3', () => {
+  assert.deepEqual(LEVELS.map(p => p.level), [1, 2, 3, 4, 5]);
+  assert.deepEqual(LEVELS.map(p => p.access), ['counter', 'counter', 'walk_in', 'walk_in', 'walk_in']);
+  assert.equal(LEVELS[0].cost, 0, 'level 1 comes with the purchase');
+  for (const p of LEVELS.slice(1)) assert.ok(p.cost > 0 && p.requires?.totalRevenue > 0, `level ${p.level}`);
+});
+
+test('every premises layout exists and its theme matches the access', () => {
+  for (const p of LEVELS) {
+    const lay = layouts()[p.layout];
+    assert.ok(lay, `layout ${p.layout}`);
+    const theme = INTERIOR_THEMES[lay.theme];
+    assert.ok(theme, `theme ${lay.theme}`);
+    if (p.access === 'counter') assert.equal((theme.browseTiles || []).length, 0, `${p.level}: no aisles at a counter`);
+    else assert.ok((theme.browseTiles || []).length > 0, `${p.level}: aisles to walk`);
+  }
+});
+
+test('premises effects replace, not stack, and never shrink the shop', () => {
+  const base = SPAZA_BUSINESS;
+  assert.deepEqual(applyPremises(base, premisesLevel(SPAZA, 1)).products, base.products);
+  let prevCap = 0;
+  for (const p of LEVELS) {
+    const def = applyPremises(base, p);
+    const cap = def.products.reduce((s, x) => s + x.shelfCap, 0);
+    assert.ok(cap >= prevCap, `level ${p.level} shelf space`);
+    prevCap = cap;
+    assert.equal(def.premises.level, p.level);
+    assert.equal(def.premises.access, p.access);
+  }
+  assert.equal(applyPremises(base, premisesLevel(SPAZA, 5)).customers.perDay, base.customers.perDay * LEVELS[4].effects.trafficMult);
+  assert.equal(premisesUpkeepPerDay(SPAZA, 1), 0);
+  assert.ok(premisesUpkeepPerDay(SPAZA, 5) > premisesUpkeepPerDay(SPAZA, 3));
+  assert.equal(premisesLevel(SPAZA, 42).level, 1, 'unknown level is level 1');
+});
+
+test('premises upgrade: one level at a time, only once open, earned and paid for', () => {
+  const facts = (totalRevenue) => ({ totalRevenue, level: 1, owns: () => true });
+  const rec = { level: 1, openedDay: 2 };
+  const next = LEVELS[1];
+  assert.equal(premisesUpgradeCheck(SPAZA, { record: null, money: 1e9, facts: facts(1e9) }).reason, 'not_owned_business');
+  assert.equal(premisesUpgradeCheck(SPAZA, { record: { ...rec, openedDay: null }, money: 1e9, facts: facts(1e9) }).reason, 'not_opened');
+  assert.equal(premisesUpgradeCheck(SPAZA, { record: rec, money: 1e9, facts: facts(next.requires.totalRevenue - 1) }).reason, 'locked');
+  const poor = premisesUpgradeCheck(SPAZA, { record: rec, money: next.cost - 1, facts: facts(1e9) });
+  assert.equal(poor.reason, 'cant_afford');
+  assert.equal(poor.shortfall, 1);
+  const ok = premisesUpgradeCheck(SPAZA, { record: rec, money: next.cost, facts: facts(next.requires.totalRevenue) });
+  assert.equal(ok.ok, true);
+  assert.equal(ok.next.level, 2);
+  assert.equal(premisesUpgradeCheck(SPAZA, { record: { ...rec, level: 5 }, money: 1e9, facts: facts(1e9) }).reason, 'max_level');
+  assert.equal(premisesUpgradeCheck(getCatalogEntry('kota_takeaway'), { record: rec, money: 1e9, facts: facts(1e9) }).reason, 'unknown');
 });
 
 console.log(results.join('\n'));

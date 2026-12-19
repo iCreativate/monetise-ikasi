@@ -19,6 +19,7 @@ import { drawAgent, drawVisitor, hoveredAgent, setHoveredAgent } from './agents.
 import { drawRoomActivity, drawParticles, drawEntrance, drawConstruction } from './effects.js';
 import { drawBuildGhost } from '../build-mode.js';
 import { drawWorldGround, drawWorldPlots, pushWorldRenderables, drawWorldItem, drawWorldBadges, worldHitTest } from './world.js';
+import { collectScenes, claimPerson, drawScene } from './scene.js';
 
 let gameOverOverlayShown = false;
 
@@ -103,27 +104,32 @@ export function render() {
   // Back walls (behind furniture/agents — NW-facing, full height)
   drawBackWalls();
 
-  // Depth-sorted renderables (furniture + agents)
+  // Depth-sorted renderables (furniture + agents). A scene room (cut-away
+  // building art) is one renderable that draws the people inside it.
   const renderables = [];
+  const scenes = collectScenes();
   for (const room of getRoomInstances()) {
     for (const f of room.furnitureList) {
       renderables.push({ type: 'f', data: f, depth: f.x + f.y, y: f.y });
     }
   }
   for (const agent of G.agents) {
+    if (claimPerson(scenes, 'a', agent)) continue;
     renderables.push({ type: 'a', data: agent, depth: agent.x + agent.y, y: agent.y });
   }
   for (const v of G.visitors) {
-    if (v.state !== 'gone') {
+    if (v.state !== 'gone' && !claimPerson(scenes, 'v', v)) {
       renderables.push({ type: 'v', data: v, depth: v.x + v.y, y: v.y });
     }
   }
+  for (const sc of scenes) renderables.push({ type: 's', data: sc, depth: sc.depth, y: sc.room.y + sc.room.h });
   pushWorldRenderables(renderables);
   renderables.sort((a, b) => a.depth - b.depth || a.y - b.y);
 
   for (const r of renderables) {
     if (r.type === 'f') drawFurniture(r.data);
     else if (r.type === 'w') drawWorldItem(r.data);
+    else if (r.type === 's') drawScene(r.data, drawPerson);
     else if (r.type === 'v') drawVisitor(r.data);
     else drawAgent(r.data);
   }
@@ -148,6 +154,11 @@ export function render() {
   if (G.gameOver) {
     drawGameOverOverlay(ctx, W, H);
   }
+}
+
+function drawPerson(p) {
+  if (p.type === 'v') drawVisitor(p.data);
+  else drawAgent(p.data);
 }
 
 function drawExpansionTooltip(ctx) {

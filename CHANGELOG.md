@@ -115,6 +115,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - **Save version 4.** Existing players keep their spaza **open**, fully equipped, on owned land, with cash, stock and staff unchanged. Only new games use the new rules.
 - New tests: `tools/ownership-test.mjs` (14), plus v3 → v4 migration and setup round-trip tests in `tools/save-test.mjs`. Service worker cache bumped to v0.20.
 
+### Spaza premises levels
+- **Five premises levels** for the spaza: small spaza, bigger spaza, mini supermarket, improved mini supermarket, supermarket. Each costs cash (R5,000 to R50,000), needs total takings (R8,000 to R100,000), and raises shelf and storeroom space, customer traffic and daily running costs. The business sheet gains a Premises card with the current level, how customers shop, the next level's cost and effects, the upgrade button and the reason when it is refused. Details in `docs/SPAZA_PREMISES.md`.
+- **The shop grows on its lot:** a 3×2 kiosk at levels 1–2, a 7×5 walk-in shop at levels 3–4, an 8×7 market at level 5 (new `spaza_market` interior made from the existing props). An upgrade rebuilds the room with builders; customers come back when the work is done.
+- **Level 1 is drawn from the owner's cut-away art** (`assets/world/scenes/spaza_small_*.png`, exported by `tools/asset-audit/p7-scenes-export.py`): the exterior before purchase or while closed, the empty shop until it is equipped and stocked, then the stocked shop. Staff show through the window. Other levels keep the procedural rooms because their art carries brand marks.
+- **Save version 5:** every owned business starts at premises level 1 with nothing spent on premises. New tests: premises rules in `tools/ownership-test.mjs` (18 tests), v4 → v5 migration and level round-trip in `tools/save-test.mjs` (30 tests). Service worker cache bumped to v0.21.
+
 ### Balance
 - The spaza lost about R25–37 a day even when run well. Customers walk 50% faster (`walkSpeedMult` 1.8 → 2.7), because walking, not the counter, limited how many were served, and selling prices are 10% higher, rounded to 50c (bread R19.00 → R21.00). Over 73 simulated days a reordering player now gains about R24 a day. Ledger and customer tests read prices from the config instead of fixed amounts. Details in `docs/SPAZA_BUSINESS.md`. Service worker cache bumped to v0.16 so installed copies get the new prices.
 

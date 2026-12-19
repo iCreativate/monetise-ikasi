@@ -106,6 +106,10 @@ The `new assets/` JPEGs (barber, salon, car wash, takeaway, township and journey
 - **Spaza evolution as supplied:** small spaza (level 1 set) → improved spaza (level 2 set) → mini supermarket (mini-market folder) → larger supermarket (supermarket folder). Every stage has the states the design asks for (shell, equipped without stock, stocked), except levels 1 and 2, which have no separate "equipped but unstocked" picture. In the level 1 empty cut-away the shelf frames are already present.
 - **Blocked by brand marks:** every stage after the small spaza has at least one blocked state, and the mini-market stage is blocked entirely.
 
+### Integrated (stage 2)
+
+The spaza level 1 set (exterior, empty cut-away, stocked cut-away) is now the level 1 premises scene: exported to `assets/world/scenes/spaza_small_*.png` by `tools/asset-audit/p7-scenes-export.py` and drawn on the tile grid (`docs/SPAZA_PREMISES.md`). Level 2 shows the same scene because its stocked picture is blocked. Levels 3–5 keep the procedural rooms until clean art arrives.
+
 ## 6. Missing art
 
 Nothing in this list exists anywhere in the project folders.

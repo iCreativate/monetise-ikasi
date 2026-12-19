@@ -9,7 +9,8 @@
 import { MAP_W, MAP_H, OFFICE_TYPES, COMMON_ROOMS } from './config.js';
 import { TOWNSHIP_WORLD as T } from './world-config.js';
 import { G } from './game.js';
-import { addCorridor, addCorridorLine, placeRoom } from './map.js';
+import { addCorridor, addCorridorLine, placeRoom, rebuildRoom, getRoomInstances, getWalkable } from './map.js';
+import { getPremises } from './empire.js';
 import { showToast } from './ui/toast.js';
 import { formatMoney } from './format.js';
 
@@ -57,10 +58,16 @@ export function buildTownshipMap() {
   for (const c of T.plan.corridors) addCorridorLine(...c);
 
   for (const pr of T.plan.prebuiltRooms) {
-    const room = placeRoom(pr.type, pr.x, pr.y, pr.w, pr.h, pr.rot || 0);
+    const layoutKey = pr.premisesOf ? getPremises(pr.premisesOf)?.layout : null;
+    const L = layoutKey ? T.plan.premisesLayouts[layoutKey] : pr;
+    const room = placeRoom(pr.type, L.x, L.y, L.w, L.h, L.rot || 0, { theme: L.theme });
     if (room) {
       room.constructionProgress = 1;
       room.constructionTick = room.constructionTime;
+      if (pr.premisesOf) {
+        room.premisesOf = pr.premisesOf;
+        room.layoutKey = layoutKey;
+      }
     } else {
       console.warn('[world] prebuilt room could not be placed', pr);
     }
@@ -83,6 +90,68 @@ export function startTownship({ chargePrebuilt = true } = {}) {
     G.uiDirty = true;
   }
   G.completedTriggers.add('first_room');
+}
+
+// The room that is a business's premises, if it has one.
+export function getPremisesRoom(businessId) {
+  return getRoomInstances().find(r => r.premisesOf === businessId) || null;
+}
+
+// Moves a business's premises to the footprint of its current level
+// (after an upgrade or when a save is loaded). renovate: the shop is closed
+// to customers while it is rebuilt. Returns true when the room changed.
+export function syncPremisesLayout(businessId, { renovate = false } = {}) {
+  const room = getPremisesRoom(businessId);
+  const key = getPremises(businessId)?.layout;
+  const L = key && T.plan.premisesLayouts[key];
+  if (!room || !L || room.layoutKey === key) return false;
+  rebuildRoom(room, { x: L.x, y: L.y, w: L.w, h: L.h, rot: L.rot || 0, theme: L.theme, renovate });
+  room.layoutKey = key;
+  rehomePeople(room);
+  return true;
+}
+
+// Every premises room on the map, e.g. after a save is loaded.
+export function syncAllPremisesLayouts() {
+  for (const room of getRoomInstances()) {
+    if (room.premisesOf) syncPremisesLayout(room.premisesOf);
+  }
+}
+
+// After a rebuild: customers of the shop go home, and anyone now standing
+// on a wall or shelf steps to the nearest floor; staff walk back to their post.
+function rehomePeople(room) {
+  for (const v of G.visitors) {
+    if (v.state === 'gone') continue;
+    if (v.targetRoom === room && v.state !== 'leaving') v.leave(false);
+    stepOntoFloor(v);
+  }
+  for (const a of G.agents) {
+    stepOntoFloor(a);
+    a.path = [];
+    a.pathIdx = 0;
+    if (a.stationRoom) a.returnToStation();
+  }
+}
+
+function stepOntoFloor(p) {
+  const walk = getWalkable();
+  const x0 = Math.round(p.x), y0 = Math.round(p.y);
+  if (walk[y0]?.[x0]) return;
+  for (let r = 1; r < 8; r++) {
+    for (let dy = -r; dy <= r; dy++) {
+      for (let dx = -r; dx <= r; dx++) {
+        if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+        if (walk[y0 + dy]?.[x0 + dx]) {
+          p.x = x0 + dx;
+          p.y = y0 + dy;
+          p.path = [];
+          p.pathIdx = 0;
+          return;
+        }
+      }
+    }
+  }
 }
 
 export function isRoadTile(x, y) {

@@ -263,6 +263,19 @@ export const GAME_UI = {
       employees: 'Employees',
       upgrades: 'Upgrades',
       upgradesValue: '{n} of {total}',
+      premises: 'Premises',
+      premisesLevel: 'Level {level} of {max}',
+      access: {
+        counter: 'Customers buy at the window; they do not come inside.',
+        walk_in: 'Customers walk in, browse the aisles and pay at the till.',
+      },
+      premisesNext: 'Next: {title}',
+      premisesUpkeep: 'Running costs {amount} a day',
+      premisesUpgrade: 'Upgrade for {amount}',
+      premisesMax: 'This is the largest premises.',
+      premisesNotOpened: 'Open the business before upgrading the premises.',
+      premisesNeeds: 'Needs {need} total takings ({have} so far).',
+      premisesUpgraded: '{title}: the builders are in. Customers come back when the work is done.',
     },
 
     opportunity: {

@@ -64,10 +64,51 @@ export const BUSINESS_CATALOG = [
         effects: { shelfCapMult: { soft_drink: 2, water: 2 }, demandMult: { soft_drink: 1.2, water: 1.2 }, upkeepPerDay: 8 },
       },
     ],
+    // Premises levels: what the shop building is (docs/SPAZA_PREMISES.md).
+    // Level 1 comes with the purchase; each next level is bought once the
+    // shop has opened and the requirements are met.
+    //   stage    small_spaza | mini_market | supermarket
+    //   access   counter (customers buy at the window and never go inside)
+    //            or walk_in (customers browse the aisles and pay at a till)
+    //   layout   key in world-config.js plan.premisesLayouts
+    //   requires same keys as `unlock` (checkRequirements)
+    //   effects  replace the previous level's (they do not stack):
+    //            storeCapMult / shelfCapMult on every product, trafficMult on
+    //            customers per day, maxInside and maxVisitors overrides,
+    //            upkeepPerDay (electricity, security) added to daily costs
+    //   art      ready = this level's own clean building art is drawn;
+    //            blocked = the art exists but carries third-party marks
+    //            (docs/BUSINESS_ART_AUDIT.md), so `layout` shows the fallback
+    premises: [
+      { level: 1, stage: 'small_spaza', title: 'Small spaza', access: 'counter', layout: 'kiosk', cost: 0,
+        text: 'A small township shop. Customers buy at the window.',
+        effects: {}, art: 'ready' },
+      { level: 2, stage: 'small_spaza', title: 'Bigger spaza', access: 'counter', layout: 'kiosk', cost: 5000,
+        requires: { totalRevenue: 8000 },
+        text: 'Burglar-proofing, more shelving and a bigger storeroom. Still served at the window.',
+        effects: { storeCapMult: 1.25, shelfCapMult: 1.25, trafficMult: 1.2, upkeepPerDay: 5 },
+        art: 'blocked', artNote: 'Level 2 stocked art shows IWISA and Heart marks; the small spaza art is shown until a clean version is supplied.' },
+      { level: 3, stage: 'mini_market', title: 'Mini supermarket', access: 'walk_in', layout: 'shop', cost: 20000,
+        requires: { totalRevenue: 25000 },
+        text: 'A walk-in shop: customers come inside, browse the aisles and pay at the till.',
+        effects: { storeCapMult: 1.75, shelfCapMult: 1.75, trafficMult: 1.6, maxInside: 6, upkeepPerDay: 30 },
+        art: 'blocked', artNote: 'Mini-market art shows JoJo, Coca-Cola-style and Heart marks; the walk-in shop floor is built from the prop art instead.' },
+      { level: 4, stage: 'mini_market', title: 'Mini supermarket (improved)', access: 'walk_in', layout: 'shop', cost: 15000,
+        requires: { totalRevenue: 50000 },
+        text: 'More fridges and display space, and room for more shoppers at once.',
+        effects: { storeCapMult: 2.25, shelfCapMult: 2.25, trafficMult: 2, maxInside: 8, maxVisitors: 18, upkeepPerDay: 40 },
+        art: 'blocked', artNote: 'As level 3.' },
+      { level: 5, stage: 'supermarket', title: 'Supermarket', access: 'walk_in', layout: 'market', cost: 50000,
+        requires: { totalRevenue: 100000 },
+        text: 'A large supermarket with more aisles, two tills and many shoppers at once.',
+        effects: { storeCapMult: 3.5, shelfCapMult: 3.5, trafficMult: 3, maxInside: 12, maxVisitors: 24, upkeepPerDay: 90 },
+        art: 'blocked', artNote: 'Supermarket art shows Coca-Cola and Heart marks; a larger shop floor is built from the prop art instead.' },
+    ],
     assets: {
       building: { sprite: 'spaza_l1', status: 'ready' },
       icon: ICONS + 'shopfront.png',
-      upgradeVisuals: { status: 'blocked', note: 'Spaza level 2-4 building art carries third-party marks; upgrades do not change the building yet.' },
+      scene: { id: 'spaza_small', status: 'ready', note: 'Small spaza cut-away (closed, empty, stocked) for premises levels 1-2.' },
+      upgradeVisuals: { status: 'blocked', note: 'Level 2-5 building art carries third-party marks; see premises[].artNote.' },
     },
     missingSystems: [],
   },

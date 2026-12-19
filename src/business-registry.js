@@ -73,6 +73,59 @@ export function upgradeCheck(entry, upgradeId, { ownsBusiness, upgradeIds, money
   return { ok: true, upgrade: u };
 }
 
+// ─── Premises levels ───────────────────────────────────────
+
+export function premisesLevels(entry) {
+  return entry?.premises || [];
+}
+
+// The level's definition; level 1 when the level is unknown.
+export function premisesLevel(entry, level) {
+  const levels = premisesLevels(entry);
+  return levels.find(p => p.level === level) || levels[0] || null;
+}
+
+// The live definition for a premises level. Effects replace the previous
+// level's, so they are applied to the base definition only.
+export function applyPremises(baseDef, p) {
+  if (!baseDef || !p) return baseDef;
+  const e = p.effects || {};
+  const customers = { ...baseDef.customers };
+  if (e.trafficMult) customers.perDay = baseDef.customers.perDay * e.trafficMult;
+  if (e.maxInside) customers.maxInside = e.maxInside;
+  if (e.maxVisitors) customers.maxVisitors = e.maxVisitors;
+  return {
+    ...baseDef,
+    customers,
+    products: baseDef.products.map(prod => ({
+      ...prod,
+      storeCap: e.storeCapMult ? Math.round(prod.storeCap * e.storeCapMult) : prod.storeCap,
+      shelfCap: e.shelfCapMult ? Math.round(prod.shelfCap * e.shelfCapMult) : prod.shelfCap,
+    })),
+    premises: { level: p.level, stage: p.stage, title: p.title, access: p.access, layout: p.layout },
+  };
+}
+
+export function premisesUpkeepPerDay(entry, level) {
+  return premisesLevel(entry, level)?.effects?.upkeepPerDay || 0;
+}
+
+// The next level and whether it can be bought now.
+// record: the business's ownership record (or null); facts as checkRequirements.
+// reason: unknown | not_owned_business | max_level | not_opened | locked | cant_afford
+export function premisesUpgradeCheck(entry, { record, money, facts }) {
+  const levels = premisesLevels(entry);
+  if (!levels.length) return { ok: false, reason: 'unknown' };
+  if (!record) return { ok: false, reason: 'not_owned_business' };
+  const next = levels.find(p => p.level === (record.level || 1) + 1);
+  if (!next) return { ok: false, reason: 'max_level' };
+  if (record.openedDay == null) return { ok: false, reason: 'not_opened', next };
+  const requirements = checkRequirements(next.requires, facts);
+  if (!requirements.met) return { ok: false, reason: 'locked', next, requirements };
+  if (!(money >= next.cost)) return { ok: false, reason: 'cant_afford', next, requirements, shortfall: next.cost - (money || 0) };
+  return { ok: true, next, requirements };
+}
+
 // ─── Unlock requirements ───────────────────────────────────
 
 // facts: { totalRevenue, level, owns(id) -> bool }

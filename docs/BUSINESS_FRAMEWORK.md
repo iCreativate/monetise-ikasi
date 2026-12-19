@@ -37,7 +37,7 @@ Every purchase (premises, equipment, upgrade, land) and every hire, opening and 
 | New game | `src/new-game-config.js` | `NEW_GAME.startCash` |
 | UI | `src/ui/game-panels/{businesses,business,opportunity,build,employees}.js` | Getting-started guide, portfolio and marketplace; one business (setup checklist, trading, close and reopen, figures); purchase sheet; upgrades and plots; hiring |
 
-The core economy is shared, not copied: the ledger (`inventory.js`), customers (`customer.js`), day cycle and costs (`business.js`, `economy.js`), saving and idle income (`save.js`, `offline.js`) all take a business definition. `getBusinessDef()` returns the definition with the owned upgrades applied (`resolveBusinessDef`), so every system sees the same capacities and demand.
+The core economy is shared, not copied: the ledger (`inventory.js`), customers (`customer.js`), day cycle and costs (`business.js`, `economy.js`), saving and idle income (`save.js`, `offline.js`) all take a business definition. `getBusinessDef()` returns the definition with the premises level and then the owned upgrades applied (`resolveBusinessDef`), so every system sees the same capacities and demand.
 
 ## Catalogue fields
 
@@ -88,12 +88,13 @@ Each business requires the one before it, which enforces the approved order.
 | Purchase | **Works** for the spaza: confirm, funds check, payment, ownership, transaction log, save. Shortfall explained; no duplicates; never negative |
 | Setup and opening | **Works.** Equipment, opening stock and hiring the assistant; Open, Close temporarily, Reopen |
 | Portfolio | **Works.** Status, purchase cost, amount invested, value, takings, expenses, net profit, employees and upgrades per owned business |
-| Business ownership | **Works.** `G.empire.businesses` records status, purchase day, opening day, equipment, upgrades and costs; saved and migrated |
+| Business ownership | **Works.** `G.empire.businesses` records status, purchase day, opening day, premises level, equipment, upgrades and costs; saved and migrated |
 | Location | **Works.** Every business has its own plot; "View site" moves the camera there |
 | Operating expenses | **Works** for the spaza (rooms, wages, upgrade upkeep in `calculateDailyCosts`). Shown for future businesses |
 | Revenue, inventory, customer demand, performance | **Work** for the spaza through the shared ledger and dashboard. Future businesses carry prices, stock and customer types only |
 | Employees | Hiring the spaza assistant **works** (setup checklist or Employees panel). A second person needs new character art (see below) |
 | Upgrades | **Work** for the spaza: storeroom racks (R1,500, storeroom +50%) and second drinks fridge (R2,200 after the racks: cold drink and water shelves ×2, their demand ×1.2, electricity R8 a day). Future upgrades are configuration only |
+| Premises levels | **Work** for the spaza: five levels from small spaza (window service, 3×2 kiosk) to supermarket (8×7). Each costs cash, needs total takings and changes shelf space, traffic, customers inside and running costs; the room is rebuilt with builders. Level 1 is drawn from the cut-away art. See `docs/SPAZA_PREMISES.md` |
 | Unlock requirements | **Work.** Revenue, level and previous-business progress is tracked live for every business |
 | Business opportunities | **Work.** Businesses panel lists all five in order; Details opens the opportunity sheet |
 | Purchasing commercial plots | Rule and purchase code **work** (`buyPlot`), but a plot goes on sale only when its planned business can be opened, so nothing is for sale. The Build panel shows the price and "Not for sale yet" |
@@ -132,7 +133,7 @@ Static-pose characters (`emp_static_*`, `emp_kota_cook_2`, `cus_static_*`) are n
 
 ## Tests
 
-`node tools/ownership-test.mjs` (14 tests): new-game cash and no owned plot; the spaza is affordable to buy, equip and stock with a buffer for wages; every business has a price, equipment, stock minimum, rent and estimates; purchase price; marketplace states; successful, unaffordable, duplicate, locked and not-playable purchases; cash never negative; setup steps; status from purchased to ready to open; opened businesses stay operational or closed; equipment checks.
+`node tools/ownership-test.mjs` (18 tests): new-game cash and no owned plot; the spaza is affordable to buy, equip and stock with a buffer for wages; every business has a price, equipment, stock minimum, rent and estimates; purchase price; marketplace states; successful, unaffordable, duplicate, locked and not-playable purchases; cash never negative; setup steps; status from purchased to ready to open; opened businesses stay operational or closed; equipment checks; premises levels (window service at 1–2, walk-in from 3, every layout and theme exists), effects replace and never shrink, and upgrade checks.
 
 `node tools/business-catalog-test.mjs` (15 tests):
 

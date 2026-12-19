@@ -9,10 +9,10 @@ import { G } from '../../game.js';
 import { GAME_UI } from '../../ui-config.js';
 import { TOWNSHIP_WORLD } from '../../world-config.js';
 import { getDashboard, formatCents } from '../../business.js';
-import { getCatalogEntry } from '../../business-registry.js';
-import { getPortfolio } from '../../empire.js';
+import { getCatalogEntry, premisesLevels } from '../../business-registry.js';
+import { getPortfolio, checkPremisesUpgrade } from '../../empire.js';
 import {
-  buyEquipment, checkEquipmentPurchase, hireStaff, checkHire, openBusiness, closeBusiness,
+  buyEquipment, checkEquipmentPurchase, hireStaff, checkHire, openBusiness, closeBusiness, upgradePremises,
 } from '../../ownership.js';
 import { formatMoney } from '../../format.js';
 import { showToast } from '../toast.js';
@@ -159,6 +159,27 @@ function build(view, entry) {
   r.tradeRoot.append(r.closeBtn);
   view.append(r.tradeRoot);
 
+  // ── Premises ──
+  r.premisesRoot = el('div');
+  if (premisesLevels(entry).length) {
+    r.premisesRoot.append(section(S.premises));
+    r.premisesNow = card({ art: A.upgrade, title: '', sub: '', cls: 'mi-site' });
+    r.premisesAccess = el('div', 'mi-note');
+    r.premisesNext = card({ art: A.upgrade, title: '', sub: '', cls: 'mi-site' });
+    r.premisesBtn = button('', {
+      variant: 'green', small: true,
+      onClick: () => {
+        const res = upgradePremises(r.id);
+        if (res.ok) showToast(fill(S.premisesUpgraded, { title: res.premises.title }), { kind: 'success' });
+        else reportShortfall(res);
+      },
+    });
+    r.premisesNext.tail.append(r.premisesBtn);
+    r.premisesWhy = el('div', 'mi-note');
+    r.premisesRoot.append(r.premisesNow.root, r.premisesAccess, r.premisesNext.root, r.premisesWhy);
+  }
+  view.append(r.premisesRoot);
+
   // ── Figures ──
   view.append(section(S.figures));
   const fig = keyValueList([
@@ -233,9 +254,37 @@ function refreshTrading() {
   }
 }
 
+function refreshPremises(p) {
+  if (!r.premisesNow || !p.premises) return;
+  const now = p.premises;
+  setText(r.premisesNow.title, now.title);
+  setText(r.premisesNow.sub, fill(S.premisesLevel, { level: now.level, max: premisesLevels(p.entry).length }));
+  setText(r.premisesAccess, S.access[now.access] || '');
+  const check = checkPremisesUpgrade(r.id);
+  const next = check.next;
+  r.premisesNext.root.hidden = !next;
+  if (next) {
+    setText(r.premisesNext.title, fill(S.premisesNext, { title: next.title }));
+    const upkeep = next.effects?.upkeepPerDay ? ` ${fill(S.premisesUpkeep, { amount: formatMoney(next.effects.upkeepPerDay) })}` : '';
+    setText(r.premisesNext.sub, `${next.text}${upkeep}`);
+    r.premisesBtn.setLabel(fill(S.premisesUpgrade, { amount: formatMoney(next.cost) }));
+    r.premisesBtn.disabled = !check.ok;
+  }
+  let why = '';
+  if (check.reason === 'max_level') why = S.premisesMax;
+  else if (check.reason === 'not_opened') why = S.premisesNotOpened;
+  else if (check.reason === 'locked') {
+    const req = check.requirements.items.find(i => !i.met && i.type === 'totalRevenue');
+    if (req) why = fill(S.premisesNeeds, { need: formatMoney(req.need), have: formatMoney(Math.floor(req.have)) });
+  } else if (check.reason === 'cant_afford') why = fill(S.cantAfford, { short: formatMoney(check.shortfall) });
+  r.premisesWhy.hidden = !why;
+  setText(r.premisesWhy, why);
+}
+
 function refresh() {
   const p = row();
   if (!r?.id || !p) return;
+  refreshPremises(p);
   r.chip.setTone(STATUS_TONE[p.status]);
   setText(r.chip, B.status[p.status]);
 
