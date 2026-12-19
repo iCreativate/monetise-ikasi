@@ -37,6 +37,7 @@ export const ROOM_COSTS = {
   rd:         45,
   warehouse:  10,
   shopfront:  20,
+  kota_kitchen: 30,   // township kota shop: premises rent (business-catalog.js operating.rentPerDay)
   breakroom:  10,
   meeting:    15,
   lobby:       0,
@@ -63,6 +64,7 @@ export const AGENT_SALARY = {
   researcher:     95,
   warehouse_mgr:  55,
   shop_assistant: 65,
+  kota_cook:     130,
 };
 
 export const HIRE_COST = 800;
@@ -474,6 +476,17 @@ export const OFFICE_TYPES = {
     ],
     workTiles: [[2, 2], [5, 2], [3, 3]],
   },
+  // Township kota shop. Its layout per premises stage is an interior theme
+  // (interior-config.js); this is the procedural fallback.
+  kota_kitchen: {
+    name: 'Kota Shop', icon: '🍟', accent: '#e0a040',
+    accentRGB: [224,160,64], floorBase: [80,70,60], wallBase: [110,96,80], floorPattern: 'tile',
+    size: { w: 7, h: 6 }, cost: 0,
+    furniture: [
+      { type: 'register', lx: 3, ly: 4 },
+    ],
+    workTiles: [[3, 3], [4, 3]],
+  },
 };
 
 export const COMMON_ROOMS = {
@@ -541,6 +554,7 @@ export const AGENT_ROLES = {
   researcher:     { title: 'Researcher',       office: 'rd',          color: '#a060c0', emoji: '🔬', accessory: 'glasses' },
   warehouse_mgr:  { title: 'Warehouse Mgr',   office: 'warehouse',   color: '#8a7a60', emoji: '📦', accessory: 'cap' },
   shop_assistant: { title: 'Shop Assistant',  office: 'shopfront',   color: '#e068a0', emoji: '👗', accessory: 'pen' },
+  kota_cook:      { title: 'Kota Cook',       office: 'kota_kitchen', color: '#e0a040', emoji: '🍟', accessory: 'cap' },
 };
 
 // ─── Office guide (business identity, money drivers) ───────

@@ -3,10 +3,12 @@
 // Run: node tools/save-test.mjs
 
 import assert from 'node:assert/strict';
-import { SPAZA_BUSINESS as DEF } from '../src/business-config.js';
+import { SPAZA_BUSINESS as DEF, KOTA_BUSINESS as KOTA } from '../src/business-config.js';
+import { createFoodLedger, buyIngredients } from '../src/kitchen.js';
 import { OFFLINE } from '../src/save-config.js';
 import {
   SAVE_FORMAT, SAVE_VERSION, checksum, encodeSave, decodeSave, normaliseBusiness, normaliseEmpire,
+  normaliseFoodLedger,
 } from '../src/save-format.js';
 import { awayWindow, awayCustomersPerDay, tradeWhileAway } from '../src/offline.js';
 import {
@@ -59,7 +61,8 @@ function gameData(overrides = {}) {
     money: 3500, totalRevenue: 1200, reputation: 40, day: 4, dayTicks: 120, week: 1,
     debt: 0, loanCount: 0, gameWon: false,
     business: business(),
-    staff: [{ roleKey: 'shop_assistant', name: 'Thandi', characterId: 'emp_shop_assistant', stationRoom: 'shopfront', salary: 100, mood: 0.8, energy: 0.9, skill: 0.4 }],
+    ledgers: {},
+    staff: [{ roleKey: 'shop_assistant', name: 'Thandi', characterId: 'emp_shop_assistant', stationRoom: 'shopfront', businessId: 'spaza_shop', salary: 100, mood: 0.8, energy: 0.9, skill: 0.4 }],
     world: { plots: { kota_site: 'available' }, expansions: ['spaza_backyard'] },
     progress: { level: 2, bonusXp: 65, completed: ['first_sale', 'first_order'], claimed: ['first_sale'], achievements: { regulars: 3 } },
     notices: { items: [{ id: 1, text: 'hi', kind: 'info', day: 1 }], nextId: 2, seen: 1 },
@@ -449,6 +452,89 @@ test('clock wound back and forward again cannot repeat a payment', () => {
   assert.equal(decodeSave(back.text).save.lastActiveAt, T0 + 8 * HOUR, 'stamp never moves back');
   const forward = loadSettleSave(back.text, T0 + 8 * HOUR + 60 * 1000); // clock restored
   assert.equal(forward.summary, null, 'the same 8 hours are not paid again');
+});
+
+// ─── Several businesses (v6) ───────────────────────────────
+
+function kotaLedger() {
+  const L = createFoodLedger(KOTA, 'kota_takeaway');
+  buyIngredients(KOTA, L, { cents: toCents(5000) }, 'bread_quarter', 20);
+  L.customerStats = { arrived: 4, served: 3, lost: { out_of_stock: 1, budget: 0, not_on_menu: 0, impatient: 0, closed: 0 } };
+  L.stats = { daysClosed: 2, profitableDays: 1, expensesCents: 30000 };
+  L.demand = { ticks: 1200, arrivals: 30 };
+  return L;
+}
+
+test('v5 save: staff work for the one business and there are no other ledgers', () => {
+  const v5 = gameData();
+  delete v5.ledgers;
+  delete v5.staff[0].businessId;
+  const body = JSON.stringify(v5);
+  const d = decodeSave(JSON.stringify({ format: SAVE_FORMAT, version: 5, savedAt: T0, lastActiveAt: T0, checksum: checksum(body), data: v5 }));
+  assert.ok(d.ok, d.reason);
+  assert.equal(d.migratedFrom, 5);
+  assert.deepEqual(d.save.data.ledgers, {});
+  assert.equal(d.save.data.staff[0].businessId, 'spaza_shop');
+  const none = gameData({ business: null, staff: [] });
+  delete none.ledgers;
+  const b2 = JSON.stringify(none);
+  const d2 = decodeSave(JSON.stringify({ format: SAVE_FORMAT, version: 5, savedAt: T0, checksum: checksum(b2), data: none }));
+  assert.ok(d2.ok, d2.reason);
+  assert.deepEqual(d2.save.data.ledgers, {});
+});
+
+test('a kota ledger and its cook round-trip next to the spaza', () => {
+  const data = gameData({
+    ledgers: { kota_takeaway: kotaLedger() },
+    staff: [...gameData().staff, { roleKey: 'kota_cook', name: 'Sipho', characterId: 'emp_kota_cook', stationRoom: 'kota_kitchen', businessId: 'kota_takeaway', salary: 130, mood: 0.8, energy: 0.9, skill: 0.4 }],
+  });
+  const d = decodeSave(encodeSave(data, { savedAt: T0, lastActiveAt: T0, sessionId: 'k' }));
+  assert.ok(d.ok, d.reason);
+  assert.deepEqual(d.save.data, JSON.parse(JSON.stringify(data)));
+  const L = normaliseFoodLedger(KOTA, 'kota_takeaway', d.save.data.ledgers.kota_takeaway);
+  assert.deepEqual(L, JSON.parse(JSON.stringify(data.ledgers.kota_takeaway)));
+});
+
+test('a food ledger is fitted to the current menu and ingredients on load', () => {
+  const raw = JSON.parse(JSON.stringify(kotaLedger()));
+  delete raw.ingredients.egg;
+  raw.ingredients.caviar = { store: 5, avgCostCents: 100, usedTotal: 0, warned: '' };
+  raw.ingredients.atchar.store = 2.7;
+  delete raw.menu.cold_drink;
+  delete raw.customerStats;
+  const L = normaliseFoodLedger(KOTA, 'kota_takeaway', raw);
+  assert.deepEqual(Object.keys(L.ingredients), KOTA.ingredients.map(g => g.id));
+  assert.equal(L.ingredients.egg.store, 0);
+  assert.equal(L.ingredients.egg.avgCostCents, toCents(2.6));
+  assert.equal(L.ingredients.atchar.store, 2);
+  assert.equal(L.ingredients.bread_quarter.store, 20);
+  assert.deepEqual(L.menu.cold_drink, { soldTotal: 0 });
+  assert.equal(L.customerStats.served, 0);
+});
+
+test('a damaged food ledger is rejected as invalid', () => {
+  for (const bad of [{ kind: 'shop' }, { ingredients: null }, { nextTxId: 0 }]) {
+    const data = gameData({ ledgers: { kota_takeaway: { ...kotaLedger(), ...bad } } });
+    assert.equal(decodeSave(encodeSave(data, { savedAt: T0, lastActiveAt: T0, sessionId: 'x' })).reason, 'invalid', JSON.stringify(bad));
+  }
+  const data = gameData({ ledgers: { kota_takeaway: kotaLedger() } });
+  data.ledgers.kota_takeaway.ingredients.egg.store = -1;
+  assert.equal(decodeSave(encodeSave(data, { savedAt: T0, lastActiveAt: T0, sessionId: 'x' })).reason, 'invalid');
+  assert.equal(decodeSave(encodeSave(gameData({ ledgers: null }), { savedAt: T0, lastActiveAt: T0, sessionId: 'x' })).reason, 'invalid');
+});
+
+test('time away: the wallet pays every business, the shop ledger books only its own costs', () => {
+  const kotaCosts = toCents(195);
+  const b = business();
+  const r = trade(b, toCents(5000), 8 * HOUR, {
+    perDay: 0,
+    endDay: () => ({ chargeCents: COSTS_PER_DAY + kotaCosts, ledgerCents: COSTS_PER_DAY }),
+  });
+  assert.equal(r.summary.daysClosed, 1);
+  assert.equal(r.walletCents, toCents(5000) - COSTS_PER_DAY - kotaCosts);
+  assert.equal(r.summary.expensesCents, COSTS_PER_DAY + kotaCosts);
+  assert.equal(b.yesterday.expensesCents, COSTS_PER_DAY);
+  assert.equal(b.stats.expensesCents, COSTS_PER_DAY);
 });
 
 console.log(results.join('\n'));

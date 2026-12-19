@@ -93,7 +93,8 @@ test('opportunity state: for sale, cannot afford, locked, coming soon, owned', (
   assert.equal(opportunityState(SPAZA, facts(5000)).state, 'ready');
   assert.equal(opportunityState(SPAZA, facts(100)).state, 'cant_afford');
   assert.equal(opportunityState(SPAZA, facts(5000, id => id === 'spaza_shop')).state, 'owned');
-  assert.equal(opportunityState(getCatalogEntry('kota_takeaway'), facts(99999)).state, 'coming_soon');
+  assert.equal(opportunityState(getCatalogEntry('kota_takeaway'), facts(99999)).state, 'locked');
+  assert.equal(opportunityState(getCatalogEntry('barber_shop'), facts(99999)).state, 'coming_soon');
 });
 
 // ─── Buying ──────────────────────────────────────────────────
@@ -235,7 +236,8 @@ test('premises upgrade: one level at a time, only once open, earned and paid for
   assert.equal(ok.ok, true);
   assert.equal(ok.next.level, 2);
   assert.equal(premisesUpgradeCheck(SPAZA, { record: { ...rec, level: 5 }, money: 1e9, facts: facts(1e9) }).reason, 'max_level');
-  assert.equal(premisesUpgradeCheck(getCatalogEntry('kota_takeaway'), { record: rec, money: 1e9, facts: facts(1e9) }).reason, 'unknown');
+  assert.equal(premisesUpgradeCheck(getCatalogEntry('kota_takeaway'), { record: rec, money: 1e9, facts: facts(1e9) }).reason, 'max_level');
+  assert.equal(premisesUpgradeCheck(getCatalogEntry('barber_shop'), { record: rec, money: 1e9, facts: facts(1e9) }).reason, 'unknown');
 });
 
 console.log(results.join('\n'));

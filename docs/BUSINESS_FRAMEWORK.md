@@ -70,7 +70,7 @@ Prices are Rand balancing defaults, not real supplier prices. The spaza's produc
 | # | Business | Status | Plot | Unlock | Price (premises) | Equipment | Min. stock | Cost to open | Est. takings / day | Waiting for |
 |---|----------|--------|------|--------|------------------|-----------|------------|--------------|--------------------|-------------|
 | 1 | Spaza Shop | **Playable** | `lot_spaza` | — | R1,200 | R1,000 | R500 | R2,700 | R250–R450 | — |
-| 2 | Kota Takeaway | Coming soon | `plot_kota` | R25,000 revenue, level 5, owns spaza | R6,000 | R9,800 | R600 | R16,400 | R500–R1,000 | recipes, perishables, more than one business, kota interior art |
+| 2 | Kota Takeaway | **Playable** (stage 1, counter takeaway) | `plot_kota` | R25,000 revenue, level 5, owns spaza | R6,000 | R9,800 | R600 | R16,400 | R500–R1,000 | stages 2–5 (`docs/KOTA_BUSINESS.md`) |
 | 3 | Barber Shop | Coming soon | `plot_barber` | R75,000, level 7, owns kota | R6,000 | R8,700 | R200 | R14,900 | R350–R800 | service queue, more than one business, barber interior art, seated animation |
 | 4 | Car Wash | Coming soon | `plot_east` | R150,000, level 9, owns barber | R5,000 | R18,500 | R400 | R23,900 | R500–R1,300 | service queue, vehicles, more than one business, clean building art |
 | 5 | Hair Salon | Coming soon | `plot_corner` | R250,000, level 10, owns car wash | R3,000 | R12,500 | R400 | R15,900 | R500–R1,400 | service queue, more than one business, clean building art, seated animation |
@@ -98,7 +98,7 @@ Each business requires the one before it, which enforces the approved order.
 | Unlock requirements | **Work.** Revenue, level and previous-business progress is tracked live for every business |
 | Business opportunities | **Work.** Businesses panel lists all five in order; Details opens the opportunity sheet |
 | Purchasing commercial plots | Rule and purchase code **work** (`buyPlot`), but a plot goes on sale only when its planned business can be opened, so nothing is for sale. The Build panel shows the price and "Not for sale yet" |
-| Opening a second business | Configuration only: `G.business` holds one ledger and the simulation runs one shop |
+| Opening a second business | **Works** for the Kota: its ledger lives in `G.ledgers.kota_takeaway`, its staff carry `businessId`, its customers spawn at its own premises, and each business pays its own room rent, wages and upkeep. The spaza keeps `G.business`. See `docs/KOTA_BUSINESS.md` |
 
 ### Why no one can be hired
 
@@ -106,7 +106,7 @@ Every person in the game is a different character, and one character never plays
 
 ### Upgrade effects
 
-Effects the engine applies (`SUPPORTED_UPGRADE_EFFECTS`): `storeCapMult` (all products), `shelfCapMult` and `demandMult` (per product; demand is capped at 1), `upkeepPerDay`. Other keys in future upgrades (`prepSlots`, `serviceSlots`, `patienceMult`, `retailCorner`) are design notes for systems that do not exist yet; an upgrade with any of them is refused as `not_supported`. Upgrades do not change the building picture: spaza level 2–4 art carries third-party marks (`docs/TRADEMARK_REPLACEMENTS.md`).
+Effects the engine applies (`SUPPORTED_UPGRADE_EFFECTS`): `storeCapMult` (all products), `shelfCapMult` and `demandMult` (per product; demand is capped at 1), `upkeepPerDay`, and for food businesses `prepSlots` (orders per cook) and `demandMult` (scales the customers' liking for a menu item). Other keys in future upgrades (`serviceSlots`, `patienceMult`, `retailCorner`) are design notes for systems that do not exist yet; an upgrade with any of them is refused as `not_supported`. Upgrades do not change the building picture: spaza level 2–4 art carries third-party marks (`docs/TRADEMARK_REPLACEMENTS.md`).
 
 ## Asset references
 

@@ -111,12 +111,16 @@ export function tradeWhileAway(opts) {
     }
 
     if (ticks >= dayTicks - 1e-9) {
-      const expenses = Math.max(0, Math.round(opts.endDay()));
+      // endDay returns the day's costs in cents, or { chargeCents, ledgerCents }
+      // when part of them belongs to other businesses' ledgers.
+      const end = opts.endDay();
+      const expenses = Math.max(0, Math.round(typeof end === 'number' ? end : end.chargeCents));
+      const booked = typeof end === 'number' ? expenses : Math.max(0, Math.round(end.ledgerCents));
       wallet -= expenses;
       s.expensesCents += expenses;
-      const closed = closeDay(ledger, expenses);
+      const closed = closeDay(ledger, booked);
       if (ledger.stats) {
-        ledger.stats.expensesCents = (ledger.stats.expensesCents || 0) + expenses;
+        ledger.stats.expensesCents = (ledger.stats.expensesCents || 0) + booked;
         ledger.stats.daysClosed++;
         if (closed.netCents > 0) ledger.stats.profitableDays++;
       }

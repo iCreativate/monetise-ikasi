@@ -25,6 +25,7 @@ import {
   premisesUpgradeCheck,
 } from './business-registry.js';
 import { inventoryValueCents } from './inventory.js';
+import { ingredientValueCents } from './kitchen.js';
 import { levelForXp, earnedXp } from './progress.js';
 import { requestSave } from './save-events.js';
 
@@ -83,9 +84,22 @@ export function logTransaction(businessId, kind, amountCents, label = '') {
 
 // ─── Status and setup ──────────────────────────────────────
 
-// The single running ledger belongs to one business (G.business).
-function ledgerFor(id) {
-  return G.business && G.business.businessId === id ? G.business : null;
+// The spaza's ledger is G.business; every other business's is in G.ledgers.
+export function ledgerFor(id) {
+  if (G.business && G.business.businessId === id) return G.business;
+  return G.ledgers?.[id] || null;
+}
+
+// The people working for a business. Hires from before businessId was
+// saved work for the shop.
+export function staffOf(id) {
+  return G.agents.filter(a => a.roleKey !== 'ceo' && (a.businessId || G.business?.businessId) === id);
+}
+
+// Stock held at cost, in cents: shop products, or a kitchen's ingredients.
+export function stockValueCents(def, ledger) {
+  if (!def || !ledger) return 0;
+  return ledger.kind === 'food' ? ingredientValueCents(def, ledger) : inventoryValueCents(def, ledger);
 }
 
 export function getSetup(id) {
@@ -96,8 +110,8 @@ export function getSetup(id) {
   const ledger = ledgerFor(id);
   return setupSteps(entry, def, {
     equipment: rec.equipment || [],
-    stockValue: def && ledger ? inventoryValueCents(def, ledger) / 100 : 0,
-    staff: G.agents.filter(a => a.roleKey !== 'ceo').map(a => ({ roleKey: a.roleKey })),
+    stockValue: stockValueCents(def, ledger) / 100,
+    staff: staffOf(id).map(a => ({ roleKey: a.roleKey })),
   });
 }
 
@@ -137,14 +151,19 @@ export function resolveBusinessDef(id) {
   return def;
 }
 
-// Running cost of owned upgrades and premises, added to the daily costs (economy.js).
+// Running cost of one owned business's upgrades, premises and utilities.
+export function businessUpkeepPerDay(id) {
+  const entry = getCatalogEntry(id);
+  if (!entry || !record(id)) return 0;
+  return upgradeUpkeepPerDay(entry, ownedUpgrades(id))
+    + premisesUpkeepPerDay(entry, premisesLevelOf(id))
+    + (BUSINESSES[entry.playableDef]?.utilitiesPerDay || 0);
+}
+
+// Added to the daily costs (economy.js).
 export function empireUpkeepPerDay() {
   let total = 0;
-  for (const id of Object.keys(G.empire?.businesses || {})) {
-    const entry = getCatalogEntry(id);
-    total += upgradeUpkeepPerDay(entry, ownedUpgrades(id));
-    total += premisesUpkeepPerDay(entry, premisesLevelOf(id));
-  }
+  for (const id of Object.keys(G.empire?.businesses || {})) total += businessUpkeepPerDay(id);
   return total;
 }
 
@@ -238,8 +257,7 @@ export function buyPlot(plotId) {
 export function getHiringStatus(businessId) {
   const entry = getCatalogEntry(businessId);
   if (!entry) return [];
-  const staff = G.agents.filter(a => a.roleKey !== 'ceo')
-    .map(a => ({ roleKey: a.roleKey, characterId: a.characterId || null }));
+  const staff = staffOf(businessId).map(a => ({ roleKey: a.roleKey, characterId: a.characterId || null }));
   return hiringSlots(entry, BUSINESSES[entry.playableDef], staff);
 }
 
@@ -258,7 +276,7 @@ export function getPortfolio() {
     const revenueCents = L?.revenueCents || 0;
     const cogsCents = L?.cogsCents || 0;
     const expensesCents = ledger?.stats?.expensesCents || 0;
-    const stockCents = def && ledger ? inventoryValueCents(def, ledger) : 0;
+    const stockCents = stockValueCents(def, ledger);
     const c = rec.costs || { purchaseCents: 0, setupCents: 0, upgradesCents: 0 };
     const invested = c.purchaseCents + c.setupCents + c.upgradesCents + (c.premisesCents || 0);
     return {
@@ -275,7 +293,7 @@ export function getPortfolio() {
       revenueCents,
       expensesCents: cogsCents + expensesCents,
       netCents: revenueCents - cogsCents - expensesCents,
-      employees: G.agents.filter(a => a.roleKey !== 'ceo').length,
+      employees: staffOf(id).length,
       upgrades: rec.upgrades.length,
       upgradesTotal: entry?.upgrades?.length || 0,
       setupCostCents: equipmentCost(entry) * 100,

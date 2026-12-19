@@ -81,6 +81,16 @@ export const TOWNSHIP_WORLD = {
       kiosk:  { theme: 'spaza_kiosk',  x: 28, y: 31, w: 3, h: 2 },
       shop:   { theme: 'spaza',        x: 25, y: 28, w: 7, h: 5 },
       market: { theme: 'spaza_market', x: 24, y: 26, w: 8, h: 7 },
+      // Kota shop stages, on the kota site. type: the room placed when a
+      // business without a prebuilt room is bought (world.js ensurePremises).
+      // customerEntries: street tiles its customers come from and go to,
+      // in place of the spaza's (plan.customerEntries).
+      kota_1: { type: 'kota_kitchen', theme: 'kota_1', x: 25, y: 6, w: 7, h: 6,
+        customerEntries: [
+          { id: 'school_street_west', x: 16, y: 13, weight: 2 },
+          { id: 'school_street_east', x: 40, y: 13, weight: 2 },
+          { id: 'taxi_route_kota',    x: 22, y: 19, weight: 1.5 },
+        ] },
     },
     startCamera: { x: 31, y: 29, zoom: 1.1, mobileZoom: 0.85 },
   },
@@ -125,7 +135,8 @@ export const TOWNSHIP_WORLD = {
     { id: 'house_8',  sprite: 'house_brick',  x: 7,  y: 29, w: 4, h: 4 },
     { id: 'house_9',  sprite: 'house_shack',  x: 12, y: 30, w: 3, h: 3 },
     { id: 'house_10', sprite: 'house_walled', x: 15, y: 21, w: 5, h: 5, flip: true },
-    { id: 'kota_site',   sprite: 'kota_shop',   x: 25, y: 6, w: 7, h: 6, plot: 'plot_kota' },
+    // premisesOf: hidden once that business's premises room is on the map.
+    { id: 'kota_site',   sprite: 'kota_shop',   x: 25, y: 6, w: 7, h: 6, plot: 'plot_kota', premisesOf: 'kota_takeaway' },
     { id: 'barber_site', sprite: 'barber_shop', x: 35, y: 6, w: 6, h: 6, plot: 'plot_barber' },
     { id: 'repairs_kiosk', sprite: 'repairs_kiosk', x: 43, y: 8, w: 4, h: 4 },
   ],
@@ -210,7 +221,7 @@ export const TOWNSHIP_WORLD = {
     plotKinds: {
       spaza:         { title: 'Spaza shop premises', text: 'A corner shop with a storeroom. Buy it from the Businesses marketplace, set it up and open for trade; buy the back yard to grow it.' },
       vacant:        { title: 'Vacant plot', text: 'Space for a future business. Plots go on sale when the business planned for them can be opened; that is not in the game yet.' },
-      future_kota:   { title: 'Kota shop site', text: 'A future kota shop. Unlocks when total revenue reaches {req}. Opening it is not in the game yet.' },
+      future_kota:   { title: 'Kota shop site', text: 'A kota takeaway site. Unlocks when total revenue reaches {req}; buy the Kota Takeaway from the Businesses marketplace.' },
       future_barber: { title: 'Barber shop site', text: 'A future barber shop. Unlocks when total revenue reaches {req}. Opening it is not in the game yet.' },
     },
     buildings: {

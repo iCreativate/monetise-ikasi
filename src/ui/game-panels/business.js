@@ -9,6 +9,7 @@ import { G } from '../../game.js';
 import { GAME_UI } from '../../ui-config.js';
 import { TOWNSHIP_WORLD } from '../../world-config.js';
 import { getDashboard, formatCents } from '../../business.js';
+import { isFoodBusiness, getFoodDashboard } from '../../food.js';
 import { getCatalogEntry, premisesLevels } from '../../business-registry.js';
 import { getPortfolio, checkPremisesUpgrade } from '../../empire.js';
 import {
@@ -43,9 +44,16 @@ function reportShortfall(check) {
   if (check.reason === 'cant_afford') showToast(fill(S.cantAfford, { short: formatMoney(check.shortfall) }), { kind: 'warning' });
 }
 
+// Food businesses keep their stock in the kitchen; shops in the inventory.
+function openStock() {
+  if (r.food) openPanel('kitchen', r.id, { push: true });
+  else openPanel('inventory');
+}
+
 function build(view, entry) {
   view.replaceChildren();
   r.steps = {};
+  r.food = isFoodBusiness(entry.id);
 
   const hero = card({ art: businessArt(entry), title: entry.name, sub: entry.tagline, cls: 'mi-hero' });
   r.chip = chip('', 'neutral');
@@ -71,8 +79,8 @@ function build(view, entry) {
       r.setupRoot.append(c.root);
       r.steps[`equipment:${step.id}`] = { c, btn };
     } else if (step.type === 'stock') {
-      const c = card({ art: A.chest, title: fill(S.stockStep, { need: formatMoney(step.need) }), cls: 'mi-site' });
-      const btn = button(S.stockButton, { variant: 'orange', small: true, onClick: () => openPanel('inventory') });
+      const c = card({ art: A.chest, title: fill(r.food ? S.ingredientStep : S.stockStep, { need: formatMoney(step.need) }), cls: 'mi-site' });
+      const btn = button(r.food ? S.ingredientButton : S.stockButton, { variant: 'orange', small: true, onClick: openStock });
       c.tail.append(btn);
       r.setupRoot.append(c.root);
       r.steps.stock = { c, btn };
@@ -84,7 +92,7 @@ function build(view, entry) {
       const btn = button(S.hire, {
         variant: 'green', small: true,
         onClick: () => {
-          const res = hireStaff(r.id);
+          const res = hireStaff(r.id, r.food ? step.role : null);
           if (res.ok) showToast(fill(S.staffHired, { name: res.agent.name, title: step.title.toLowerCase() }));
         },
       });
@@ -125,7 +133,7 @@ function build(view, entry) {
   const plot = TOWNSHIP_WORLD.plots.find(p => p.id === entry.location.plotId);
   alertRow.append(
     r.lowText,
-    button(B.manageStock, { variant: 'orange', small: true, onClick: () => openPanel('inventory') }),
+    button(r.food ? S.kitchenButton : B.manageStock, { variant: 'orange', small: true, onClick: openStock }),
     button(B.viewShop, { variant: 'cream', small: true, onClick: () => focusTiles(plot) }),
   );
   r.alertRow = alertRow;
@@ -135,6 +143,7 @@ function build(view, entry) {
   const today = keyValueList([
     ['revenue', B.revenue], ['cogs', B.cogs], ['gross', B.gross],
     ['expenses', B.expenses], ['net', B.net], ['sales', B.sales], ['lost', B.walkouts],
+    ...(r.food ? [['wasted', S.wasted]] : []),
   ]);
   r.today = today.refs;
   r.tradeRoot.append(today.root);
@@ -161,7 +170,8 @@ function build(view, entry) {
 
   // ── Premises ──
   r.premisesRoot = el('div');
-  if (premisesLevels(entry).length) {
+  // Nothing to choose with a single premises level.
+  if (premisesLevels(entry).length > 1) {
     r.premisesRoot.append(section(S.premises));
     r.premisesNow = card({ art: A.upgrade, title: '', sub: '', cls: 'mi-site' });
     r.premisesAccess = el('div', 'mi-note');
@@ -217,20 +227,20 @@ function refreshSetup(p) {
       s.c.root.classList.toggle('mi-done', step.done);
     } else if (step.type === 'staff') {
       const s = r.steps[`staff:${step.role}`];
-      s.btn.disabled = step.done || !checkHire(r.id).ok;
+      s.btn.disabled = step.done || !checkHire(r.id, r.food ? step.role : null).ok;
       s.btn.setLabel(step.done ? `✓ ${S.hired}` : S.hire);
     }
   }
 }
 
-function refreshTrading() {
-  const d = getDashboard();
+function refreshTrading(p) {
+  const d = r.food ? getFoodDashboard(r.id) : getDashboard();
   if (!d) return;
   setText(r.stats.cash, formatMoney(G.money));
-  setText(r.stats.stock, formatCents(d.inventoryCents));
+  setText(r.stats.stock, formatCents(r.food ? d.stockCents : d.inventoryCents));
   setText(r.stats.rep, Math.round(G.reputation));
-  setText(r.stats.staff, G.agents.filter(a => a.roleKey !== 'ceo').length);
-  const low = d.lowStock.length;
+  setText(r.stats.staff, p.employees);
+  const low = (r.food ? d.low : d.lowStock).length;
   setText(r.lowText, low ? fill(B.lowStock, { n: low }) : B.allStocked);
   r.alertRow.classList.toggle('warn', low > 0);
 
@@ -242,6 +252,7 @@ function refreshTrading() {
   signedMoney(r.today.net, t.netCents);
   setText(r.today.sales, t.sales);
   setText(r.today.lost, t.lostSales);
+  if (r.today.wasted) setText(r.today.wasted, formatCents(t.wasteCents));
 
   const yd = d.yesterday;
   r.noYesterday.hidden = !!yd;
@@ -292,7 +303,7 @@ function refresh() {
   r.setupRoot.hidden = opened;
   if (!opened) refreshSetup(p);
   r.tradeRoot.hidden = !opened;
-  if (opened) refreshTrading();
+  if (opened) refreshTrading(p);
   r.closedNote.hidden = p.status !== 'closed';
   r.closeBtn.hidden = p.status !== 'operational';
 

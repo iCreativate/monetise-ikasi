@@ -13,7 +13,7 @@
 import { G } from './game.js';
 import { ECONOMY, COMPANY_TYPES } from './config.js';
 import { SAVE_CONFIG, OFFLINE } from './save-config.js';
-import { encodeSave, decodeSave, normaliseBusiness, normaliseEmpire } from './save-format.js';
+import { encodeSave, decodeSave, normaliseBusiness, normaliseEmpire, normaliseFoodLedger } from './save-format.js';
 import { awayWindow, awayCustomersPerDay, tradeWhileAway } from './offline.js';
 import { onSaveRequest } from './save-events.js';
 import { BUSINESSES } from './business-config.js';
@@ -22,6 +22,8 @@ import { resolveBusinessDef, isOperational } from './empire.js';
 import { getPurchasedExpansionIds } from './floorplan.js';
 import { restoreExpansions } from './expansion.js';
 import { calculateDailyCosts } from './economy.js';
+import { isFoodBusiness, closeFoodDays } from './food.js';
+import { getCatalogEntry } from './business-registry.js';
 import { toCents, fromCents } from './inventory.js';
 import { earnedXp } from './progress.js';
 import { GAME_UI } from './ui-config.js';
@@ -59,6 +61,7 @@ export function buildSaveData() {
     loanCount: G.loanCount,
     gameWon: G.gameWon,
     business: G.business ? JSON.parse(JSON.stringify(G.business)) : null,
+    ledgers: JSON.parse(JSON.stringify(G.ledgers || {})),
     staff: staffSnapshot(),
     world: { plots: { ...G.world.plots }, expansions: getPurchasedExpansionIds() },
     progress: JSON.parse(JSON.stringify(G.progress)),
@@ -188,11 +191,21 @@ export function applySavedState(save) {
   restoreExpansions(d.world.expansions);
   state.lastActiveAt = save.lastActiveAt;
 
+  // Food ledgers of owned food businesses; the orders in progress are not saved.
+  G.ledgers = {};
+  G.orders = [];
+  for (const [id, L] of Object.entries(d.ledgers || {})) {
+    if (!G.empire.businesses[id] || !isFoodBusiness(id)) continue;
+    G.ledgers[id] = normaliseFoodLedger(resolveBusinessDef(getCatalogEntry(id).playableDef), id, L);
+  }
+
   const def = d.business ? resolveBusinessDef(d.business.businessId) : null;
   return {
     companyType: d.companyType,
     business: def ? normaliseBusiness(def, d.business) : null,
-    staff: Array.isArray(d.staff) ? d.staff.filter(s => s && typeof s.roleKey === 'string') : [],
+    staff: Array.isArray(d.staff)
+      ? d.staff.filter(s => s && typeof s.roleKey === 'string' && (!s.businessId || G.empire.businesses[s.businessId]))
+      : [],
   };
 }
 
@@ -224,13 +237,16 @@ export function settleTimeAway(now = Date.now()) {
     dayTicks: ECONOMY.day_ticks,
     endDay() {
       // Same order as the live day cycle: new day, its costs, then the week.
+      // Food businesses do not trade while away (docs/KOTA_BUSINESS.md); their
+      // days close with their own costs and the shop's ledger books the rest.
       G.day++;
       const costs = calculateDailyCosts();
+      const food = closeFoodDays();
       if (G.day % ECONOMY.week_days === 0) {
         G.week++;
         interest += G.applyWeeklyInterest();
       }
-      return toCents(costs);
+      return { chargeCents: toCents(costs), ledgerCents: toCents(Math.max(0, costs - food.expenses)) };
     },
     cfg: OFFLINE,
   });

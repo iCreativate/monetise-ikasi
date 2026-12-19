@@ -9,7 +9,8 @@ import { GAME_UI } from '../../ui-config.js';
 import { formatMoney } from '../../format.js';
 import { characterLibrary, CharacterAnimator } from '../../character-anim.js';
 import { el, icon, button, chip, progressBar, setText, setClass, fill, card, section } from '../ui-kit.js';
-import { getHiringStatus } from '../../empire.js';
+import { getHiringStatus, ownedBusinessIds } from '../../empire.js';
+import { isFoodBusiness } from '../../food.js';
 import { hireStaff } from '../../ownership.js';
 import { showToast } from '../toast.js';
 import { focusPoint } from './focus.js';
@@ -82,12 +83,12 @@ function mount(view) {
   r.hireSig = '';
 }
 
-// One card per staff role of the owned business, with a Hire button for
+// One card per staff role of every owned business, with a Hire button for
 // an open position or the reason no one can be hired.
 function refreshHiring() {
-  const businessId = G.business?.businessId;
-  const slots = businessId ? getHiringStatus(businessId) : [];
-  const sig = slots.map(x => `${x.role.role}:${x.filled}:${x.reason}`).join('|');
+  const owned = ownedBusinessIds();
+  const slots = owned.flatMap(id => getHiringStatus(id).map(x => ({ ...x, businessId: id })));
+  const sig = slots.map(x => `${x.businessId}:${x.role.role}:${x.filled}:${x.reason}`).join('|');
   if (sig === r.hireSig) return;
   r.hireSig = sig;
   r.hire.replaceChildren(...slots.map(x => {
@@ -100,14 +101,14 @@ function refreshHiring() {
       c.tail.append(button(S.hire, {
         variant: 'green', small: true,
         onClick: () => {
-          const res = hireStaff(businessId);
+          const res = hireStaff(x.businessId, isFoodBusiness(x.businessId) ? x.role.role : null);
           if (res.ok) showToast(fill(S.hired, { name: res.agent.name, title: x.role.title.toLowerCase() }));
         },
       }));
     }
     return c.root;
   }));
-  r.noBusiness.hidden = !!businessId;
+  r.noBusiness.hidden = owned.length > 0;
 }
 
 function rebuildIfNeeded() {

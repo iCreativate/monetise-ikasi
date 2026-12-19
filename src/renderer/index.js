@@ -15,7 +15,7 @@ import { GAME_UI } from '../ui-config.js';
 import { drawFloor, drawBuildGrid, drawExpansionZones } from './floor.js';
 import { drawBackWalls, drawFrontWalls, drawWallShadows } from './walls.js';
 import { drawFurniture } from './furniture.js';
-import { drawAgent, drawVisitor, hoveredAgent, setHoveredAgent } from './agents.js';
+import { drawAgent, drawVisitor, drawSceneSpeech, hoveredAgent, setHoveredAgent } from './agents.js';
 import { drawRoomActivity, drawParticles, drawEntrance, drawConstruction } from './effects.js';
 import { drawBuildGhost } from '../build-mode.js';
 import { drawWorldGround, drawWorldPlots, pushWorldRenderables, drawWorldItem, drawWorldBadges, worldHitTest } from './world.js';
@@ -129,7 +129,7 @@ export function render() {
   for (const r of renderables) {
     if (r.type === 'f') drawFurniture(r.data);
     else if (r.type === 'w') drawWorldItem(r.data);
-    else if (r.type === 's') drawScene(r.data, drawPerson);
+    else if (r.type === 's') drawScene(r.data, drawPerson, p => drawSceneSpeech(p.type, p.data));
     else if (r.type === 'v') drawVisitor(r.data);
     else drawAgent(r.data);
   }

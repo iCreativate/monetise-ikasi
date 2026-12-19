@@ -263,6 +263,17 @@ function drawStateIndicator(ctx, agent, cx, cy, z) {
   }
 }
 
+// Speech of someone inside a scene building, drawn again over its front
+// walls so a cook behind the hatch can still be heard.
+export function drawSceneSpeech(type, p) {
+  if (!p.speech || !(p.speechTimer > 0)) return;
+  const s = toScreen(p.x, p.y);
+  const z = getZoom();
+  const cy = s.y + (type === 'a' ? (p.bobY || 0) * z : 0);
+  const lift = p.characterId ? SPRITE_LIFT * z : 0;
+  drawSpeechBubble(getCtx(), s.x, cy - lift - 40 * z, p.speech, z, p.speechTimer);
+}
+
 // ─── Visitor Drawing ────────────────────────────────────────
 const VISITOR_COLORS = { client: '#8090a0', candidate: '#90a080', walkin: '#a09080', customer: '#c080a0' };
 const VISITOR_ICONS = { client: '💼', candidate: '📋', walkin: '👀', customer: '🛍️' };
@@ -392,7 +403,7 @@ function drawProceduralVisitor(v) {
 // Patience bar (visible during waiting-like states)
 function drawPatienceBar(ctx, v, cx, cy, z) {
   const showPatience = v.state === 'seated_waiting' || v.state === 'queuing_outside' || v.state === 'agent_arriving'
-    || v.state === 'waiting_for_counter';
+    || v.state === 'waiting_for_counter' || v.patienceVisible;
   if (showPatience && v.patience < 0.95) {
     const barW = 16 * z;
     const barH = 2.5 * z;

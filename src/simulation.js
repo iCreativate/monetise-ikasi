@@ -37,6 +37,7 @@ import {
   isBusinessActive, isBusinessOperational, getBusinessDef, tickBusiness, closeBusinessDay,
   customerArrivalChance, finishCustomerVisit, prepareCustomer,
 } from './business.js';
+import { tickFood, closeFoodDays } from './food.js';
 import { formatMoney } from './format.js';
 
 // ─── Task Assignment ───────────────────────────────────────
@@ -323,9 +324,11 @@ function processDayCycle(dt) {
       if (G.mrrHistory.length > 30) G.mrrHistory.shift();
     }
 
-    // Revenue/profit metrics
+    // Revenue/profit metrics. Each food business books its own costs; the
+    // spaza's ledger carries the rest.
     const dayRevenue = G.dayRevenueAcc;
-    const dayCogs = closeBusinessDay(costs);
+    const food = closeFoodDays();
+    const dayCogs = closeBusinessDay(Math.max(0, costs - food.expenses)) + food.cogs;
     const dayProfit = dayRevenue - dayCogs - costs;
     G.metrics.dailyRevenue = dayRevenue;
     G.dailyProfitHistory.push(dayProfit);
@@ -921,6 +924,11 @@ function updateParticles(dt) {
   }
 }
 
+// Staff of another business (a Kota cook) stay at their own premises.
+function servesSpaza(a) {
+  return !a.businessId || a.businessId === G.business?.businessId;
+}
+
 // ─── Weekly Standup Meeting ──────────────────────────────
 const STANDUP_CHEERS = [
   'Yeah!', 'Let\'s go!', 'Wooo!', 'Team! 🙌', 'All in!',
@@ -1249,13 +1257,13 @@ function tickVisitors(dt) {
     if (role) {
       // Find idle agent of the right role anywhere in the office
       matchingAgent = G.agents.find(a =>
-        a.role.office === role && a.state === 'idle' && !a.task && !a.inMeeting && !a._servingVisitor
+        a.role.office === role && a.state === 'idle' && !a.task && !a.inMeeting && !a._servingVisitor && servesSpaza(a)
       );
     }
     if (!matchingAgent) {
       // Fallback: any idle agent, or CEO
       matchingAgent = G.agents.find(a =>
-        a.state === 'idle' && !a.task && !a.inMeeting && !a._servingVisitor
+        a.state === 'idle' && !a.task && !a.inMeeting && !a._servingVisitor && servesSpaza(a)
       );
     }
 
@@ -1302,7 +1310,9 @@ function tickVisitors(dt) {
   // 6. Spawn new visitors from events
   if (isBusinessActive()) {
     // Customers come only to an open business.
-    if (isBusinessOperational() && G.visitors.length < getMaxVisitors() && findRoomByType('shopfront')
+    // The spaza's own customers count against its cap; food customers have theirs (food.js).
+    const shoppers = G.visitors.reduce((n, v) => n + (v.businessId ? 0 : 1), 0);
+    if (isBusinessOperational() && shoppers < getMaxVisitors() && findRoomByType('shopfront')
         && Math.random() < customerArrivalChance() * dt) {
       spawnShopper();
     }
@@ -1325,6 +1335,8 @@ function tickVisitors(dt) {
 }
 
 function applyVisitorOutcome(v) {
+  // Food customers pay and are counted by food.js.
+  if (v.businessId) return;
   const satisfied = v.satisfaction > 0.6;
   const verySatisfied = v.satisfaction > 0.8;
   const angry = v.satisfaction <= 0.35;
@@ -1434,6 +1446,7 @@ export function simulationTick(dt) {
   // Visitors
   tickVisitors(dt);
   tickBusiness(dt);
+  tickFood(dt);
 
   // Day/week cycle
   processDayCycle(dt);

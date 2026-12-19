@@ -95,6 +95,24 @@ export const INTERIOR_THEMES = {
     browseTiles: [],
   },
 
+  // Kota shop, stage 1 (docs/KOTA_BUSINESS.md): the closed building art is
+  // the room. Customers order and collect at the barred hatch on School
+  // Street; the cook works behind it. Room-local 7 x 6, hatch wall at ly 5.
+  //   waitTiles: where customers queue for the hatch and wait for their food
+  kota_1: {
+    room: 'kota_kitchen',
+    scene: 'kota_1',
+    furniture: [],
+    walkableTiles: [[2, 4], [3, 4], [2, 5], [3, 5], [4, 5], [5, 5]],
+    doors: [[5, 5, 'bottom']],
+    workTiles: [[2, 5], [3, 5]],
+    // On the street in front of the hatch (outside the room).
+    customerTiles: [[2, 6], [3, 6]],
+    browseTiles: [],
+    // Either side of the hatch; (4, 6) and (5, 6) stay clear for the staff door.
+    waitTiles: [[1, 6], [0, 6], [6, 6], [1, 7], [4, 7], [6, 7], [5, 7]],
+  },
+
   // Supermarket floor (premises level 5) built from the same prop art while
   // the supermarket cut-aways are unusable (docs/BUSINESS_ART_AUDIT.md).
   // Room-local 8 x 7. Doors open at (3, 6) on the road and (7, 3) on the yard

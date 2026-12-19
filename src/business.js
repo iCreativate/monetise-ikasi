@@ -33,7 +33,7 @@ export { SPAZA_BUSINESS };
 // True for a township business run, even before anything is owned: the
 // office simulation (client projects, office events, walk-ins) stays off.
 export function isBusinessActive() {
-  return !!G.businessRun || !!G.business;
+  return !!G.businessRun || !!G.business || Object.keys(G.ledgers || {}).length > 0;
 }
 
 // Only an open business has customers, sales and stock warnings.
@@ -101,26 +101,30 @@ export function hireAssistant(def, spawn) {
   const a = def.assistant;
   return spawnStaff({
     roleKey: a.roleKey, name: a.name, salary: a.dailyWage,
-    characterId: a.characterId, stationRoom: a.stationRoom,
+    characterId: a.characterId, stationRoom: a.stationRoom, businessId: def.id,
   }, spawn);
 }
 
-function spawnStaff(s, spawn) {
+// businessId: the business they work for (their wages and station).
+export function spawnStaff(s, spawn) {
   const agent = new Agent(s.roleKey, spawn.x, spawn.y, {
     name: s.name, salary: s.salary, mood: s.mood, energy: s.energy, skill: s.skill,
   });
   if (s.characterId) agent.characterId = s.characterId;
   if (s.stationRoom) agent.stationRoom = s.stationRoom;
+  if (s.businessId) agent.businessId = s.businessId;
   G.agents.push(agent);
   if (agent.stationRoom) agent.returnToStation();
   return agent;
 }
 
-// Continues a saved business: the ledger (already checked against the
-// catalogue by save-format.js) and the saved staff. No opening stock.
+// Continues a saved game's businesses: the spaza ledger, if bought (the
+// other ledgers are already in G.ledgers; all checked by save-format.js),
+// and the saved staff. No opening stock.
+// spawn: a tile, or a function giving each saved staff member's tile.
 export function restoreBusiness(ledger, staff, spawn) {
-  G.business = ledger;
-  for (const s of staff) spawnStaff(s, spawn);
+  G.business = ledger || null;
+  for (const s of staff) spawnStaff(s, typeof spawn === 'function' ? spawn(s) : spawn);
   G.uiDirty = true;
 }
 
@@ -131,6 +135,7 @@ export function staffSnapshot() {
     name: a.name,
     characterId: a.characterId || null,
     stationRoom: a.stationRoom || null,
+    businessId: a.businessId || null,
     salary: a.salary,
     mood: a.mood,
     energy: a.energy,
@@ -213,8 +218,9 @@ function emptyCustomerStats() {
 }
 
 // Street tiles customers come from and go to, or null to use the lobby door.
-export function pickCustomerEntry() {
-  const entries = TOWNSHIP_WORLD.enabled ? TOWNSHIP_WORLD.plan.customerEntries : null;
+// entries: a business's own list; defaults to the spaza's.
+export function pickCustomerEntry(entries = TOWNSHIP_WORLD.plan.customerEntries) {
+  if (!TOWNSHIP_WORLD.enabled) return null;
   if (!entries || entries.length === 0) return null;
   let total = 0;
   for (const e of entries) total += e.weight || 1;

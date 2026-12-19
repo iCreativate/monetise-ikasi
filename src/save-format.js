@@ -14,7 +14,7 @@ const isNum = (x) => typeof x === 'number' && Number.isFinite(x);
 const isStrArray = (x) => Array.isArray(x) && x.every(s => typeof s === 'string');
 
 export const SAVE_FORMAT = 'monetise-ikasi-save';
-export const SAVE_VERSION = 5;
+export const SAVE_VERSION = 6;
 
 // FNV-1a 32-bit. Detects damage, not tampering.
 export function checksum(text) {
@@ -90,6 +90,13 @@ export const MIGRATIONS = {
     }
     return { ...d, empire: { ...d.empire, businesses } };
   },
+  // v5 had one business ledger and no staff employer: every hire worked
+  // for that business.
+  5(d) {
+    const employer = d.business?.businessId || null;
+    const staff = (Array.isArray(d.staff) ? d.staff : []).map(s => (isObj(s) ? { ...s, businessId: s.businessId || employer } : s));
+    return { ...d, staff, ledgers: {} };
+  },
 };
 
 export function migrate(data, fromVersion) {
@@ -124,6 +131,17 @@ export function validateData(d) {
       need(Number.isInteger(b.nextTxId) && b.nextTxId >= 1, 'business.nextTxId');
       need(isObj(b.stats) && isObj(b.demand), 'business.stats');
     }
+  }
+
+  need(isObj(d.ledgers), 'ledgers');
+  for (const [id, L] of Object.entries(isObj(d.ledgers) ? d.ledgers : {})) {
+    need(isObj(L) && L.kind === 'food' && isObj(L.ingredients), `ledgers.${id}`);
+    if (!isObj(L) || !isObj(L.ingredients)) continue;
+    for (const [gid, g] of Object.entries(L.ingredients)) {
+      need(isObj(g) && Number.isInteger(g.store) && g.store >= 0 && isNum(g.avgCostCents) && g.avgCostCents >= 0, `ledgers.${id}.ingredients.${gid}`);
+    }
+    for (const k of ['today', 'lifetime']) need(isObj(L[k]) && isNum(L[k].revenueCents) && isNum(L[k].sales), `ledgers.${id}.${k}`);
+    need(Number.isInteger(L.nextTxId) && L.nextTxId >= 1, `ledgers.${id}.nextTxId`);
   }
 
   const p = d.progress;
@@ -230,6 +248,57 @@ export function normaliseBusiness(def, b) {
       expensesCents: cents(b.stats?.expensesCents),
     },
     demand: { ticks: Math.max(0, Number(b.demand?.ticks) || 0), arrivals: count(b.demand?.arrivals) },
+  };
+}
+
+const FOOD_DAY_FIELDS = ['revenueCents', 'cogsCents', 'purchasesCents', 'wasteCents', 'sales', 'unitsSold',
+  'ordersCooked', 'failedSales', 'lostSales'];
+const FOOD_LOST_REASONS = ['out_of_stock', 'budget', 'not_on_menu', 'impatient', 'closed'];
+
+function cleanFoodDay(d) {
+  const out = {};
+  for (const k of FOOD_DAY_FIELDS) out[k] = k.endsWith('Cents') ? cents(d?.[k]) : count(d?.[k]);
+  return out;
+}
+
+// Fits a saved food ledger (kitchen.js) to the current definition: new
+// ingredients and menu items start empty, removed ones are dropped, and
+// missing counters start at zero.
+export function normaliseFoodLedger(def, id, L) {
+  const ingredients = {};
+  for (const g of def.ingredients) {
+    const s = L.ingredients?.[g.id];
+    ingredients[g.id] = {
+      store: count(s?.store),
+      avgCostCents: s?.avgCostCents > 0 ? Math.round(s.avgCostCents) : Math.round(g.unitCost * 100),
+      usedTotal: count(s?.usedTotal),
+      warned: typeof s?.warned === 'string' ? s.warned : '',
+    };
+  }
+  const menu = {};
+  for (const m of def.menu) menu[m.id] = { soldTotal: count(L.menu?.[m.id]?.soldTotal) };
+  const y = L.yesterday;
+  const lost = {};
+  for (const k of FOOD_LOST_REASONS) lost[k] = count(L.customerStats?.lost?.[k]);
+  return {
+    businessId: id,
+    kind: 'food',
+    ingredients,
+    menu,
+    today: cleanFoodDay(L.today),
+    yesterday: isObj(y)
+      ? { ...cleanFoodDay(y), expensesCents: cents(y.expensesCents), grossCents: cents(y.grossCents), netCents: cents(y.netCents) }
+      : null,
+    lifetime: cleanFoodDay(L.lifetime),
+    recentTx: Array.isArray(L.recentTx) ? L.recentTx.filter(t => typeof t === 'string').slice(-200) : [],
+    nextTxId: Math.max(1, count(L.nextTxId)),
+    customerStats: { arrived: count(L.customerStats?.arrived), served: count(L.customerStats?.served), lost },
+    stats: {
+      daysClosed: count(L.stats?.daysClosed),
+      profitableDays: count(L.stats?.profitableDays),
+      expensesCents: cents(L.stats?.expensesCents),
+    },
+    demand: { ticks: Math.max(0, Number(L.demand?.ticks) || 0), arrivals: count(L.demand?.arrivals) },
   };
 }
 

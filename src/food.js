@@ -1,0 +1,391 @@
+// ═══════════════════════════════════════════════════════════════
+//  MONETISE iKASI — Food businesses at runtime (the kota shop)
+// ═══════════════════════════════════════════════════════════════
+// Connects the kitchen ledger (kitchen.js, cents) to the game. Each food
+// business's ledger is G.ledgers[id]; the orders being taken, cooked and
+// collected are in G.orders (not saved, like the customers on the map).
+// Ingredients are paid from G.money; customers (food-customer.js) order at
+// the hatch and pay when they collect; cooks on shift work off the kitchen
+// queue; each business's day close books its own running costs.
+// docs/KOTA_BUSINESS.md
+
+import { G } from './game.js';
+import { ECONOMY, ROOM_COSTS, AGENT_SALARY } from './config.js';
+import { BUSINESSES } from './business-config.js';
+import { toCents, fromCents } from './inventory.js';
+import {
+  createFoodLedger, buyIngredients, affordableIngredientQty, ingredientSpace, reservedUnits, portionsLeft,
+  startCooking, newTxId, sellOrder, wasteOrder, recordLostSale, closeFoodDay, ingredientValueCents,
+  ingredientStatus, lowIngredients, orderTotalCents, menuItem,
+} from './kitchen.js';
+import { getCatalogEntry } from './business-registry.js';
+import { resolveBusinessDef, isOperational, ownedBusinessIds, businessUpkeepPerDay, getBusinessRecord } from './empire.js';
+import { emptyBusinessExtras, spawnStaff } from './business.js';
+import { getPremisesRoom } from './world.js';
+import { getRoomInstances } from './map.js';
+import { toScreen } from './engine.js';
+import { createParticle } from './simulation.js';
+import { showToast } from './ui/toast.js';
+import { formatMoney } from './format.js';
+import { requestSave } from './save-events.js';
+import { spawnFoodCustomer } from './food-customer.js';
+
+// Why a customer left without buying (customerStats.lost).
+export const FOOD_LOST_REASONS = ['out_of_stock', 'budget', 'not_on_menu', 'impatient', 'closed'];
+
+export function fill(template, vars) {
+  return template.replace(/\{(\w+)\}/g, (_, k) => (vars[k] ?? ''));
+}
+
+export function pick(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function withWallet(fn) {
+  const wallet = { cents: toCents(G.money) };
+  const result = fn(wallet);
+  if (result.ok) {
+    G.money = fromCents(wallet.cents);
+    G.uiDirty = true;
+  }
+  return result;
+}
+
+// ─── Lookup ────────────────────────────────────────────────
+
+export function isFoodBusiness(id) {
+  return BUSINESSES[getCatalogEntry(id)?.playableDef]?.model === 'food';
+}
+
+// The live definition, with the owned upgrades and premises level.
+export function foodDef(id) {
+  return isFoodBusiness(id) ? resolveBusinessDef(getCatalogEntry(id).playableDef) : null;
+}
+
+export function foodLedger(id) {
+  return G.ledgers?.[id] || null;
+}
+
+export function foodBusinessIds() {
+  return ownedBusinessIds().filter(id => foodLedger(id) && isFoodBusiness(id));
+}
+
+export function emptyFoodCustomerStats() {
+  const lost = {};
+  for (const r of FOOD_LOST_REASONS) lost[r] = 0;
+  return { arrived: 0, served: 0, lost };
+}
+
+// A newly bought food business: an empty storeroom and no staff.
+export function createFoodBusiness(id, def) {
+  const L = createFoodLedger(def, id);
+  L.customerStats = emptyFoodCustomerStats();
+  Object.assign(L, emptyBusinessExtras());
+  if (!G.ledgers) G.ledgers = {};
+  G.ledgers[id] = L;
+  G.uiDirty = true;
+  return L;
+}
+
+// ─── Staff ─────────────────────────────────────────────────
+
+export function foodStaff(id) {
+  return G.agents.filter(a => a.businessId === id);
+}
+
+// Hires one person in a staff role; they walk to their station.
+export function hireFoodStaff(id, def, roleKey, spawn) {
+  const s = def.staff[roleKey];
+  return spawnStaff({
+    roleKey, name: s.name, salary: s.dailyWage, characterId: s.characterId,
+    stationRoom: s.stationRoom, businessId: id,
+  }, spawn);
+}
+
+function inRoom(p, r) {
+  const x = Math.round(p.x), y = Math.round(p.y);
+  return !!r && x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h;
+}
+
+// Cooks in the kitchen and not on a break.
+export function cooksOnShift(id, room = getPremisesRoom(id)) {
+  const def = foodDef(id);
+  if (!def || !room || room.constructionProgress < 1) return [];
+  return foodStaff(id).filter(a => def.staff[a.roleKey]?.cooks && a.state !== 'break' && inRoom(a, room));
+}
+
+// ─── Ingredients ───────────────────────────────────────────
+
+// quiet: skip the per-order toast when the caller reports a batch itself.
+export function orderIngredients(id, ingredientId, qty, { quiet = false } = {}) {
+  const def = foodDef(id);
+  const L = foodLedger(id);
+  if (!def || !L) return { ok: false, reason: 'unknown_ingredient' };
+  const r = withWallet(w => buyIngredients(def, L, w, ingredientId, qty));
+  const g = def.ingredients.find(x => x.id === ingredientId);
+  if (r.ok) requestSave('stock_order');
+  if (quiet) return r;
+  if (r.ok) showToast(fill(def.strings.orderOk, { qty, name: g.name, amount: formatMoney(fromCents(r.costCents), { cents: true }) }));
+  else showToast(`❌ ${def.strings.reasons[r.reason] || r.reason}`);
+  return r;
+}
+
+// Default order size: the reorder quantity, trimmed to storeroom space and cash.
+export function suggestedIngredientOrder(id, ingredientId) {
+  const def = foodDef(id);
+  const L = foodLedger(id);
+  const g = def?.ingredients.find(x => x.id === ingredientId);
+  if (!g || !L) return 0;
+  return affordableIngredientQty(def, L, { cents: toCents(G.money) }, ingredientId, g.reorderQty);
+}
+
+export function ingredientLimits(id, ingredientId) {
+  const def = foodDef(id);
+  const L = foodLedger(id);
+  const g = def?.ingredients.find(x => x.id === ingredientId);
+  if (!g || !L) return { space: 0, maxQty: 0, unitCents: 0 };
+  const space = ingredientSpace(def, L, ingredientId);
+  const maxQty = space > 0 ? affordableIngredientQty(def, L, { cents: toCents(G.money) }, ingredientId, space) : 0;
+  return { space, maxQty, unitCents: toCents(g.unitCost) };
+}
+
+// Orders the suggested amount of every ingredient that is low or out.
+export function restockLowIngredients(id) {
+  const def = foodDef(id);
+  const L = foodLedger(id);
+  if (!def || !L) return { ok: false, count: 0, costCents: 0 };
+  let count = 0, costCents = 0;
+  for (const gid of lowIngredients(def, L)) {
+    const qty = suggestedIngredientOrder(id, gid);
+    if (qty <= 0) continue;
+    const r = orderIngredients(id, gid, qty, { quiet: true });
+    if (r.ok) { count++; costCents += r.costCents; }
+  }
+  return { ok: count > 0, count, costCents };
+}
+
+// ─── Menu ──────────────────────────────────────────────────
+
+export function ordersFor(id) {
+  return G.orders.filter(o => o.businessId === id);
+}
+
+// Per menu item: the equipment it still needs, and how many the free stock can make.
+export function menuAvailability(id) {
+  const def = foodDef(id);
+  const L = foodLedger(id);
+  if (!def || !L) return [];
+  const owned = getBusinessRecord(id)?.equipment || [];
+  const reserved = reservedUnits(def, ordersFor(id));
+  return def.menu.map(m => {
+    const missingEquipment = (m.needs || []).filter(e => !owned.includes(e));
+    const portions = portionsLeft(def, L, m.id, reserved);
+    return { item: m, missingEquipment, onMenu: missingEquipment.length === 0, portions, available: missingEquipment.length === 0 && portions > 0 };
+  });
+}
+
+// ─── Orders ────────────────────────────────────────────────
+
+export function takeOrder(id, customerId, items) {
+  const def = foodDef(id);
+  const L = foodLedger(id);
+  const order = {
+    id: newTxId(L),
+    businessId: id,
+    customerId,
+    items,
+    state: 'queued',
+    prepLeft: items.reduce((t, it) => t + (menuItem(def, it.id)?.prepTicks || 0) * it.qty, 0),
+    cogsCents: 0,
+    totalCents: orderTotalCents(def, items),
+  };
+  G.orders.push(order);
+  return order;
+}
+
+// The customer collects and pays. Revenue goes to the cash and the day's takings.
+export function collectOrder(order, v) {
+  const def = foodDef(order.businessId);
+  const L = foodLedger(order.businessId);
+  if (!def || !L) return { ok: false, reason: 'unknown' };
+  const r = withWallet(w => sellOrder(def, L, w, order.id, order));
+  if (!r.ok) return r;
+  const rands = fromCents(r.revenueCents);
+  G.totalRevenue += rands;
+  G.dayRevenueAcc += rands;
+  G.reputation = Math.min(100, G.reputation + def.customers.saleReputation);
+  L.customerStats.served++;
+  const s = toScreen(v.x, v.y);
+  const p = createParticle(s.x, s.y, 'money');
+  p.text = `+${formatMoney(rands, { cents: true })}`;
+  G.particles.push(p);
+  requestSave('sale');
+  return r;
+}
+
+// A customer gave up: food already cooking or cooked for them is wasted.
+export function cancelOrder(order) {
+  const L = foodLedger(order.businessId);
+  if (!L) return 0;
+  if (order.state === 'cooking' || order.state === 'ready') return wasteOrder(L, order);
+  if (order.state === 'queued' || order.state === 'failed') order.state = 'cancelled';
+  return 0;
+}
+
+export function loseSale(id, reason) {
+  const def = foodDef(id);
+  const L = foodLedger(id);
+  if (!def || !L) return;
+  recordLostSale(L);
+  if (L.customerStats?.lost && reason in L.customerStats.lost) L.customerStats.lost[reason]++;
+  G.reputation = Math.max(0, G.reputation - def.customers.lostSaleReputation);
+}
+
+// ─── Per tick ──────────────────────────────────────────────
+
+// Each cook on shift works one order at a time, oldest first.
+function tickKitchen(id, def, L, room, dt) {
+  const cooks = cooksOnShift(id, room);
+  let slots = cooks.length * (def.kitchen.slotsPerCook || 1);
+  const orders = ordersFor(id);
+  const ready = (o) => {
+    o.state = 'ready';
+    if (cooks[0]) cooks[0].say(pick(def.strings.cookReady), 90);
+  };
+  for (const o of orders) {
+    if (o.state !== 'cooking' || slots <= 0) continue;
+    slots--;
+    o.prepLeft -= dt * def.kitchen.cookSpeed;
+    if (o.prepLeft <= 0) ready(o);
+  }
+  for (const o of orders) {
+    if (o.state !== 'queued' || slots <= 0) continue;
+    if (!startCooking(def, L, o).ok) { o.state = 'failed'; continue; }
+    slots--;
+    G.uiDirty = true;
+    if (o.prepLeft <= 0) ready(o);
+  }
+}
+
+function tickWarnings(def, L) {
+  for (const g of def.ingredients) {
+    const st = ingredientStatus(def, L, g.id);
+    const s = L.ingredients[g.id];
+    const level = st === 'out' || st === 'low' ? st : '';
+    if (!level) { s.warned = ''; continue; }
+    if (s.warned !== level) {
+      s.warned = level;
+      showToast(fill(level === 'out' ? def.strings.outOfStock : def.strings.lowStock, { name: g.name }));
+    }
+  }
+}
+
+// Arrivals per tick: perDay at the reference reputation, over a day.
+export function foodArrivalChance(def, reputation = G.reputation) {
+  const c = def.customers;
+  const repFactor = Math.max(0.4, Math.min(1.6, (reputation || 0) / c.reputationRef));
+  return c.perDay * repFactor / ECONOMY.day_ticks;
+}
+
+function tickArrivals(id, def, L, room, dt) {
+  if (!room || room.constructionProgress < 1) return;
+  if (L.demand) L.demand.ticks += dt;
+  let mine = 0;
+  for (const v of G.visitors) if (v.businessId === id && v.state !== 'gone') mine++;
+  if (mine >= def.customers.maxVisitors) return;
+  if (Math.random() >= foodArrivalChance(def) * dt) return;
+  if (spawnFoodCustomer(id, def, room)) {
+    L.customerStats.arrived++;
+    if (L.demand) L.demand.arrivals++;
+  }
+}
+
+const DONE = new Set(['collected', 'wasted', 'cancelled']);
+
+export function tickFood(dt) {
+  if (!G.ledgers) return;
+  for (const id of foodBusinessIds()) {
+    const def = foodDef(id);
+    const L = foodLedger(id);
+    const room = getPremisesRoom(id);
+    tickKitchen(id, def, L, room, dt);
+    if (!isOperational(id)) continue;
+    tickWarnings(def, L);
+    tickArrivals(id, def, L, room, dt);
+  }
+  if (!G.orders.length) return;
+  const live = new Set(G.visitors.map(v => v.id));
+  G.orders = G.orders.filter(o => {
+    if (DONE.has(o.state)) return false;
+    if (live.has(o.customerId)) return true;
+    cancelOrder(o);
+    return false;
+  });
+}
+
+// ─── Day close ─────────────────────────────────────────────
+
+// Rands: rent of its premises, wages of its staff, upgrades and utilities.
+export function foodDailyCosts(id) {
+  let total = businessUpkeepPerDay(id);
+  for (const r of getRoomInstances()) if (r.premisesOf === id) total += ROOM_COSTS[r.typeKey] || 0;
+  for (const a of foodStaff(id)) total += a.salary ?? AGENT_SALARY[a.roleKey] ?? 0;
+  return total;
+}
+
+export function allFoodDailyCosts() {
+  return foodBusinessIds().reduce((t, id) => t + foodDailyCosts(id), 0);
+}
+
+// Closes every food business's day with its own costs. Returns rands.
+export function closeFoodDays() {
+  let cogsCents = 0, expensesCents = 0;
+  for (const id of foodBusinessIds()) {
+    const L = foodLedger(id);
+    const exp = toCents(foodDailyCosts(id));
+    const day = closeFoodDay(L, exp);
+    if (L.stats) {
+      L.stats.expensesCents = (L.stats.expensesCents || 0) + exp;
+      if (isOperational(id)) {
+        L.stats.daysClosed++;
+        if (day.netCents > 0) L.stats.profitableDays++;
+      }
+    }
+    cogsCents += day.cogsCents;
+    expensesCents += exp;
+  }
+  return { cogs: fromCents(cogsCents), expenses: fromCents(expensesCents) };
+}
+
+// ─── Dashboard ─────────────────────────────────────────────
+
+export function getFoodDashboard(id) {
+  const def = foodDef(id);
+  const L = foodLedger(id);
+  if (!def || !L) return null;
+  const t = L.today;
+  const grossCents = t.revenueCents - t.cogsCents;
+  const expensesCents = toCents(foodDailyCosts(id));
+  const queue = { queued: 0, cooking: 0, ready: 0 };
+  for (const o of ordersFor(id)) if (o.state in queue) queue[o.state]++;
+  return {
+    def,
+    ledger: L,
+    cashCents: toCents(G.money),
+    stockCents: ingredientValueCents(def, L),
+    today: { ...t, grossCents, expensesCents, netCents: grossCents - expensesCents },
+    yesterday: L.yesterday,
+    low: lowIngredients(def, L),
+    ingredients: def.ingredients.map(g => ({
+      def: g,
+      state: L.ingredients[g.id],
+      status: ingredientStatus(def, L, g.id),
+      suggested: suggestedIngredientOrder(id, g.id),
+    })),
+    menu: menuAvailability(id),
+    queue,
+    cooksOnShift: cooksOnShift(id).length,
+    staff: foodStaff(id).length,
+    customerStats: L.customerStats,
+  };
+}

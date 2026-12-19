@@ -29,7 +29,7 @@ One `localStorage` entry, `monetise-ikasi.save`, holds a JSON envelope:
 - `sessionId` identifies the browser tab that wrote the save.
 - `checksum` is FNV-1a over the `data` JSON. It detects damage, not cheating: the save is on the player's own device.
 
-`data` (version 5):
+`data` (version 6):
 
 | Field | Contents |
 |-------|----------|
@@ -37,14 +37,15 @@ One `localStorage` entry, `monetise-ikasi.save`, holds a JSON envelope:
 | `money`, `totalRevenue`, `reputation`, `debt`, `loanCount`, `gameWon` | Economy |
 | `day`, `dayTicks`, `week` | Calendar, including progress through the current day |
 | `business` | Ledger of the owned playable business, `null` until one is bought: per product `shelf`, `store`, `avgCostCents`, `soldTotal`; `today`, `yesterday`, `lifetime` accounts; `recentTx`, `nextTxId` (duplicate-sale protection keeps working after a load); `openingStockCents`; `customerStats`; `stats { daysClosed, profitableDays, expensesCents }` (trading days, profitable days, every day-close expense since purchase); `demand { ticks, arrivals }` (live play only) |
-| `staff` | Every employee except the owner: `roleKey`, `name`, `characterId`, `stationRoom`, `salary`, `mood`, `energy`, `skill` |
+| `ledgers` | Ledgers of owned food businesses by id (`kind: 'food'`): per ingredient `store` and `avgCostCents`; `today`, `yesterday`, `lifetime` accounts (revenue, cost of goods, purchases, waste, sales, orders cooked, lost sales); `recentTx`, `nextTxId`; `customerStats`; `stats` (`docs/KOTA_BUSINESS.md`) |
+| `staff` | Every employee except the owner: `roleKey`, `name`, `characterId`, `stationRoom`, `businessId` (the business they work for), `salary`, `mood`, `energy`, `skill` |
 | `world` | `plots` (plot statuses) and `expansions` (land bought, in purchase order) |
 | `progress` | `level`, `bonusXp`, `completed[]`, `claimed[]` (missions), `achievements { id: day earned }` |
 | `empire` | Owned businesses: `businesses { id: { plotId, status ('setup' / 'operational' / 'closed'), purchasedDay, openedDay (null until opened), level (premises level, 1 if unknown), upgrades[], equipment[], costs { purchaseCents, setupCents, upgradesCents, premisesCents } } }` and `log[]` (last 100 purchases, hires, openings and closings) (`src/empire.js`, `docs/BUSINESS_FRAMEWORK.md`) |
 | `notices` | Notification log (last 60) |
 | `firedEventIds` | One-off random events already seen |
 
-**Not saved** (rebuilt or temporary): customers on the map, particles, camera position and zoom, selection, open panels, game speed, and the owner's figure (recreated). Rooms are not saved: township rooms come from the fixed plan, and the township UI cannot place new ones. The premises room is rebuilt from the saved premises level on load (`syncAllPremisesLayouts`, `docs/SPAZA_PREMISES.md`).
+**Not saved** (rebuilt or temporary): customers on the map, food orders in progress, particles, camera position and zoom, selection, open panels, game speed, and the owner's figure (recreated). Rooms are not saved: township rooms come from the fixed plan, and the township UI cannot place new ones. The premises room is rebuilt from the saved premises level on load (`syncAllPremisesLayouts`, `docs/SPAZA_PREMISES.md`).
 
 On load, ownership is restored first (upgrades set shelf and storeroom capacities) and fitted to the business catalogue: unknown businesses, upgrades and equipment are dropped, and so is an upgrade whose prerequisite is missing (`normaliseEmpire`). A save with no business (a new game before the first purchase) loads with cash only. Idle income is settled only for an operational business.
 
@@ -56,7 +57,7 @@ Then the ledger is fitted to the current catalogue, using the definition with th
 
 ## Versions and migrations
 
-`SAVE_VERSION` is 5. `MIGRATIONS[n]` turns version *n* data into *n + 1*, and loading applies every step in order. A save from a **newer** version is never loaded or overwritten; this tab then runs without saving and tells the player.
+`SAVE_VERSION` is 6. `MIGRATIONS[n]` turns version *n* data into *n + 1*, and loading applies every step in order. A save from a **newer** version is never loaded or overwritten; this tab then runs without saving and tells the player.
 
 | Version | Change |
 |---------|--------|
@@ -65,6 +66,7 @@ Then the ledger is fitted to the current catalogue, using the definition with th
 | 3 | Adds `empire`: the running business becomes an owned business on its catalogue plot with no upgrades |
 | 4 | Business lifecycle. An existing owner keeps the business **open**, with every item of equipment, its plot marked owned, cash, stock and staff unchanged, and zero recorded purchase costs (the game gave it to them). Adds `empire.log`. Only new games start with R5,000 and no business |
 | 5 | Premises levels. Every owned business starts at `level: 1` with `costs.premisesCents: 0`; nothing else changes |
+| 6 | More than one business. Adds `ledgers: {}` and gives every staff member `businessId` (the business in `business`, or `null` with no business). On load each owned food ledger is fitted to its definition (`normaliseFoodLedger`), and staff of a business no longer owned are dropped |
 
 To change the format:
 1. bump `SAVE_VERSION`;
@@ -283,3 +285,4 @@ Browser checks (headless Chrome, no console errors):
 - The device clock is trusted. Moving it forward earns at most 8 hours of real trading per move, limited by the stock the player bought.
 - Speed is not saved: a loaded game starts at 1×.
 - The office (non-township) game is not saved.
+- Food businesses (the Kota) do not trade while the player is away. Their daily costs (rent, wages, utilities) are still charged for each day away and booked to their own ledger.

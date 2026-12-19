@@ -10,7 +10,7 @@ import { MAP_W, MAP_H, OFFICE_TYPES, COMMON_ROOMS } from './config.js';
 import { TOWNSHIP_WORLD as T } from './world-config.js';
 import { G } from './game.js';
 import { addCorridor, addCorridorLine, placeRoom, rebuildRoom, getRoomInstances, getWalkable } from './map.js';
-import { getPremises } from './empire.js';
+import { getPremises, ownedBusinessIds } from './empire.js';
 import { showToast } from './ui/toast.js';
 import { formatMoney } from './format.js';
 
@@ -111,11 +111,32 @@ export function syncPremisesLayout(businessId, { renovate = false } = {}) {
   return true;
 }
 
+// Places the premises room of an owned business that has none on the map
+// yet (one without a prebuilt room, e.g. the kota shop when it is bought or
+// a save is loaded); otherwise moves it to its level's footprint.
+export function ensurePremises(businessId) {
+  if (getPremisesRoom(businessId)) return syncPremisesLayout(businessId);
+  const key = getPremises(businessId)?.layout;
+  const L = key && T.plan.premisesLayouts[key];
+  if (!L?.type) return false;
+  const room = placeRoom(L.type, L.x, L.y, L.w, L.h, L.rot || 0, { theme: L.theme });
+  if (!room) {
+    console.warn('[world] premises could not be placed', businessId, key);
+    return false;
+  }
+  room.constructionProgress = 1;
+  room.constructionTick = room.constructionTime;
+  room.premisesOf = businessId;
+  room.layoutKey = key;
+  return true;
+}
+
 // Every premises room on the map, e.g. after a save is loaded.
 export function syncAllPremisesLayouts() {
   for (const room of getRoomInstances()) {
     if (room.premisesOf) syncPremisesLayout(room.premisesOf);
   }
+  for (const id of ownedBusinessIds()) ensurePremises(id);
 }
 
 // After a rebuild: customers of the shop go home, and anyone now standing

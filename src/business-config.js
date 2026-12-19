@@ -186,6 +186,107 @@ export const SPAZA_BUSINESS = {
   },
 };
 
+// ─── Kota takeaway (made-to-order food) ────────────────────
+// A food business sells menu items cooked from ingredients (kitchen.js,
+// food.js). Prices, recipes and ingredient costs match the catalogue entry
+// (business-catalog.js); figures are Rand balancing defaults.
+export const KOTA_BUSINESS = {
+  id: 'kota_takeaway',
+  name: 'Kota Takeaway',
+  model: 'food',
+  premisesRoom: 'kota_kitchen',
+  utilitiesPerDay: 35,       // gas and electricity for the fryers, charged every day the shop is owned
+
+  // Staff roles. cooks: works the fryers. stationRoom: the room type they
+  // stand in between orders. Wages match AGENT_SALARY and the catalogue.
+  staff: {
+    kota_cook: { name: 'Sipho', characterId: 'emp_kota_cook', dailyWage: 130, stationRoom: 'kota_kitchen', cooks: true },
+  },
+
+  kitchen: {
+    cookSpeed: 1,            // preparation ticks a cook works off per tick
+    slotsPerCook: 1,         // orders one cook works on at once (the Second fryer upgrade adds one)
+  },
+
+  // prepTicks: cooking time for one (a game day is 600 ticks). needs: the
+  // equipment it is made on; it is off the menu without it.
+  menu: [
+    { id: 'kota_quarter',  name: 'Quarter kota',      spoken: 'a quarter kota',       price: 30, prepTicks: 20, needs: ['deep_fryer', 'griddle'],
+      recipe: { bread_quarter: 1, chips_portion: 1, polony_slice: 2, atchar: 1 } },
+    { id: 'kota_full',     name: 'Full house kota',   spoken: 'a full house kota',    price: 55, prepTicks: 30, needs: ['deep_fryer', 'griddle'],
+      recipe: { bread_quarter: 1, chips_portion: 1, polony_slice: 2, atchar: 1, russian: 1, cheese_slice: 1, egg: 1 } },
+    { id: 'slap_chips',    name: 'Slap chips',        spoken: 'slap chips',           price: 20, prepTicks: 14, needs: ['deep_fryer'],
+      recipe: { chips_portion: 1 } },
+    { id: 'russian_chips', name: 'Russian and chips', spoken: 'a russian and chips',  price: 35, prepTicks: 20, needs: ['deep_fryer', 'griddle'],
+      recipe: { russian: 1, chips_portion: 1 } },
+    { id: 'cold_drink',    name: 'Cold drink',        spoken: 'a cold drink',         price: 14, prepTicks: 0,  needs: ['drinks_fridge'],
+      recipe: { canned_drink: 1 } },
+  ],
+
+  ingredients: [
+    { id: 'bread_quarter', name: 'Quarter loaf',    unitCost: 4.00, storeCap: 80,  reorderQty: 40 },
+    { id: 'chips_portion', name: 'Chips portion',   unitCost: 3.50, storeCap: 120, reorderQty: 60 },
+    { id: 'polony_slice',  name: 'Polony slice',    unitCost: 1.20, storeCap: 200, reorderQty: 80 },
+    { id: 'atchar',        name: 'Atchar spoon',    unitCost: 0.80, storeCap: 200, reorderQty: 60 },
+    { id: 'russian',       name: 'Russian sausage', unitCost: 6.50, storeCap: 60,  reorderQty: 20 },
+    { id: 'cheese_slice',  name: 'Cheese slice',    unitCost: 2.00, storeCap: 100, reorderQty: 30 },
+    { id: 'egg',           name: 'Egg',             unitCost: 2.60, storeCap: 60,  reorderQty: 24 },
+    { id: 'canned_drink',  name: 'Canned drink',    unitCost: 9.50, storeCap: 48,  reorderQty: 24 },
+  ],
+  lowStockFraction: 0.2,
+
+  customers: {
+    perDay: 26,              // arrival target at reputation 50; the kitchen's speed caps actual sales
+    reputationRef: 50,
+    maxVisitors: 8,          // this shop's customers on the map at once
+    walkSpeedMult: 2.7,
+    fadeTicks: 18,
+    patienceTicks: 700,      // waiting time (queue, order and food) a normal-patience customer accepts
+    orderPauses: [28, 24],   // ticks per line at the hatch: the order, the cook's reply
+    collectPause: 20,        // ticks to take the food and pay
+    maxSameCharacter: 1,
+    saleReputation: 0.25,
+    lostSaleReputation: 0.4, // nothing on the menu they wanted could be made
+    // Only characters with a walk cycle. likes: chance weight per menu item.
+    roster: [
+      { characterId: 'cus_schoolgirl', profile: 'after-school food', weight: 3, budget: [20, 40], items: [1, 2], patience: 0.8, speed: 1.1,
+        likes: { slap_chips: 3, kota_quarter: 2, cold_drink: 2 } },
+      { characterId: 'cus_construction_worker', profile: 'lunch from the site', weight: 3, budget: [40, 90], items: [1, 2], patience: 1, speed: 1,
+        likes: { kota_full: 3, kota_quarter: 2, cold_drink: 2 } },
+      { characterId: 'cus_courier', profile: 'quick stop between deliveries', weight: 2, budget: [30, 60], items: [1, 2], patience: 0.7, speed: 1.2,
+        likes: { russian_chips: 2, kota_quarter: 2, cold_drink: 2 } },
+      { characterId: 'cus_khaki_hat_floral', profile: 'weekend buyer', weight: 1.5, budget: [50, 120], items: [1, 3], patience: 1.2, speed: 0.9,
+        likes: { kota_full: 2, russian_chips: 1.5, cold_drink: 1 } },
+      { characterId: 'cus_mother_child', profile: 'family food run', weight: 2, budget: [60, 140], items: [2, 3], patience: 1, speed: 0.85,
+        likes: { kota_quarter: 3, slap_chips: 2, cold_drink: 1.5 } },
+      { characterId: 'cus_varsity_bucket_hat', profile: 'teen buyer', weight: 2, budget: [25, 55], items: [1, 2], patience: 0.8, speed: 1.1,
+        likes: { kota_quarter: 3, cold_drink: 2 } },
+    ],
+  },
+
+  strings: {
+    lowStock: '⚠️ Kota shop running low: {name}',
+    outOfStock: '❌ Kota shop out of {name}',
+    orderOk: 'Bought {qty} × {name} for {amount}',
+    reasons: {
+      unknown_ingredient: 'Unknown ingredient',
+      invalid_quantity: 'Invalid quantity',
+      insufficient_funds: 'Not enough cash',
+      storeroom_full: 'Storeroom is full',
+    },
+    customerOrder: ['Heita! {items}, please.', 'Sawubona! Can I get {items}?', 'Howzit! {items}.', 'Molo! I\'ll have {items}.'],
+    cookReply: ['Coming up! {total}.', 'Sharp, {total}. Give me a minute.', 'On the fryer! {total}.'],
+    cookReady: ['Order up! 🍟', 'Here\'s your kota!', 'Hot and fresh!'],
+    customerCollect: ['Ngiyabonga! 😋', 'Sharp sharp!', 'Smells lekker!'],
+    customerNothing: ['No {items} today?', 'Eish, no {items}?'],
+    cookSoldOut: ['Sorry, we\'re out of that.', 'Eish, finished. Come back later.'],
+    customerQueue: ['Busy today!', 'Long line for kota.', 'I\'ll wait.'],
+    customerImpatient: ['Eish, too slow. 😤', 'I\'m late, sorry.', 'Hayi... 😒'],
+    closed: ['Eish, closed.', 'They\'re closed today.'],
+  },
+};
+
 export const BUSINESSES = {
   spaza_shop: SPAZA_BUSINESS,
+  kota_takeaway: KOTA_BUSINESS,
 };

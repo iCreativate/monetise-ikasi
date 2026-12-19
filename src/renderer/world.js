@@ -15,7 +15,8 @@ import { TOWNSHIP_WORLD as T } from '../world-config.js';
 import { spriteSmoothing } from '../ui/ui-settings.js';
 import { trackLoad, trackImage } from '../loading.js';
 import { G } from '../game.js';
-import { isTownshipEnabled, isRoadTile, getPlotStatus, worldObjectAtTile, getWorldRect } from '../world.js';
+import { isTownshipEnabled, isRoadTile, getPlotStatus, worldObjectAtTile, getWorldRect, getPremisesRoom } from '../world.js';
+import { isSceneRoom } from './scene.js';
 
 const HW = TILE_W / 2, HH = TILE_H / 2;
 const STATUS_ICON_URL = {
@@ -355,6 +356,8 @@ export function pushWorldRenderables(list) {
   const colW = HW * z;
 
   for (const b of T.buildings) {
+    // Once the business owns its premises, the room's scene is drawn instead.
+    if (b.premisesOf && isSceneRoom(getPremisesRoom(b.premisesOf))) { lastGeom.delete(b.id); continue; }
     const g = buildingGeom(b, z, cam);
     if (!g) continue;
     if (g.dx + g.dw < 0 || g.dx > W || g.dy + g.dh < 0 || g.dy > H) continue;

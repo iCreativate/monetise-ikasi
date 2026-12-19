@@ -69,6 +69,19 @@ Each stage's footprint is larger than the previous one, so each stage needs its 
 
 The project rule is that one character plays one person and everyone who moves needs walk art. So with today's art, the Kota business can have one moving cook. The two static cooks could stand at fixed stations but cannot walk. A cashier, server or supervisor would need new character art.
 
-## 5. Balance context
+## 5. Owner decisions (19 December 2026)
+
+- **Brands:** image 2 is blocked. The illegible red coolers in 5, 6 and 8 are acceptable, so stage 1 shows image 1 in every state and stages 2–4 use their pairs.
+- **Staff:** the animated cook walks. The two static cooks work at fixed stations (prep and till) without walking. Cashier, server and supervisor wait for new character art.
+- **Dine-in:** self-service. Customers collect at the counter, then stand at a reserved table for an eating time before leaving.
+- **Branches:** new plots on the township map, each with its own building, customers and staff.
+- **Order:** multi-business first, then window service for both shops, then the Kota phases, reporting after each.
+
+## 6. Balance context
 
 Kota unlock (catalogue): R25,000 total takings, player level 5, owns the spaza. The spaza's premises levels need R8,000, R25,000, R50,000 and R100,000 in takings. Kota catalogue figures: menu R14–R55, ingredients R0.80–R9.50 per unit, equipment R9,800 in total, cook R130 a day, rent R30 and utilities R35 a day.
+
+## 7. Progress
+
+- **Phase 2, business foundation (stage 1, counter takeaway): done.** More than one business runs at once (`G.ledgers`, staff `businessId`, per-business costs and customers, save version 6). The Kota can be bought, equipped, stocked, staffed and opened; customers order at the hatch, the cook prepares orders from ingredients and customers pay on collection. Image 1 is the stage 1 picture. Details and limits: `docs/KOTA_BUSINESS.md`.
+- The hatch service built here is Kota-specific; window service for the spaza (spaza levels 1–2) is still to do.

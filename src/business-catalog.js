@@ -27,10 +27,10 @@ const ICONS = 'assets/ui/icons/';
 
 // Upgrade effect keys the engine applies today (business-registry.js).
 // Any other key is a design note for a future system.
-export const SUPPORTED_UPGRADE_EFFECTS = ['storeCapMult', 'shelfCapMult', 'demandMult', 'upkeepPerDay'];
+export const SUPPORTED_UPGRADE_EFFECTS = ['storeCapMult', 'shelfCapMult', 'demandMult', 'upkeepPerDay', 'prepSlots'];
 
 // model: retail = buys stock and resells it (supported)
-//        food   = cooks orders from ingredient stock (not built yet)
+//        food   = cooks orders from ingredient stock (kitchen.js, food.js)
 //        service = sells time in a chair or bay, uses consumables (not built yet)
 export const BUSINESS_CATALOG = [
   {
@@ -118,9 +118,9 @@ export const BUSINESS_CATALOG = [
     order: 2,
     name: 'Kota Takeaway',
     tagline: 'Quarter kotas, chips and russians from the fryer',
-    status: 'planned',
+    status: 'playable',
     model: 'food',
-    playableDef: null,
+    playableDef: 'kota_takeaway',
     location: { plotId: 'plot_kota' },
     unlock: { totalRevenue: 25000, level: 5, owns: ['spaza_shop'] },
     operating: { utilitiesPerDay: 35, rentPerDay: 30 },   // gas and electricity for the fryers
@@ -167,16 +167,22 @@ export const BUSINESS_CATALOG = [
       ],
     },
     upgrades: [
-      { id: 'second_fryer', title: 'Second fryer', cost: 3000, text: 'Two orders cook at once.', effects: { prepSlots: 1, upkeepPerDay: 10 } },
-      { id: 'outside_seating', title: 'Outside benches', cost: 1800, requires: 'second_fryer', text: 'Customers stay and eat; more walk-ups at lunch.', effects: { demandMult: { kota_full: 1.2, cold_drink: 1.2 } } },
+      { id: 'second_fryer', title: 'Second fryer', cost: 3000, text: 'Each cook works on two orders at once.', effects: { prepSlots: 1, upkeepPerDay: 10 } },
+      { id: 'outside_seating', title: 'Outside benches', cost: 1800, requires: 'second_fryer', text: 'Somewhere to sit: customers order more full kotas and cold drinks.', effects: { demandMult: { kota_full: 1.2, cold_drink: 1.2 } } },
     ],
     assets: {
       building: { sprite: 'kota_shop', status: 'ready' },
       icon: ICONS + 'market_stall.png',
-      interior: { status: 'missing', note: 'No kota interior, fryer or counter props.' },
+      scene: { status: 'ready', note: 'Stage art in monetise-ikasi-artwork/buildings/kota-shop/ (docs/KOTA_AUDIT.md).' },
       productArt: { status: 'missing', note: 'No kota, chips or russian item art.' },
     },
-    missingSystems: ['recipes', 'perishables', 'multi_business', 'kota_interior_art'],
+    // Premises stages (docs/KOTA_BUSINESS.md). layout: key in world-config.js
+    // plan.premisesLayouts. access: how customers are served.
+    premises: [
+      { level: 1, stage: 'kota_shop', title: 'Kota shop', access: 'counter', layout: 'kota_1', cost: 0,
+        text: 'A small takeaway: customers order at the hatch, wait and collect.' },
+    ],
+    missingSystems: [],
   },
 
   {

@@ -2,8 +2,9 @@
 //  MONETISE iKASI — Buying, setting up and opening a business
 // ═══════════════════════════════════════════════════════════════
 // Player actions on the business portfolio. The rules are pure functions
-// in business-registry.js; ownership state is in G.empire (empire.js) and
-// the trading ledger in G.business (business.js). Every action checks
+// in business-registry.js; ownership state is in G.empire (empire.js); the
+// spaza's trading ledger is G.business (business.js) and a food business's
+// is G.ledgers[id] (food.js). Every action checks
 // first and only then pays, so cash never goes below zero here.
 //
 // Lifecycle: available → bought (record status 'setup': purchased, then
@@ -18,8 +19,9 @@ import {
   emptyEmpire, logTransaction, getSetup, getBusinessStatus, resolveBusinessDef, checkPremisesUpgrade,
 } from './empire.js';
 import { createBusinessLedger, hireAssistant, hasStaffRole } from './business.js';
+import { createFoodBusiness, hireFoodStaff } from './food.js';
 import { getActivePlan } from './floorplan.js';
-import { syncPremisesLayout } from './world.js';
+import { syncPremisesLayout, ensurePremises, getPremisesRoom } from './world.js';
 import { requestSave } from './save-events.js';
 
 // Everything the purchase sheet needs to explain whether a business can be bought.
@@ -44,9 +46,9 @@ export function buyBusiness(id) {
   if (!check.ok) return check;
   const entry = getCatalogEntry(id);
   const def = resolveBusinessDef(entry.playableDef);
-  // One running ledger exists today (G.business); a second playable
-  // business needs the multi-business system first.
-  if (!def || (G.business && G.business.businessId !== def.id)) return { ok: false, reason: 'not_playable' };
+  // Shops share the one shop ledger (G.business); food businesses have their own.
+  const food = def?.model === 'food';
+  if (!def || (!food && G.business && G.business.businessId !== def.id)) return { ok: false, reason: 'not_playable' };
 
   G.money -= check.price;
   if (!G.empire) G.empire = emptyEmpire();
@@ -54,7 +56,12 @@ export function buyBusiness(id) {
   G.world.plots[plotId] = 'owned';
   G.empire.businesses[id] = newBusinessRecord(plotId, Math.round(check.price * 100));
   logTransaction(id, 'purchase', -check.price * 100, entry.name);
-  createBusinessLedger(def);
+  if (food) {
+    createFoodBusiness(id, def);
+    ensurePremises(id);
+  } else {
+    createBusinessLedger(def);
+  }
   G.uiDirty = true;
   requestSave('business_purchase');
   return { ok: true, price: check.price };
@@ -82,21 +89,35 @@ export function buyEquipment(id, equipmentId) {
   return { ok: true, equipment: check.equipment };
 }
 
-// reason: not_owned_business | not_playable | hired
-export function checkHire(id) {
+// roleKey: a role in the business's staff (food businesses); by default the
+// first role still open. reason: not_owned_business | not_playable | hired
+export function checkHire(id, roleKey = null) {
   if (!ownsBusiness(id)) return { ok: false, reason: 'not_owned_business' };
   const def = resolveBusinessDef(getCatalogEntry(id)?.playableDef);
+  if (def?.staff) {
+    const taken = (k) => G.agents.some(a => a.roleKey === k && a.businessId === id);
+    const role = roleKey || Object.keys(def.staff).find(k => !taken(k));
+    if (!role) return { ok: false, reason: 'hired' };
+    if (!def.staff[role]) return { ok: false, reason: 'not_playable' };
+    if (taken(role)) return { ok: false, reason: 'hired' };
+    return { ok: true, def, roleKey: role };
+  }
   if (!def?.assistant) return { ok: false, reason: 'not_playable' };
   if (hasStaffRole(def.assistant.roleKey)) return { ok: false, reason: 'hired' };
   return { ok: true, def };
 }
 
 // Wages are paid at the end of each day from the day they are hired.
-export function hireStaff(id) {
-  const check = checkHire(id);
+export function hireStaff(id, roleKey = null) {
+  const check = checkHire(id, roleKey);
   if (!check.ok) return check;
   const lp = getActivePlan()?.lobbyPos || { x: 10, y: 18 };
-  const agent = hireAssistant(check.def, { x: lp.x + 3, y: lp.y + 1 });
+  const spawn = { x: lp.x + 3, y: lp.y + 1 };
+  // Food staff arrive at their own premises' door.
+  const door = check.roleKey && getPremisesRoom(id)?.doors?.[0];
+  const agent = check.roleKey
+    ? hireFoodStaff(id, check.def, check.roleKey, door ? { x: door.x, y: door.y } : spawn)
+    : hireAssistant(check.def, spawn);
   logTransaction(id, 'hire', 0, agent.name);
   G.uiDirty = true;
   requestSave('hire');

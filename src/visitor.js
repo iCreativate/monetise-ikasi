@@ -193,16 +193,16 @@ export class Visitor {
   }
 
   // Business customers arrive on foot from a street entry point.
-  spawnAtStreet() {
-    const entry = pickCustomerEntry();
+  spawnAtStreet(entries) {
+    const entry = pickCustomerEntry(entries);
     if (!entry || !getWalkable()[entry.y]?.[entry.x]) return this.spawnAtLobbyEntrance();
     this.x = entry.x;
     this.y = entry.y;
     return true;
   }
 
-  _walkToStreetExit() {
-    const exit = pickCustomerEntry();
+  _walkToStreetExit(entries) {
+    const exit = pickCustomerEntry(entries);
     if (exit && this.moveTo(exit.x, exit.y)) return;
     this.moveToLobbyEntrance();
   }

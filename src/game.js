@@ -85,6 +85,12 @@ export const G = {
   businessRun: false,
   // Ledger of the owned playable business (inventory.js createLedger); null until one is bought
   business: null,
+  // Ledgers of the other owned businesses, by business id (a food business:
+  // kitchen.js createFoodLedger). The spaza's stays in `business`.
+  ledgers: {},
+  // Food orders being taken, cooked or collected (food.js). Not saved:
+  // like customers on the map, they end when the game closes.
+  orders: [],
   // Player progression (src/progress.js): mission ids by state, achievement id -> day earned, reward XP
   progress: { level: 1, bonusXp: 0, completed: [], claimed: [], achievements: {} },
   // Owned businesses and the purchase log (src/empire.js documents the shape)
@@ -274,6 +280,8 @@ export const G = {
     this.uiDirty = true;
     this.world = { plots: {}, selected: null };
     this.business = null;
+    this.ledgers = {};
+    this.orders = [];
     this.progress = { level: 1, bonusXp: 0, completed: [], claimed: [], achievements: {} };
     this.empire = { businesses: {} };
     this.notices = { items: [], nextId: 1, seen: 0 };

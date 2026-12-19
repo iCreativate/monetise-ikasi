@@ -41,6 +41,8 @@ export function isUpgradeSupported(upgrade) {
 export function applyUpgrades(baseDef, entry, upgradeIds) {
   const owned = (entry?.upgrades || []).filter(u => upgradeIds.includes(u.id));
   if (!baseDef || !owned.length) return baseDef;
+  if (baseDef.model === 'food') return applyFoodUpgrades(baseDef, owned);
+  if (!baseDef.products) return baseDef;
   const def = { ...baseDef, products: baseDef.products.map(p => ({ ...p })) };
   for (const u of owned) {
     const e = u.effects || {};
@@ -48,6 +50,24 @@ export function applyUpgrades(baseDef, entry, upgradeIds) {
       if (e.storeCapMult) p.storeCap = Math.round(p.storeCap * e.storeCapMult);
       if (e.shelfCapMult?.[p.id]) p.shelfCap = Math.round(p.shelfCap * e.shelfCapMult[p.id]);
       if (e.demandMult?.[p.id]) p.demand = Math.min(1, p.demand * e.demandMult[p.id]);
+    }
+  }
+  return def;
+}
+
+// A food business: prepSlots adds orders each cook works on at once;
+// demandMult makes those menu items more popular with every customer.
+function applyFoodUpgrades(baseDef, owned) {
+  const def = {
+    ...baseDef,
+    kitchen: { ...baseDef.kitchen },
+    customers: { ...baseDef.customers, roster: baseDef.customers.roster.map(c => ({ ...c, likes: { ...c.likes } })) },
+  };
+  for (const u of owned) {
+    const e = u.effects || {};
+    if (e.prepSlots) def.kitchen.slotsPerCook = (def.kitchen.slotsPerCook || 1) + e.prepSlots;
+    for (const [id, m] of Object.entries(e.demandMult || {})) {
+      for (const c of def.customers.roster) if (c.likes[id]) c.likes[id] *= m;
     }
   }
   return def;
@@ -97,7 +117,7 @@ export function applyPremises(baseDef, p) {
   return {
     ...baseDef,
     customers,
-    products: baseDef.products.map(prod => ({
+    products: baseDef.products?.map(prod => ({
       ...prod,
       storeCap: e.storeCapMult ? Math.round(prod.storeCap * e.storeCapMult) : prod.storeCap,
       shelfCap: e.shelfCapMult ? Math.round(prod.shelfCap * e.shelfCapMult) : prod.shelfCap,

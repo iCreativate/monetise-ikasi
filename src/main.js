@@ -30,8 +30,9 @@ import { showToast } from './ui/toast.js';
 import { initHudPopovers } from './ui/hud-popover.js';
 import { aiCeoTick, toggleAiCeo, enableAiCeo } from './ai-ceo.js';
 import { TOWNSHIP_WORLD } from './world-config.js';
-import { isTownshipEnabled, getTownshipPlan, buildTownshipMap, startTownship, updateWorld, selectWorld, getStartCamera, syncAllPremisesLayouts } from './world.js';
+import { isTownshipEnabled, getTownshipPlan, buildTownshipMap, startTownship, updateWorld, selectWorld, getStartCamera, syncAllPremisesLayouts, getPremisesRoom } from './world.js';
 import { SPAZA_BUSINESS, restoreBusiness } from './business.js';
+import { KOTA_BUSINESS } from './business-config.js';
 import { NEW_GAME } from './new-game-config.js';
 import { readSavedGame, applySavedState, startSaving, discardSave } from './save.js';
 import { showAwaySummary, showLoadNotice } from './ui/game-panels/save.js';
@@ -219,8 +220,13 @@ function beginRun(companyType, restored = null) {
   G.agents.push(ceo);
   G.ceo = ceo;
   const staffSpawn = { x: ceoLp.x + 3, y: ceoLp.y + 1 };
-  if (township && restored?.business) {
-    restoreBusiness(restored.business, restored.staff, staffSpawn);
+  if (township && restored && (restored.business || Object.keys(G.ledgers).length || restored.staff.length)) {
+    // Staff of another business (a Kota cook) start at their own premises' door.
+    restoreBusiness(restored.business, restored.staff, s => {
+      const door = s.businessId && s.businessId !== restored.business?.businessId
+        && getPremisesRoom(s.businessId)?.doors?.[0];
+      return door ? { x: door.x, y: door.y } : staffSpawn;
+    });
     showBusinessButton();
   }
   startGameUi();
@@ -588,9 +594,9 @@ function gameLoop(time) {
 // Optional: without it, characters keep their procedural drawing.
 loadCharacterLibrary().then(ok => {
   if (!ok) return;
-  characterLibrary.preload([SPAZA_BUSINESS.assistant.characterId]);
+  characterLibrary.preload([SPAZA_BUSINESS.assistant.characterId, ...Object.values(KOTA_BUSINESS.staff).map(s => s.characterId)]);
   // Customers only ever walk or stand on their own neutral walk frame.
-  characterLibrary.preload(SPAZA_BUSINESS.customers.roster.map(r => r.characterId), ['walk']);
+  characterLibrary.preload([...SPAZA_BUSINESS.customers.roster, ...KOTA_BUSINESS.customers.roster].map(r => r.characterId), ['walk']);
 });
 // A saved township game skips the welcome and picker: the save is applied
 // now so the world behind the splash is the player's, and the run (and the

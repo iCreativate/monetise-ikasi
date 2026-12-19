@@ -165,7 +165,9 @@ export class Agent {
 
   // stationRoom is a room type key; true when the agent is at (or heading to) one of its work positions.
   returnToStation() {
-    const room = getRoomInstances().find(r => r.typeKey === this.stationRoom && r.constructionProgress >= 1);
+    // Their own business's premises when there are several of the type.
+    const rooms = getRoomInstances().filter(r => r.typeKey === this.stationRoom && r.constructionProgress >= 1);
+    const room = rooms.find(r => this.businessId && r.premisesOf === this.businessId) || rooms[0];
     if (!room) return false;
     const tx = Math.round(this.x), ty = Math.round(this.y);
     if (room.workPositions.some(p => p.x === tx && p.y === ty)) return true;

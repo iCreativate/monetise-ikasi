@@ -7,6 +7,7 @@
 // ═══════════════════════════════════════════════════════════════
 
 import { TILE_W } from '../config.js';
+import { BUSINESSES } from '../business-config.js';
 import { getCtx, getSize, getZoom, toScreen } from '../engine.js';
 import { getRoomInstances } from '../map.js';
 import { G } from '../game.js';
@@ -48,12 +49,14 @@ export function isSceneRoom(room) {
   return !!meta && Object.keys(meta.images || {}).every(state => images.has(`${id}:${state}`));
 }
 
-// exterior | empty | stocked, from the business that owns the premises.
+// From the business that owns the premises: exterior | empty | stocked for
+// a shop, exterior | open for a food business.
 export function sceneState(room) {
   const id = room.premisesOf;
   const rec = id ? getBusinessRecord(id) : null;
   if (!rec || getBusinessStatus(id) === 'closed') return 'exterior';
   const entry = getCatalogEntry(id);
+  if (BUSINESSES[entry?.playableDef]?.model === 'food') return 'open';
   const equipped = (entry?.equipment || []).every(e => rec.equipment.includes(e.id));
   const def = getBusinessDef();
   const ledger = G.business;
@@ -97,17 +100,30 @@ export function claimPerson(scenes, type, p) {
   return false;
 }
 
-// drawPerson(entry) draws an agent ('a') or visitor ('v').
-export function drawScene(item, drawPerson) {
+// Screen placement: scale (screen px per source px) and the crop's top left.
+function placement(room, scene, meta) {
+  const [cx, cy] = meta.crop;
+  const F = toScreen(room.x + room.w - 0.5, room.y + room.h - 0.5);
+  if (scene.fit === 'slab' && meta.slab) {
+    // As renderer/world.js buildingGeom: the silhouette spans the footprint.
+    const z = getZoom();
+    const s = (room.w + room.h) * (TILE_W / 2) * z / (meta.slab.right - meta.slab.left);
+    const lx = F.x - room.w * (TILE_W / 2) * z;
+    return { s, dx: lx + (cx - meta.slab.left) * s, dy: F.y - (meta.slab.base[1] - cy) * s };
+  }
+  const s = sceneScale(scene, TILE_W) * getZoom();
+  return { s, dx: F.x - (scene.floor.front[0] - cx) * s, dy: F.y - (scene.floor.front[1] - cy) * s };
+}
+
+// drawPerson(entry) draws an agent ('a') or visitor ('v'); drawSpeech(entry)
+// repeats their speech bubble over the front walls.
+export function drawScene(item, drawPerson, drawSpeech) {
   const { room, scene, meta, state, people } = item;
-  const img = images.get(`${room.type.scene}:${state}`);
+  const img = images.get(`${room.type.scene}:${scene.stateImages?.[state] || state}`);
   if (!img) return;
   const ctx = getCtx();
-  const s = sceneScale(scene, TILE_W) * getZoom();
-  const F = toScreen(room.x + room.w - 0.5, room.y + room.h - 0.5);
   const [cx, cy, cx2, cy2] = meta.crop;
-  const dx = F.x - (scene.floor.front[0] - cx) * s;
-  const dy = F.y - (scene.floor.front[1] - cy) * s;
+  const { s, dx, dy } = placement(room, scene, meta);
   const dw = (cx2 - cx) * s, dh = (cy2 - cy) * s;
   const { W, H } = getSize();
   if (dx > W || dy > H || dx + dw < 0 || dy + dh < 0) return;
@@ -136,4 +152,5 @@ export function drawScene(item, drawPerson) {
   ctx.clip('evenodd');
   ctx.drawImage(img, dx, dy, dw, dh);
   ctx.restore();
+  if (drawSpeech) for (const p of people) drawSpeech(p);
 }

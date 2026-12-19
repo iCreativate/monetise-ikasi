@@ -50,6 +50,7 @@ export function getRoomDef(typeKey, themeKey = ACTIVE_INTERIOR_THEMES[typeKey]) 
       workTiles: theme.workTiles || base.workTiles,
       customerTiles: theme.customerTiles,
       browseTiles: theme.browseTiles,
+      waitTiles: theme.waitTiles || null,
       walkableTiles: theme.walkableTiles || null,
       doors: theme.doors || null,
       scene: theme.scene || null,
@@ -72,7 +73,7 @@ export function placeRoom(typeKey, tx, ty, w, h, rot = 0, opts = {}) {
 
   const room = {
     id: nextRoomId++, typeKey, type: typeDef, x: tx, y: ty, w, h,
-    rotation: rot, furnitureList: [], workPositions: [], customerPositions: [], browsePositions: [],
+    rotation: rot, furnitureList: [], workPositions: [], customerPositions: [], browsePositions: [], waitPositions: [],
     constructionProgress: instant ? 1 : 0,
     constructionTime: buildTicks,
     constructionTick: instant ? buildTicks : 0,
@@ -99,7 +100,7 @@ export function rebuildRoom(room, { x, y, w, h, rot = 0, theme, renovate = false
   const typeDef = getRoomDef(room.typeKey, theme);
   Object.assign(room, {
     type: typeDef, x, y, w, h, rotation: rot,
-    furnitureList: [], workPositions: [], customerPositions: [], browsePositions: [],
+    furnitureList: [], workPositions: [], customerPositions: [], browsePositions: [], waitPositions: [],
   });
   const buildTicks = Math.round(80 + w * h * 3);
   room.constructionTime = buildTicks;
@@ -167,9 +168,9 @@ function layoutRoom(room) {
     }
   }
 
-  // Work and customer positions (rotate local offsets → absolute coords)
+  // Work, customer, browse and wait positions (rotate local offsets → absolute coords)
   for (const [tiles, out] of [[typeDef.workTiles, room.workPositions], [typeDef.customerTiles, room.customerPositions],
-    [typeDef.browseTiles, room.browsePositions]]) {
+    [typeDef.browseTiles, room.browsePositions], [typeDef.waitTiles, room.waitPositions]]) {
     if (!tiles) continue;
     for (const [lx, ly] of tiles) {
       const r = rotateOffset(lx, ly, origW, origH, rot);

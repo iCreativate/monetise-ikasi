@@ -14,7 +14,9 @@
 # Writes assets/world/scenes/<scene>_<state>.png and
 # assets/world/scenes/scenes.json: per scene the crop box (source px), the
 # export scale and the image size, so src/scene-config.js can keep its
-# calibration in source pixels.
+# calibration in source pixels. A scene with fit 'slab' is placed like the
+# township buildings (p6-township-export.py): its solid silhouette's ground
+# corners (base, left, right, source px) are written as "slab".
 #
 # Requires: python3, Pillow, numpy.  Run from the repository root:
 #   python3 tools/asset-audit/p7-scenes-export.py
@@ -28,6 +30,7 @@ TRIM_ALPHA = 16
 # Export scale: the small spaza is drawn about 0.13 source px per screen px at
 # zoom 1, so 0.6 still covers zoom 2.5 on a 2x display.
 SCALE = 0.6
+SOLID_ALPHA = 200
 
 SCENES = {
     'spaza_small': {
@@ -37,6 +40,14 @@ SCENES = {
             'empty': 'interior empty.png',
             'stocked': 'interior stocked-up.png',
         },
+    },
+    # Kota stage 1. "2. Kota Shop 2.png" (open front) is excluded: its menu
+    # board shows a cola bottle in a third-party trade dress (docs/KOTA_AUDIT.md).
+    'kota_1': {
+        'dir': 'monetise-ikasi-artwork/buildings/kota-shop/',
+        'states': {'building': '1. Kota Shop 1.png'},
+        'fit': 'slab',
+        'scale': 0.45,
     },
 }
 
@@ -51,6 +62,16 @@ def union_box(images):
     return box
 
 
+def slab(im):
+    """Ground corners of the solid silhouette, as in p6-township-export.py."""
+    a = np.array(im)[:, :, 3] > SOLID_ALPHA
+    ys, xs = np.where(a)
+    top, bottom = ys.min(), ys.max()
+    bx = float(xs[ys >= bottom - 2].mean())
+    low = ys >= top + (bottom - top) * 0.5
+    return {'base': [round(bx, 1), int(bottom) + 1], 'left': float(xs[low].min()), 'right': float(xs[low].max()) + 1}
+
+
 def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     manifest = {}
@@ -60,9 +81,12 @@ def main():
         sizes = {im.size for im in imgs.values()}
         assert len(sizes) == 1, f'{sid}: states have different canvas sizes {sizes}'
         box = union_box(imgs.values())
-        w = round((box[2] - box[0]) * SCALE)
-        h = round((box[3] - box[1]) * SCALE)
-        out = {'crop': list(box), 'scale': SCALE, 'size': [w, h], 'images': {}, 'sources': {}}
+        scale = sc.get('scale', SCALE)
+        w = round((box[2] - box[0]) * scale)
+        h = round((box[3] - box[1]) * scale)
+        out = {'crop': list(box), 'scale': scale, 'size': [w, h], 'images': {}, 'sources': {}}
+        if sc.get('fit') == 'slab':
+            out['slab'] = slab(next(iter(imgs.values())))
         for state, im in imgs.items():
             path = OUT_DIR + f'{sid}_{state}.png'
             im.crop(box).resize((w, h), Image.LANCZOS).save(path, optimize=True)

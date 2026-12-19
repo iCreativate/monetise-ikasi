@@ -21,8 +21,12 @@ export const SCENE_BASE_URL = 'assets/world/scenes/';
 //   stockedShelfShare  the stocked picture is used once every piece of
 //               equipment is bought and the shelves hold at least this share
 //               of their capacity; below that the empty picture is shown.
+//   fit 'slab'  instead of `floor`: placed like the township building art
+//               (renderer/world.js), from the silhouette's ground corners
+//               in scenes.json, so the building does not move when bought.
+//   stateImages picture per state, when one picture serves several.
 // States: exterior (closed building: not owned yet, or closed for trading),
-// empty, stocked.
+// empty, stocked (shops); exterior, open (food businesses).
 export const SCENES = {
   spaza_small: {
     tiles: { w: 3, h: 2 },
@@ -37,6 +41,19 @@ export const SCENES = {
       { outer: [[1570, 1046], [1725, 975], [1762, 905], [1762, 1182], [1570, 1282]] },
     ],
     stockedShelfShare: 0.2,
+  },
+  // Kota stage 1 (docs/KOTA_BUSINESS.md): one closed building; the cook is
+  // seen through the barred hatch.
+  kota_1: {
+    tiles: { w: 7, h: 6 },
+    fit: 'slab',
+    stateImages: { exterior: 'building', open: 'building' },
+    foreground: [
+      {
+        outer: [[442, 165], [2720, 165], [2720, 1526], [442, 1526]],
+        holes: [[[825, 755], [1185, 790], [1185, 950], [825, 915]]],
+      },
+    ],
   },
 };
 
