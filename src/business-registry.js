@@ -92,15 +92,21 @@ export function checkRequirements(unlock, facts) {
 
 // ─── Opportunities ─────────────────────────────────────────
 
-// state: owned | ready (can be opened now) | locked (requirements not met)
-//        | coming_soon (configuration only; requirements still tracked)
-// facts also needs plotStatus(plotId) -> owned | available | locked | null.
+// state: owned | ready (can be bought now) | cant_afford (unlocked, short of
+//        cash) | locked (requirements not met) | coming_soon (configuration
+//        only; requirements still tracked)
+// facts also needs plotStatus(plotId) -> owned | available | locked | null,
+// and money (rands) plus plot(plotId) -> plot definition to report cant_afford.
 export function opportunityState(entry, facts) {
   const requirements = checkRequirements(entry.unlock, facts);
   if (facts.owns(entry.id)) return { state: 'owned', requirements };
   if (!isPlayable(entry)) return { state: 'coming_soon', requirements };
   const plotStatus = facts.plotStatus(entry.location.plotId);
   if (!requirements.met || plotStatus === 'locked') return { state: 'locked', requirements };
+  if (facts.plot && Number.isFinite(facts.money)) {
+    const price = purchasePrice(facts.plot(entry.location.plotId), plotStatus);
+    if (facts.money < price) return { state: 'cant_afford', requirements };
+  }
   return { state: 'ready', requirements };
 }
 
@@ -108,10 +114,76 @@ export function equipmentCost(entry) {
   return (entry.equipment || []).reduce((sum, e) => sum + e.cost, 0);
 }
 
-// Daily wages for the planned staff plus utilities.
+// Daily wages for the planned staff plus utilities and rent.
 export function plannedRunningCost(entry, def) {
   const wages = staffRoles(entry, def).reduce((sum, r) => sum + r.wagePerDay * r.slots, 0);
-  return wages + (entry.operating?.utilitiesPerDay || 0);
+  return wages + (entry.operating?.utilitiesPerDay || 0) + (entry.operating?.rentPerDay || 0);
+}
+
+// ─── Buying a business ─────────────────────────────────────
+
+// Buying a business buys its premises: the plot's price, nothing if the
+// player already owns the land.
+export function purchasePrice(plot, plotStatus) {
+  if (!plot || plotStatus === 'owned') return 0;
+  return plot.price || 0;
+}
+
+// Cash needed to buy, equip and stock the business before it can open.
+export function startupCost(entry, plot, plotStatus) {
+  return purchasePrice(plot, plotStatus) + equipmentCost(entry) + (entry.setup?.minStockValue || 0);
+}
+
+// reason: owned | not_playable | locked | cant_afford (with shortfall)
+export function businessPurchaseCheck(entry, { owned, plot, plotStatus, requirementsMet, money }) {
+  const price = purchasePrice(plot, plotStatus);
+  if (owned) return { ok: false, reason: 'owned', price };
+  if (!isPlayable(entry)) return { ok: false, reason: 'not_playable', price };
+  if (!plot || !requirementsMet || plotStatus === 'locked') return { ok: false, reason: 'locked', price };
+  if (!(money >= price)) return { ok: false, reason: 'cant_afford', price, shortfall: price - (money || 0) };
+  return { ok: true, price };
+}
+
+// ─── Setup ─────────────────────────────────────────────────
+
+// What a bought business needs before it can open, in order: each item of
+// equipment, a minimum stock value (rands at cost) and one person in each
+// staff role. facts: { equipment: [ids], stockValue, staff: [{ roleKey }] }
+export function setupSteps(entry, def, facts) {
+  const steps = [];
+  for (const e of entry.equipment || []) {
+    steps.push({ type: 'equipment', id: e.id, name: e.name, cost: e.cost, done: facts.equipment.includes(e.id) });
+  }
+  const need = entry.setup?.minStockValue || 0;
+  if (need > 0) steps.push({ type: 'stock', need, have: facts.stockValue, done: facts.stockValue >= need });
+  for (const role of staffRoles(entry, def)) {
+    steps.push({
+      type: 'staff', role: role.role, title: role.title, wagePerDay: role.wagePerDay,
+      done: facts.staff.some(s => s.roleKey === role.role),
+    });
+  }
+  const done = steps.filter(x => x.done).length;
+  return { steps, done, total: steps.length, complete: done === steps.length };
+}
+
+// status: available | purchased | under_setup | ready_to_open | operational | closed
+// A business that has opened stays operational or closed; before that its
+// status follows the setup progress.
+export function businessStatus(record, setup) {
+  if (!record) return 'available';
+  if (record.status === 'operational' || record.status === 'closed') return record.status;
+  if (setup?.complete) return 'ready_to_open';
+  return setup?.done > 0 ? 'under_setup' : 'purchased';
+}
+
+// reason: unknown | not_owned_business | owned | cant_afford
+export function equipmentCheck(entry, equipmentId, { ownsBusiness, bought, money }) {
+  const e = (entry?.equipment || []).find(x => x.id === equipmentId);
+  if (!e) return { ok: false, reason: 'unknown' };
+  if (!ownsBusiness) return { ok: false, reason: 'not_owned_business', equipment: e };
+  if (bought.includes(e.id)) return { ok: false, reason: 'owned', equipment: e };
+  if (!(money >= e.cost)) return { ok: false, reason: 'cant_afford', equipment: e, shortfall: e.cost - (money || 0) };
+  return { ok: true, equipment: e };
 }
 
 // ─── Plots ─────────────────────────────────────────────────

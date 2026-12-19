@@ -81,12 +81,14 @@ export const G = {
 
   // Township world: plot statuses by plot id, and the selected building/plot/landmark
   world: { plots: {}, selected: null },
-  // Playable business ledger (inventory.js createLedger); null when the run has none
+  // Township business run: office systems stay off even before a business is owned
+  businessRun: false,
+  // Ledger of the owned playable business (inventory.js createLedger); null until one is bought
   business: null,
   // Player progression (src/progress.js): mission ids by state, achievement id -> day earned, reward XP
   progress: { level: 1, bonusXp: 0, completed: [], claimed: [], achievements: {} },
-  // Owned businesses (src/empire.js): id -> { plotId, upgrades: [ids], openedDay }
-  empire: { businesses: {} },
+  // Owned businesses and the purchase log (src/empire.js documents the shape)
+  empire: { businesses: {}, log: [] },
   // Notification log, newest last: { id, text, kind, day }; `seen` = highest id read
   notices: { items: [], nextId: 1, seen: 0 },
   buildMode: false,

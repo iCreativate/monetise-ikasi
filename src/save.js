@@ -18,7 +18,7 @@ import { awayWindow, awayCustomersPerDay, tradeWhileAway } from './offline.js';
 import { onSaveRequest } from './save-events.js';
 import { BUSINESSES } from './business-config.js';
 import { staffSnapshot } from './business.js';
-import { resolveBusinessDef } from './empire.js';
+import { resolveBusinessDef, isOperational } from './empire.js';
 import { getPurchasedExpansionIds } from './floorplan.js';
 import { restoreExpansions } from './expansion.js';
 import { calculateDailyCosts } from './economy.js';
@@ -203,7 +203,8 @@ export function applySavedState(save) {
 // nothing to settle.
 export function settleTimeAway(now = Date.now()) {
   const win = awayWindow(state.lastActiveAt, now, OFFLINE);
-  const def = G.business ? resolveBusinessDef(G.business.businessId) : null;
+  // Only an open business trades while the player is away.
+  const def = G.business && isOperational(G.business.businessId) ? resolveBusinessDef(G.business.businessId) : null;
   if (!state.active || state.readOnly || win.tooShort || !def || G.gameOver) {
     state.lastActiveAt = Math.max(state.lastActiveAt, now);
     return null;

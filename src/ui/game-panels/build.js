@@ -94,16 +94,9 @@ function mount(view) {
   if (!expansions.length) view.append(el('div', 'mi-note', S.noLand));
 
   view.append(section(S.upgrades));
-  const businessId = G.business?.businessId;
-  for (const u of getCatalogEntry(businessId)?.upgrades || []) {
-    const c = card({ art: A.upgrade, title: u.title, sub: u.text });
-    const tag = chip(S.upgradeReasons.owned, 'good');
-    const buyBtn = button('', { variant: 'orange', small: true, onClick: () => buyFacility(businessId, u) });
-    c.tail.append(tag, buyBtn);
-    view.append(c.root);
-    r.upgrades.push({ businessId, u, tag, buyBtn });
-  }
-  view.append(el('div', 'mi-note', S.upgradeArtNote));
+  r.upgradeRoot = el('div');
+  view.append(r.upgradeRoot, el('div', 'mi-note', S.upgradeArtNote));
+  buildUpgrades();
 
   view.append(section(S.newBusinesses));
   for (const plot of TOWNSHIP_WORLD.plots) {
@@ -122,8 +115,29 @@ function mount(view) {
   view.append(button(S.seeOpportunities, { variant: 'cream', onClick: () => openPanel('businesses') }));
 }
 
+// Upgrades belong to the owned business, so the list follows a purchase.
+function buildUpgrades() {
+  const businessId = G.business?.businessId || null;
+  r.upgradesFor = businessId;
+  r.upgrades = [];
+  r.upgradeRoot.replaceChildren();
+  if (!businessId) {
+    r.upgradeRoot.append(el('div', 'mi-note', S.noBusinessUpgrades));
+    return;
+  }
+  for (const u of getCatalogEntry(businessId)?.upgrades || []) {
+    const c = card({ art: A.upgrade, title: u.title, sub: u.text });
+    const tag = chip(S.upgradeReasons.owned, 'good');
+    const buyBtn = button('', { variant: 'orange', small: true, onClick: () => buyFacility(businessId, u) });
+    c.tail.append(tag, buyBtn);
+    r.upgradeRoot.append(c.root);
+    r.upgrades.push({ businessId, u, tag, buyBtn });
+  }
+}
+
 function refresh() {
   if (!r) return;
+  if (r.upgradesFor !== (G.business?.businessId || null)) buildUpgrades();
   for (const l of r.land) {
     const owned = isExpansionPurchased(l.exp.id);
     const available = isExpansionAvailable(l.exp);

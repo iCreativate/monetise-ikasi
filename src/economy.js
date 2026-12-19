@@ -10,7 +10,7 @@ import {
 } from './config.js';
 import { getRoomInstances, countRoomsByType } from './map.js';
 import { G } from './game.js';
-import { empireUpkeepPerDay } from './empire.js';
+import { empireUpkeepPerDay, ownsAnyBusiness } from './empire.js';
 import {
   getCompetitorAcvPenalty, getCompetitorRetentionPenalty,
   getMarketBoomPayBonus, getViralOrganicMultiplier,
@@ -247,8 +247,9 @@ export function getWorkspaceCost() {
 // Daily costs calculation
 export function calculateDailyCosts() {
   let roomCost = 0;
-  // Grace period: first room is free for 7 days
-  const rooms = getRoomInstances();
+  // Grace period: first room is free for 7 days. In a township run the
+  // shop's rooms are only rented once a business has been bought.
+  const rooms = G.businessRun && !ownsAnyBusiness() ? [] : getRoomInstances();
   for (let i = 0; i < rooms.length; i++) {
     const cost = ROOM_COSTS[rooms[i].typeKey] || 0;
     // First room free during grace period

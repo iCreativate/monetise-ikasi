@@ -13,7 +13,7 @@
 //   reorderQty  units per order
 //   demand      relative chance a customer wants this item (0..1)
 //   maxPerBasket upper bound a single customer takes
-//   openingQty  units bought from the opening stock budget
+//   openingQty  units in a sensible first order when setting the shop up
 //   display     shop prop customers look at for this product (src/interior-config.js)
 //   spoken      how customers say it ("Can I get 2 × bread?")
 
@@ -21,9 +21,6 @@ export const SPAZA_BUSINESS = {
   id: 'spaza_shop',
   name: 'Spaza Shop',
   companyType: 'fashion_retail',  // reuses the retail room/role set (relabelled "Spaza Shop" in the township)
-
-  startCash: 2500,
-  openingStockBudget: 0,
 
   // Projects pay money with no stock behind them, so the spaza runs on sales only.
   clientProjects: false,
@@ -128,20 +125,8 @@ export const SPAZA_BUSINESS = {
   ],
 
   strings: {
-    briefing: {
-      desc: 'You own an empty spaza shop. You start with <strong style="color:#50c878">{cash}</strong> cash and empty shelves — buy your first stock to open for trade.',
-      goal: '🎯 GOAL: Stock the shelves and grow your spaza from scratch',
-      steps: [
-        'Open <b>Inventory</b> to buy your first stock and put it on the shelves.',
-        'Customers buy from the shelves. Thandi serves them and refills shelves from the storeroom.',
-        'Wages and rent are paid at the end of each day. Watch your net profit.',
-      ],
-      tip: '💡 Stock you buy counts as stock value, not an expense. It reaches profit as cost of goods when sold.',
-    },
     panelTitle: 'Spaza Shop',
     openButton: '🏪 Shop',
-    openingStock: 'Opening stock bought: {amount} of your {budget} budget.',
-    emptyStart: 'Shelves are empty — open Inventory to buy your first stock.',
     lowStock: '⚠️ Running low: {name}',
     outOfStock: '❌ Sold out: {name}',
     orderOk: 'Ordered {qty} × {name} for {amount}',

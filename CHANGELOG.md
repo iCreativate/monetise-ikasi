@@ -104,8 +104,18 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - Android launcher, adaptive icon, Play Store and splash-icon images were prepared in `assets/icons/android/` for when an Android project exists.
 - Service worker cache bumped to v0.17, with the new screens, styles and brand images precached.
 
+### Business ownership
+- **New games start with R5,000 and no business** (`src/new-game-config.js`): no shop, plot, equipment, stock, staff or income. This replaces the earlier R2,500 empty-shop start. Nothing earns until the player buys a business, sets it up and opens it.
+- **Business marketplace** (Businesses panel) with all five businesses in the approved order, each showing price, cost to open, availability (For sale, Cannot afford with the shortfall, Locked with what is missing, Coming soon, Owned). The Details sheet adds the purchase price, equipment, minimum opening stock, cash after buying, estimated rent, wages, utilities, customers and takings per day, and unlock requirements. Figures are balancing values in `src/business-catalog.js` (`equipment`, `setup.minStockValue`, `estimates`, `operating.rentPerDay`) and plot prices in `src/world-config.js`. The spaza costs R1,200 for the premises and about R2,700 to open.
+- **Purchase:** Buy asks for confirmation, checks funds, pays, registers the owner, marks the plot owned, logs the transaction and saves. A business cannot be bought twice, and cash cannot go below zero. Only the spaza can be bought; the others stay "Coming soon".
+- **Business states:** Purchased, Under setup, Ready to open, Open, Temporarily closed. The new Business sheet (Manage) has a setup checklist: buy each item of equipment, stock the shelves to the minimum value, hire the shop assistant, then Open for trade. An open business can be closed temporarily and reopened.
+- **Economy gating:** customers, sales, idle income and stock warnings only happen while a business is open. Shop rent starts when a business is owned, wages when staff are hired. Office systems stay off before anything is owned. Every purchase, hire, opening and closing is written to `G.empire.log`; lifetime expenses are kept in the ledger.
+- **Portfolio:** each owned business shows its status, purchase price, amount invested, value, takings, expenses, net profit, employees and upgrades.
+- **Onboarding:** the welcome briefing explains the R5,000 start. Start opens the marketplace directly (no company picker in township runs), and a getting-started checklist runs until the first sale. Two new missions: buy your first business, and open it. The Inventory, Employees (now with a Hire button) and Build panels explain what to do when nothing is owned yet.
+- **Save version 4.** Existing players keep their spaza **open**, fully equipped, on owned land, with cash, stock and staff unchanged. Only new games use the new rules.
+- New tests: `tools/ownership-test.mjs` (14), plus v3 → v4 migration and setup round-trip tests in `tools/save-test.mjs`. Service worker cache bumped to v0.20.
+
 ### Balance
-- New games now start with **R2,500** cash and an **empty spaza shop** (`openingStockBudget: 0`), so the player's first move is buying stock in Inventory. Service worker cache bumped to v0.19.
 - The spaza lost about R25–37 a day even when run well. Customers walk 50% faster (`walkSpeedMult` 1.8 → 2.7), because walking, not the counter, limited how many were served, and selling prices are 10% higher, rounded to 50c (bread R19.00 → R21.00). Over 73 simulated days a reordering player now gains about R24 a day. Ledger and customer tests read prices from the config instead of fixed amounts. Details in `docs/SPAZA_BUSINESS.md`. Service worker cache bumped to v0.16 so installed copies get the new prices.
 
 ### Performance

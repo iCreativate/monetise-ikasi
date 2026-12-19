@@ -1,6 +1,28 @@
 # Business expansion framework
 
-How Monetise iKasi describes, unlocks, owns and upgrades township businesses. The spaza shop is the only playable business; the kota takeaway, barber shop, car wash and hair salon are **configuration only** and cannot be opened.
+How Monetise iKasi describes, sells, sets up, opens, owns and upgrades township businesses. The spaza shop is the only playable business; the kota takeaway, barber shop, car wash and hair salon are **configuration only** and cannot be bought yet.
+
+## New game and the business lifecycle
+
+A new game starts with `NEW_GAME.startCash` (R5,000, `src/new-game-config.js`) and **nothing else**: no business, plot, stock, equipment or staff. Nothing earns until the player buys a business, sets it up and opens it.
+
+| Status | Meaning | How it changes |
+|--------|---------|----------------|
+| Available | For sale in the marketplace (or locked / coming soon) | Buy it: the premises (plot `price`) are paid, the player is registered as owner, the plot becomes owned and an empty ledger is created |
+| Purchased | Bought, no setup step done | Do any setup step |
+| Under setup | Some steps done | Finish every step |
+| Ready to open | Every step done: each item of `equipment` bought, stock at cost ≥ `setup.minStockValue`, one person in each staff role | Press **Open for trade** |
+| Operational | Customers arrive and buy; idle income runs while away | **Close temporarily** |
+| Temporarily closed | No customers, no sales, no idle income; wages and rent still run | **Reopen** |
+
+Purchased / under setup / ready to open are derived from the setup steps (`businessStatus`); the record stores only `setup`, `operational` or `closed`. Once opened, a business stays operational or closed whatever its stock. Every check runs before money moves, so cash cannot go below zero through a purchase; a failed check reports the reason (`cant_afford` includes the shortfall). A business cannot be bought twice.
+
+Before a business opens:
+- no customers spawn and nothing sells (`isBusinessOperational()` gates arrivals, checkout, idle trading and stock warnings);
+- room rent is charged only once a business is owned; wages are charged from the day staff are hired;
+- the office systems (client projects, office events, walk-ins) stay off for the whole township run (`G.businessRun`).
+
+Every purchase (premises, equipment, upgrade, land) and every hire, opening and closing is written to `G.empire.log` (last 100). Stock orders and sales are in the business ledger.
 
 ## Layers
 
@@ -9,9 +31,11 @@ How Monetise iKasi describes, unlocks, owns and upgrades township businesses. Th
 | Catalogue (config) | `src/business-catalog.js` | One entry per business in the approved order: model, location, unlock rules, operating costs, products or services, stock, equipment, staff, customer types, upgrade path, asset references, missing systems |
 | Playable definition (config) | `src/business-config.js` | `SPAZA_BUSINESS`: the full definition the live engine runs (products, prices, capacities, customers, restocking, copy). The catalogue points to it with `playableDef` instead of repeating it |
 | Land (config) | `src/world-config.js` | Plots, their size, unlock condition and `price` |
-| Registry (pure rules) | `src/business-registry.js` | Lookups, `applyUpgrades`, `upgradeCheck`, `checkRequirements`, `opportunityState`, `plotPurchaseCheck`, `hiringSlots`, `staffRoles`, `equipmentCost`, `plannedRunningCost`. No `G`, DOM or randomness; tested in Node |
-| Ownership (game state) | `src/empire.js` | `G.empire`, `resolveBusinessDef`, `buyUpgrade`, `buyPlot`, `getOpportunities`, `getHiringStatus`, `empireUpkeepPerDay` |
-| UI | `src/ui/game-panels/{businesses,opportunity,build,employees}.js` | Opportunity list and detail sheet, upgrades and plots, hiring status |
+| Registry (pure rules) | `src/business-registry.js` | Lookups, `applyUpgrades`, `upgradeCheck`, `checkRequirements`, `opportunityState`, `purchasePrice`, `startupCost`, `businessPurchaseCheck`, `setupSteps`, `businessStatus`, `equipmentCheck`, `plotPurchaseCheck`, `hiringSlots`, `staffRoles`, `equipmentCost`, `plannedRunningCost`. No `G`, DOM or randomness; tested in Node |
+| Ownership (game state) | `src/empire.js` | `G.empire` (records and transaction log), `resolveBusinessDef`, `getBusinessStatus`, `getSetup`, `getPortfolio`, `buyUpgrade`, `buyPlot`, `getOpportunities`, `getHiringStatus`, `empireUpkeepPerDay` |
+| Player actions | `src/ownership.js` | `buyBusiness`, `buyEquipment`, `hireStaff`, `openBusiness`, `closeBusiness` and their checks |
+| New game | `src/new-game-config.js` | `NEW_GAME.startCash` |
+| UI | `src/ui/game-panels/{businesses,business,opportunity,build,employees}.js` | Getting-started guide, portfolio and marketplace; one business (setup checklist, trading, close and reopen, figures); purchase sheet; upgrades and plots; hiring |
 
 The core economy is shared, not copied: the ledger (`inventory.js`), customers (`customer.js`), day cycle and costs (`business.js`, `economy.js`), saving and idle income (`save.js`, `offline.js`) all take a business definition. `getBusinessDef()` returns the definition with the owned upgrades applied (`resolveBusinessDef`), so every system sees the same capacities and demand.
 
@@ -24,13 +48,15 @@ The core economy is shared, not copied: the ledger (`inventory.js`), customers (
 | `model` | `retail` (buys and resells stock; supported), `food` (cooks orders from ingredients; not built), `service` (sells chair or bay time, uses consumables; not built) |
 | `playableDef` | `BUSINESSES` key for a playable business, else `null` |
 | `location.plotId` | Plot in `TOWNSHIP_WORLD.plots`; each business has its own |
-| `purchase.note` | Copy for a business owned from the start |
 | `unlock` | `totalRevenue`, `level` (player level) and `owns` (business ids) |
 | `operating.utilitiesPerDay` | Electricity, water and gas; wages come from the staff |
+| `operating.rentPerDay` | Rent shown in the marketplace (for the spaza the charged rent is its rooms' cost in `economy.js`) |
+| `setup.minStockValue` | Stock (rands at cost) needed before the business can open |
+| `estimates` | `customersPerDay` and `revenuePerDay` as `[min, max]`: planning ranges for a stocked, staffed business |
 | `products` (food) | `price`, `prepSeconds`, `recipe` (ingredient id → units) |
 | `services` (service) | `price`, `minutes`, `consumables` (id → units) |
 | `ingredients` / `consumables` | Stock requirements: `unitCost`, `storeCap`, `perishableDays` |
-| `equipment` | Fit-out items and cost; their sum plus the land price is the cost to open |
+| `equipment` | Fit-out items and cost, bought one by one during setup. Purchase price (the plot `price`) + equipment + `setup.minStockValue` is the cost to open |
 | `employees` | `role`, `title`, exact `characterId`, `wagePerDay`, `slots`, note |
 | `customers` | `cast` (`BUSINESS_CAST` key) and `types` with exact walking `characterId`, `profile`, `weight`, `budget`, `likes` |
 | `upgrades` | `id`, `title`, `cost`, `requires`, `text`, `effects` |
@@ -41,13 +67,15 @@ Prices are Rand balancing defaults, not real supplier prices. The spaza's produc
 
 ## The five businesses
 
-| # | Business | Status | Plot | Unlock | Cost to open | Waiting for |
-|---|----------|--------|------|--------|--------------|-------------|
-| 1 | Spaza Shop | **Playable** | `lot_spaza` (owned) | — | owned from the start | — |
-| 2 | Kota Takeaway | Coming soon | `plot_kota` | R25,000 revenue, level 5, owns spaza | R15,800 | recipes, perishables, more than one business, kota interior art |
-| 3 | Barber Shop | Coming soon | `plot_barber` | R75,000, level 7, owns kota | R14,700 | service queue, more than one business, barber interior art, seated animation |
-| 4 | Car Wash | Coming soon | `plot_east` | R150,000, level 9, owns barber | R23,500 | service queue, vehicles, more than one business, clean building art |
-| 5 | Hair Salon | Coming soon | `plot_corner` | R250,000, level 10, owns car wash | R15,500 | service queue, more than one business, clean building art, seated animation |
+| # | Business | Status | Plot | Unlock | Price (premises) | Equipment | Min. stock | Cost to open | Est. takings / day | Waiting for |
+|---|----------|--------|------|--------|------------------|-----------|------------|--------------|--------------------|-------------|
+| 1 | Spaza Shop | **Playable** | `lot_spaza` | — | R1,200 | R1,000 | R500 | R2,700 | R250–R450 | — |
+| 2 | Kota Takeaway | Coming soon | `plot_kota` | R25,000 revenue, level 5, owns spaza | R6,000 | R9,800 | R600 | R16,400 | R500–R1,000 | recipes, perishables, more than one business, kota interior art |
+| 3 | Barber Shop | Coming soon | `plot_barber` | R75,000, level 7, owns kota | R6,000 | R8,700 | R200 | R14,900 | R350–R800 | service queue, more than one business, barber interior art, seated animation |
+| 4 | Car Wash | Coming soon | `plot_east` | R150,000, level 9, owns barber | R5,000 | R18,500 | R400 | R23,900 | R500–R1,300 | service queue, vehicles, more than one business, clean building art |
+| 5 | Hair Salon | Coming soon | `plot_corner` | R250,000, level 10, owns car wash | R3,000 | R12,500 | R400 | R15,900 | R500–R1,400 | service queue, more than one business, clean building art, seated animation |
+
+With R5,000 the spaza is the only business a new player can buy and open (R2,700, leaving R2,300 for wages, rent and restocking); the others are locked and not yet playable.
 
 Each business requires the one before it, which enforces the approved order.
 
@@ -55,12 +83,16 @@ Each business requires the one before it, which enforces the approved order.
 
 | Feature | State |
 |---------|-------|
-| Business ownership | **Works.** `G.empire.businesses` records the spaza (plot, upgrades, day opened); saved and migrated |
+| New game | **Works.** R5,000, no business, staff, stock or income |
+| Business marketplace | **Works.** All five businesses with price, equipment, minimum stock, cost to open, rent, wages, utilities, estimated customers and takings, unlock requirements and availability |
+| Purchase | **Works** for the spaza: confirm, funds check, payment, ownership, transaction log, save. Shortfall explained; no duplicates; never negative |
+| Setup and opening | **Works.** Equipment, opening stock and hiring the assistant; Open, Close temporarily, Reopen |
+| Portfolio | **Works.** Status, purchase cost, amount invested, value, takings, expenses, net profit, employees and upgrades per owned business |
+| Business ownership | **Works.** `G.empire.businesses` records status, purchase day, opening day, equipment, upgrades and costs; saved and migrated |
 | Location | **Works.** Every business has its own plot; "View site" moves the camera there |
-| Initial purchase cost | Shown (land price plus equipment). Opening a business is configuration only |
 | Operating expenses | **Works** for the spaza (rooms, wages, upgrade upkeep in `calculateDailyCosts`). Shown for future businesses |
 | Revenue, inventory, customer demand, performance | **Work** for the spaza through the shared ledger and dashboard. Future businesses carry prices, stock and customer types only |
-| Employees | Shown. Hiring status **works** (roles, slots, why no one can be hired); hiring a new person is configuration only (see below) |
+| Employees | Hiring the spaza assistant **works** (setup checklist or Employees panel). A second person needs new character art (see below) |
 | Upgrades | **Work** for the spaza: storeroom racks (R1,500, storeroom +50%) and second drinks fridge (R2,200 after the racks: cold drink and water shelves ×2, their demand ×1.2, electricity R8 a day). Future upgrades are configuration only |
 | Unlock requirements | **Work.** Revenue, level and previous-business progress is tracked live for every business |
 | Business opportunities | **Work.** Businesses panel lists all five in order; Details opens the opportunity sheet |
@@ -69,7 +101,7 @@ Each business requires the one before it, which enforces the approved order.
 
 ### Why no one can be hired
 
-Every person in the game is a different character, and one character never plays two people. The spaza's only staff role, shop assistant (`emp_shop_assistant`, Thandi), is filled. A second position needs a second staff character with walk, idle and work art; none exists for the spaza. `hiringSlots` reports `full`, `character_in_use` or `not_playable` accordingly. The future businesses each have one animated employee; their second-cook, second-barber and similar positions need new art.
+Every person in the game is a different character, and one character never plays two people. The spaza's only staff role, shop assistant (`emp_shop_assistant`, Thandi), is hired during setup; after that it is full. A second position needs a second staff character with walk, idle and work art; none exists for the spaza. `hiringSlots` reports `full`, `character_in_use` or `not_playable` accordingly. The future businesses each have one animated employee; their second-cook, second-barber and similar positions need new art.
 
 ### Upgrade effects
 
@@ -99,6 +131,8 @@ Static-pose characters (`emp_static_*`, `emp_kota_cook_2`, `cus_static_*`) are n
 4. Any new lasting state goes into `G.empire` or the ledger, with a save migration (`docs/SAVE_SYSTEM.md`).
 
 ## Tests
+
+`node tools/ownership-test.mjs` (14 tests): new-game cash and no owned plot; the spaza is affordable to buy, equip and stock with a buffer for wages; every business has a price, equipment, stock minimum, rent and estimates; purchase price; marketplace states; successful, unaffordable, duplicate, locked and not-playable purchases; cash never negative; setup steps; status from purchased to ready to open; opened businesses stay operational or closed; equipment checks.
 
 `node tools/business-catalog-test.mjs` (15 tests):
 

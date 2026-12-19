@@ -76,9 +76,21 @@ async function orderAllLow() {
 }
 
 function mountList(view) {
+  list = { view, builtFor: undefined, rows: {} };
+  buildList();
+}
+
+// Rebuilt when a business is bought: until then there is nothing to stock.
+function buildList() {
+  const view = list.view;
   const def = getBusinessDef();
-  list = { builtFor: def?.id || null, rows: {} };
-  if (!def) return;
+  view.replaceChildren();
+  list.builtFor = def?.id || null;
+  list.rows = {};
+  if (!def) {
+    view.append(el('div', 'mi-note', S.noBusiness));
+    return;
+  }
 
   const stats = statGrid([
     ['cash', S.cash, A.cashStack],
@@ -118,8 +130,10 @@ function mountList(view) {
 }
 
 function refreshList() {
+  if (!list) return;
+  if (list.builtFor !== (getBusinessDef()?.id || null)) buildList();
   const d = getDashboard();
-  if (!list || !d) return;
+  if (!d) return;
   setText(list.stats.cash, formatMoney(G.money));
   setText(list.stats.stock, formatCents(d.inventoryCents));
   setText(list.stats.low, d.lowStock.length);

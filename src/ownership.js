@@ -1,0 +1,138 @@
+// ═══════════════════════════════════════════════════════════════
+//  MONETISE iKASI — Buying, setting up and opening a business
+// ═══════════════════════════════════════════════════════════════
+// Player actions on the business portfolio. The rules are pure functions
+// in business-registry.js; ownership state is in G.empire (empire.js) and
+// the trading ledger in G.business (business.js). Every action checks
+// first and only then pays, so cash never goes below zero here.
+//
+// Lifecycle: available → bought (record status 'setup': purchased, then
+// under setup as steps are done, then ready to open) → operational ⇄ closed.
+
+import { G } from './game.js';
+import {
+  getCatalogEntry, businessPurchaseCheck, equipmentCheck, checkRequirements,
+} from './business-registry.js';
+import {
+  empireFacts, ownsBusiness, getBusinessRecord, plotStatus, plotDef, newBusinessRecord,
+  emptyEmpire, logTransaction, getSetup, getBusinessStatus, resolveBusinessDef,
+} from './empire.js';
+import { createBusinessLedger, hireAssistant, hasStaffRole } from './business.js';
+import { getActivePlan } from './floorplan.js';
+import { requestSave } from './save-events.js';
+
+// Everything the purchase sheet needs to explain whether a business can be bought.
+export function checkBusinessPurchase(id) {
+  const entry = getCatalogEntry(id);
+  if (!entry) return { ok: false, reason: 'unknown' };
+  const facts = empireFacts();
+  const plotId = entry.location?.plotId;
+  return businessPurchaseCheck(entry, {
+    owned: ownsBusiness(id),
+    plot: plotDef(plotId),
+    plotStatus: plotStatus(plotId),
+    requirementsMet: checkRequirements(entry.unlock, facts).met,
+    money: G.money,
+  });
+}
+
+// Pays for the premises and registers the player as owner. The business
+// starts empty: no equipment, stock or staff.
+export function buyBusiness(id) {
+  const check = checkBusinessPurchase(id);
+  if (!check.ok) return check;
+  const entry = getCatalogEntry(id);
+  const def = resolveBusinessDef(entry.playableDef);
+  // One running ledger exists today (G.business); a second playable
+  // business needs the multi-business system first.
+  if (!def || (G.business && G.business.businessId !== def.id)) return { ok: false, reason: 'not_playable' };
+
+  G.money -= check.price;
+  if (!G.empire) G.empire = emptyEmpire();
+  const plotId = entry.location.plotId;
+  G.world.plots[plotId] = 'owned';
+  G.empire.businesses[id] = newBusinessRecord(plotId, Math.round(check.price * 100));
+  logTransaction(id, 'purchase', -check.price * 100, entry.name);
+  createBusinessLedger(def);
+  G.uiDirty = true;
+  requestSave('business_purchase');
+  return { ok: true, price: check.price };
+}
+
+export function checkEquipmentPurchase(id, equipmentId) {
+  const rec = getBusinessRecord(id);
+  return equipmentCheck(getCatalogEntry(id), equipmentId, {
+    ownsBusiness: !!rec,
+    bought: rec?.equipment || [],
+    money: G.money,
+  });
+}
+
+export function buyEquipment(id, equipmentId) {
+  const check = checkEquipmentPurchase(id, equipmentId);
+  if (!check.ok) return check;
+  const rec = getBusinessRecord(id);
+  G.money -= check.equipment.cost;
+  rec.equipment.push(equipmentId);
+  rec.costs.setupCents += Math.round(check.equipment.cost * 100);
+  logTransaction(id, 'equipment', -check.equipment.cost * 100, check.equipment.name);
+  G.uiDirty = true;
+  requestSave('equipment');
+  return { ok: true, equipment: check.equipment };
+}
+
+// reason: not_owned_business | not_playable | hired
+export function checkHire(id) {
+  if (!ownsBusiness(id)) return { ok: false, reason: 'not_owned_business' };
+  const def = resolveBusinessDef(getCatalogEntry(id)?.playableDef);
+  if (!def?.assistant) return { ok: false, reason: 'not_playable' };
+  if (hasStaffRole(def.assistant.roleKey)) return { ok: false, reason: 'hired' };
+  return { ok: true, def };
+}
+
+// Wages are paid at the end of each day from the day they are hired.
+export function hireStaff(id) {
+  const check = checkHire(id);
+  if (!check.ok) return check;
+  const lp = getActivePlan()?.lobbyPos || { x: 10, y: 18 };
+  const agent = hireAssistant(check.def, { x: lp.x + 3, y: lp.y + 1 });
+  logTransaction(id, 'hire', 0, agent.name);
+  G.uiDirty = true;
+  requestSave('hire');
+  return { ok: true, agent };
+}
+
+// reason: not_owned_business | not_ready | open
+export function checkOpen(id) {
+  const status = getBusinessStatus(id);
+  if (status === 'available') return { ok: false, reason: 'not_owned_business' };
+  if (status === 'operational') return { ok: false, reason: 'open' };
+  if (status === 'closed') return { ok: true };
+  if (status !== 'ready_to_open') return { ok: false, reason: 'not_ready', setup: getSetup(id) };
+  return { ok: true };
+}
+
+// First opening, or reopening after a temporary closure.
+export function openBusiness(id) {
+  const check = checkOpen(id);
+  if (!check.ok) return check;
+  const rec = getBusinessRecord(id);
+  const first = rec.openedDay == null;
+  rec.status = 'operational';
+  if (first) rec.openedDay = G.day;
+  logTransaction(id, first ? 'opened' : 'reopened', 0);
+  G.uiDirty = true;
+  requestSave('business_open');
+  return { ok: true, first };
+}
+
+// Temporarily closed: no customers and no sales; wages and rent still run.
+export function closeBusiness(id) {
+  const rec = getBusinessRecord(id);
+  if (!rec || rec.status !== 'operational') return { ok: false, reason: 'not_open' };
+  rec.status = 'closed';
+  logTransaction(id, 'closed', 0);
+  G.uiDirty = true;
+  requestSave('business_close');
+  return { ok: true };
+}

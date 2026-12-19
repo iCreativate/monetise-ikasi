@@ -75,6 +75,8 @@ function goalValue(goal) {
     }
     case 'expansion': return isExpansionPurchased(goal.id) ? 1 : 0;
     case 'totalRevenue': return G.totalRevenue;
+    case 'businessesOwned': return Object.keys(G.empire?.businesses || {}).length;
+    case 'businessesOpened': return Object.values(G.empire?.businesses || {}).filter(x => x.openedDay != null).length;
     default: return 0;
   }
 }

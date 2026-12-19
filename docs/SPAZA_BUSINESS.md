@@ -2,16 +2,18 @@
 
 The player's spaza in the township is a working shop: stock is bought at wholesale, refilled onto shelves, sold to customers at the counter, and every rand is accounted for. Office-style client projects are switched off for this business (`clientProjects: false`), so sales are the only income.
 
-## Starting conditions
+## Buying and opening the spaza
 
-| Item | Value | Where |
-|------|-------|-------|
-| Starting cash | R5,000.00 | `SPAZA_BUSINESS.startCash` |
-| Opening stock budget | R1,500.00 (R1,421.00 spent with the default quantities) | `openingStockBudget`, each product's `openingQty` |
-| Shop premises | Owned: the prebuilt shopfront is not charged | `startTownship({ chargePrebuilt: false })` |
-| Shop assistant | Thandi, `emp_shop_assistant`, role `shop_assistant`, R100/day, posted at the shopfront counter | `SPAZA_BUSINESS.assistant` |
+The player does not start with the spaza. A new game has R5,000 (`NEW_GAME.startCash`) and the spaza is for sale in the Businesses marketplace (lifecycle in `docs/BUSINESS_FRAMEWORK.md`).
 
-Opening stock is a real purchase from the starting cash, so no money is created: the player starts with R3,579.00 cash and R1,421.00 of stock at cost.
+| Step | Cost | Where |
+|------|------|-------|
+| Buy the premises | R1,200 | `lot_spaza.price` in `src/world-config.js` |
+| Shelving and display racks, counter and till, drinks fridge | R350 + R250 + R400 | spaza `equipment` in `src/business-catalog.js` |
+| Opening stock, at least R500 at cost | R1,421.00 with each product's `openingQty` | `setup.minStockValue` |
+| Hire the shop assistant | Thandi, `emp_shop_assistant`, role `shop_assistant`, R100/day from the day she is hired, posted at the shopfront counter | `SPAZA_BUSINESS.assistant` |
+
+Buying the default first order leaves about R1,330 cash for wages, rent (R20/day once owned) and restocking. Stock is a real purchase, so no money is created. Customers only come once the shop is opened.
 
 ## Catalogue
 

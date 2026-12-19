@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v0.19';
+const CACHE_VERSION = 'v0.20';
 
 const PRECACHE_URLS = [
   './',
@@ -46,6 +46,8 @@ const PRECACHE_URLS = [
   './src/business-catalog.js',
   './src/business-registry.js',
   './src/empire.js',
+  './src/ownership.js',
+  './src/new-game-config.js',
   './src/save.js',
   './src/offline.js',
   './src/expansion.js',
@@ -79,6 +81,7 @@ const PRECACHE_URLS = [
   './src/ui/game-ui.js',
   './src/ui/game-panels/focus.js',
   './src/ui/game-panels/businesses.js',
+  './src/ui/game-panels/business.js',
   './src/ui/game-panels/inventory.js',
   './src/ui/game-panels/build.js',
   './src/ui/game-panels/missions.js',

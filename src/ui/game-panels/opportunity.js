@@ -1,24 +1,34 @@
 // ═══════════════════════════════════════════════════════════════
 //  MONETISE iKASI — Business opportunity sheet
 // ═══════════════════════════════════════════════════════════════
-// Everything the catalogue knows about one business: where it goes,
-// what it costs to open and run, what it sells, who works there, who
-// buys, its upgrade path, what is needed to unlock it and the state of
-// its artwork. Read-only: future businesses are configuration only.
+// Everything the catalogue knows about one business: its price and
+// whether it can be bought, where it goes, what it costs to open and run,
+// expected demand and takings, what it sells, who works there, who buys,
+// its upgrade path, what is needed to unlock it and the state of its
+// artwork. Buying happens here; planned businesses are information only.
 
+import { G } from '../../game.js';
 import { GAME_UI } from '../../ui-config.js';
 import { TOWNSHIP_WORLD } from '../../world-config.js';
 import { BUSINESSES } from '../../business-config.js';
 import { MISSING_SYSTEM_TEXT } from '../../business-catalog.js';
-import { getCatalogEntry, staffRoles, equipmentCost, plannedRunningCost } from '../../business-registry.js';
+import {
+  getCatalogEntry, staffRoles, equipmentCost, plannedRunningCost, startupCost,
+} from '../../business-registry.js';
 import { getOpportunities, plotStatus } from '../../empire.js';
+import { checkBusinessPurchase, buyBusiness } from '../../ownership.js';
 import { formatMoney } from '../../format.js';
-import { el, card, chip, section, keyValueList, button, setText, fill } from '../ui-kit.js';
+import { showToast } from '../toast.js';
+import { el, card, chip, section, keyValueList, button, setText, fill, confirmDialog } from '../ui-kit.js';
+import { openPanel } from '../sheet.js';
 import { focusTiles } from './focus.js';
 
 const S = GAME_UI.strings.opportunity;
 const B = GAME_UI.strings.businesses;
-export const STATE_TONE = { owned: 'good', ready: 'good', locked: 'locked', coming_soon: 'info' };
+export const STATE_TONE = { owned: 'good', ready: 'good', cant_afford: 'warn', locked: 'locked', coming_soon: 'info' };
+export const STATUS_TONE = {
+  available: 'neutral', purchased: 'info', under_setup: 'info', ready_to_open: 'good', operational: 'good', closed: 'warn',
+};
 const W = TOWNSHIP_WORLD.strings;
 
 let r = null;
@@ -71,6 +81,35 @@ function build(view, entry) {
   }
 
   const plot = TOWNSHIP_WORLD.plots.find(p => p.id === entry.location.plotId);
+
+  // ── Buying ──
+  view.append(section(S.buyTitle));
+  r.availability = el('div', 'mi-note');
+  const buy = keyValueList([
+    ['price', S.price], ['equipment', S.equipmentTotal], ['stock', S.minStock],
+    ['startup', S.startupTotal], ['after', S.afterBuying],
+  ]);
+  r.buy = buy.refs;
+  setText(r.buy.equipment, formatMoney(equipmentCost(entry)));
+  setText(r.buy.stock, formatMoney(entry.setup?.minStockValue || 0));
+  r.buyBtn = button('', { variant: 'green', onClick: () => confirmBuy(entry) });
+  r.manageBtn = button(S.manageButton, { variant: 'orange', onClick: () => openPanel('business', entry.id) });
+  view.append(r.availability, buy.root, r.buyBtn, r.manageBtn);
+
+  // ── Estimates ──
+  const roles = staffRoles(entry, def);
+  const wages = roles.reduce((sum, x) => sum + x.wagePerDay * x.slots, 0);
+  const est = entry.estimates;
+  const range = (pair, fmt) => (pair ? fill(S.demandValue, { min: fmt(pair[0]), max: fmt(pair[1]) }) : '—');
+  view.append(section(S.estimates), pairs([
+    [S.rent, formatMoney(entry.operating?.rentPerDay || 0)],
+    [S.wages, formatMoney(wages)],
+    [S.utilities, formatMoney(entry.operating?.utilitiesPerDay || 0)],
+    [S.runningTotal, formatMoney(plannedRunningCost(entry, def))],
+    [S.demand, range(est?.customersPerDay, n => n)],
+    [S.revenueRange, range(est?.revenuePerDay, n => formatMoney(n))],
+  ]).root, el('div', 'mi-note', S.estimatesNote));
+
   view.append(section(S.location));
   if (plot) {
     const c = card({
@@ -89,30 +128,13 @@ function build(view, entry) {
   view.append(r.reqRoot);
 
   view.append(section(S.costs));
-  if (entry.status === 'playable') {
-    view.append(el('div', 'mi-note', entry.purchase?.note || S.startNote));
-  } else {
-    const land = plot?.price || 0;
-    const equip = equipmentCost(entry);
-    view.append(pairs([
-      [S.land, formatMoney(land)],
-      ...entry.equipment.map(e => [e.name, formatMoney(e.cost)]),
-      [S.total, formatMoney(land + equip)],
-    ]).root);
-  }
-
-  view.append(section(S.running));
-  const roles = staffRoles(entry, def);
-  const wages = roles.reduce((sum, x) => sum + x.wagePerDay * x.slots, 0);
-  if (def) {
-    view.append(pairs([[S.wages, formatMoney(wages)]]).root, el('div', 'mi-note', S.liveCostsNote));
-  } else {
-    view.append(pairs([
-      [S.wages, formatMoney(wages)],
-      [S.utilities, formatMoney(entry.operating?.utilitiesPerDay || 0)],
-      [S.total, formatMoney(plannedRunningCost(entry, def))],
-    ]).root);
-  }
+  const land = plot?.price || 0;
+  view.append(pairs([
+    [S.land, formatMoney(land)],
+    ...(entry.equipment || []).map(e => [e.name, formatMoney(e.cost)]),
+    [S.minStock, formatMoney(entry.setup?.minStockValue || 0)],
+    [S.total, formatMoney(startupCost(entry, plot, 'available'))],
+  ]).root);
 
   if (def) {
     view.append(section(S.products), el('div', 'mi-note', fill(S.spazaProducts, { n: def.products.length })));
@@ -148,6 +170,54 @@ function build(view, entry) {
     .map(([k, a]) => [S.artLabels[k] || k, S.artStatus[a.status] || a.status])).root);
 }
 
+async function confirmBuy(entry) {
+  const check = checkBusinessPurchase(entry.id);
+  if (!check.ok) {
+    if (check.reason === 'cant_afford') showToast(fill(S.availability.cant_afford, { short: formatMoney(check.shortfall) }), { kind: 'warning' });
+    return;
+  }
+  const plotId = entry.location.plotId;
+  const plot = TOWNSHIP_WORLD.plots.find(p => p.id === plotId);
+  const price = formatMoney(check.price);
+  const ok = await confirmDialog({
+    title: fill(S.confirmTitle, { name: entry.name }),
+    body: fill(S.confirmBody, {
+      price,
+      after: formatMoney(G.money - check.price),
+      startup: formatMoney(startupCost(entry, plot, plotStatus(plotId))),
+    }),
+    confirmLabel: fill(S.confirmButton, { price }),
+    art: businessArt(entry),
+  });
+  if (!ok) return;
+  const res = buyBusiness(entry.id);
+  if (!res.ok) {
+    if (res.reason === 'cant_afford') showToast(fill(S.availability.cant_afford, { short: formatMoney(res.shortfall) }), { kind: 'warning' });
+    return;
+  }
+  showToast(fill(S.bought, { name: entry.name }), { kind: 'success' });
+  openPanel('business', entry.id);
+}
+
+function refreshBuy(o) {
+  const check = checkBusinessPurchase(r.id);
+  const entry = getCatalogEntry(r.id);
+  const plotId = entry.location.plotId;
+  const owned = o.state === 'owned';
+  let key = owned ? 'owned' : o.state;
+  if (!owned && !check.ok && check.reason === 'not_playable' && o.state !== 'coming_soon') key = 'not_playable';
+  setText(r.availability, fill(S.availability[key] || '', { short: formatMoney(check.shortfall || 0) }));
+  setText(r.buy.price, formatMoney(check.price || 0));
+  setText(r.buy.startup, formatMoney(startupCost(entry, TOWNSHIP_WORLD.plots.find(p => p.id === plotId), plotStatus(plotId))));
+  const after = G.money - (check.price || 0);
+  setText(r.buy.after, owned ? '—' : formatMoney(after));
+  r.buy.after.classList.toggle('neg', !owned && after < 0);
+  r.buyBtn.hidden = owned;
+  r.buyBtn.disabled = !check.ok;
+  r.buyBtn.setLabel(fill(S.buyButton, { price: formatMoney(check.price || 0) }));
+  r.manageBtn.hidden = !owned;
+}
+
 function mount(view) {
   r = { view, id: null };
 }
@@ -167,8 +237,9 @@ function refresh() {
   if (!o) return;
   r.chip.setTone(STATE_TONE[o.state]);
   setText(r.chip, B.states[o.state]);
-  setText(r.statusNote, o.state === 'owned' ? S.ownedText : S.comingSoonText);
-  r.statusNote.hidden = o.state !== 'owned' && o.state !== 'coming_soon';
+  refreshBuy(o);
+  setText(r.statusNote, S.comingSoonText);
+  r.statusNote.hidden = o.state !== 'coming_soon';
   if (r.missing) r.missing.hidden = o.state !== 'coming_soon';
   if (r.plot) {
     const st = plotStatus(r.plot.id);

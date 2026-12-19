@@ -22,31 +22,31 @@ Township runs save to the device and continue on the next visit. While the game 
 One `localStorage` entry, `monetise-ikasi.save`, holds a JSON envelope:
 
 ```
-{ format: 'monetise-ikasi-save', version: 3, savedAt, lastActiveAt, sessionId, checksum, data }
+{ format: 'monetise-ikasi-save', version: 4, savedAt, lastActiveAt, sessionId, checksum, data }
 ```
 
 - `savedAt` and `lastActiveAt` are milliseconds since 1970 (device clock).
 - `sessionId` identifies the browser tab that wrote the save.
 - `checksum` is FNV-1a over the `data` JSON. It detects damage, not cheating: the save is on the player's own device.
 
-`data` (version 3):
+`data` (version 4):
 
 | Field | Contents |
 |-------|----------|
 | `companyType` | Business type picked at start |
 | `money`, `totalRevenue`, `reputation`, `debt`, `loanCount`, `gameWon` | Economy |
 | `day`, `dayTicks`, `week` | Calendar, including progress through the current day |
-| `business` | Spaza ledger: per product `shelf`, `store`, `avgCostCents`, `soldTotal`; `today`, `yesterday`, `lifetime` accounts; `recentTx`, `nextTxId` (duplicate-sale protection keeps working after a load); `openingStockCents`; `customerStats`; `stats { daysClosed, profitableDays }`; `demand { ticks, arrivals }` (live play only) |
+| `business` | Ledger of the owned playable business, `null` until one is bought: per product `shelf`, `store`, `avgCostCents`, `soldTotal`; `today`, `yesterday`, `lifetime` accounts; `recentTx`, `nextTxId` (duplicate-sale protection keeps working after a load); `openingStockCents`; `customerStats`; `stats { daysClosed, profitableDays, expensesCents }` (trading days, profitable days, every day-close expense since purchase); `demand { ticks, arrivals }` (live play only) |
 | `staff` | Every employee except the owner: `roleKey`, `name`, `characterId`, `stationRoom`, `salary`, `mood`, `energy`, `skill` |
 | `world` | `plots` (plot statuses) and `expansions` (land bought, in purchase order) |
 | `progress` | `level`, `bonusXp`, `completed[]`, `claimed[]` (missions), `achievements { id: day earned }` |
-| `empire` | Owned businesses: `businesses { id: { plotId, upgrades[], openedDay } }` (`src/empire.js`, `docs/BUSINESS_FRAMEWORK.md`) |
+| `empire` | Owned businesses: `businesses { id: { plotId, status ('setup' / 'operational' / 'closed'), purchasedDay, openedDay (null until opened), upgrades[], equipment[], costs { purchaseCents, setupCents, upgradesCents } } }` and `log[]` (last 100 purchases, hires, openings and closings) (`src/empire.js`, `docs/BUSINESS_FRAMEWORK.md`) |
 | `notices` | Notification log (last 60) |
 | `firedEventIds` | One-off random events already seen |
 
 **Not saved** (rebuilt or temporary): customers on the map, particles, camera position and zoom, selection, open panels, game speed, and the owner's figure (recreated). Rooms are not saved: township rooms come from the fixed plan, and the township UI cannot place new ones.
 
-On load, ownership is restored first (upgrades set shelf and storeroom capacities) and fitted to the business catalogue: unknown businesses and upgrades are dropped, and so is an upgrade whose prerequisite is missing (`normaliseEmpire`).
+On load, ownership is restored first (upgrades set shelf and storeroom capacities) and fitted to the business catalogue: unknown businesses, upgrades and equipment are dropped, and so is an upgrade whose prerequisite is missing (`normaliseEmpire`). A save with no business (a new game before the first purchase) loads with cash only. Idle income is settled only for an operational business.
 
 Then the ledger is fitted to the current catalogue, using the definition with the owned upgrades applied:
 - products added since the save start empty;
@@ -56,13 +56,14 @@ Then the ledger is fitted to the current catalogue, using the definition with th
 
 ## Versions and migrations
 
-`SAVE_VERSION` is 3. `MIGRATIONS[n]` turns version *n* data into *n + 1*, and loading applies every step in order. A save from a **newer** version is never loaded or overwritten; this tab then runs without saving and tells the player.
+`SAVE_VERSION` is 4. `MIGRATIONS[n]` turns version *n* data into *n + 1*, and loading applies every step in order. A save from a **newer** version is never loaded or overwritten; this tab then runs without saving and tells the player.
 
 | Version | Change |
 |---------|--------|
 | 1 | First format: the state of commit `9c79a6b` (missions without achievements, ledger without day stats or demand counters). No version-1 save was ever written by a released build; it is kept as the reference migration and tested. |
 | 2 | Adds `progress.achievements`, `business.stats` (days closed are rebuilt as `day − 1`) and `business.demand` |
 | 3 | Adds `empire`: the running business becomes an owned business on its catalogue plot with no upgrades |
+| 4 | Business lifecycle. An existing owner keeps the business **open**, with every item of equipment, its plot marked owned, cash, stock and staff unchanged, and zero recorded purchase costs (the game gave it to them). Adds `empire.log`. Only new games start with R5,000 and no business |
 
 To change the format:
 1. bump `SAVE_VERSION`;
@@ -242,7 +243,8 @@ Business Owner (level 7, 1,900 XP) follows around day 22 at that rate. Mogul and
   - truncated, edited and foreign saves rejected;
   - newer version refused;
   - malformed data rejected;
-  - v1 → v3 and v2 → v3 migrations;
+  - v1, v2 and v3 → v4 migrations (an existing spaza owner keeps the open, equipped shop);
+  - a new game with nothing bought, and a business under setup, round-trip;
   - ownership fitted to the catalogue;
   - ledger fitted to the catalogue;
   - restored ledger keeps rejecting old transaction ids.

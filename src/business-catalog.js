@@ -13,6 +13,11 @@
 //   building.sprite   key in assets/world/township/township.json "buildings"
 //   characterId       key in assets/characters/characters.json
 //   icon / art paths  files under assets/
+// Buying a business pays for its premises (the plot's `price` in
+// world-config.js). `setup` lists what must be done before it can open:
+// its `equipment`, at least `minStockValue` rands of stock at cost, and
+// one person in each staff role. `estimates` are planning ranges shown in
+// the marketplace, not promises.
 // `status` records what the library audit found: ready (in the game
 // files), blocked (exists but carries a third-party mark, see
 // docs/TRADEMARK_REPLACEMENTS.md) or missing (not supplied yet).
@@ -37,10 +42,16 @@ export const BUSINESS_CATALOG = [
     model: 'retail',
     playableDef: 'spaza_shop',          // BUSINESSES key in business-config.js
     location: { plotId: 'lot_spaza' },
-    purchase: { note: 'Owned from the start; the shop room is charged at its build cost when the game starts.' },
     unlock: {},
-    // Rent comes from the room costs (economy.js); wages from the staff.
-    operating: { utilitiesPerDay: 0 },
+    // Rent comes from the shop's room costs (economy.js); wages from the staff.
+    operating: { utilitiesPerDay: 0, rentPerDay: 20 },
+    equipment: [
+      { id: 'shelving', name: 'Shelving and display racks', cost: 350 },
+      { id: 'counter_till', name: 'Counter and till', cost: 250 },
+      { id: 'drinks_fridge', name: 'Drinks fridge', cost: 400 },
+    ],
+    setup: { minStockValue: 500 },
+    estimates: { customersPerDay: [14, 22], revenuePerDay: [250, 450] },
     upgrades: [
       {
         id: 'storeroom_racks', title: 'Storeroom racks', cost: 1500,
@@ -71,7 +82,9 @@ export const BUSINESS_CATALOG = [
     playableDef: null,
     location: { plotId: 'plot_kota' },
     unlock: { totalRevenue: 25000, level: 5, owns: ['spaza_shop'] },
-    operating: { utilitiesPerDay: 35 },   // gas and electricity for the fryers
+    operating: { utilitiesPerDay: 35, rentPerDay: 30 },   // gas and electricity for the fryers
+    setup: { minStockValue: 600 },
+    estimates: { customersPerDay: [20, 35], revenuePerDay: [500, 1000] },
     // Made to order. recipe: ingredient id -> units per item.
     products: [
       { id: 'kota_quarter', name: 'Quarter kota', price: 30, prepSeconds: 90, recipe: { bread_quarter: 1, chips_portion: 1, polony_slice: 2, atchar: 1 } },
@@ -135,7 +148,9 @@ export const BUSINESS_CATALOG = [
     playableDef: null,
     location: { plotId: 'plot_barber' },
     unlock: { totalRevenue: 75000, level: 7, owns: ['kota_takeaway'] },
-    operating: { utilitiesPerDay: 20 },
+    operating: { utilitiesPerDay: 20, rentPerDay: 25 },
+    setup: { minStockValue: 200 },
+    estimates: { customersPerDay: [8, 16], revenuePerDay: [350, 800] },
     // minutes: chair time. consumables: id -> units per service.
     services: [
       { id: 'haircut', name: 'Haircut', price: 50, minutes: 25, consumables: { blade: 1, neck_strip: 1 } },
@@ -191,7 +206,9 @@ export const BUSINESS_CATALOG = [
     playableDef: null,
     location: { plotId: 'plot_east' },
     unlock: { totalRevenue: 150000, level: 9, owns: ['barber_shop'] },
-    operating: { utilitiesPerDay: 45 },   // water and electricity
+    operating: { utilitiesPerDay: 45, rentPerDay: 35 },   // water and electricity
+    setup: { minStockValue: 400 },
+    estimates: { customersPerDay: [8, 18], revenuePerDay: [500, 1300] },
     services: [
       { id: 'basic_wash', name: 'Outside wash', price: 60, minutes: 20, consumables: { water_load: 1, soap: 1 } },
       { id: 'wash_vacuum', name: 'Wash and vacuum', price: 90, minutes: 35, consumables: { water_load: 1, soap: 1 } },
@@ -244,7 +261,9 @@ export const BUSINESS_CATALOG = [
     playableDef: null,
     location: { plotId: 'plot_corner' },
     unlock: { totalRevenue: 250000, level: 10, owns: ['car_wash'] },
-    operating: { utilitiesPerDay: 30 },
+    operating: { utilitiesPerDay: 30, rentPerDay: 25 },
+    setup: { minStockValue: 400 },
+    estimates: { customersPerDay: [5, 10], revenuePerDay: [500, 1400] },
     services: [
       { id: 'wash_blow', name: 'Wash and blow-dry', price: 120, minutes: 45, consumables: { shampoo: 1, treatment: 1 } },
       { id: 'cornrows', name: 'Cornrows', price: 150, minutes: 60, consumables: { hair_oil: 1 } },

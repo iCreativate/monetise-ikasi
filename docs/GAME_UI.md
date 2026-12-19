@@ -37,13 +37,14 @@ The text-size setting multiplies that root size by 0.9, 1 or 1.12. Tested at 844
 
 | Panel | Status | What works |
 |-------|--------|-----------|
-| Businesses | Functional | Shop card, cash, stock value, reputation, staff, low-stock alert, today's and yesterday's profit and loss, loan debt and weekly interest while in debt, "View shop" camera jump. "Grow your empire" lists the five businesses in the approved order with Owned / Coming soon and the requirements still to meet |
-| Business opportunity | Functional (read-only) | Opened by Details: building art or icon, Coming soon with what is still to come, plot with "View site", live unlock progress, cost to open, running costs, menu or services, stock it uses, staff, customers, upgrade path, artwork status (`docs/BUSINESS_FRAMEWORK.md`) |
-| Inventory | Functional | Every product with item art, shelf bar, storeroom level and status. Restock shelves. Order all low stock (with confirmation). |
+| Businesses | Functional | Opens first in a new game. Getting-started checklist (buy, equip, stock, hire, open, first sale) until the first sale; cash, businesses owned, businesses open, staff; loan debt while in debt. "Your businesses" lists each owned business with its status and takings and net profit (or setup progress) and Manage. "Business marketplace" lists the five businesses in the approved order with For sale / Cannot afford / Locked / Coming soon / Owned, the price and cost to open, the shortfall or the requirements still to meet |
+| Business | Functional | One owned business (Manage). Before opening: setup checklist with Buy for each item of equipment, opening stock against the minimum (Buy stock opens Inventory), Hire for each staff role, and Open for trade (disabled until every step is done). Once open: cash, stock value, reputation, staff, low-stock alert, Manage stock, View shop, today's and yesterday's profit and loss, Close temporarily (with confirmation) or Reopen. Always: purchase price, amount invested, value, takings, expenses, net profit, employees, upgrades |
+| Business opportunity | Functional | Opened by Details: building art or icon, Coming soon with what is still to come, availability, purchase price, equipment, minimum stock, cost to open, cash after buying, Buy (confirmation; shortfall explained) or Manage, estimated rent, wages, utilities, running cost, customers and takings per day, plot with "View site", live unlock progress, equipment list, menu or services, stock it uses, staff, customers, upgrade path, artwork status (`docs/BUSINESS_FRAMEWORK.md`) |
+| Inventory | Functional | Says to buy a business first until one is owned. Every product with item art, shelf bar, storeroom level and status. Restock shelves. Order all low stock (with confirmation). |
 | Buy stock | Functional | Quantity stepper, usual and max quick picks, total and cash after, buy through `orderProduct()`. Disabled with a reason when the storeroom is full or cash is short; large orders ask for confirmation. |
-| Build | Functional | Buy the back yard (confirmation, same code as tapping the land). Shop upgrades: storeroom racks and second drinks fridge, bought with confirmation, with the reason shown when not possible. Plots for new businesses: price, planned business, status; the buy button stays disabled ("Not for sale yet") while the planned business is configuration only. |
-| Missions | Functional | Level card with rank and next rank, XP explanation, 11 missions with live progress, claim for XP |
-| Employees | Functional | Everyone in `G.agents`: portrait (sprite characters), role, wage, live status, energy, mood, "Find on map". Tapping a character in the world opens their card. Hire staff shows each role, how many are filled and why no one can be hired (one person per character). |
+| Build | Functional | Buy the back yard (confirmation, same code as tapping the land). Upgrades for the owned business (none until one is bought): storeroom racks and second drinks fridge, bought with confirmation, with the reason shown when not possible. Plots for new businesses: price, planned business, status; the buy button stays disabled ("Not for sale yet") while the planned business is configuration only. |
+| Missions | Functional | Level card with rank and next rank, XP explanation, 13 missions (starting with buying and opening the first business) with live progress, claim for XP |
+| Employees | Functional | Everyone in `G.agents`: portrait (sprite characters), role, wage, live status, energy, mood, "Find on map". Tapping a character in the world opens their card. Hire staff shows each role of the owned business, how many are filled, a Hire button for an open position, or why no one can be hired (one person per character). |
 | More | Functional | Settings, Notifications, Achievements, Save game, How to play, About & credits |
 | Achievements | Functional | 14 badges with tier, progress and the day earned; awarded automatically |
 | Save game | Functional | Last saved, Save now, warnings (storage blocked, write failed, other tab), idle-income rules, start a new game (deletes the save) |
@@ -99,7 +100,7 @@ It also sets `officeEvents: false`, which turns off the office random events (in
 
 ## Start-up
 
-Every run opens with the loading screen, then the splash, then (on a new game) the welcome briefing and picker. The briefing and picker are the upstream modals restyled for township runs. With a save, Continue starts the saved run directly. See `docs/BRAND_ASSETS.md` for the art.
+Every run opens with the loading screen, then the splash, then (on a new game) the welcome briefing: R5,000, no business, and the steps to the first sale (`GAME_UI.strings.onboarding`). Its Start button begins the run with the Businesses marketplace open; township runs have no company picker (the upstream picker is kept for office runs). With a save, Continue starts the saved run directly. See `docs/BRAND_ASSETS.md` for the art.
 
 ## Art
 

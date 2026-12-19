@@ -31,7 +31,8 @@ import { initHudPopovers } from './ui/hud-popover.js';
 import { aiCeoTick, toggleAiCeo, enableAiCeo } from './ai-ceo.js';
 import { TOWNSHIP_WORLD } from './world-config.js';
 import { isTownshipEnabled, getTownshipPlan, buildTownshipMap, startTownship, updateWorld, selectWorld, getStartCamera } from './world.js';
-import { SPAZA_BUSINESS, startBusiness, restoreBusiness } from './business.js';
+import { SPAZA_BUSINESS, restoreBusiness } from './business.js';
+import { NEW_GAME } from './new-game-config.js';
 import { readSavedGame, applySavedState, startSaving, discardSave } from './save.js';
 import { showAwaySummary, showLoadNotice } from './ui/game-panels/save.js';
 import { loadCharacterLibrary, characterLibrary } from './character-anim.js';
@@ -44,6 +45,8 @@ import { initBoot, markBootReady, brandStartScreens } from './ui/boot.js';
 import {
   enableGameUi, startGameUi, updateGameUi, isGameUiActive, toggleGameSection, showAgentInUi,
 } from './ui/game-ui.js';
+import { openPanel } from './ui/sheet.js';
+import { GAME_UI } from './ui-config.js';
 
 // roundRect polyfill
 const ctx = document.getElementById('game').getContext('2d');
@@ -96,11 +99,12 @@ const lp = plan.lobbyPos;
 placeRoom('lobby', lp.x, lp.y, 5, 3);
 
 if (township) {
+  G.businessRun = true;
   enableGameUi();
-  // Roads, yard path and the player's spaza
+  // Roads, yard path and the plots (the spaza premises are for sale)
   buildTownshipMap();
   brandStartScreens();
-  showBusinessBriefing(SPAZA_BUSINESS);
+  showBusinessBriefing(GAME_UI.strings.onboarding.briefing, { cash: formatMoney(NEW_GAME.startCash) });
   const cam = getStartCamera();
   centerOn(cam.x, cam.y, cam.zoom);
 } else {
@@ -177,6 +181,12 @@ if (missionBtn) {
   missionBtn.addEventListener('click', () => {
     resumeAudioCtx();
     sfxClick();
+    // The township has no company picker: the player starts with cash and
+    // chooses a business in the marketplace.
+    if (township) {
+      beginRun(Object.keys(TOWNSHIP_WORLD.startCompanies)[0]);
+      return;
+    }
     // Hide welcome, show company picker
     missionModal.style.display = 'none';
     pickerModal.style.display = 'flex';
@@ -184,14 +194,14 @@ if (missionBtn) {
 }
 
 // ─── Run start (new game or saved game) ───────────────────
-// `restored` comes from applySavedState(): the business continues from the
-// save instead of buying opening stock.
+// `restored` comes from applySavedState(): the business, if one was bought,
+// continues from the save. A new township game starts with cash only.
 function beginRun(companyType, restored = null) {
   G.companyType = companyType;
   const companyDef = COMPANY_TYPES[companyType];
   G.unlockedRooms = new Set(companyDef.startUnlocked);
-  const business = township && SPAZA_BUSINESS.companyType === companyType ? SPAZA_BUSINESS : null;
-  if (township) startTownship({ chargePrebuilt: !business && !restored });
+  if (township) startTownship({ chargePrebuilt: false });
+  if (township && !restored) G.money = NEW_GAME.startCash;
 
   missionModal.style.display = 'none';
   pickerModal.style.display = 'none';
@@ -209,18 +219,17 @@ function beginRun(companyType, restored = null) {
   G.agents.push(ceo);
   G.ceo = ceo;
   const staffSpawn = { x: ceoLp.x + 3, y: ceoLp.y + 1 };
-  if (business && restored?.business) {
+  if (township && restored?.business) {
     restoreBusiness(restored.business, restored.staff, staffSpawn);
-    showBusinessButton();
-  } else if (business) {
-    startBusiness(business, staffSpawn);
     showBusinessButton();
   }
   startGameUi();
 
-  if (business) {
+  if (township) {
     const away = startSaving({ onAway: showTimeAway });
     if (away) showTimeAway(away);
+    // New games begin in the marketplace.
+    if (!restored) openPanel('businesses');
   }
 }
 

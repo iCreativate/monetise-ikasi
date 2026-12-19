@@ -39,6 +39,8 @@ export const RANKS = [
 
 // Missions are claimed by the player, in any order.
 export const MISSIONS = [
+  { id: 'first_business', title: 'Your own business', text: 'Buy your first business from the marketplace.', goal: { type: 'businessesOwned', target: 1 }, xp: 30 },
+  { id: 'open_business', title: 'Open for trade', text: 'Equip, stock and staff your business, then open it.', goal: { type: 'businessesOpened', target: 1 }, xp: 40 },
   { id: 'first_sale', title: 'First customer', text: 'Serve your first customer.', goal: { type: 'sales', target: 1 }, xp: 25 },
   { id: 'first_order', title: 'Call the wholesaler', text: 'Buy stock from the wholesaler.', goal: { type: 'stockOrder', target: 1 }, xp: 40 },
   { id: 'ten_customers', title: 'Busy counter', text: 'Serve 10 customers.', goal: { type: 'sales', target: 10 }, xp: 50 },

@@ -3,6 +3,9 @@
 
 import assert from 'node:assert/strict';
 import { SPAZA_BUSINESS as DEF } from '../src/business-config.js';
+import { NEW_GAME } from '../src/new-game-config.js';
+import { getCatalogEntry, startupCost } from '../src/business-registry.js';
+import { TOWNSHIP_WORLD } from '../src/world-config.js';
 import {
   toCents, createLedger, quotePurchase, purchaseStock, affordableQty, restockShelf,
   restockAll, neediestShelf, sellBasket, newTxId, closeDay, inventoryValueCents,
@@ -31,17 +34,23 @@ test('catalogue: every product has valid numbers and a positive margin', () => {
   }
 });
 
-test('new game starts with empty shelves and starter stock fits startCash', () => {
-  assert.equal(DEF.openingStockBudget, 0, 'no auto-bought opening stock');
-  const { ledger, wallet } = fresh(DEF.startCash);
+test('a bought spaza starts empty; a first order meets the opening-stock minimum within new-game cash', () => {
+  const entry = getCatalogEntry(DEF.id);
+  const plot = TOWNSHIP_WORLD.plots.find(p => p.id === entry.location.plotId);
+  const { ledger } = fresh();
+  assert.equal(inventoryValueCents(DEF, ledger), 0, 'no stock on a new ledger');
+  // Cash left after buying the premises and equipment.
+  const left = NEW_GAME.startCash - startupCost(entry, plot, 'available') + entry.setup.minStockValue;
+  const wallet = { cents: toCents(left) };
   let spent = 0;
   for (const p of DEF.products) {
     const r = purchaseStock(DEF, ledger, wallet, p.id, p.openingQty);
     assert.ok(r.ok, p.id);
     spent += r.costCents;
   }
-  assert.ok(spent <= toCents(DEF.startCash), `spent ${spent / 100}`);
-  assert.equal(wallet.cents, toCents(DEF.startCash) - spent, 'cash fell by exactly the stock cost');
+  assert.ok(spent >= toCents(entry.setup.minStockValue), `first order ${spent / 100} meets the minimum`);
+  assert.equal(wallet.cents, toCents(left) - spent, 'cash fell by exactly the stock cost');
+  assert.ok(wallet.cents >= 0);
   assert.equal(inventoryValueCents(DEF, ledger), spent, 'stock value equals what was paid');
 });
 
@@ -122,7 +131,7 @@ test('restock: unit limit per action and neediest shelf first', () => {
 });
 
 function stocked() {
-  const f = fresh(DEF.startCash);
+  const f = fresh(NEW_GAME.startCash);
   for (const p of DEF.products) purchaseStock(DEF, f.ledger, f.wallet, p.id, p.openingQty);
   restockAll(DEF, f.ledger);
   return f;

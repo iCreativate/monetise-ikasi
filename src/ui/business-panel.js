@@ -180,14 +180,11 @@ export function toggleBusinessPanel(force) {
   }
 }
 
-// Replaces the office-game welcome text; strings come from the business config.
-export function showBusinessBriefing(def) {
-  const b = def.strings.briefing;
+// Replaces the office-game welcome text. b: { desc, goal, steps, tip }
+// from ui-config.js; {placeholders} in desc are filled from vars.
+export function showBusinessBriefing(b, vars = {}) {
   const set = (id, html) => { const e = document.getElementById(id); if (e) e.innerHTML = html; };
-  set('mission-desc', fill(b.desc, {
-    cash: formatCents(toCents(def.startCash)),
-    budget: formatCents(toCents(def.openingStockBudget)),
-  }));
+  set('mission-desc', fill(b.desc, vars));
   set('mission-goal', b.goal);
   set('mission-steps', b.steps.map((s, i) => `<div>${i + 1}. ${s}</div>`).join(''));
   set('mission-tip', b.tip);

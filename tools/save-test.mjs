@@ -33,7 +33,7 @@ function business({ stocked = true, liveDays = 3, arrivals = 30 } = {}) {
   const b = createLedger(DEF);
   b.openingStockCents = 0;
   b.customerStats = { arrived: 0, paid: 0, lost: { nothing: 0, too_dear: 0, just_looking: 0, walk_out: 0, impatient: 0 } };
-  b.stats = { daysClosed: 0, profitableDays: 0 };
+  b.stats = { daysClosed: 0, profitableDays: 0, expensesCents: 0 };
   b.demand = { ticks: liveDays * DAY_TICKS, arrivals };
   if (stocked) {
     const w = { cents: toCents(100000) };
@@ -41,6 +41,16 @@ function business({ stocked = true, liveDays = 3, arrivals = 30 } = {}) {
     restockAll(DEF, b);
   }
   return b;
+}
+
+const SPAZA_EQUIPMENT = ['shelving', 'counter_till', 'drinks_fridge'];
+const ZERO_COSTS = { purchaseCents: 0, setupCents: 0, upgradesCents: 0 };
+
+function spazaRecord(overrides = {}) {
+  return {
+    plotId: 'lot_spaza', status: 'operational', purchasedDay: 1, openedDay: 1,
+    upgrades: [], equipment: [...SPAZA_EQUIPMENT], costs: { ...ZERO_COSTS }, ...overrides,
+  };
 }
 
 function gameData(overrides = {}) {
@@ -54,7 +64,7 @@ function gameData(overrides = {}) {
     progress: { level: 2, bonusXp: 65, completed: ['first_sale', 'first_order'], claimed: ['first_sale'], achievements: { regulars: 3 } },
     notices: { items: [{ id: 1, text: 'hi', kind: 'info', day: 1 }], nextId: 2, seen: 1 },
     firedEventIds: ['ev1'],
-    empire: { businesses: { spaza_shop: { plotId: 'lot_spaza', upgrades: ['storeroom_racks'], openedDay: 1 } } },
+    empire: { businesses: { spaza_shop: spazaRecord({ upgrades: ['storeroom_racks'] }) }, log: [] },
     ...overrides,
   };
 }
@@ -167,23 +177,82 @@ test('v2 save gains an ownership record for its business', () => {
   const d = decodeSave(JSON.stringify(env));
   assert.ok(d.ok, d.reason);
   assert.equal(d.migratedFrom, 2);
-  assert.deepEqual(d.save.data.empire, { businesses: { spaza_shop: { plotId: 'lot_spaza', upgrades: [], openedDay: 1 } } });
+  assert.deepEqual(d.save.data.empire, { businesses: { spaza_shop: spazaRecord() }, log: [] });
   const none = { ...gameData({ business: null }) };
   delete none.empire;
   const b2 = JSON.stringify(none);
   const d2 = decodeSave(JSON.stringify({ format: SAVE_FORMAT, version: 2, savedAt: T0, checksum: checksum(b2), data: none }));
-  assert.deepEqual(d2.save.data.empire, { businesses: {} });
+  assert.deepEqual(d2.save.data.empire, { businesses: {}, log: [] });
+});
+
+test('v3 spaza owner keeps the shop open, equipped and paid for', () => {
+  const v3 = gameData({
+    world: { plots: { kota_site: 'available' }, expansions: ['spaza_backyard'] },
+    empire: { businesses: { spaza_shop: { plotId: 'lot_spaza', upgrades: ['storeroom_racks'], openedDay: 1 } } },
+  });
+  const body = JSON.stringify(v3);
+  const d = decodeSave(JSON.stringify({ format: SAVE_FORMAT, version: 3, savedAt: T0, lastActiveAt: T0, checksum: checksum(body), data: v3 }));
+  assert.ok(d.ok, d.reason);
+  assert.equal(d.migratedFrom, 3);
+  const data = d.save.data;
+  assert.deepEqual(data.empire.businesses.spaza_shop, spazaRecord({ upgrades: ['storeroom_racks'] }));
+  assert.deepEqual(data.empire.log, []);
+  assert.equal(data.world.plots.lot_spaza, 'owned', 'the premises stay theirs');
+  assert.equal(data.world.plots.kota_site, 'available');
+  assert.equal(data.money, v3.money, 'cash is not touched');
+  assert.deepEqual(data.business, JSON.parse(JSON.stringify(v3.business)), 'ledger and stock carry over');
+  assert.equal(data.staff.length, 1, 'staff carry over');
+});
+
+test('v4 new game with nothing bought round-trips', () => {
+  const data = gameData({
+    money: 5000, totalRevenue: 0, business: null, staff: [],
+    world: { plots: {}, expansions: [] },
+    empire: { businesses: {}, log: [] },
+  });
+  const d = decodeSave(encodeSave(data, { savedAt: T0, lastActiveAt: T0, sessionId: 'n' }));
+  assert.ok(d.ok, d.reason);
+  assert.equal(d.save.data.business, null);
+  assert.deepEqual(d.save.data.empire, { businesses: {}, log: [] });
+  assert.equal(d.save.data.money, 5000);
+});
+
+test('a business under setup round-trips with its status, equipment and costs', () => {
+  const rec = spazaRecord({
+    status: 'setup', purchasedDay: 3, openedDay: null, equipment: ['shelving'],
+    costs: { purchaseCents: 120000, setupCents: 35000, upgradesCents: 0 },
+  });
+  const log = [
+    { day: 3, businessId: 'spaza_shop', kind: 'purchase', amountCents: -120000, label: 'Spaza Shop' },
+    { day: 3, businessId: 'spaza_shop', kind: 'equipment', amountCents: -35000, label: 'Shelving' },
+  ];
+  const data = gameData({ staff: [], empire: { businesses: { spaza_shop: rec }, log } });
+  const d = decodeSave(encodeSave(data, { savedAt: T0, lastActiveAt: T0, sessionId: 's' }));
+  assert.ok(d.ok, d.reason);
+  const e = normaliseEmpire(d.save.data.empire);
+  assert.deepEqual(e.businesses.spaza_shop, rec);
+  assert.deepEqual(e.log, log);
+});
+
+test('a save with an unknown business status is rejected as invalid', () => {
+  const data = gameData({ empire: { businesses: { spaza_shop: spazaRecord({ status: 'haunted' }) }, log: [] } });
+  assert.equal(decodeSave(encodeSave(data, { savedAt: T0, lastActiveAt: T0, sessionId: 'x' })).reason, 'invalid');
 });
 
 test('ownership is fitted to the catalogue on load', () => {
   const e = normaliseEmpire({ businesses: {
-    spaza_shop: { plotId: 'lot_spaza', upgrades: ['second_fridge', 'gold_till'], openedDay: 2 },
+    spaza_shop: { plotId: 'lot_spaza', upgrades: ['second_fridge', 'gold_till'], openedDay: 2, equipment: ['shelving', 'laser_till'] },
     space_station: { plotId: 'x', upgrades: [] },
   } });
   assert.deepEqual(Object.keys(e.businesses), ['spaza_shop']);
   assert.deepEqual(e.businesses.spaza_shop.upgrades, [], 'unknown dropped; fridge without racks dropped');
+  assert.deepEqual(e.businesses.spaza_shop.equipment, ['shelving'], 'unknown equipment dropped');
   const ok = normaliseEmpire({ businesses: { spaza_shop: { upgrades: ['second_fridge', 'storeroom_racks'] } } });
-  assert.deepEqual(ok.businesses.spaza_shop, { plotId: 'lot_spaza', upgrades: ['storeroom_racks', 'second_fridge'], openedDay: 1 });
+  assert.deepEqual(ok.businesses.spaza_shop, {
+    plotId: 'lot_spaza', status: 'setup', purchasedDay: 1, openedDay: null,
+    upgrades: ['storeroom_racks', 'second_fridge'], equipment: [], costs: { ...ZERO_COSTS },
+  });
+  assert.deepEqual(ok.log, []);
 });
 
 test('ledger is fitted to the current catalogue on load', () => {

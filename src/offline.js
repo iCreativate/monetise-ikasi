@@ -116,6 +116,7 @@ export function tradeWhileAway(opts) {
       s.expensesCents += expenses;
       const closed = closeDay(ledger, expenses);
       if (ledger.stats) {
+        ledger.stats.expensesCents = (ledger.stats.expensesCents || 0) + expenses;
         ledger.stats.daysClosed++;
         if (closed.netCents > 0) ledger.stats.profitableDays++;
       }

@@ -1,0 +1,276 @@
+// ═══════════════════════════════════════════════════════════════
+//  MONETISE iKASI — One owned business
+// ═══════════════════════════════════════════════════════════════
+// Before opening: the setup checklist (equipment, opening stock, staff)
+// and the Open button. Once open: today's and yesterday's trading, stock
+// alerts and temporary closing. Always: what the business cost and earned.
+
+import { G } from '../../game.js';
+import { GAME_UI } from '../../ui-config.js';
+import { TOWNSHIP_WORLD } from '../../world-config.js';
+import { getDashboard, formatCents } from '../../business.js';
+import { getCatalogEntry } from '../../business-registry.js';
+import { getPortfolio } from '../../empire.js';
+import {
+  buyEquipment, checkEquipmentPurchase, hireStaff, checkHire, openBusiness, closeBusiness,
+} from '../../ownership.js';
+import { formatMoney } from '../../format.js';
+import { showToast } from '../toast.js';
+import {
+  el, button, card, chip, section, statGrid, keyValueList, setText, fill, confirmDialog,
+} from '../ui-kit.js';
+import { businessArt, STATUS_TONE } from './opportunity.js';
+import { openPanel } from '../sheet.js';
+import { focusTiles } from './focus.js';
+
+const S = GAME_UI.strings.business;
+const B = GAME_UI.strings.businesses;
+const A = GAME_UI.art;
+
+let r = null;
+
+function signedMoney(node, cents) {
+  setText(node, formatCents(cents));
+  node.classList.toggle('neg', cents < 0);
+  node.classList.toggle('pos', cents > 0);
+}
+
+function row() {
+  return getPortfolio().find(x => x.id === r?.id) || null;
+}
+
+function reportShortfall(check) {
+  if (check.reason === 'cant_afford') showToast(fill(S.cantAfford, { short: formatMoney(check.shortfall) }), { kind: 'warning' });
+}
+
+function build(view, entry) {
+  view.replaceChildren();
+  r.steps = {};
+
+  const hero = card({ art: businessArt(entry), title: entry.name, sub: entry.tagline, cls: 'mi-hero' });
+  r.chip = chip('', 'neutral');
+  hero.tail.append(r.chip);
+  view.append(hero.root);
+
+  // ── Setup ──
+  r.setupRoot = el('div');
+  r.setupRoot.append(section(S.setup), el('div', 'mi-note', S.setupIntro));
+  const first = row();
+  for (const step of first.setup.steps) {
+    if (step.type === 'equipment') {
+      const c = card({ art: A.upgrade, title: step.name, sub: formatMoney(step.cost), cls: 'mi-site' });
+      const btn = button(fill(S.buy, { amount: formatMoney(step.cost) }), {
+        variant: 'green', small: true,
+        onClick: () => {
+          const res = buyEquipment(r.id, step.id);
+          if (res.ok) showToast(fill(S.equipmentBought, { name: res.equipment.name, amount: formatMoney(res.equipment.cost) }));
+          else reportShortfall(res);
+        },
+      });
+      c.tail.append(btn);
+      r.setupRoot.append(c.root);
+      r.steps[`equipment:${step.id}`] = { c, btn };
+    } else if (step.type === 'stock') {
+      const c = card({ art: A.chest, title: fill(S.stockStep, { need: formatMoney(step.need) }), cls: 'mi-site' });
+      const btn = button(S.stockButton, { variant: 'orange', small: true, onClick: () => openPanel('inventory') });
+      c.tail.append(btn);
+      r.setupRoot.append(c.root);
+      r.steps.stock = { c, btn };
+    } else if (step.type === 'staff') {
+      const c = card({
+        art: A.staff, title: fill(S.staffStep, { title: step.title.toLowerCase() }),
+        sub: fill(S.staffWage, { amount: formatMoney(step.wagePerDay) }), cls: 'mi-site',
+      });
+      const btn = button(S.hire, {
+        variant: 'green', small: true,
+        onClick: () => {
+          const res = hireStaff(r.id);
+          if (res.ok) showToast(fill(S.staffHired, { name: res.agent.name, title: step.title.toLowerCase() }));
+        },
+      });
+      c.tail.append(btn);
+      r.setupRoot.append(c.root);
+      r.steps[`staff:${step.role}`] = { c, btn };
+    }
+  }
+  view.append(r.setupRoot);
+
+  r.openBtn = button(S.openButton, {
+    variant: 'green',
+    onClick: () => {
+      const res = openBusiness(r.id);
+      if (res.ok) showToast(fill(res.first ? S.opened : S.reopened, { name: entry.name }), { kind: 'success' });
+    },
+  });
+  r.openReason = el('div', 'mi-note');
+  view.append(r.openBtn, r.openReason);
+
+  // ── Trading ──
+  r.tradeRoot = el('div');
+  r.closedNote = el('div', 'mi-alert-row warn');
+  r.closedNote.append(el('span', 'mi-alert-text', S.closedNote));
+  r.tradeRoot.append(r.closedNote);
+
+  const stats = statGrid([
+    ['cash', B.cash, A.cashStack],
+    ['stock', B.stockValue, A.chest],
+    ['rep', B.reputation, A.medal],
+    ['staff', B.staff, A.staff],
+  ]);
+  r.stats = stats.refs;
+  r.tradeRoot.append(stats.root);
+
+  const alertRow = el('div', 'mi-alert-row');
+  r.lowText = el('span', 'mi-alert-text');
+  const plot = TOWNSHIP_WORLD.plots.find(p => p.id === entry.location.plotId);
+  alertRow.append(
+    r.lowText,
+    button(B.manageStock, { variant: 'orange', small: true, onClick: () => openPanel('inventory') }),
+    button(B.viewShop, { variant: 'cream', small: true, onClick: () => focusTiles(plot) }),
+  );
+  r.alertRow = alertRow;
+  r.tradeRoot.append(alertRow);
+
+  r.tradeRoot.append(section(B.today));
+  const today = keyValueList([
+    ['revenue', B.revenue], ['cogs', B.cogs], ['gross', B.gross],
+    ['expenses', B.expenses], ['net', B.net], ['sales', B.sales], ['lost', B.walkouts],
+  ]);
+  r.today = today.refs;
+  r.tradeRoot.append(today.root);
+
+  r.tradeRoot.append(section(B.yesterday));
+  r.noYesterday = el('div', 'mi-note', B.noYesterday);
+  const y = keyValueList([['revenue', B.revenue], ['expenses', B.expenses], ['net', B.net], ['sales', B.sales]]);
+  r.y = y.refs;
+  r.yList = y.root;
+  r.tradeRoot.append(r.noYesterday, y.root);
+
+  r.closeBtn = button(S.closeButton, {
+    variant: 'cream',
+    onClick: async () => {
+      const ok = await confirmDialog({
+        title: fill(S.closeTitle, { name: entry.name }), body: S.closeBody,
+        confirmLabel: S.closeButton, tone: 'orange',
+      });
+      if (ok && closeBusiness(r.id).ok) showToast(fill(S.closed, { name: entry.name }), { kind: 'warning' });
+    },
+  });
+  r.tradeRoot.append(r.closeBtn);
+  view.append(r.tradeRoot);
+
+  // ── Figures ──
+  view.append(section(S.figures));
+  const fig = keyValueList([
+    ['purchase', S.purchaseCost], ['invested', S.invested], ['value', S.value],
+    ['revenue', S.revenue], ['expenses', S.expenses], ['net', S.net],
+    ['employees', S.employees], ['upgrades', S.upgrades],
+  ]);
+  r.fig = fig.refs;
+  view.append(fig.root);
+}
+
+function mount(view) {
+  r = { view, id: null };
+}
+
+function show(id) {
+  const entry = getCatalogEntry(id);
+  if (!r || !entry || !getPortfolio().some(x => x.id === id)) return;
+  r.id = id;
+  build(r.view, entry);
+}
+
+function refreshSetup(p) {
+  for (const step of p.setup.steps) {
+    if (step.type === 'equipment') {
+      const s = r.steps[`equipment:${step.id}`];
+      const check = checkEquipmentPurchase(r.id, step.id);
+      s.btn.disabled = step.done || !check.ok;
+      s.btn.setLabel(step.done ? `✓ ${S.bought}` : fill(S.buy, { amount: formatMoney(step.cost) }));
+      setText(s.c.sub, !step.done && check.reason === 'cant_afford'
+        ? fill(S.cantAfford, { short: formatMoney(check.shortfall) }) : formatMoney(step.cost));
+    } else if (step.type === 'stock') {
+      const s = r.steps.stock;
+      setText(s.c.sub, fill(S.stockHave, { have: formatMoney(step.have, { cents: true }), need: formatMoney(step.need) }));
+      s.c.root.classList.toggle('mi-done', step.done);
+    } else if (step.type === 'staff') {
+      const s = r.steps[`staff:${step.role}`];
+      s.btn.disabled = step.done || !checkHire(r.id).ok;
+      s.btn.setLabel(step.done ? `✓ ${S.hired}` : S.hire);
+    }
+  }
+}
+
+function refreshTrading() {
+  const d = getDashboard();
+  if (!d) return;
+  setText(r.stats.cash, formatMoney(G.money));
+  setText(r.stats.stock, formatCents(d.inventoryCents));
+  setText(r.stats.rep, Math.round(G.reputation));
+  setText(r.stats.staff, G.agents.filter(a => a.roleKey !== 'ceo').length);
+  const low = d.lowStock.length;
+  setText(r.lowText, low ? fill(B.lowStock, { n: low }) : B.allStocked);
+  r.alertRow.classList.toggle('warn', low > 0);
+
+  const t = d.today;
+  setText(r.today.revenue, formatCents(t.revenueCents));
+  setText(r.today.cogs, formatCents(t.cogsCents));
+  signedMoney(r.today.gross, t.grossCents);
+  setText(r.today.expenses, formatCents(t.expensesCents));
+  signedMoney(r.today.net, t.netCents);
+  setText(r.today.sales, t.sales);
+  setText(r.today.lost, t.lostSales);
+
+  const yd = d.yesterday;
+  r.noYesterday.hidden = !!yd;
+  r.yList.hidden = !yd;
+  if (yd) {
+    setText(r.y.revenue, formatCents(yd.revenueCents));
+    setText(r.y.expenses, formatCents(yd.expensesCents));
+    signedMoney(r.y.net, yd.netCents);
+    setText(r.y.sales, yd.sales);
+  }
+}
+
+function refresh() {
+  const p = row();
+  if (!r?.id || !p) return;
+  r.chip.setTone(STATUS_TONE[p.status]);
+  setText(r.chip, B.status[p.status]);
+
+  const opened = p.record.openedDay != null;
+  r.setupRoot.hidden = opened;
+  if (!opened) refreshSetup(p);
+  r.tradeRoot.hidden = !opened;
+  if (opened) refreshTrading();
+  r.closedNote.hidden = p.status !== 'closed';
+  r.closeBtn.hidden = p.status !== 'operational';
+
+  const canOpen = p.status === 'ready_to_open' || p.status === 'closed';
+  r.openBtn.hidden = p.status === 'operational';
+  r.openBtn.disabled = !canOpen;
+  r.openBtn.setLabel(p.status === 'closed' ? S.reopenButton : S.openButton);
+  r.openReason.hidden = canOpen || p.status === 'operational';
+  setText(r.openReason, S.notReady);
+
+  setText(r.fig.purchase, formatCents(p.purchaseCents));
+  setText(r.fig.invested, formatCents(p.investedCents));
+  setText(r.fig.value, formatCents(p.valueCents));
+  setText(r.fig.revenue, formatCents(p.revenueCents));
+  setText(r.fig.expenses, formatCents(p.expensesCents));
+  signedMoney(r.fig.net, p.netCents);
+  setText(r.fig.employees, p.employees);
+  setText(r.fig.upgrades, fill(S.upgradesValue, { n: p.upgrades, total: p.upgradesTotal }));
+}
+
+export const businessPanel = {
+  id: 'business',
+  nav: 'businesses',
+  title: S.title,
+  subtitle: () => getCatalogEntry(r?.id)?.name || '',
+  icon: () => GAME_UI.nav.find(n => n.id === 'businesses').icon,
+  mount,
+  show,
+  refresh,
+};

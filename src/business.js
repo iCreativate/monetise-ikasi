@@ -2,8 +2,9 @@
 // Business layer — connects the inventory ledger to the game
 // ═══════════════════════════════════════════════════════════════
 // Owns G.business (plain data). The ledger maths lives in
-// inventory.js; this module handles start conditions, customers,
-// staff restocking, warnings and the end-of-day close.
+// inventory.js; this module creates the ledger when a business is bought,
+// hires its staff, and handles customers, staff restocking, warnings and
+// the end-of-day close. Buying and opening are in ownership.js.
 
 import { G } from './game.js';
 import { ECONOMY, CURRENCY_SYMBOL } from './config.js';
@@ -12,7 +13,7 @@ import { SPAZA_BUSINESS } from './business-config.js';
 import {
   toCents, fromCents, createLedger, purchaseStock, affordableQty, restockAll,
   restockShelf, neediestShelf, newTxId, sellBasket, recordLostSale, closeDay,
-  inventoryValueCents, stockStatus, lowStockProducts, quotePurchase, storeroomSpace,
+  inventoryValueCents, stockStatus, lowStockProducts, storeroomSpace,
 } from './inventory.js';
 import { Agent } from './agent.js';
 import { toScreen } from './engine.js';
@@ -22,16 +23,22 @@ import { createParticle } from './simulation.js';
 import { characterLibrary } from './character-anim.js';
 import { requestSave } from './save-events.js';
 import { TOWNSHIP_WORLD } from './world-config.js';
-import { resolveBusinessDef, registerOwnedBusiness } from './empire.js';
-import { getCatalogEntry } from './business-registry.js';
+import { resolveBusinessDef, isOperational } from './empire.js';
 import {
   pickCustomerProfile, rollBudgetCents, chooseWants, fillBasket, decideAtShelf, trimToShelf, basketTotalCents,
 } from './customer.js';
 
 export { SPAZA_BUSINESS };
 
+// True for a township business run, even before anything is owned: the
+// office simulation (client projects, office events, walk-ins) stays off.
 export function isBusinessActive() {
-  return !!G.business;
+  return !!G.businessRun || !!G.business;
+}
+
+// Only an open business has customers, sales and stock warnings.
+export function isBusinessOperational() {
+  return !!G.business && isOperational(G.business.businessId);
 }
 
 // Includes the business's owned facility upgrades (empire.js).
@@ -63,54 +70,39 @@ function withWallet(fn) {
   return result;
 }
 
-// ─── Start ─────────────────────────────────────────────────
+// ─── Setting up ────────────────────────────────────────────
 
-export function startBusiness(def, spawn) {
-  G.money = def.startCash;
+// A newly bought business: empty shelves, empty storeroom, no staff.
+export function createBusinessLedger(def) {
   G.business = createLedger(def);
-  registerOwnedBusiness(def.id, getCatalogEntry(def.id)?.location.plotId || null);
-  const ledger = G.business;
-
-  let budgetLeft = toCents(def.openingStockBudget || 0);
-  let spent = 0;
-  if (budgetLeft > 0) {
-    for (const p of def.products) {
-      const q = quotePurchase(def, ledger, p.id, p.openingQty);
-      if (!q.ok || q.costCents > budgetLeft) continue;
-      const r = withWallet(w => purchaseStock(def, ledger, w, p.id, p.openingQty));
-      if (r.ok) { budgetLeft -= r.costCents; spent += r.costCents; }
-    }
-  }
-  // Opening stock is part of setting up, not a trading-day purchase.
-  ledger.today.purchasesCents = 0;
-  ledger.openingStockCents = spent;
-  ledger.customerStats = emptyCustomerStats();
-  Object.assign(ledger, emptyBusinessExtras());
-  restockAll(def, ledger);
-
-  const a = def.assistant;
-  spawnStaff({
-    roleKey: a.roleKey, name: a.name, salary: a.dailyWage,
-    characterId: a.characterId, stationRoom: a.stationRoom,
-  }, spawn);
-
-  if (spent > 0) {
-    showToast(fill(def.strings.openingStock, {
-      amount: formatCents(spent),
-      budget: formatMoney(def.openingStockBudget, { cents: true }),
-    }));
-  } else if (def.strings.emptyStart) {
-    showToast(def.strings.emptyStart);
-  }
+  G.business.openingStockCents = 0;
+  G.business.customerStats = emptyCustomerStats();
+  Object.assign(G.business, emptyBusinessExtras());
+  G.uiDirty = true;
+  return G.business;
 }
 
 // Day stats feed achievements; demand counts live play only, so idle
 // income is based on what the shop attracted while the player was there.
+// expensesCents is every day-close expense (wages, rent) since purchase.
 export function emptyBusinessExtras() {
   return {
-    stats: { daysClosed: 0, profitableDays: 0 },
+    stats: { daysClosed: 0, profitableDays: 0, expensesCents: 0 },
     demand: { ticks: 0, arrivals: 0 },
   };
+}
+
+export function hasStaffRole(roleKey) {
+  return G.agents.some(a => a.roleKey === roleKey);
+}
+
+// Hires the business's assistant; they walk in from the spawn tile.
+export function hireAssistant(def, spawn) {
+  const a = def.assistant;
+  return spawnStaff({
+    roleKey: a.roleKey, name: a.name, salary: a.dailyWage,
+    characterId: a.characterId, stationRoom: a.stationRoom,
+  }, spawn);
 }
 
 function spawnStaff(s, spawn) {
@@ -331,6 +323,8 @@ export function customerDialogue(v) {
 export function checkoutCustomer(v) {
   const def = getBusinessDef();
   if (!def || v.paid || !v.basket || v.basket.length === 0) return null;
+  // Closed while the customer was inside: no sale.
+  if (!isBusinessOperational()) { v.leftReason = 'closed'; return null; }
   // Stock can change while the customer talks; the ledger rejects anything the shelf cannot cover.
   v.basket = trimToShelf(G.business, v.basket);
   if (v.basket.length === 0) { v.leftReason = 'nothing'; return null; }
@@ -363,7 +357,7 @@ export function checkoutCustomer(v) {
 // Visitor has left the map.
 export function finishCustomerVisit(v) {
   const def = getBusinessDef();
-  if (!def || v.paid) return;
+  if (!def || v.paid || v.leftReason === 'closed') return;
   recordLostSale(G.business);
   const reason = v.leftReason || 'impatient';
   const stats = G.business.customerStats;
@@ -389,8 +383,9 @@ let restockTimer = 0;
 export function tickBusiness(dt) {
   const def = getBusinessDef();
   if (!def) return;
+  const open = isBusinessOperational();
 
-  if (G.business.demand) G.business.demand.ticks += dt;
+  if (open && G.business.demand) G.business.demand.ticks += dt;
   restockTimer += dt;
   if (restockTimer >= def.restock.intervalTicks) {
     restockTimer = 0;
@@ -402,6 +397,8 @@ export function tickBusiness(dt) {
     if (id && restockShelf(def, G.business, id, def.restock.unitsPerAction) > 0) G.uiDirty = true;
   }
 
+  // Empty shelves are expected while setting up; warn only once trading.
+  if (!open) return;
   for (const p of def.products) {
     const st = stockStatus(def, G.business, p.id);
     const s = G.business.products[p.id];
@@ -419,8 +416,12 @@ export function closeBusinessDay(expensesRands) {
   const day = closeDay(G.business, toCents(expensesRands));
   const stats = G.business.stats;
   if (stats) {
-    stats.daysClosed++;
-    if (day.netCents > 0) stats.profitableDays++;
+    stats.expensesCents = (stats.expensesCents || 0) + day.expensesCents;
+    // Trading-day achievements count only days the business was open.
+    if (isBusinessOperational()) {
+      stats.daysClosed++;
+      if (day.netCents > 0) stats.profitableDays++;
+    }
   }
   requestSave('day_close');
   return fromCents(day.cogsCents);

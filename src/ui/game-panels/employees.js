@@ -10,6 +10,8 @@ import { formatMoney } from '../../format.js';
 import { characterLibrary, CharacterAnimator } from '../../character-anim.js';
 import { el, icon, button, chip, progressBar, setText, setClass, fill, card, section } from '../ui-kit.js';
 import { getHiringStatus } from '../../empire.js';
+import { hireStaff } from '../../ownership.js';
+import { showToast } from '../toast.js';
 import { focusPoint } from './focus.js';
 
 const S = GAME_UI.strings.employees;
@@ -75,22 +77,37 @@ function mount(view) {
   r.list = el('div', 'mi-employees');
   view.append(r.summary, r.list, section(S.hireTitle));
   r.hire = el('div');
-  view.append(r.hire, el('div', 'mi-note', S.hireNote));
+  r.noBusiness = el('div', 'mi-note', S.noBusiness);
+  view.append(r.hire, r.noBusiness, el('div', 'mi-note', S.hireNote));
   r.hireSig = '';
 }
 
-// One card per staff role of the running business, with why no one can
-// be hired (hiring itself waits for a role with a free character).
+// One card per staff role of the owned business, with a Hire button for
+// an open position or the reason no one can be hired.
 function refreshHiring() {
-  const slots = G.business ? getHiringStatus(G.business.businessId) : [];
+  const businessId = G.business?.businessId;
+  const slots = businessId ? getHiringStatus(businessId) : [];
   const sig = slots.map(x => `${x.role.role}:${x.filled}:${x.reason}`).join('|');
   if (sig === r.hireSig) return;
   r.hireSig = sig;
-  r.hire.replaceChildren(...slots.map(x => card({
-    art: A.staff,
-    title: fill(S.hireRole, { title: x.role.title, filled: x.filled, slots: x.slots }),
-    sub: S.hireReasons[x.reason] || x.reason,
-  }).root));
+  r.hire.replaceChildren(...slots.map(x => {
+    const c = card({
+      art: A.staff,
+      title: fill(S.hireRole, { title: x.role.title, filled: x.filled, slots: x.slots }),
+      sub: S.hireReasons[x.reason] || x.reason,
+    });
+    if (x.canHire) {
+      c.tail.append(button(S.hire, {
+        variant: 'green', small: true,
+        onClick: () => {
+          const res = hireStaff(businessId);
+          if (res.ok) showToast(fill(S.hired, { name: res.agent.name, title: x.role.title.toLowerCase() }));
+        },
+      }));
+    }
+    return c.root;
+  }));
+  r.noBusiness.hidden = !!businessId;
 }
 
 function rebuildIfNeeded() {

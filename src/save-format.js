@@ -9,8 +9,12 @@
 
 import { BUSINESS_CATALOG } from './business-catalog.js';
 
+const isObj = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
+const isNum = (x) => typeof x === 'number' && Number.isFinite(x);
+const isStrArray = (x) => Array.isArray(x) && x.every(s => typeof s === 'string');
+
 export const SAVE_FORMAT = 'monetise-ikasi-save';
-export const SAVE_VERSION = 3;
+export const SAVE_VERSION = 4;
 
 // FNV-1a 32-bit. Detects damage, not tampering.
 export function checksum(text) {
@@ -59,6 +63,25 @@ export const MIGRATIONS = {
     }
     return { ...d, empire: { businesses } };
   },
+  // v3 had no business lifecycle: every owned business was trading from
+  // the start, fully equipped and paid for by the game. It stays open with
+  // all its equipment; new games buy and set up their business instead.
+  3(d) {
+    const businesses = {};
+    for (const [id, r] of Object.entries(d.empire?.businesses || {})) {
+      const entry = BUSINESS_CATALOG.find(b => b.id === id);
+      businesses[id] = {
+        ...r,
+        status: 'operational',
+        purchasedDay: isNum(r.openedDay) ? r.openedDay : 1,
+        equipment: (entry?.equipment || []).map(e => e.id),
+        costs: { purchaseCents: 0, setupCents: 0, upgradesCents: 0 },
+      };
+    }
+    const plots = { ...(d.world?.plots || {}) };
+    for (const r of Object.values(businesses)) if (r.plotId) plots[r.plotId] = 'owned';
+    return { ...d, world: { ...d.world, plots }, empire: { businesses, log: [] } };
+  },
 };
 
 export function migrate(data, fromVersion) {
@@ -71,9 +94,6 @@ export function migrate(data, fromVersion) {
   return d;
 }
 
-const isObj = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
-const isNum = (x) => typeof x === 'number' && Number.isFinite(x);
-const isStrArray = (x) => Array.isArray(x) && x.every(s => typeof s === 'string');
 
 // Shape check for the current version; returns a list of problems.
 export function validateData(d) {
@@ -103,10 +123,14 @@ export function validateData(d) {
   need(Array.isArray(d.staff), 'staff');
   need(isObj(d.world) && isObj(d.world.plots) && isStrArray(d.world.expansions), 'world');
   const e = d.empire;
-  need(isObj(e) && isObj(e.businesses) && Object.values(e.businesses).every(r => isObj(r) && isStrArray(r.upgrades)), 'empire');
+  need(isObj(e) && isObj(e.businesses) && Array.isArray(e.log)
+    && Object.values(e.businesses).every(r => isObj(r) && isStrArray(r.upgrades) && isStrArray(r.equipment)
+      && BUSINESS_STATUSES.includes(r.status)), 'empire');
   return errors;
 }
 
+const BUSINESS_STATUSES = ['setup', 'operational', 'closed'];
+const LOG_MAX = 100;
 const DAY_FIELDS = ['revenueCents', 'cogsCents', 'purchasesCents', 'sales', 'unitsSold', 'failedSales', 'lostSales'];
 const LOST_REASONS = ['nothing', 'too_dear', 'just_looking', 'walk_out', 'impatient'];
 const count = (x) => (Number.isFinite(x) && x > 0 ? Math.floor(x) : 0);
@@ -130,13 +154,29 @@ export function normaliseEmpire(e) {
     for (const u of entry.upgrades || []) {
       if (r.upgrades.includes(u.id) && (!u.requires || upgrades.includes(u.requires))) upgrades.push(u.id);
     }
+    const equipment = (entry.equipment || []).map(x => x.id).filter(x => r.equipment?.includes(x));
+    const c = r.costs || {};
     businesses[id] = {
       plotId: typeof r.plotId === 'string' ? r.plotId : entry.location.plotId,
+      status: BUSINESS_STATUSES.includes(r.status) ? r.status : 'setup',
+      purchasedDay: isNum(r.purchasedDay) ? r.purchasedDay : 1,
+      openedDay: isNum(r.openedDay) ? r.openedDay : null,
       upgrades,
-      openedDay: isNum(r.openedDay) ? r.openedDay : 1,
+      equipment,
+      costs: { purchaseCents: cents(c.purchaseCents), setupCents: cents(c.setupCents), upgradesCents: cents(c.upgradesCents) },
     };
   }
-  return { businesses };
+  const log = (Array.isArray(e?.log) ? e.log : [])
+    .filter(t => isObj(t) && isNum(t.day) && typeof t.kind === 'string')
+    .slice(-LOG_MAX)
+    .map(t => ({
+      day: t.day,
+      businessId: typeof t.businessId === 'string' ? t.businessId : null,
+      kind: t.kind,
+      amountCents: cents(t.amountCents),
+      label: typeof t.label === 'string' ? t.label : '',
+    }));
+  return { businesses, log };
 }
 
 // Fits a saved ledger to the current catalogue (`def` from business-config):
@@ -171,7 +211,11 @@ export function normaliseBusiness(def, b) {
     nextTxId: Math.max(1, count(b.nextTxId)),
     openingStockCents: cents(b.openingStockCents),
     customerStats: { arrived: count(b.customerStats?.arrived), paid: count(b.customerStats?.paid), lost },
-    stats: { daysClosed: count(b.stats?.daysClosed), profitableDays: count(b.stats?.profitableDays) },
+    stats: {
+      daysClosed: count(b.stats?.daysClosed),
+      profitableDays: count(b.stats?.profitableDays),
+      expensesCents: cents(b.stats?.expensesCents),
+    },
     demand: { ticks: Math.max(0, Number(b.demand?.ticks) || 0), arrivals: count(b.demand?.arrivals) },
   };
 }

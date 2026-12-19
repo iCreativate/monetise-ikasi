@@ -34,7 +34,7 @@ import { rollCandidatesForRole, getCandidatesForRole, hasHRStaff } from './recru
 import { tryFireEvent, tickEventBuffs, tickDailyEventBuffs, isOfficeFlooded } from './events.js';
 import { Visitor, isRoomOccupiedByVisitor } from './visitor.js';
 import {
-  isBusinessActive, getBusinessDef, tickBusiness, closeBusinessDay,
+  isBusinessActive, isBusinessOperational, getBusinessDef, tickBusiness, closeBusinessDay,
   customerArrivalChance, finishCustomerVisit, prepareCustomer,
 } from './business.js';
 import { formatMoney } from './format.js';
@@ -601,7 +601,7 @@ function getCompanyAvailableOffices() {
 // ─── Project Spawning (from client funnel) ─────────────────
 function spawnProjects(dt) {
   if (G.gameOver) return;
-  if (isBusinessActive() && !getBusinessDef().clientProjects) return;
+  if (isBusinessActive() && !getBusinessDef()?.clientProjects) return;
 
   // Starter projects: 2 founding client projects after first office + first hire
   if (!G.starterProjectsGiven && G.agents.length > 0 && getRoomInstances().length > 1) {
@@ -826,12 +826,17 @@ const FIRST_HIRE_HINTS = {
 };
 const FIRST_HIRE_DEFAULT = 'Your agent needs projects! Build a Marketing HQ for paid traffic or Sales Office to close deals.';
 
+// In a business run with nothing owned yet, office systems stay off.
 function officeEventsEnabled() {
-  return !isBusinessActive() || getBusinessDef().officeEvents !== false;
+  if (!isBusinessActive()) return true;
+  const def = getBusinessDef();
+  return !!def && def.officeEvents !== false;
 }
 
 function officeTutorialEnabled() {
-  return !isBusinessActive() || getBusinessDef().officeTutorial !== false;
+  if (!isBusinessActive()) return true;
+  const def = getBusinessDef();
+  return !!def && def.officeTutorial !== false;
 }
 
 function showTutorialHint(trigger) {
@@ -1196,7 +1201,7 @@ export function startTeamBuilding() {
 const PATIENCE_DRAIN = { client: 0.0003, candidate: 0.0002, walkin: 0.0004, customer: 0.0003 };
 const BASE_MAX_VISITORS = 6;
 function getMaxVisitors() {
-  if (isBusinessActive()) return getBusinessDef().customers.maxVisitors;
+  if (isBusinessActive()) return getBusinessDef()?.customers.maxVisitors || 0;
   const shopfronts = countRoomsByType('shopfront');
   return shopfronts > 0 ? BASE_MAX_VISITORS + shopfronts * 3 : BASE_MAX_VISITORS;
 }
@@ -1296,7 +1301,8 @@ function tickVisitors(dt) {
 
   // 6. Spawn new visitors from events
   if (isBusinessActive()) {
-    if (G.visitors.length < getMaxVisitors() && findRoomByType('shopfront')
+    // Customers come only to an open business.
+    if (isBusinessOperational() && G.visitors.length < getMaxVisitors() && findRoomByType('shopfront')
         && Math.random() < customerArrivalChance() * dt) {
       spawnShopper();
     }

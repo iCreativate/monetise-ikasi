@@ -260,6 +260,20 @@ body.mi-sheet-open .mi-nav {
 .mi-note { font-size: 0.78em; color: var(--mi-ink-soft); line-height: 1.35; }
 .mi-note-warn { color: #b06a00; font-weight: 800; }
 .mi-missing { margin: 0.3em 0 0.4em 1.2em; padding: 0; font-size: 0.78em; color: var(--mi-ink-soft); line-height: 1.4; }
+.mi-guide {
+  display: flex; flex-direction: column; gap: 0.4em; padding: 0.55em 0.7em;
+  background: #fff8e6; border: 0.14em solid #f5cf86; border-radius: 0.9em;
+}
+.mi-guide .mi-section { margin-top: 0; }
+.mi-guide .mi-btn { align-self: flex-start; }
+.mi-guide-steps { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.25em; font-size: 0.82em; font-weight: 700; }
+.mi-guide-steps li { color: var(--mi-ink-soft); }
+.mi-guide-steps li::before { content: '○'; display: inline-block; width: 1.4em; }
+.mi-guide-steps li.done { color: #2f8a45; }
+.mi-guide-steps li.done::before { content: '✓'; }
+.mi-guide-steps li.next { color: var(--mi-ink); }
+.mi-guide-steps li.next::before { content: '➜'; color: var(--mi-orange); }
+.mi-card.mi-done { background: #eaf7ec; border-color: #bfe5c6; }
 .mi-para { margin: 0; font-size: 0.85em; line-height: 1.45; }
 .mi-small { font-size: 0.74em; color: var(--mi-ink-soft); }
 
