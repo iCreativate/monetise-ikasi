@@ -131,6 +131,13 @@ test('staff and customer characters exist with the states they need', () => {
   for (const b of BUSINESS_CATALOG) {
     const def = BUSINESSES[b.playableDef];
     for (const r of staffRoles(b, def)) {
+      const cast = def?.staff?.[r.role]?.cast;
+      if (cast) {
+        // Posted at a station, so a static pose is enough.
+        assert.ok(def.staff[r.role].station, `${b.id}/${r.role}: a cast role has a station`);
+        for (const m of cast) assert.ok(CHARACTERS[m.characterId]?.states?.static, `${b.id}: ${m.characterId} has static`);
+        continue;
+      }
       const c = CHARACTERS[r.characterId];
       assert.ok(c, `${b.id}: ${r.characterId} exists`);
       for (const s of ['walk', 'idle']) assert.ok(c.states?.[s], `${r.characterId} has ${s}`);
@@ -141,6 +148,9 @@ test('staff and customer characters exist with the states they need', () => {
     for (const t of types) {
       assert.ok(CHARACTERS[t.characterId]?.states?.walk, `${b.id}: customer ${t.characterId} can walk`);
       if (b.id !== 'spaza_shop') assert.ok(t.characterId in BUSINESS_CAST[b.id].customers, `${b.id}: ${t.characterId} is in the cast`);
+    }
+    for (const t of def?.customers?.staticRoster || []) {
+      assert.ok(CHARACTERS[t.characterId]?.states?.static, `${b.id}: static customer ${t.characterId} has static`);
     }
   }
 });

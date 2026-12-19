@@ -49,6 +49,14 @@ SCENES = {
         'fit': 'slab',
         'scale': 0.45,
     },
+    # Kota stage 2, the food joint: closed (3) and open cut-away (4), on one
+    # registration (docs/KOTA_BUSINESS.md).
+    'kota_2': {
+        'dir': 'monetise-ikasi-artwork/buildings/kota-shop/',
+        'states': {'building': '3. Kota Food Joint.png', 'open': '4. Kots Food Joint.png'},
+        'fit': 'slab',
+        'scale': 0.45,
+    },
 }
 
 

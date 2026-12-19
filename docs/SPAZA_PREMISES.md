@@ -30,7 +30,7 @@ A room whose theme names a `scene` is drawn from the owner's cut-away art instea
 | `empty` | Owned, but the equipment is not all bought or the shelves are below 20% full |
 | `stocked` | Every item of equipment bought and the shelves at least 20% full |
 
-The images are exported from the masters by `tools/asset-audit/p7-scenes-export.py` into `assets/world/scenes/` (shared crop and scale, so the three states swap in place). People inside the room are drawn on the cut-away, then the shop front and side wall (`foreground` polygons, window cut out) are redrawn over them, so staff show through the window and customers outside stand in front. Until every image of a scene has loaded, the room falls back to procedural drawing.
+The images are exported from the masters by `tools/asset-audit/p7-scenes-export.py` into `assets/world/scenes/` (shared crop and scale, so the three states swap in place). People inside the room are drawn on the cut-away, then the shop front and side wall (`foreground` polygons, window cut out) are redrawn over them, so staff show through the window and customers outside stand in front. A piece with a `depth` (room-local x + y) is drawn over only the people behind that line, so a scene can layer several pieces (the Kota food joint's counter and window front); pieces without one go over everyone. `slabTiles` places the picture in a smaller box than the room when the art's floor is smaller (see `src/scene-config.js`). Until every image of a scene has loaded, the room falls back to procedural drawing.
 
 ### Level 1 service
 

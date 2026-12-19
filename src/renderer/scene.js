@@ -103,14 +103,16 @@ export function claimPerson(scenes, type, p) {
 // Screen placement: scale (screen px per source px) and the crop's top left.
 function placement(room, scene, meta) {
   const [cx, cy] = meta.crop;
-  const F = toScreen(room.x + room.w - 0.5, room.y + room.h - 0.5);
   if (scene.fit === 'slab' && meta.slab) {
     // As renderer/world.js buildingGeom: the silhouette spans the footprint.
+    const b = scene.slabTiles || { x: 0, y: 0, w: room.w, h: room.h };
+    const F = toScreen(room.x + b.x + b.w - 0.5, room.y + b.y + b.h - 0.5);
     const z = getZoom();
-    const s = (room.w + room.h) * (TILE_W / 2) * z / (meta.slab.right - meta.slab.left);
-    const lx = F.x - room.w * (TILE_W / 2) * z;
+    const s = (b.w + b.h) * (TILE_W / 2) * z / (meta.slab.right - meta.slab.left);
+    const lx = F.x - b.w * (TILE_W / 2) * z;
     return { s, dx: lx + (cx - meta.slab.left) * s, dy: F.y - (meta.slab.base[1] - cy) * s };
   }
+  const F = toScreen(room.x + room.w - 0.5, room.y + room.h - 0.5);
   const s = sceneScale(scene, TILE_W) * getZoom();
   return { s, dx: F.x - (scene.floor.front[0] - cx) * s, dy: F.y - (scene.floor.front[1] - cy) * s };
 }
@@ -133,10 +135,6 @@ export function drawScene(item, drawPerson, drawSpeech) {
   if (state === 'exterior' || people.length === 0) return;
 
   people.sort((a, b) => a.depth - b.depth || a.y - b.y);
-  for (const p of people) drawPerson(p);
-
-  ctx.save();
-  ctx.beginPath();
   const pt = ([x, y]) => [dx + (x - cx) * s, dy + (y - cy) * s];
   const trace = (poly) => {
     poly.forEach((v, i) => {
@@ -145,12 +143,29 @@ export function drawScene(item, drawPerson, drawSpeech) {
     });
     ctx.closePath();
   };
-  for (const f of scene.foreground) {
-    trace(f.outer);
-    for (const hole of f.holes || []) trace(hole);
+  // Pieces with a depth are painted between the people behind and in
+  // front of them; the rest go over everyone, in one clip.
+  const base = room.x + room.y;
+  const staged = scene.foreground.filter(f => f.depth != null).sort((a, b) => a.depth - b.depth);
+  const last = scene.foreground.filter(f => f.depth == null);
+  const paint = (pieces) => {
+    if (!pieces.length) return;
+    ctx.save();
+    ctx.beginPath();
+    for (const f of pieces) {
+      trace(f.outer);
+      for (const hole of f.holes || []) trace(hole);
+    }
+    ctx.clip('evenodd');
+    ctx.drawImage(img, dx, dy, dw, dh);
+    ctx.restore();
+  };
+  let i = 0;
+  for (const f of staged) {
+    while (i < people.length && people[i].depth < base + f.depth) drawPerson(people[i++]);
+    paint([f]);
   }
-  ctx.clip('evenodd');
-  ctx.drawImage(img, dx, dy, dw, dh);
-  ctx.restore();
+  while (i < people.length) drawPerson(people[i++]);
+  paint(last);
   if (drawSpeech) for (const p of people) drawSpeech(p);
 }

@@ -1,6 +1,6 @@
 # Kota Takeaway
 
-The second playable business. It runs beside the spaza with its own ledger, cook, customers and premises. Phase 2 of the Kota work (the business foundation) delivers stage 1, a counter takeaway. Stages 2–5 (food joint, mini restaurant, full restaurant, franchise) are not built yet; see `docs/KOTA_AUDIT.md` for the plan and the owner decisions.
+The second playable business. It runs beside the spaza with its own ledger, cook, customers and premises. Stage 1 is a counter takeaway and stage 2 (premises level 2) a food joint. Stages 3–5 (mini restaurant, full restaurant, franchise) are not built yet; see `docs/KOTA_AUDIT.md` for the plan and the owner decisions.
 
 ## Playing it
 
@@ -38,17 +38,48 @@ A quarter kota (R30) costs R10.70 in ingredients and a full house kota (R55) cos
 
 - Second fryer (R3,000, R10 a day): each cook works on two orders at once (`prepSlots`).
 - Outside benches (R1,800, after the fryer): full kotas and cold drinks are liked 1.2 times as much (`demandMult` on the roster's likes).
+- Till and card machine (R1,500, R3 a day, food joint only): lets the cashier work.
+- Chip warmer at the window (R1,200, R6 a day electricity, food joint only): lets the kitchen assistant work.
+
+Kota upgrades are bought in Build → Upgrades, which lists every owned business's upgrades.
+
+## Stage 2: food joint
+
+Premises level 2 costs R18,000 once total takings reach R60,000 (Businesses → Kota → Premises). The room is rebuilt as a 9 × 10 room (`world-config.js` `premisesLayouts.kota_2`, theme `kota_2`) drawn from image 3 (renovation) and image 4 (open). Traffic is 1.8 times stage 1, up to 12 customers at once, rent R30 a day more.
+
+### Staff at fixed stations
+
+Image 4 has room for people only behind the counter and inside the window, so every food-joint role is posted at a station (`stations` in the `kota_2` theme) and never walks. A posted employee stands in the static pose, shows `working` while busy, and takes no breaks. The level 1 cook (Sipho) moves to the grill after the renovation.
+
+| Role | Station | Hire needs | Cast | Effect |
+|---|---|---|---|---|
+| Kota cook (stage 1) | grill | — | Sipho | Cooks |
+| Cook | stove | level 2 | Thabo, Nomvula | Cooks (another set of cook slots) |
+| Prep assistant | back doorway | level 2, prep counter | Lwazi, Ayanda | Every cook works 25% faster |
+| Cashier | window | level 2, till | Zanele, Bongani | Takes orders and payments; order and collection pauses 40% shorter |
+| Kitchen assistant | window, chips | level 2, chip warmer | Sbu, Thandi | Makes orders that are only slap chips and cold drinks, one at a time, so the cooks keep the kotas |
+
+A role whose fitting is not owned cannot be hired, and an employee whose fitting is sold or missing does not work (`food.js` `staffOnShift`). Each role has one position; the second cast member is hired only if the first is working elsewhere.
+
+### Customers
+
+The walking roster still comes in along School Street and orders at the window (tile 1,8 of the room). With the food joint, 40% of arrivals (`staticShare`) are one of the eight food-joint customers instead (`customers.staticRoster`). They have only a static pose, so they appear at a free spot — the counter inside or the window — order, wait there, collect and fade out. They have their own budgets and likes (`docs/KOTA_CAST.md`).
+
+### Drawing
+
+The picture is placed in a 9 × 9 box one row below the room's top (`slabTiles`), which sizes the people to the art. Two foreground pieces with a `depth` are redrawn over the people behind them: the counter (depth 4.8, so the kitchen staff stand behind it and counter customers in front) and the window front with its awning (depth 8.9, with the window cut out, so the cashier and kitchen assistant show through and window customers stand in front).
 
 ## Save
 
-Save version 6 stores `ledgers` (one per food business) and each staff member's `businessId`. A version 5 save loads with `ledgers: {}` and every staff member assigned to the spaza. Orders in progress are not saved: the queue starts empty after a reload. After loading, the Kota's staff start at the Kota's door. See `docs/SAVE_SYSTEM.md`.
+Save version 6 stores `ledgers` (one per food business) and each staff member's `businessId`. A version 5 save loads with `ledgers: {}` and every staff member assigned to the spaza. Orders in progress are not saved: the queue starts empty after a reload. After loading, the Kota's staff start at the Kota's door; posted staff go straight to their station (the station comes from the role, so it is not saved). The premises level and the till and chip warmer are part of the business record. Static customers are not saved, like the order queue. See `docs/SAVE_SYSTEM.md`.
 
-## Limits of stage 1
+## Limits
 
 - **No idle trading.** The Kota sells only while the game runs. Time away charges its daily costs (rent, wage, utilities) but earns nothing, so a long absence costs money. The spaza's idle income is unchanged.
 - **Ingredients do not spoil.** The catalogue lists `perishableDays`, but nothing uses them yet.
-- **One cook.** `emp_kota_cook` is the only animated Kota employee. The static cooks are planned for fixed stations in later stages.
-- **The cook's pose.** He stands at his station in the idle pose while cooking; there is no cooking animation.
+- **No animation for the food-joint cast.** Their sheets have one standing pose each, so they stand still while working and static customers fade in and out instead of walking. Missing shots are listed in `docs/CHARACTER_MISSING_SHOTS.md`.
+- **The cook's pose.** Sipho stands at his station in the idle pose while cooking; there is no cooking animation.
+- **No seating.** The tables in image 4 are scenery; dine-in is planned as a self-service stand in a later stage.
 - No product art: the menu and ingredients are text.
 
 ## Tests
@@ -56,3 +87,5 @@ Save version 6 stores `ledgers` (one per food business) and each staff member's 
 `node tools/kitchen-test.mjs` (15 tests): the definition matches the catalogue, every item makes a profit, ingredient buying and average cost, cooking consumes the recipe, reservations, an order sells once, waste, day close, stock status, what customers order, money is conserved, and the upgrades. `tools/save-test.mjs` covers the v5 → v6 migration and a Kota round trip.
 
 Browser checks (new save and existing saves): buying, equipping, stocking, hiring and opening the Kota; ten game days of sales beside a trading spaza; the cook stays at the hatch; saving and reloading restores the ledger, ingredients, cook and premises and trading continues; a version 5 save (spaza only) loads and the spaza keeps trading.
+
+Stage 2 browser checks (new save): upgrading an open stage 1 Kota to the food joint (Sipho moves to the grill); the cashier and kitchen assistant are refused until the till and chip warmer are bought, and every role hires its first cast member; five game days of trading with all eight static customers and all six walking customers served, cooks and the kitchen assistant both preparing orders and the cashier answering; staff stay at their stations; the counter and window foreground pieces draw in the right order; saving and reloading restores the level, upgrades and all five staff at their stations, and trading continues. `tools/ownership-test.mjs` checks level 2 is the Kota's top level; `tools/business-catalog-test.mjs` checks every cast member and static customer has a static pose.

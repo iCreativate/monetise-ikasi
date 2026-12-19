@@ -165,6 +165,19 @@ export class Agent {
 
   // stationRoom is a room type key; true when the agent is at (or heading to) one of its work positions.
   returnToStation() {
+    // A fixed post in their own premises' layout: placed there, never walked
+    // to (static-only characters cannot walk), even while builders are in.
+    const own = this.businessId && getRoomInstances().find(r => r.typeKey === this.stationRoom && r.premisesOf === this.businessId);
+    const post = this.station && own?.stations?.[this.station];
+    this.posted = !!post;
+    if (post) {
+      this.x = post.x;
+      this.y = post.y;
+      this.path = [];
+      this.pathIdx = 0;
+      this.state = 'idle';
+      return true;
+    }
     // Their own business's premises when there are several of the type.
     const rooms = getRoomInstances().filter(r => r.typeKey === this.stationRoom && r.constructionProgress >= 1);
     const room = rooms.find(r => this.businessId && r.premisesOf === this.businessId) || rooms[0];
@@ -242,6 +255,14 @@ export class Agent {
     if (this.speechTimer > 0) {
       this.speechTimer -= dt;
       if (this.speechTimer <= 0) this.speech = null;
+    }
+
+    // At a fixed post: no walking, wandering or breaks. busy is set by the
+    // business that employs them (food.js) while they have an order.
+    if (this.posted) {
+      this.bobY = 0;
+      this.state = this.busy ? 'working' : 'idle';
+      return;
     }
 
     // Workspace quality modifiers

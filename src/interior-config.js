@@ -113,6 +113,34 @@ export const INTERIOR_THEMES = {
     waitTiles: [[1, 6], [0, 6], [6, 6], [1, 7], [4, 7], [6, 7], [5, 7]],
   },
 
+  // Kota shop, stage 2, the food joint (docs/KOTA_BUSINESS.md): room-local
+  // 9 x 10; the kitchen is behind the order counter (ly 2), the takeaway
+  // window strip at the front left (ly 6-7), the pavement on ly 8-9.
+  //   stations:           fixed posts for staff, by the role's station key
+  //                       (may be between tiles: posted staff never walk)
+  //   staticCustomerTiles where customers without a walk cycle appear,
+  //                       order, wait and pay (the inside counter and the
+  //                       window); walking customers use customerTiles
+  kota_2: {
+    room: 'kota_kitchen',
+    scene: 'kota_2',
+    furniture: [],
+    walkableTiles: [[0, 8], [0, 9], [1, 8], [4, 9], [5, 9], [6, 9], [7, 9], [8, 9], [6, 8], [8, 8]],
+    doors: [[0, 9, 'bottom'], [6, 9, 'bottom']],
+    workTiles: [],
+    stations: {
+      prep: [0.7, 1.7],     // by the back door
+      stove: [1.6, 2.1],
+      grill: [2.4, 2.15],   // beside the hot display
+      chips: [1.2, 6.9],    // chip warmer in the window
+      window: [2, 6.8],     // at the window ledge
+    },
+    customerTiles: [[1, 8]],
+    staticCustomerTiles: [[2, 3], [1, 8]],
+    browseTiles: [],
+    waitTiles: [[4, 9], [6, 8], [6, 9], [7, 9], [8, 9], [8, 8]],
+  },
+
   // Supermarket floor (premises level 5) built from the same prop art while
   // the supermarket cut-aways are unusable (docs/BUSINESS_ART_AUDIT.md).
   // Room-local 8 x 7. Doors open at (3, 6) on the road and (7, 3) on the yard

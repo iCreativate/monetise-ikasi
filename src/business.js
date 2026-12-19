@@ -112,6 +112,7 @@ export function spawnStaff(s, spawn) {
   });
   if (s.characterId) agent.characterId = s.characterId;
   if (s.stationRoom) agent.stationRoom = s.stationRoom;
+  if (s.station) agent.station = s.station;
   if (s.businessId) agent.businessId = s.businessId;
   G.agents.push(agent);
   if (agent.stationRoom) agent.returnToStation();
@@ -122,9 +123,10 @@ export function spawnStaff(s, spawn) {
 // other ledgers are already in G.ledgers; all checked by save-format.js),
 // and the saved staff. No opening stock.
 // spawn: a tile, or a function giving each saved staff member's tile.
-export function restoreBusiness(ledger, staff, spawn) {
+// station(s): their fixed post key, which comes from the role and is not saved.
+export function restoreBusiness(ledger, staff, spawn, station = () => null) {
   G.business = ledger || null;
-  for (const s of staff) spawnStaff(s, typeof spawn === 'function' ? spawn(s) : spawn);
+  for (const s of staff) spawnStaff({ ...s, station: station(s) }, typeof spawn === 'function' ? spawn(s) : spawn);
   G.uiDirty = true;
 }
 

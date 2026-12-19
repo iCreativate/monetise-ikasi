@@ -91,6 +91,15 @@ export const TOWNSHIP_WORLD = {
           { id: 'school_street_east', x: 40, y: 13, weight: 2 },
           { id: 'taxi_route_kota',    x: 22, y: 19, weight: 1.5 },
         ] },
+      // The food joint fills the plot (its pavement is the plot's front
+      // row) and its kitchen reaches one row behind it (y 2-3) and one
+      // column past it (x 33), both empty land.
+      kota_2: { type: 'kota_kitchen', theme: 'kota_2', x: 25, y: 2, w: 9, h: 10,
+        customerEntries: [
+          { id: 'school_street_west', x: 16, y: 13, weight: 2 },
+          { id: 'school_street_east', x: 40, y: 13, weight: 2 },
+          { id: 'taxi_route_kota',    x: 22, y: 19, weight: 1.5 },
+        ] },
     },
     startCamera: { x: 31, y: 29, zoom: 1.1, mobileZoom: 0.85 },
   },

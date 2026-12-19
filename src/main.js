@@ -33,6 +33,7 @@ import { TOWNSHIP_WORLD } from './world-config.js';
 import { isTownshipEnabled, getTownshipPlan, buildTownshipMap, startTownship, updateWorld, selectWorld, getStartCamera, syncAllPremisesLayouts, getPremisesRoom } from './world.js';
 import { SPAZA_BUSINESS, restoreBusiness } from './business.js';
 import { KOTA_BUSINESS } from './business-config.js';
+import { foodDef } from './food.js';
 import { NEW_GAME } from './new-game-config.js';
 import { readSavedGame, applySavedState, startSaving, discardSave } from './save.js';
 import { showAwaySummary, showLoadNotice } from './ui/game-panels/save.js';
@@ -226,7 +227,7 @@ function beginRun(companyType, restored = null) {
       const door = s.businessId && s.businessId !== restored.business?.businessId
         && getPremisesRoom(s.businessId)?.doors?.[0];
       return door ? { x: door.x, y: door.y } : staffSpawn;
-    });
+    }, s => foodDef(s.businessId)?.staff?.[s.roleKey]?.station || null);
     showBusinessButton();
   }
   startGameUi();
@@ -594,9 +595,12 @@ function gameLoop(time) {
 // Optional: without it, characters keep their procedural drawing.
 loadCharacterLibrary().then(ok => {
   if (!ok) return;
-  characterLibrary.preload([SPAZA_BUSINESS.assistant.characterId, ...Object.values(KOTA_BUSINESS.staff).map(s => s.characterId)]);
+  const kotaStaff = Object.values(KOTA_BUSINESS.staff);
+  characterLibrary.preload([SPAZA_BUSINESS.assistant.characterId, ...kotaStaff.map(s => s.characterId).filter(Boolean)]);
+  characterLibrary.preload(kotaStaff.flatMap(s => (s.cast || []).map(c => c.characterId)), ['static']);
   // Customers only ever walk or stand on their own neutral walk frame.
   characterLibrary.preload([...SPAZA_BUSINESS.customers.roster, ...KOTA_BUSINESS.customers.roster].map(r => r.characterId), ['walk']);
+  characterLibrary.preload(KOTA_BUSINESS.customers.staticRoster.map(r => r.characterId), ['static']);
 });
 // A saved township game skips the welcome and picker: the save is applied
 // now so the world behind the splash is the player's, and the run (and the

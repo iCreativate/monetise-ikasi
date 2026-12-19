@@ -210,7 +210,14 @@ export function checkUpgrade(businessId, upgradeId) {
     ownsBusiness: ownsBusiness(businessId),
     upgradeIds: ownedUpgrades(businessId),
     money: G.money,
+    level: premisesLevelOf(businessId),
   });
+}
+
+// Equipment and upgrades a business has bought (what its staff can work with).
+export function ownedFittings(businessId) {
+  const rec = record(businessId);
+  return rec ? [...(rec.equipment || []), ...(rec.upgrades || [])] : [];
 }
 
 export function buyUpgrade(businessId, upgradeId) {
@@ -258,7 +265,9 @@ export function getHiringStatus(businessId) {
   const entry = getCatalogEntry(businessId);
   if (!entry) return [];
   const staff = staffOf(businessId).map(a => ({ roleKey: a.roleKey, characterId: a.characterId || null }));
-  return hiringSlots(entry, BUSINESSES[entry.playableDef], staff);
+  return hiringSlots(entry, BUSINESSES[entry.playableDef], staff, {
+    level: premisesLevelOf(businessId), owned: ownedFittings(businessId),
+  });
 }
 
 // ─── Portfolio ─────────────────────────────────────────────

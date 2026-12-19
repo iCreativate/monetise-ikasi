@@ -58,16 +58,17 @@ export function applyUpgrades(baseDef, entry, upgradeIds) {
 // A food business: prepSlots adds orders each cook works on at once;
 // demandMult makes those menu items more popular with every customer.
 function applyFoodUpgrades(baseDef, owned) {
+  const copy = (list) => (list || []).map(c => ({ ...c, likes: { ...c.likes } }));
   const def = {
     ...baseDef,
     kitchen: { ...baseDef.kitchen },
-    customers: { ...baseDef.customers, roster: baseDef.customers.roster.map(c => ({ ...c, likes: { ...c.likes } })) },
+    customers: { ...baseDef.customers, roster: copy(baseDef.customers.roster), staticRoster: copy(baseDef.customers.staticRoster) },
   };
   for (const u of owned) {
     const e = u.effects || {};
     if (e.prepSlots) def.kitchen.slotsPerCook = (def.kitchen.slotsPerCook || 1) + e.prepSlots;
     for (const [id, m] of Object.entries(e.demandMult || {})) {
-      for (const c of def.customers.roster) if (c.likes[id]) c.likes[id] *= m;
+      for (const c of [...def.customers.roster, ...def.customers.staticRoster]) if (c.likes[id]) c.likes[id] *= m;
     }
   }
   return def;
@@ -81,13 +82,15 @@ export function upgradeUpkeepPerDay(entry, upgradeIds) {
   return total;
 }
 
-// reason: unknown | not_owned_business | owned | requires | not_supported | cant_afford
-export function upgradeCheck(entry, upgradeId, { ownsBusiness, upgradeIds, money }) {
+// reason: unknown | not_owned_business | owned | requires | premises_level | not_supported | cant_afford
+// level: the business's premises level (an upgrade's minLevel).
+export function upgradeCheck(entry, upgradeId, { ownsBusiness, upgradeIds, money, level = 1 }) {
   const u = getUpgrade(entry, upgradeId);
   if (!u) return { ok: false, reason: 'unknown' };
   if (!ownsBusiness) return { ok: false, reason: 'not_owned_business', upgrade: u };
   if (upgradeIds.includes(u.id)) return { ok: false, reason: 'owned', upgrade: u };
   if (u.requires && !upgradeIds.includes(u.requires)) return { ok: false, reason: 'requires', upgrade: u };
+  if ((u.minLevel || 1) > level) return { ok: false, reason: 'premises_level', upgrade: u };
   if (!isPlayable(entry) || !isUpgradeSupported(u)) return { ok: false, reason: 'not_supported', upgrade: u };
   if (money < u.cost) return { ok: false, reason: 'cant_afford', upgrade: u };
   return { ok: true, upgrade: u };
@@ -114,6 +117,7 @@ export function applyPremises(baseDef, p) {
   if (e.trafficMult) customers.perDay = baseDef.customers.perDay * e.trafficMult;
   if (e.maxInside) customers.maxInside = e.maxInside;
   if (e.maxVisitors) customers.maxVisitors = e.maxVisitors;
+  if (e.staticShare) customers.staticShare = e.staticShare;
   return {
     ...baseDef,
     customers,
@@ -229,7 +233,8 @@ export function setupSteps(entry, def, facts) {
   }
   const need = entry.setup?.minStockValue || 0;
   if (need > 0) steps.push({ type: 'stock', need, have: facts.stockValue, done: facts.stockValue >= need });
-  for (const role of staffRoles(entry, def)) {
+  // Roles of later premises levels are hired after opening, not set up.
+  for (const role of staffRoles(entry, def).filter(r => (r.minLevel || 1) <= 1)) {
     steps.push({
       type: 'staff', role: role.role, title: role.title, wagePerDay: role.wagePerDay,
       done: facts.staff.some(s => s.roleKey === role.role),
@@ -288,17 +293,30 @@ export function staffRoles(entry, def) {
   return [{ role: a.roleKey, title: a.title || a.name, characterId: a.characterId, wagePerDay: a.dailyWage, slots: 1 }];
 }
 
+// The character a new hire in this role would be, or null when every one
+// the role can use is already working. A role with a cast (business-config
+// staff[role].cast) takes the first cast member not in use.
+export function nextCharacterFor(role, def, usedCharacters) {
+  const cast = def?.staff?.[role.role]?.cast;
+  if (cast) return cast.find(c => !usedCharacters.has(c.characterId))?.characterId || null;
+  return role.characterId && usedCharacters.has(role.characterId) ? null : (role.characterId || null);
+}
+
 // staff: [{ roleKey, characterId }]. Every hire needs their own
 // character; one character never plays two people.
-// reason: open | full | character_in_use | not_playable
-export function hiringSlots(entry, def, staff) {
+// facts: level (premises level), owned (equipment and upgrade ids).
+// reason: open | full | character_in_use | not_playable | premises_level | needs_equipment
+export function hiringSlots(entry, def, staff, { level = 1, owned = [] } = {}) {
   const usedCharacters = new Set(staff.map(s => s.characterId).filter(Boolean));
   return staffRoles(entry, def).map(role => {
     const filled = staff.filter(s => s.roleKey === role.role).length;
+    const missing = (role.needs || []).filter(id => !owned.includes(id));
     let reason = 'open';
     if (!isPlayable(entry)) reason = 'not_playable';
     else if (filled >= role.slots) reason = 'full';
-    else if (usedCharacters.has(role.characterId)) reason = 'character_in_use';
-    return { role, filled, slots: role.slots, canHire: reason === 'open', reason };
+    else if ((role.minLevel || 1) > level) reason = 'premises_level';
+    else if (missing.length) reason = 'needs_equipment';
+    else if ((role.characterId || def?.staff?.[role.role]?.cast) && !nextCharacterFor(role, def, usedCharacters)) reason = 'character_in_use';
+    return { role, filled, slots: role.slots, canHire: reason === 'open', reason, missing };
   });
 }

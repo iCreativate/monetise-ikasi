@@ -151,9 +151,18 @@ export const BUSINESS_CATALOG = [
       { id: 'prep_counter', name: 'Prep counter and serving hatch', cost: 1800 },
       { id: 'drinks_fridge', name: 'Drinks fridge', cost: 2500 },
     ],
+    // minLevel: hired from that premises level on (not a setup step before
+    // opening). needs: equipment or upgrades the role works with; it cannot
+    // be filled without them. Who is hired: the role's characterId, or the
+    // first of its cast (business-config.js) not already working.
     employees: [
       { role: 'kota_cook', title: 'Kota cook', characterId: 'emp_kota_cook', wagePerDay: 130, slots: 1,
         note: 'emp_kota_cook_2 and emp_static_kota_cook are static poses only; a second cook needs walk art.' },
+      { role: 'kota_line_cook', title: 'Cook', wagePerDay: 130, slots: 1, minLevel: 2,
+        note: 'Food joint cast (docs/KOTA_CAST.md): static poses, works at the stove.' },
+      { role: 'kota_prep', title: 'Prep assistant', wagePerDay: 95, slots: 1, minLevel: 2, needs: ['prep_counter'] },
+      { role: 'kota_cashier', title: 'Cashier', wagePerDay: 100, slots: 1, minLevel: 2, needs: ['till_point'] },
+      { role: 'kota_kitchen_hand', title: 'Kitchen assistant', wagePerDay: 90, slots: 1, minLevel: 2, needs: ['chip_warmer'] },
     ],
     customers: {
       cast: 'kota_takeaway',
@@ -169,6 +178,12 @@ export const BUSINESS_CATALOG = [
     upgrades: [
       { id: 'second_fryer', title: 'Second fryer', cost: 3000, text: 'Each cook works on two orders at once.', effects: { prepSlots: 1, upkeepPerDay: 10 } },
       { id: 'outside_seating', title: 'Outside benches', cost: 1800, requires: 'second_fryer', text: 'Somewhere to sit: customers order more full kotas and cold drinks.', effects: { demandMult: { kota_full: 1.2, cold_drink: 1.2 } } },
+      // Food joint fittings (minLevel: premises level needed). A cashier
+      // needs the till; a kitchen assistant needs the chip warmer.
+      { id: 'till_point', title: 'Till and card machine', cost: 1500, minLevel: 2,
+        text: 'A cashier takes orders and payments at the window, so the cooks keep cooking and the queue moves faster.', effects: { upkeepPerDay: 3 } },
+      { id: 'chip_warmer', title: 'Chip warmer at the window', cost: 1200, minLevel: 2,
+        text: 'A kitchen assistant serves slap chips and cold drinks from the window while the cooks make kotas. Electricity R6 a day.', effects: { upkeepPerDay: 6 } },
     ],
     assets: {
       building: { sprite: 'kota_shop', status: 'ready' },
@@ -181,6 +196,12 @@ export const BUSINESS_CATALOG = [
     premises: [
       { level: 1, stage: 'kota_shop', title: 'Kota shop', access: 'counter', layout: 'kota_1', cost: 0,
         text: 'A small takeaway: customers order at the hatch, wait and collect.' },
+      // staticShare: share of arrivals drawn from the stage's static cast
+      // (customers who appear at the counter or window instead of walking in).
+      { level: 2, stage: 'food_joint', title: 'Kota food joint', access: 'takeaway', layout: 'kota_2', cost: 18000,
+        requires: { totalRevenue: 60000 },
+        text: 'A bigger takeaway with a kitchen behind the counter and a walk-up window: room for a cook, a prep assistant, a cashier and a kitchen assistant.',
+        effects: { trafficMult: 1.8, maxVisitors: 12, staticShare: 0.4, upkeepPerDay: 30 }, art: 'ready' },
     ],
     missingSystems: [],
   },

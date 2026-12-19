@@ -51,6 +51,8 @@ export function getRoomDef(typeKey, themeKey = ACTIVE_INTERIOR_THEMES[typeKey]) 
       customerTiles: theme.customerTiles,
       browseTiles: theme.browseTiles,
       waitTiles: theme.waitTiles || null,
+      staticCustomerTiles: theme.staticCustomerTiles || null,
+      stations: theme.stations || null,
       walkableTiles: theme.walkableTiles || null,
       doors: theme.doors || null,
       scene: theme.scene || null,
@@ -179,6 +181,17 @@ function layoutRoom(room) {
         out.push({ x: wx, y: wy });
       }
     }
+  }
+
+  // Posts and appearance spots: nobody walks to them, so they need no floor.
+  room.staticPositions = (typeDef.staticCustomerTiles || []).map(([lx, ly]) => {
+    const r = rotateOffset(lx, ly, origW, origH, rot);
+    return { x: tx + r.lx, y: ty + r.ly };
+  });
+  room.stations = {};
+  for (const [key, [lx, ly]] of Object.entries(typeDef.stations || {})) {
+    const r = rotateOffset(lx, ly, origW, origH, rot);
+    room.stations[key] = { x: tx + r.lx, y: ty + r.ly };
   }
 }
 

@@ -19,7 +19,7 @@ import {
   ingredientStatus, lowIngredients, orderTotalCents, menuItem,
 } from './kitchen.js';
 import { getCatalogEntry } from './business-registry.js';
-import { resolveBusinessDef, isOperational, ownedBusinessIds, businessUpkeepPerDay, getBusinessRecord } from './empire.js';
+import { resolveBusinessDef, isOperational, ownedBusinessIds, businessUpkeepPerDay, getBusinessRecord, ownedFittings } from './empire.js';
 import { emptyBusinessExtras, spawnStaff } from './business.js';
 import { getPremisesRoom } from './world.js';
 import { getRoomInstances } from './map.js';
@@ -93,12 +93,15 @@ export function foodStaff(id) {
   return G.agents.filter(a => a.businessId === id);
 }
 
-// Hires one person in a staff role; they walk to their station.
-export function hireFoodStaff(id, def, roleKey, spawn) {
+// Hires one person in a staff role: they walk to their station, or are at
+// their fixed post when the premises has one. characterId: one of the
+// role's cast (ownership.js checkHire picks who is free).
+export function hireFoodStaff(id, def, roleKey, spawn, characterId = null) {
   const s = def.staff[roleKey];
+  const who = s.cast?.find(c => c.characterId === characterId) || s.cast?.[0];
   return spawnStaff({
-    roleKey, name: s.name, salary: s.dailyWage, characterId: s.characterId,
-    stationRoom: s.stationRoom, businessId: id,
+    roleKey, name: who?.name || s.name, salary: s.dailyWage, characterId: who?.characterId || s.characterId,
+    stationRoom: s.stationRoom, station: s.station, businessId: id,
   }, spawn);
 }
 
@@ -107,11 +110,27 @@ function inRoom(p, r) {
   return !!r && x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h;
 }
 
+// Staff in the premises, not on a break, whose role's equipment is owned.
+export function staffOnShift(id, room = getPremisesRoom(id)) {
+  const def = foodDef(id);
+  if (!def || !room || room.constructionProgress < 1) return [];
+  const owned = ownedFittings(id);
+  const needs = (k) => getCatalogEntry(id)?.employees?.find(e => e.role === k)?.needs || [];
+  return foodStaff(id).filter(a => def.staff[a.roleKey] && a.state !== 'break' && inRoom(a, room)
+    && needs(a.roleKey).every(e => owned.includes(e)));
+}
+
 // Cooks in the kitchen and not on a break.
 export function cooksOnShift(id, room = getPremisesRoom(id)) {
   const def = foodDef(id);
-  if (!def || !room || room.constructionProgress < 1) return [];
-  return foodStaff(id).filter(a => def.staff[a.roleKey]?.cooks && a.state !== 'break' && inRoom(a, room));
+  return staffOnShift(id, room).filter(a => def.staff[a.roleKey].cooks);
+}
+
+// Who takes the order and the money: a cashier on shift, else a cook.
+export function orderTaker(id, room = getPremisesRoom(id)) {
+  const def = foodDef(id);
+  const on = staffOnShift(id, room);
+  return on.find(a => def.staff[a.roleKey].takesOrders) || on.find(a => def.staff[a.roleKey].cooks) || null;
 }
 
 // ─── Ingredients ───────────────────────────────────────────
@@ -243,27 +262,49 @@ export function loseSale(id, reason) {
 
 // ─── Per tick ──────────────────────────────────────────────
 
-// Each cook on shift works one order at a time, oldest first.
+// Each cook on shift works slotsPerCook orders at a time, oldest first; a
+// kitchen assistant works one order made only of what they make (chips,
+// drinks). A prep assistant on shift speeds every cook up.
 function tickKitchen(id, def, L, room, dt) {
-  const cooks = cooksOnShift(id, room);
-  let slots = cooks.length * (def.kitchen.slotsPerCook || 1);
+  const on = staffOnShift(id, room);
+  const roleOf = (a) => def.staff[a.roleKey];
+  const cooks = on.filter(a => roleOf(a).cooks);
+  const hands = on.filter(a => roleOf(a).makes);
+  const speed = def.kitchen.cookSpeed * (1 + on.reduce((t, a) => t + (roleOf(a).prepSpeed || 0), 0));
+  const slots = { cook: cooks.length * (def.kitchen.slotsPerCook || 1), hand: hands.length };
+  const handMakes = new Set(hands.flatMap(a => roleOf(a).makes));
+  const handCan = (o) => o.items.every(it => handMakes.has(it.id));
   const orders = ordersFor(id);
   const ready = (o) => {
     o.state = 'ready';
-    if (cooks[0]) cooks[0].say(pick(def.strings.cookReady), 90);
+    const by = (o.by === 'hand' ? hands : cooks)[0];
+    if (by) by.say(pick(o.by === 'hand' && def.strings.handReady || def.strings.cookReady), 90);
   };
   for (const o of orders) {
-    if (o.state !== 'cooking' || slots <= 0) continue;
-    slots--;
-    o.prepLeft -= dt * def.kitchen.cookSpeed;
+    if (o.state !== 'cooking') continue;
+    const by = o.by === 'hand' ? 'hand' : 'cook';
+    if (slots[by] <= 0) continue;
+    slots[by]--;
+    o.prepLeft -= dt * speed;
     if (o.prepLeft <= 0) ready(o);
   }
   for (const o of orders) {
-    if (o.state !== 'queued' || slots <= 0) continue;
+    if (o.state !== 'queued') continue;
+    const by = slots.hand > 0 && handCan(o) ? 'hand' : slots.cook > 0 ? 'cook' : null;
+    if (!by) continue;
     if (!startCooking(def, L, o).ok) { o.state = 'failed'; continue; }
-    slots--;
+    o.by = by;
+    slots[by]--;
     G.uiDirty = true;
     if (o.prepLeft <= 0) ready(o);
+  }
+  // Posted staff show as working while they have something to do.
+  const kitchenBusy = orders.some(o => o.state === 'cooking' || o.state === 'queued');
+  const handBusy = orders.some(o => o.by === 'hand' && o.state === 'cooking');
+  const serving = G.visitors.some(v => v.businessId === id && (v.state === 'ordering' || v.state === 'collecting'));
+  for (const a of foodStaff(id)) {
+    const r = roleOf(a) || {};
+    a.busy = on.includes(a) && ((r.cooks || r.prepSpeed > 0) ? kitchenBusy : r.makes ? handBusy : r.takesOrders ? serving : false);
   }
 }
 

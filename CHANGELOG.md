@@ -127,6 +127,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - **Drawn from the owner's image 1** (`assets/world/scenes/kota_1_building.png`, exported by `tools/asset-audit/p7-scenes-export.py`), placed on the site like a world building with the cook seen through the hatch.
 - **Save version 6** adds `ledgers` and staff `businessId`; older saves load with every employee at the spaza. After a reload the Kota's staff start at its door. The Kota does not trade while the player is away but its daily costs are charged. Service worker cache bumped to v0.22.
 
+### Kota food joint (stage 2)
+- **Premises level 2 for the Kota** (R18,000 after R60,000 takings): the shop is renovated into the food joint from the owner's images 3 and 4 (`assets/world/scenes/kota_2_{building,open}.png`, layout and theme `kota_2`), with 1.8 times the traffic.
+- **Four new roles from the Kota cast, posted at fixed stations**: cook (stove), prep assistant (25% faster cooking, needs the prep counter), cashier (takes orders, shorter pauses, needs the new till upgrade) and kitchen assistant (makes chip and drink orders, needs the new chip warmer upgrade). Roles carry `minLevel`, `needs` and a `cast`; hiring reports `premises_level` and `needs_equipment`. Posted staff never walk; Sipho moves to the grill.
+- **Static customers**: 40% of food-joint arrivals are one of eight food-joint customers who appear at the counter or the window, order, collect and fade out.
+- Scenes support foreground pieces with a `depth` and a `slabTiles` box (`src/renderer/scene.js`).
+- Build → Upgrades lists the upgrades of every owned business; Kota upgrades had no purchase button before.
+- Tests updated for cast roles, static customers and the Kota's second level.
+
 ### Kota cast (stages 2–5)
 - **56 Kota staff and customer figures** cut from the seven new character sheets with `tools/asset-audit/p8-kota-cast.py` (cut list `p8-kota-cast.json`; figures found from the alpha channel, one uniform scale per sheet, children kept at their drawn size, masters unchanged) and added to `assets/characters/characters.json` by `p3-export.py` as static-only characters under `assets/characters/kota/{staff,customers}/<stage>/`, each tagged with its stage and job role. They are registered, not yet used in play: every sheet has one standing pose per person, so none can walk, work or sit. Inventory, cut list, stage assignment and states in `docs/KOTA_CAST.md`; missing shots in `docs/CHARACTER_MISSING_SHOTS.md`.
 - `p3-export.py`: a static figure is marked as carrying a baked ground shadow only when it has one. Figures with no shadow were wrongly marked, so the game would have drawn none under them (5 existing static staff are corrected).

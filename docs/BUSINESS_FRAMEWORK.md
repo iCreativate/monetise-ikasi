@@ -57,9 +57,9 @@ The core economy is shared, not copied: the ledger (`inventory.js`), customers (
 | `services` (service) | `price`, `minutes`, `consumables` (id → units) |
 | `ingredients` / `consumables` | Stock requirements: `unitCost`, `storeCap`, `perishableDays` |
 | `equipment` | Fit-out items and cost, bought one by one during setup. Purchase price (the plot `price`) + equipment + `setup.minStockValue` is the cost to open |
-| `employees` | `role`, `title`, exact `characterId`, `wagePerDay`, `slots`, note |
+| `employees` | `role`, `title`, exact `characterId` (or a `cast` in the business definition's `staff[role]`), `wagePerDay`, `slots`, note; optional `minLevel` (premises level the role opens at; setup asks only for level 1 roles) and `needs` (equipment or upgrade ids that must be owned to hire, and to work) |
 | `customers` | `cast` (`BUSINESS_CAST` key) and `types` with exact walking `characterId`, `profile`, `weight`, `budget`, `likes` |
-| `upgrades` | `id`, `title`, `cost`, `requires`, `text`, `effects` |
+| `upgrades` | `id`, `title`, `cost`, `requires`, optional `minLevel` (refused as `premises_level` below it), `text`, `effects` |
 | `assets` | `building` (`sprite` = `township.json` key, `status` ready / blocked / missing, `note`), `icon` path, other art with status |
 | `missingSystems` | Keys of `MISSING_SYSTEM_TEXT`: what must exist before the business can be playable |
 
@@ -102,11 +102,11 @@ Each business requires the one before it, which enforces the approved order.
 
 ### Why no one can be hired
 
-Every person in the game is a different character, and one character never plays two people. The spaza's only staff role, shop assistant (`emp_shop_assistant`, Thandi), is hired during setup; after that it is full. A second position needs a second staff character with walk, idle and work art; none exists for the spaza. `hiringSlots` reports `full`, `character_in_use` or `not_playable` accordingly. The future businesses each have one animated employee; their second-cook, second-barber and similar positions need new art.
+Every person in the game is a different character, and one character never plays two people. The spaza's only staff role, shop assistant (`emp_shop_assistant`, Thandi), is hired during setup; after that it is full. A second position needs a second staff character with walk, idle and work art; none exists for the spaza. `hiringSlots` reports `full`, `character_in_use` or `not_playable` accordingly, plus `premises_level` for a role above the current premises level and `needs_equipment` (with the missing ids) for a role whose `needs` are not owned. A role with a `cast` hires the first cast member not already working, so the Kota food joint's four static-pose roles can be filled without walk art: they are posted at a fixed station (`stations` in the interior theme) and never walk. The future businesses each have one animated employee; their second-cook, second-barber and similar positions need new art.
 
 ### Upgrade effects
 
-Effects the engine applies (`SUPPORTED_UPGRADE_EFFECTS`): `storeCapMult` (all products), `shelfCapMult` and `demandMult` (per product; demand is capped at 1), `upkeepPerDay`, and for food businesses `prepSlots` (orders per cook) and `demandMult` (scales the customers' liking for a menu item). Other keys in future upgrades (`serviceSlots`, `patienceMult`, `retailCorner`) are design notes for systems that do not exist yet; an upgrade with any of them is refused as `not_supported`. Upgrades do not change the building picture: spaza level 2–4 art carries third-party marks (`docs/TRADEMARK_REPLACEMENTS.md`).
+Effects the engine applies (`SUPPORTED_UPGRADE_EFFECTS`): `storeCapMult` (all products), `shelfCapMult` and `demandMult` (per product; demand is capped at 1), `upkeepPerDay`, and for food businesses `prepSlots` (orders per cook) and `demandMult` (scales the customers' liking for a menu item, for walking and static customers). An upgrade with only `upkeepPerDay` can still matter: the Kota's till and chip warmer are what the cashier and kitchen assistant `need`. Other keys in future upgrades (`serviceSlots`, `patienceMult`, `retailCorner`) are design notes for systems that do not exist yet; an upgrade with any of them is refused as `not_supported`. Upgrades do not change the building picture: spaza level 2–4 art carries third-party marks (`docs/TRADEMARK_REPLACEMENTS.md`).
 
 ## Asset references
 

@@ -17,13 +17,18 @@ export const SCENE_BASE_URL = 'assets/world/scenes/';
 //               floor as wide as the footprint.
 //   foreground  outlines of the walls and fittings in front of the room's
 //               floor, redrawn over the people inside. holes are cut out
-//               (a window people are seen through).
+//               (a window people are seen through). depth (room tiles,
+//               x + y from the room's corner): the piece covers only the
+//               people standing behind it; without it, everyone inside.
 //   stockedShelfShare  the stocked picture is used once every piece of
 //               equipment is bought and the shelves hold at least this share
 //               of their capacity; below that the empty picture is shown.
 //   fit 'slab'  instead of `floor`: placed like the township building art
 //               (renderer/world.js), from the silhouette's ground corners
 //               in scenes.json, so the building does not move when bought.
+//   slabTiles   with fit 'slab': the box the silhouette spans, in room
+//               tiles, when it is not the room itself (the room may reach
+//               past it, e.g. a kitchen drawn behind the plot line).
 //   stateImages picture per state, when one picture serves several.
 // States: exterior (closed building: not owned yet, or closed for trading),
 // empty, stocked (shops); exterior, open (food businesses).
@@ -53,6 +58,24 @@ export const SCENES = {
         outer: [[442, 165], [2720, 165], [2720, 1526], [442, 1526]],
         holes: [[[825, 755], [1185, 790], [1185, 950], [825, 915]]],
       },
+    ],
+  },
+  // Kota stage 2, the food joint: the art spans the 9 x 9 box from the
+  // room's second row (its pavement meets School Street); the kitchen
+  // behind the counter is the room's first rows. People are about 0.85 of
+  // the art's door height at this fit.
+  kota_2: {
+    tiles: { w: 9, h: 10 },
+    fit: 'slab',
+    slabTiles: { x: 0, y: 1, w: 9, h: 9 },
+    stateImages: { exterior: 'building', open: 'open' },
+    foreground: [
+      // Order counter, till and hot display: the kitchen crew stand behind it.
+      { depth: 4.8, outer: [[1272, 595], [1320, 584], [1329, 547], [1356, 544], [1376, 575], [1470, 604], [1486, 603],
+        [1567, 627], [1581, 636], [1581, 770], [1315, 693], [1281, 681]] },
+      // Takeaway window front with its awning; the window is open.
+      { depth: 8.9, outer: [[600, 520], [1080, 520], [1080, 800], [990, 800], [990, 1200], [600, 1200]],
+        holes: [[[757, 708], [935, 772], [958, 778], [958, 830], [757, 850]]] },
     ],
   },
 };

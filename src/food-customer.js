@@ -2,13 +2,16 @@
 //  MONETISE iKASI — Food customers (takeaway at the hatch)
 // ═══════════════════════════════════════════════════════════════
 // A customer of a food business walks to the hatch (or waits beside it
-// while it is busy), orders from the cook, steps aside while the food is
-// made, then collects, pays and leaves. They leave without buying when
-// nothing they want can be made, when the business closes, or when the
-// wait runs out; food already cooking for them is wasted.
+// while it is busy), orders from the cashier or a cook, steps aside while
+// the food is made, then collects, pays and leaves. They leave without
+// buying when nothing they want can be made, when the business closes, or
+// when the wait runs out; food already cooking for them is wasted.
+// A customer whose character has no walk cycle (`fixed`) appears at a free
+// counter or window spot instead, orders, waits there, pays and fades out.
 //
 // States: arriving → [queuing] → at_hatch → ordering → waiting_food
 //         → [to_collect] → collecting → leaving → fading_out → gone
+// fixed:  at_hatch → ordering → waiting_food → collecting → fading_out → gone
 
 import { G } from './game.js';
 import { TOWNSHIP_WORLD } from './world-config.js';
@@ -20,7 +23,7 @@ import { isOperational } from './empire.js';
 import { formatMoney } from './format.js';
 import { fromCents } from './inventory.js';
 import {
-  fill, pick, foodLedger, cooksOnShift, menuAvailability, ordersFor, takeOrder, collectOrder,
+  fill, pick, foodLedger, orderTaker, menuAvailability, ordersFor, takeOrder, collectOrder,
   cancelOrder, loseSale,
 } from './food.js';
 
@@ -29,6 +32,15 @@ const WAIT_STATES = new Set(['queuing', 'at_hatch', 'ordering', 'waiting_food', 
 
 function canWalk(id) {
   return !characterLibrary.ready || !!characterLibrary.info(id)?.states?.walk;
+}
+
+function hasPose(id) {
+  return characterLibrary.ready && !!characterLibrary.info(id);
+}
+
+// The serving role's turn-length multiplier (a cashier is quicker than a cook).
+function pauseMult(def, taker, key) {
+  return (taker && def.staff[taker.roleKey]?.[key]) || 1;
 }
 
 function randInt(min, max) {
@@ -45,9 +57,11 @@ function describe(def, items) {
 }
 
 export class FoodCustomer extends Visitor {
-  constructor(businessId, def, room, profile) {
+  // fixed: appears at a spot instead of walking in (no walk cycle).
+  constructor(businessId, def, room, profile, fixed = false) {
     super('diner', room.typeKey);
     const c = def.customers;
+    this.fixed = fixed;
     this.businessId = businessId;
     this.def = def;
     this.targetRoom = room;
@@ -77,7 +91,8 @@ export class FoodCustomer extends Visitor {
   }
 
   _freeSpot(kind) {
-    const list = kind === 'hatch' ? this.targetRoom.customerPositions : this.targetRoom.waitPositions;
+    const room = this.targetRoom;
+    const list = kind === 'hatch' ? room.customerPositions : kind === 'static' ? room.staticPositions : room.waitPositions;
     return (list || []).find(p => !this._spotTaken(p)) || null;
   }
 
@@ -118,8 +133,8 @@ export class FoodCustomer extends Visitor {
     return true;
   }
 
-  // At the hatch with a cook there: decide, order, and hear the price.
-  _placeOrder(cook) {
+  // At the hatch with someone to serve them: decide, order, and hear the price.
+  _placeOrder(taker) {
     const def = this.def;
     const L = foodLedger(this.businessId);
     const available = menuAvailability(this.businessId).filter(m => m.onMenu).map(m => m.item.id);
@@ -131,7 +146,7 @@ export class FoodCustomer extends Visitor {
       const about = choice.missing.length ? choice.missing : choice.wanted;
       const fallback = Object.keys(this.likes).filter(id => menuItem(def, id)).slice(0, 1);
       const named = describe(def, (about.length ? about : fallback).map(id => ({ id, qty: 1 })));
-      if (choice.reason === 'out_of_stock') cook.say(pick(def.strings.cookSoldOut), 100);
+      if (choice.reason === 'out_of_stock') taker.say(pick(def.strings.cookSoldOut), 100);
       this._giveUp(choice.reason, fill(pick(def.strings.customerNothing), { items: named }));
       return;
     }
@@ -183,22 +198,24 @@ export class FoodCustomer extends Visitor {
       }
       case 'at_hatch': {
         if (this._wait(dt)) break;
-        const cook = cooksOnShift(this.businessId, this.targetRoom)[0];
-        if (cook) this._placeOrder(cook);
+        const taker = orderTaker(this.businessId, this.targetRoom);
+        if (taker) this._placeOrder(taker);
         break;
       }
       case 'ordering': {
-        const [orderPause, replyPause] = def.customers.orderPauses;
+        const taker = orderTaker(this.businessId, this.targetRoom);
+        const m = pauseMult(def, taker, 'orderPauseMult');
+        const [orderPause, replyPause] = def.customers.orderPauses.map(t => t * m);
         if (this._wait(dt)) break;
         if (!this.replied && this.stateTimer >= orderPause) {
           this.replied = true;
-          const cook = cooksOnShift(this.businessId, this.targetRoom)[0];
           const total = formatMoney(fromCents(this.order.totalCents), { cents: true });
-          if (cook) cook.say(fill(pick(def.strings.cookReply), { total }), 90);
+          const lines = def.staff[taker?.roleKey]?.takesOrders ? def.strings.cashierReply : def.strings.cookReply;
+          if (taker) taker.say(fill(pick(lines), { total }), 90);
         }
         if (this.stateTimer >= orderPause + replyPause) {
-          // Step aside so the next customer can order.
-          const aside = this._freeSpot('wait');
+          // Step aside so the next customer can order; a fixed customer waits where they are.
+          const aside = this.fixed ? null : this._freeSpot('wait');
           if (aside) this._goTo(aside, 'wait');
           this._setState('waiting_food');
         }
@@ -208,13 +225,13 @@ export class FoodCustomer extends Visitor {
         if (this._wait(dt)) break;
         const o = this.order;
         if (o.state === 'failed') {
-          const cook = cooksOnShift(this.businessId, this.targetRoom)[0];
-          if (cook) cook.say(pick(def.strings.cookSoldOut), 100);
+          const taker = orderTaker(this.businessId, this.targetRoom);
+          if (taker) taker.say(pick(def.strings.cookSoldOut), 100);
           this._giveUp('out_of_stock', null);
           break;
         }
         if (o.state !== 'ready' || walking) break;
-        if (this.spotKind === 'hatch' && this._at(this.spot)) { this._setState('collecting'); break; }
+        if (this.fixed || (this.spotKind === 'hatch' && this._at(this.spot))) { this._setState('collecting'); break; }
         const hatch = this._freeSpot('hatch');
         if (hatch && this._goTo(hatch, 'hatch')) this._setState('to_collect');
         break;
@@ -225,7 +242,8 @@ export class FoodCustomer extends Visitor {
         break;
       }
       case 'collecting': {
-        if (this.stateTimer < def.customers.collectPause) break;
+        const m = pauseMult(def, orderTaker(this.businessId, this.targetRoom), 'collectPauseMult');
+        if (this.stateTimer < def.customers.collectPause * m) break;
         const r = collectOrder(this.order, this);
         this.order = null;
         if (r.ok) {
@@ -248,22 +266,49 @@ export class FoodCustomer extends Visitor {
   }
 
   leave(happy) {
-    this.state = 'leaving';
+    this.state = this.fixed ? 'fading_out' : 'leaving';
     this.stateTimer = 0;
     this.spot = null;
     this.spotKind = null;
     this.faceTile = null;
     this.converted = !!happy;
-    this._walkToStreetExit(this.streetEntries);
+    if (!this.fixed) this._walkToStreetExit(this.streetEntries);
   }
 }
 
-// A roster character not already on the map walks in from the street.
+// A static-only character of this premises level appears at a free counter
+// or window spot. null when none is free or every one is already here.
+function spawnFixedCustomer(businessId, def, room, roster, active) {
+  if (!room.staticPositions?.length) return null;
+  const profile = pickCustomerProfile(roster, active, Math.random, hasPose, def.customers.maxSameCharacter || 1);
+  if (!profile) return null;
+  const v = new FoodCustomer(businessId, def, room, profile, true);
+  const spot = v._freeSpot('static');
+  if (!spot) return null;
+  v.x = spot.x;
+  v.y = spot.y;
+  v.spot = spot;
+  v.spotKind = 'hatch';
+  v.faceTile = { x: spot.x, y: spot.y - 1 };
+  v.state = 'at_hatch';
+  G.visitors.push(v);
+  return v;
+}
+
+// A roster character not already on the map walks in from the street; at
+// a premises level with a static cast, staticShare of arrivals appear at a
+// spot instead (falling back to a walker when no spot is free).
 export function spawnFoodCustomer(businessId, def, room) {
   const c = def.customers;
   const active = new Map();
   for (const o of G.visitors) {
     if (o.state !== 'gone' && o.characterId) active.set(o.characterId, (active.get(o.characterId) || 0) + 1);
+  }
+  const level = def.premises?.level || 1;
+  const statics = (c.staticRoster || []).filter(p => (p.minLevel || 1) <= level);
+  if (statics.length && Math.random() < (c.staticShare || 0)) {
+    const v = spawnFixedCustomer(businessId, def, room, statics, active);
+    if (v) return v;
   }
   const profile = pickCustomerProfile(c.roster, active, Math.random, canWalk, c.maxSameCharacter || 1);
   if (!profile) return null;

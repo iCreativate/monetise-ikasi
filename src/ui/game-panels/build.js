@@ -12,7 +12,7 @@ import { TOWNSHIP_WORLD } from '../../world-config.js';
 import { getAllExpansions, isExpansionPurchased, isExpansionAvailable } from '../../floorplan.js';
 import { buyExpansion } from '../../expansion.js';
 import { getCatalogEntry, businessForPlot } from '../../business-registry.js';
-import { checkUpgrade, buyUpgrade, checkPlotPurchase, buyPlot, plotStatus } from '../../empire.js';
+import { checkUpgrade, buyUpgrade, checkPlotPurchase, buyPlot, plotStatus, ownedBusinessIds } from '../../empire.js';
 import { formatMoney } from '../../format.js';
 import { showToast } from '../toast.js';
 import { sfxBuild, sfxError } from '../../sfx.js';
@@ -115,29 +115,34 @@ function mount(view) {
   view.append(button(S.seeOpportunities, { variant: 'cream', onClick: () => openPanel('businesses') }));
 }
 
-// Upgrades belong to the owned business, so the list follows a purchase.
+// Upgrades belong to each owned business, so the list follows purchases.
 function buildUpgrades() {
-  const businessId = G.business?.businessId || null;
-  r.upgradesFor = businessId;
+  const owned = ownedBusinessIds();
+  r.upgradesFor = owned.join(',');
   r.upgrades = [];
   r.upgradeRoot.replaceChildren();
-  if (!businessId) {
+  if (!owned.length) {
     r.upgradeRoot.append(el('div', 'mi-note', S.noBusinessUpgrades));
     return;
   }
-  for (const u of getCatalogEntry(businessId)?.upgrades || []) {
-    const c = card({ art: A.upgrade, title: u.title, sub: u.text });
-    const tag = chip(S.upgradeReasons.owned, 'good');
-    const buyBtn = button('', { variant: 'orange', small: true, onClick: () => buyFacility(businessId, u) });
-    c.tail.append(tag, buyBtn);
-    r.upgradeRoot.append(c.root);
-    r.upgrades.push({ businessId, u, tag, buyBtn });
+  for (const businessId of owned) {
+    const entry = getCatalogEntry(businessId);
+    if (!entry?.upgrades?.length) continue;
+    if (owned.length > 1) r.upgradeRoot.append(el('div', 'mi-note', entry.name));
+    for (const u of entry.upgrades) {
+      const c = card({ art: A.upgrade, title: u.title, sub: u.text });
+      const tag = chip(S.upgradeReasons.owned, 'good');
+      const buyBtn = button('', { variant: 'orange', small: true, onClick: () => buyFacility(businessId, u) });
+      c.tail.append(tag, buyBtn);
+      r.upgradeRoot.append(c.root);
+      r.upgrades.push({ businessId, u, tag, buyBtn });
+    }
   }
 }
 
 function refresh() {
   if (!r) return;
-  if (r.upgradesFor !== (G.business?.businessId || null)) buildUpgrades();
+  if (r.upgradesFor !== ownedBusinessIds().join(',')) buildUpgrades();
   for (const l of r.land) {
     const owned = isExpansionPurchased(l.exp.id);
     const available = isExpansionAvailable(l.exp);
@@ -162,7 +167,7 @@ function refresh() {
     const needs = x.u.requires ? getCatalogEntry(x.businessId).upgrades.find(u => u.id === x.u.requires) : null;
     x.buyBtn.setLabel(check.ok
       ? fill(S.buy, { amount: formatMoney(x.u.cost) })
-      : fill(S.upgradeReasons[check.reason] || check.reason, { name: needs?.title || '', amount: formatMoney(x.u.cost) }));
+      : fill(S.upgradeReasons[check.reason] || check.reason, { name: needs?.title || '', amount: formatMoney(x.u.cost), level: x.u.minLevel || 1 }));
   }
   for (const s of r.sites) {
     const status = plotStatus(s.plot.id);

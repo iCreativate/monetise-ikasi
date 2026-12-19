@@ -12,11 +12,12 @@
 
 import { G } from './game.js';
 import {
-  getCatalogEntry, businessPurchaseCheck, equipmentCheck, checkRequirements,
+  getCatalogEntry, businessPurchaseCheck, equipmentCheck, checkRequirements, nextCharacterFor,
 } from './business-registry.js';
 import {
   empireFacts, ownsBusiness, getBusinessRecord, plotStatus, plotDef, newBusinessRecord,
   emptyEmpire, logTransaction, getSetup, getBusinessStatus, resolveBusinessDef, checkPremisesUpgrade,
+  getHiringStatus,
 } from './empire.js';
 import { createBusinessLedger, hireAssistant, hasStaffRole } from './business.js';
 import { createFoodBusiness, hireFoodStaff } from './food.js';
@@ -90,17 +91,19 @@ export function buyEquipment(id, equipmentId) {
 }
 
 // roleKey: a role in the business's staff (food businesses); by default the
-// first role still open. reason: not_owned_business | not_playable | hired
+// first role that can be filled. characterId: who would be hired.
+// reason: not_owned_business | not_playable | hired | premises_level | needs_equipment | character_in_use
 export function checkHire(id, roleKey = null) {
   if (!ownsBusiness(id)) return { ok: false, reason: 'not_owned_business' };
   const def = resolveBusinessDef(getCatalogEntry(id)?.playableDef);
   if (def?.staff) {
-    const taken = (k) => G.agents.some(a => a.roleKey === k && a.businessId === id);
-    const role = roleKey || Object.keys(def.staff).find(k => !taken(k));
-    if (!role) return { ok: false, reason: 'hired' };
-    if (!def.staff[role]) return { ok: false, reason: 'not_playable' };
-    if (taken(role)) return { ok: false, reason: 'hired' };
-    return { ok: true, def, roleKey: role };
+    const slots = getHiringStatus(id);
+    const slot = roleKey ? slots.find(x => x.role.role === roleKey) : slots.find(x => x.canHire);
+    if (!slot) return { ok: false, reason: roleKey ? 'not_playable' : 'hired' };
+    if (!def.staff[slot.role.role]) return { ok: false, reason: 'not_playable' };
+    if (!slot.canHire) return { ok: false, reason: slot.reason === 'full' ? 'hired' : slot.reason, missing: slot.missing };
+    const used = new Set(G.agents.filter(a => a.businessId === id).map(a => a.characterId).filter(Boolean));
+    return { ok: true, def, roleKey: slot.role.role, characterId: nextCharacterFor(slot.role, def, used) };
   }
   if (!def?.assistant) return { ok: false, reason: 'not_playable' };
   if (hasStaffRole(def.assistant.roleKey)) return { ok: false, reason: 'hired' };
@@ -116,7 +119,7 @@ export function hireStaff(id, roleKey = null) {
   // Food staff arrive at their own premises' door.
   const door = check.roleKey && getPremisesRoom(id)?.doors?.[0];
   const agent = check.roleKey
-    ? hireFoodStaff(id, check.def, check.roleKey, door ? { x: door.x, y: door.y } : spawn)
+    ? hireFoodStaff(id, check.def, check.roleKey, door ? { x: door.x, y: door.y } : spawn, check.characterId)
     : hireAssistant(check.def, spawn);
   logTransaction(id, 'hire', 0, agent.name);
   G.uiDirty = true;

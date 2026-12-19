@@ -11,6 +11,7 @@ import { characterLibrary, CharacterAnimator } from '../../character-anim.js';
 import { el, icon, button, chip, progressBar, setText, setClass, fill, card, section } from '../ui-kit.js';
 import { getHiringStatus, ownedBusinessIds } from '../../empire.js';
 import { isFoodBusiness } from '../../food.js';
+import { getCatalogEntry } from '../../business-registry.js';
 import { hireStaff } from '../../ownership.js';
 import { showToast } from '../toast.js';
 import { focusPoint } from './focus.js';
@@ -83,6 +84,13 @@ function mount(view) {
   r.hireSig = '';
 }
 
+function fittingNames(businessId, ids = []) {
+  const entry = getCatalogEntry(businessId);
+  const all = [...(entry?.equipment || []).map(e => [e.id, e.name]), ...(entry?.upgrades || []).map(u => [u.id, u.title])];
+  const names = new Map(all);
+  return ids.map(id => names.get(id) || id).join(', ');
+}
+
 // One card per staff role of every owned business, with a Hire button for
 // an open position or the reason no one can be hired.
 function refreshHiring() {
@@ -95,7 +103,7 @@ function refreshHiring() {
     const c = card({
       art: A.staff,
       title: fill(S.hireRole, { title: x.role.title, filled: x.filled, slots: x.slots }),
-      sub: S.hireReasons[x.reason] || x.reason,
+      sub: fill(S.hireReasons[x.reason] || x.reason, { level: x.role.minLevel || 1, items: fittingNames(x.businessId, x.missing) }),
     });
     if (x.canHire) {
       c.tail.append(button(S.hire, {

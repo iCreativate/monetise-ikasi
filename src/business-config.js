@@ -197,10 +197,35 @@ export const KOTA_BUSINESS = {
   premisesRoom: 'kota_kitchen',
   utilitiesPerDay: 35,       // gas and electricity for the fryers, charged every day the shop is owned
 
-  // Staff roles. cooks: works the fryers. stationRoom: the room type they
-  // stand in between orders. Wages match AGENT_SALARY and the catalogue.
+  // Staff roles. Wages match AGENT_SALARY and the catalogue (where each
+  // role's premises level and needed equipment are set).
+  //   stationRoom  the room type they work in
+  //   station      their fixed post in that premises' layout (interior-config
+  //                stations); where the layout has none, they walk to a work tile
+  //   cast         who can be hired, in order (one character, one person)
+  //   cooks        works any order: kota, chips, russians, drinks
+  //   makes        only orders made entirely of these items
+  //   prepSpeed    added to every cook's speed while on shift (0.25 = +25%)
+  //   takesOrders  takes the orders and the money instead of a cook;
+  //                orderPauseMult / collectPauseMult shorten each customer's turn
   staff: {
-    kota_cook: { name: 'Sipho', characterId: 'emp_kota_cook', dailyWage: 130, stationRoom: 'kota_kitchen', cooks: true },
+    kota_cook: { name: 'Sipho', characterId: 'emp_kota_cook', dailyWage: 130, stationRoom: 'kota_kitchen', station: 'grill', cooks: true },
+    kota_line_cook: {
+      cast: [{ characterId: 'emp_kota_fj_cook_cap', name: 'Thabo' }, { characterId: 'emp_kota_fj_cook_headwrap', name: 'Nomvula' }],
+      dailyWage: 130, stationRoom: 'kota_kitchen', station: 'stove', cooks: true,
+    },
+    kota_prep: {
+      cast: [{ characterId: 'emp_kota_fj_prep_gloves', name: 'Lwazi' }, { characterId: 'emp_kota_fj_prep_braids', name: 'Ayanda' }],
+      dailyWage: 95, stationRoom: 'kota_kitchen', station: 'prep', prepSpeed: 0.25,
+    },
+    kota_cashier: {
+      cast: [{ characterId: 'emp_kota_fj_cashier_f', name: 'Zanele' }, { characterId: 'emp_kota_fj_cashier_m', name: 'Bongani' }],
+      dailyWage: 100, stationRoom: 'kota_kitchen', station: 'window', takesOrders: true, orderPauseMult: 0.6, collectPauseMult: 0.6,
+    },
+    kota_kitchen_hand: {
+      cast: [{ characterId: 'emp_kota_fj_kitchen_beanie', name: 'Sbu' }, { characterId: 'emp_kota_fj_kitchen_scarf', name: 'Thandi' }],
+      dailyWage: 90, stationRoom: 'kota_kitchen', station: 'chips', makes: ['slap_chips', 'cold_drink'],
+    },
   },
 
   kitchen: {
@@ -262,6 +287,28 @@ export const KOTA_BUSINESS = {
       { characterId: 'cus_varsity_bucket_hat', profile: 'teen buyer', weight: 2, budget: [25, 55], items: [1, 2], patience: 0.8, speed: 1.1,
         likes: { kota_quarter: 3, cold_drink: 2 } },
     ],
+    // Characters with one static pose (docs/KOTA_CAST.md): they appear at a
+    // free counter or window spot, order, wait there, pay and fade out
+    // (food-customer.js). minLevel: the premises level they come from. The
+    // premises level's staticShare is the share of arrivals they make up.
+    staticRoster: [
+      { characterId: 'cus_kota_fj_hoodie', minLevel: 2, profile: 'after work', weight: 2, budget: [30, 70], items: [1, 2], patience: 0.9,
+        likes: { kota_quarter: 3, slap_chips: 2, cold_drink: 2 } },
+      { characterId: 'cus_kota_fj_teal_jacket', minLevel: 2, profile: 'regular', weight: 2, budget: [40, 90], items: [1, 2], patience: 1,
+        likes: { kota_full: 2, russian_chips: 2, cold_drink: 1.5 } },
+      { characterId: 'cus_kota_fj_hard_hat', minLevel: 2, profile: 'lunch from the site', weight: 2.5, budget: [50, 110], items: [1, 2], patience: 0.8,
+        likes: { kota_full: 3, cold_drink: 2 } },
+      { characterId: 'cus_kota_fj_office', minLevel: 2, profile: 'office lunch', weight: 2, budget: [40, 90], items: [1, 2], patience: 0.7,
+        likes: { kota_quarter: 2, russian_chips: 2, cold_drink: 2 } },
+      { characterId: 'cus_kota_fj_student', minLevel: 2, profile: 'student on a budget', weight: 2, budget: [20, 45], items: [1, 2], patience: 0.9,
+        likes: { slap_chips: 3, kota_quarter: 2 } },
+      { characterId: 'cus_kota_fj_uncle', minLevel: 2, profile: 'uncle from down the road', weight: 1.5, budget: [50, 100], items: [1, 2], patience: 1.2,
+        likes: { kota_full: 3, cold_drink: 1 } },
+      { characterId: 'cus_kota_fj_mama', minLevel: 2, profile: 'buying for the family', weight: 1.5, budget: [70, 150], items: [2, 3], patience: 1.1,
+        likes: { kota_quarter: 3, slap_chips: 2, cold_drink: 1.5 } },
+      { characterId: 'cus_kota_fj_elder', minLevel: 2, profile: 'a small something', weight: 1, budget: [20, 50], items: [1, 1], patience: 1.3,
+        likes: { slap_chips: 2, kota_quarter: 1.5 } },
+    ],
   },
 
   strings: {
@@ -276,7 +323,9 @@ export const KOTA_BUSINESS = {
     },
     customerOrder: ['Heita! {items}, please.', 'Sawubona! Can I get {items}?', 'Howzit! {items}.', 'Molo! I\'ll have {items}.'],
     cookReply: ['Coming up! {total}.', 'Sharp, {total}. Give me a minute.', 'On the fryer! {total}.'],
+    cashierReply: ['{total}, please. It\'s coming!', 'Sharp, {total}. Wait by the side.', '{total}. Next!'],
     cookReady: ['Order up! 🍟', 'Here\'s your kota!', 'Hot and fresh!'],
+    handReady: ['Here you go!', 'Ready, sharp! 🍟', 'Next one ready!'],
     customerCollect: ['Ngiyabonga! 😋', 'Sharp sharp!', 'Smells lekker!'],
     customerNothing: ['No {items} today?', 'Eish, no {items}?'],
     cookSoldOut: ['Sorry, we\'re out of that.', 'Eish, finished. Come back later.'],
