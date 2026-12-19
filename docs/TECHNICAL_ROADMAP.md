@@ -143,6 +143,8 @@ Also: GitHub Pages or other host for web build; keep `gh-pages` workflow or repl
 - Shared cash + reputation across sites.
 - Still one simulation + renderer.
 
+**Status:** Framework prepared (`docs/BUSINESS_FRAMEWORK.md`): business catalogue for all five businesses in the approved order, ownership in the save, unlock requirements, opportunity view, spaza facility upgrades, plot purchase and hiring rules. Only the spaza is playable. Still needed for a second business: more than one ledger running at once, food recipes or service queues, and the art listed per business.
+
 ---
 
 ## Recommended sequence (short)

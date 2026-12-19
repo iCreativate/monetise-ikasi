@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { SPAZA_BUSINESS as DEF } from '../src/business-config.js';
 import { OFFLINE } from '../src/save-config.js';
 import {
-  SAVE_FORMAT, SAVE_VERSION, checksum, encodeSave, decodeSave, normaliseBusiness,
+  SAVE_FORMAT, SAVE_VERSION, checksum, encodeSave, decodeSave, normaliseBusiness, normaliseEmpire,
 } from '../src/save-format.js';
 import { awayWindow, awayCustomersPerDay, tradeWhileAway } from '../src/offline.js';
 import {
@@ -54,6 +54,7 @@ function gameData(overrides = {}) {
     progress: { level: 2, bonusXp: 65, completed: ['first_sale', 'first_order'], claimed: ['first_sale'], achievements: { regulars: 3 } },
     notices: { items: [{ id: 1, text: 'hi', kind: 'info', day: 1 }], nextId: 2, seen: 1 },
     firedEventIds: ['ev1'],
+    empire: { businesses: { spaza_shop: { plotId: 'lot_spaza', upgrades: ['storeroom_racks'], openedDay: 1 } } },
     ...overrides,
   };
 }
@@ -127,7 +128,8 @@ test('a save from a newer version is refused, not overwritten', () => {
 });
 
 test('checksummed but malformed data is rejected as invalid', () => {
-  for (const bad of [{ money: null }, { day: 0 }, { companyType: '' }, { staff: 'x' }, { world: { plots: {} } }]) {
+  for (const bad of [{ money: null }, { day: 0 }, { companyType: '' }, { staff: 'x' }, { world: { plots: {} } },
+    { empire: null }, { empire: { businesses: { spaza_shop: { upgrades: 'all' } } } }]) {
     const data = { ...gameData(), ...bad };
     const text = encodeSave(data, { savedAt: T0, lastActiveAt: T0, sessionId: 'a' });
     assert.equal(decodeSave(text).reason, 'invalid', JSON.stringify(bad));
@@ -139,6 +141,7 @@ test('checksummed but malformed data is rejected as invalid', () => {
 
 test('v1 save migrates to the current version', () => {
   const v1 = gameData();
+  delete v1.empire;
   delete v1.progress.achievements;
   delete v1.business.stats;
   delete v1.business.demand;
@@ -153,6 +156,34 @@ test('v1 save migrates to the current version', () => {
   assert.deepEqual(d.save.data.business.demand, { ticks: 0, arrivals: 0 });
   assert.equal(d.save.lastActiveAt, T0, 'v1 had no lastActiveAt: savedAt is used');
   assert.deepEqual(d.save.data.progress.claimed, ['first_sale']);
+  assert.deepEqual(d.save.data.empire.businesses.spaza_shop.upgrades, []);
+});
+
+test('v2 save gains an ownership record for its business', () => {
+  const v2 = gameData();
+  delete v2.empire;
+  const body = JSON.stringify(v2);
+  const env = { format: SAVE_FORMAT, version: 2, savedAt: T0, lastActiveAt: T0, checksum: checksum(body), data: v2 };
+  const d = decodeSave(JSON.stringify(env));
+  assert.ok(d.ok, d.reason);
+  assert.equal(d.migratedFrom, 2);
+  assert.deepEqual(d.save.data.empire, { businesses: { spaza_shop: { plotId: 'lot_spaza', upgrades: [], openedDay: 1 } } });
+  const none = { ...gameData({ business: null }) };
+  delete none.empire;
+  const b2 = JSON.stringify(none);
+  const d2 = decodeSave(JSON.stringify({ format: SAVE_FORMAT, version: 2, savedAt: T0, checksum: checksum(b2), data: none }));
+  assert.deepEqual(d2.save.data.empire, { businesses: {} });
+});
+
+test('ownership is fitted to the catalogue on load', () => {
+  const e = normaliseEmpire({ businesses: {
+    spaza_shop: { plotId: 'lot_spaza', upgrades: ['second_fridge', 'gold_till'], openedDay: 2 },
+    space_station: { plotId: 'x', upgrades: [] },
+  } });
+  assert.deepEqual(Object.keys(e.businesses), ['spaza_shop']);
+  assert.deepEqual(e.businesses.spaza_shop.upgrades, [], 'unknown dropped; fridge without racks dropped');
+  const ok = normaliseEmpire({ businesses: { spaza_shop: { upgrades: ['second_fridge', 'storeroom_racks'] } } });
+  assert.deepEqual(ok.businesses.spaza_shop, { plotId: 'lot_spaza', upgrades: ['storeroom_racks', 'second_fridge'], openedDay: 1 });
 });
 
 test('ledger is fitted to the current catalogue on load', () => {

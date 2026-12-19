@@ -37,12 +37,13 @@ The text-size setting multiplies that root size by 0.9, 1 or 1.12. Tested at 844
 
 | Panel | Status | What works |
 |-------|--------|-----------|
-| Businesses | Functional | Shop card, cash, stock value, reputation, staff, low-stock alert, today's and yesterday's profit and loss, locked sites with real unlock progress, "View shop" and "View site" camera jumps |
+| Businesses | Functional | Shop card, cash, stock value, reputation, staff, low-stock alert, today's and yesterday's profit and loss, "View shop" camera jump. "Grow your empire" lists the five businesses in the approved order with Owned / Coming soon and the requirements still to meet |
+| Business opportunity | Functional (read-only) | Opened by Details: building art or icon, Coming soon with what is still to come, plot with "View site", live unlock progress, cost to open, running costs, menu or services, stock it uses, staff, customers, upgrade path, artwork status (`docs/BUSINESS_FRAMEWORK.md`) |
 | Inventory | Functional | Every product with item art, shelf bar, storeroom level and status. Restock shelves. Order all low stock (with confirmation). |
 | Buy stock | Functional | Quantity stepper, usual and max quick picks, total and cash after, buy through `orderProduct()`. Disabled with a reason when the storeroom is full or cash is short; large orders ask for confirmation. |
-| Build | Partly functional | Buy the back yard (confirmation, same code as tapping the land). Shop upgrades and opening new businesses are labelled **In development**. |
+| Build | Functional | Buy the back yard (confirmation, same code as tapping the land). Shop upgrades: storeroom racks and second drinks fridge, bought with confirmation, with the reason shown when not possible. Plots for new businesses: price, planned business, status; the buy button stays disabled ("Not for sale yet") while the planned business is configuration only. |
 | Missions | Functional | Level card with rank and next rank, XP explanation, 11 missions with live progress, claim for XP |
-| Employees | Functional (hiring in development) | Everyone in `G.agents`: portrait (sprite characters), role, wage, live status, energy, mood, "Find on map". Tapping a character in the world opens their card. Hiring is labelled **In development**. |
+| Employees | Functional | Everyone in `G.agents`: portrait (sprite characters), role, wage, live status, energy, mood, "Find on map". Tapping a character in the world opens their card. Hire staff shows each role, how many are filled and why no one can be hired (one person per character). |
 | More | Functional | Settings, Notifications, Achievements, Save game, How to play, About & credits |
 | Achievements | Functional | 14 badges with tier, progress and the day earned; awarded automatically |
 | Save game | Functional | Last saved, Save now, warnings (storage blocked, write failed, other tab), idle-income rules, start a new game (deletes the save) |
@@ -107,6 +108,7 @@ Buttons, bars and panel frames are drawn in CSS in the same palette. The art's b
 
 ## Not done yet
 
-- **Hiring spaza staff:** no spaza hiring flow yet.
-- **Second businesses and shop upgrades:** no gameplay or approved art yet.
-- **Buying vacant plots:** not in the game yet.
+- **Hiring a new person:** needs a second staff character; the hiring status is real.
+- **Opening a second business:** configuration only (`docs/BUSINESS_FRAMEWORK.md`).
+- **Buying plots:** the purchase works in code but no plot is for sale until its business can be opened.
+- **Upgrade visuals:** upgrades do not change the building picture (spaza level 2–4 art is blocked).

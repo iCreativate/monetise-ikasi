@@ -8,7 +8,7 @@
 import { G } from './game.js';
 import { ECONOMY, CURRENCY_SYMBOL } from './config.js';
 import { calculateDailyCosts } from './economy.js';
-import { SPAZA_BUSINESS, BUSINESSES } from './business-config.js';
+import { SPAZA_BUSINESS } from './business-config.js';
 import {
   toCents, fromCents, createLedger, purchaseStock, affordableQty, restockAll,
   restockShelf, neediestShelf, newTxId, sellBasket, recordLostSale, closeDay,
@@ -22,6 +22,8 @@ import { createParticle } from './simulation.js';
 import { characterLibrary } from './character-anim.js';
 import { requestSave } from './save-events.js';
 import { TOWNSHIP_WORLD } from './world-config.js';
+import { resolveBusinessDef, registerOwnedBusiness } from './empire.js';
+import { getCatalogEntry } from './business-registry.js';
 import {
   pickCustomerProfile, rollBudgetCents, chooseWants, fillBasket, decideAtShelf, trimToShelf, basketTotalCents,
 } from './customer.js';
@@ -32,8 +34,9 @@ export function isBusinessActive() {
   return !!G.business;
 }
 
+// Includes the business's owned facility upgrades (empire.js).
 export function getBusinessDef() {
-  return G.business ? BUSINESSES[G.business.businessId] : null;
+  return G.business ? resolveBusinessDef(G.business.businessId) : null;
 }
 
 function fill(template, vars) {
@@ -65,6 +68,7 @@ function withWallet(fn) {
 export function startBusiness(def, spawn) {
   G.money = def.startCash;
   G.business = createLedger(def);
+  registerOwnedBusiness(def.id, getCatalogEntry(def.id)?.location.plotId || null);
   const ledger = G.business;
 
   let budgetLeft = toCents(def.openingStockBudget);

@@ -82,15 +82,17 @@ export const TOWNSHIP_WORLD = {
   },
 
   // Land with an ownership state. status: owned | available | locked.
-  // A locked plot becomes available when its unlock condition is met; buying
-  // plots is not in the game yet.
+  // A locked plot becomes available when its unlock condition is met.
+  // price: what buying the land costs (empire.js buyPlot). A plot can only
+  // be bought once the business planned for it (business-catalog.js) can
+  // be opened, so no plot is for sale yet.
   plots: [
     { id: 'lot_spaza', kind: 'spaza', status: 'owned', x: 24, y: 22, w: 15, h: 11 },
-    { id: 'plot_corner', kind: 'vacant', status: 'available', x: 15, y: 27, w: 6, h: 6 },
-    { id: 'plot_east', kind: 'vacant', status: 'available', x: 40, y: 25, w: 9, h: 8 },
-    { id: 'plot_kota', kind: 'future_kota', status: 'locked', x: 25, y: 4, w: 8, h: 8,
+    { id: 'plot_corner', kind: 'vacant', status: 'available', x: 15, y: 27, w: 6, h: 6, price: 3000 },
+    { id: 'plot_east', kind: 'vacant', status: 'available', x: 40, y: 25, w: 9, h: 8, price: 5000 },
+    { id: 'plot_kota', kind: 'future_kota', status: 'locked', x: 25, y: 4, w: 8, h: 8, price: 6000,
       unlock: { totalRevenue: 25000 } },
-    { id: 'plot_barber', kind: 'future_barber', status: 'locked', x: 34, y: 4, w: 8, h: 8,
+    { id: 'plot_barber', kind: 'future_barber', status: 'locked', x: 34, y: 4, w: 8, h: 8, price: 6000,
       unlock: { totalRevenue: 75000 } },
   ],
 
@@ -197,7 +199,7 @@ export const TOWNSHIP_WORLD = {
     status: { owned: 'Owned', available: 'Available', locked: 'Locked' },
     plotKinds: {
       spaza:         { title: 'Your spaza shop', text: 'Your starting business. Build rooms on this plot with the Build button; buy the back yard to grow it.' },
-      vacant:        { title: 'Vacant plot', text: 'Space for a future business. Buying plots and opening a second business are not in the game yet.' },
+      vacant:        { title: 'Vacant plot', text: 'Space for a future business. Plots go on sale when the business planned for them can be opened; that is not in the game yet.' },
       future_kota:   { title: 'Kota shop site', text: 'A future kota shop. Unlocks when total revenue reaches {req}. Opening it is not in the game yet.' },
       future_barber: { title: 'Barber shop site', text: 'A future barber shop. Unlocks when total revenue reaches {req}. Opening it is not in the game yet.' },
     },

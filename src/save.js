@@ -13,11 +13,12 @@
 import { G } from './game.js';
 import { ECONOMY, COMPANY_TYPES } from './config.js';
 import { SAVE_CONFIG, OFFLINE } from './save-config.js';
-import { encodeSave, decodeSave, normaliseBusiness } from './save-format.js';
+import { encodeSave, decodeSave, normaliseBusiness, normaliseEmpire } from './save-format.js';
 import { awayWindow, awayCustomersPerDay, tradeWhileAway } from './offline.js';
 import { onSaveRequest } from './save-events.js';
 import { BUSINESSES } from './business-config.js';
 import { staffSnapshot } from './business.js';
+import { resolveBusinessDef } from './empire.js';
 import { getPurchasedExpansionIds } from './floorplan.js';
 import { restoreExpansions } from './expansion.js';
 import { calculateDailyCosts } from './economy.js';
@@ -61,6 +62,7 @@ export function buildSaveData() {
     staff: staffSnapshot(),
     world: { plots: { ...G.world.plots }, expansions: getPurchasedExpansionIds() },
     progress: JSON.parse(JSON.stringify(G.progress)),
+    empire: JSON.parse(JSON.stringify(G.empire)),
     notices: JSON.parse(JSON.stringify(G.notices)),
     firedEventIds: [...G.firedEventIds],
   };
@@ -181,10 +183,12 @@ export function applySavedState(save) {
     ? { items: n.items.slice(-GAME_UI.notificationsMax), nextId: n.nextId || 1, seen: n.seen || 0 }
     : { items: [], nextId: 1, seen: 0 };
   G.firedEventIds = new Set(Array.isArray(d.firedEventIds) ? d.firedEventIds : []);
+  // Before the ledger: upgrades set the shelf and storeroom capacities.
+  G.empire = normaliseEmpire(d.empire);
   restoreExpansions(d.world.expansions);
   state.lastActiveAt = save.lastActiveAt;
 
-  const def = d.business ? BUSINESSES[d.business.businessId] : null;
+  const def = d.business ? resolveBusinessDef(d.business.businessId) : null;
   return {
     companyType: d.companyType,
     business: def ? normaliseBusiness(def, d.business) : null,
@@ -199,7 +203,7 @@ export function applySavedState(save) {
 // nothing to settle.
 export function settleTimeAway(now = Date.now()) {
   const win = awayWindow(state.lastActiveAt, now, OFFLINE);
-  const def = G.business ? BUSINESSES[G.business.businessId] : null;
+  const def = G.business ? resolveBusinessDef(G.business.businessId) : null;
   if (!state.active || state.readOnly || win.tooShort || !def || G.gameOver) {
     state.lastActiveAt = Math.max(state.lastActiveAt, now);
     return null;

@@ -21,6 +21,7 @@ import {
 } from './sheet.js';
 import { applyUiSettings } from './ui-settings.js';
 import { businessesPanel } from './game-panels/businesses.js';
+import { opportunityPanel } from './game-panels/opportunity.js';
 import { inventoryPanel, orderPanel } from './game-panels/inventory.js';
 import { buildPanel } from './game-panels/build.js';
 import { missionsPanel } from './game-panels/missions.js';
@@ -191,7 +192,7 @@ export function startGameUi() {
   started = true;
   buildHud();
   initSheet();
-  for (const p of [businessesPanel, inventoryPanel, orderPanel, buildPanel, missionsPanel, employeesPanel,
+  for (const p of [businessesPanel, opportunityPanel, inventoryPanel, orderPanel, buildPanel, missionsPanel, employeesPanel,
     morePanel, settingsPanel, notificationsPanel, helpPanel, aboutPanel, savePanel, achievementsPanel]) {
     registerPanel(p);
   }

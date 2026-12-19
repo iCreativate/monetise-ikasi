@@ -85,6 +85,8 @@ export const G = {
   business: null,
   // Player progression (src/progress.js): mission ids by state, achievement id -> day earned, reward XP
   progress: { level: 1, bonusXp: 0, completed: [], claimed: [], achievements: {} },
+  // Owned businesses (src/empire.js): id -> { plotId, upgrades: [ids], openedDay }
+  empire: { businesses: {} },
   // Notification log, newest last: { id, text, kind, day }; `seen` = highest id read
   notices: { items: [], nextId: 1, seen: 0 },
   buildMode: false,
@@ -271,6 +273,7 @@ export const G = {
     this.world = { plots: {}, selected: null };
     this.business = null;
     this.progress = { level: 1, bonusXp: 0, completed: [], claimed: [], achievements: {} };
+    this.empire = { businesses: {} };
     this.notices = { items: [], nextId: 1, seen: 0 };
     this.buildMode = false;
     this.tutorialStep = 0;

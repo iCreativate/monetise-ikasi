@@ -1,0 +1,304 @@
+// ═══════════════════════════════════════════════════════════════
+//  MONETISE iKASI — Business catalogue (every township business)
+// ═══════════════════════════════════════════════════════════════
+// One entry per business, in the approved expansion order. The spaza is
+// playable: its products, staff and customers live in business-config.js
+// (SPAZA_BUSINESS) and are not repeated here. Every other entry is
+// configuration only: it is shown as an opportunity but cannot be opened
+// until the systems in `missingSystems` exist. docs/BUSINESS_FRAMEWORK.md
+// explains each field.
+//
+// Prices are Rand balancing defaults, not claims about real prices.
+// Asset references use exact ids from the asset library:
+//   building.sprite   key in assets/world/township/township.json "buildings"
+//   characterId       key in assets/characters/characters.json
+//   icon / art paths  files under assets/
+// `status` records what the library audit found: ready (in the game
+// files), blocked (exists but carries a third-party mark, see
+// docs/TRADEMARK_REPLACEMENTS.md) or missing (not supplied yet).
+// tools/business-catalog-test.mjs checks every claim against the files.
+
+const ICONS = 'assets/ui/icons/';
+
+// Upgrade effect keys the engine applies today (business-registry.js).
+// Any other key is a design note for a future system.
+export const SUPPORTED_UPGRADE_EFFECTS = ['storeCapMult', 'shelfCapMult', 'demandMult', 'upkeepPerDay'];
+
+// model: retail = buys stock and resells it (supported)
+//        food   = cooks orders from ingredient stock (not built yet)
+//        service = sells time in a chair or bay, uses consumables (not built yet)
+export const BUSINESS_CATALOG = [
+  {
+    id: 'spaza_shop',
+    order: 1,
+    name: 'Spaza Shop',
+    tagline: 'Groceries, cold drinks and snacks for the street',
+    status: 'playable',
+    model: 'retail',
+    playableDef: 'spaza_shop',          // BUSINESSES key in business-config.js
+    location: { plotId: 'lot_spaza' },
+    purchase: { note: 'Owned from the start; the shop room is charged at its build cost when the game starts.' },
+    unlock: {},
+    // Rent comes from the room costs (economy.js); wages from the staff.
+    operating: { utilitiesPerDay: 0 },
+    upgrades: [
+      {
+        id: 'storeroom_racks', title: 'Storeroom racks', cost: 1500,
+        text: 'Steel racks in the storeroom: 50% more space for every product.',
+        effects: { storeCapMult: 1.5 },
+      },
+      {
+        id: 'second_fridge', title: 'Second drinks fridge', cost: 2200, requires: 'storeroom_racks',
+        text: 'Twice the cold drinks and water on display, and more customers ask for them. Electricity R8 a day.',
+        effects: { shelfCapMult: { soft_drink: 2, water: 2 }, demandMult: { soft_drink: 1.2, water: 1.2 }, upkeepPerDay: 8 },
+      },
+    ],
+    assets: {
+      building: { sprite: 'spaza_l1', status: 'ready' },
+      icon: ICONS + 'shopfront.png',
+      upgradeVisuals: { status: 'blocked', note: 'Spaza level 2-4 building art carries third-party marks; upgrades do not change the building yet.' },
+    },
+    missingSystems: [],
+  },
+
+  {
+    id: 'kota_takeaway',
+    order: 2,
+    name: 'Kota Takeaway',
+    tagline: 'Quarter kotas, chips and russians from the fryer',
+    status: 'planned',
+    model: 'food',
+    playableDef: null,
+    location: { plotId: 'plot_kota' },
+    unlock: { totalRevenue: 25000, level: 5, owns: ['spaza_shop'] },
+    operating: { utilitiesPerDay: 35 },   // gas and electricity for the fryers
+    // Made to order. recipe: ingredient id -> units per item.
+    products: [
+      { id: 'kota_quarter', name: 'Quarter kota', price: 30, prepSeconds: 90, recipe: { bread_quarter: 1, chips_portion: 1, polony_slice: 2, atchar: 1 } },
+      { id: 'kota_full', name: 'Full house kota', price: 55, prepSeconds: 150, recipe: { bread_quarter: 1, chips_portion: 1, polony_slice: 2, atchar: 1, russian: 1, cheese_slice: 1, egg: 1 } },
+      { id: 'slap_chips', name: 'Slap chips', price: 20, prepSeconds: 60, recipe: { chips_portion: 1 } },
+      { id: 'russian_chips', name: 'Russian and chips', price: 35, prepSeconds: 90, recipe: { russian: 1, chips_portion: 1 } },
+      { id: 'cold_drink', name: 'Cold drink', price: 14, prepSeconds: 0, recipe: { canned_drink: 1 } },
+    ],
+    // Stock bought from suppliers, per unit used.
+    ingredients: [
+      { id: 'bread_quarter', name: 'Quarter loaf', unitCost: 4.00, storeCap: 80, perishableDays: 2 },
+      { id: 'chips_portion', name: 'Chips portion', unitCost: 3.50, storeCap: 120, perishableDays: 5 },
+      { id: 'polony_slice', name: 'Polony slice', unitCost: 1.20, storeCap: 200, perishableDays: 4 },
+      { id: 'atchar', name: 'Atchar spoon', unitCost: 0.80, storeCap: 200, perishableDays: 14 },
+      { id: 'russian', name: 'Russian sausage', unitCost: 6.50, storeCap: 60, perishableDays: 5 },
+      { id: 'cheese_slice', name: 'Cheese slice', unitCost: 2.00, storeCap: 100, perishableDays: 7 },
+      { id: 'egg', name: 'Egg', unitCost: 2.60, storeCap: 60, perishableDays: 10 },
+      { id: 'canned_drink', name: 'Canned drink', unitCost: 9.50, storeCap: 48, perishableDays: 180 },
+    ],
+    equipment: [
+      { id: 'deep_fryer', name: 'Double deep fryer', cost: 3500 },
+      { id: 'griddle', name: 'Flat-top griddle', cost: 2000 },
+      { id: 'prep_counter', name: 'Prep counter and serving hatch', cost: 1800 },
+      { id: 'drinks_fridge', name: 'Drinks fridge', cost: 2500 },
+    ],
+    employees: [
+      { role: 'kota_cook', title: 'Kota cook', characterId: 'emp_kota_cook', wagePerDay: 130, slots: 1,
+        note: 'emp_kota_cook_2 and emp_static_kota_cook are static poses only; a second cook needs walk art.' },
+    ],
+    customers: {
+      cast: 'kota_takeaway',
+      types: [
+        { characterId: 'cus_schoolgirl', profile: 'after-school food', weight: 3, budget: [20, 40], likes: { slap_chips: 3, kota_quarter: 2, cold_drink: 2 } },
+        { characterId: 'cus_construction_worker', profile: 'lunch from the site', weight: 3, budget: [40, 90], likes: { kota_full: 3, kota_quarter: 2, cold_drink: 2 } },
+        { characterId: 'cus_courier', profile: 'quick stop between deliveries', weight: 2, budget: [30, 60], likes: { russian_chips: 2, kota_quarter: 2, cold_drink: 2 } },
+        { characterId: 'cus_khaki_hat_floral', profile: 'weekend buyer', weight: 1.5, budget: [50, 120], likes: { kota_full: 2, russian_chips: 1.5 } },
+        { characterId: 'cus_mother_child', profile: 'family food run', weight: 2, budget: [60, 140], likes: { kota_quarter: 3, slap_chips: 2 } },
+        { characterId: 'cus_varsity_bucket_hat', profile: 'teen buyer', weight: 2, budget: [25, 55], likes: { kota_quarter: 3, cold_drink: 2 } },
+      ],
+    },
+    upgrades: [
+      { id: 'second_fryer', title: 'Second fryer', cost: 3000, text: 'Two orders cook at once.', effects: { prepSlots: 1, upkeepPerDay: 10 } },
+      { id: 'outside_seating', title: 'Outside benches', cost: 1800, requires: 'second_fryer', text: 'Customers stay and eat; more walk-ups at lunch.', effects: { demandMult: { kota_full: 1.2, cold_drink: 1.2 } } },
+    ],
+    assets: {
+      building: { sprite: 'kota_shop', status: 'ready' },
+      icon: ICONS + 'market_stall.png',
+      interior: { status: 'missing', note: 'No kota interior, fryer or counter props.' },
+      productArt: { status: 'missing', note: 'No kota, chips or russian item art.' },
+    },
+    missingSystems: ['recipes', 'perishables', 'multi_business', 'kota_interior_art'],
+  },
+
+  {
+    id: 'barber_shop',
+    order: 3,
+    name: 'Barber Shop',
+    tagline: 'Cuts, fades and line-ups',
+    status: 'planned',
+    model: 'service',
+    playableDef: null,
+    location: { plotId: 'plot_barber' },
+    unlock: { totalRevenue: 75000, level: 7, owns: ['kota_takeaway'] },
+    operating: { utilitiesPerDay: 20 },
+    // minutes: chair time. consumables: id -> units per service.
+    services: [
+      { id: 'haircut', name: 'Haircut', price: 50, minutes: 25, consumables: { blade: 1, neck_strip: 1 } },
+      { id: 'fade', name: 'Fade', price: 70, minutes: 35, consumables: { blade: 1, neck_strip: 1, clipper_spray: 1 } },
+      { id: 'beard_trim', name: 'Beard trim', price: 30, minutes: 15, consumables: { blade: 1 } },
+      { id: 'kids_cut', name: 'Kids cut', price: 40, minutes: 20, consumables: { neck_strip: 1 } },
+      { id: 'line_up', name: 'Line-up', price: 25, minutes: 10, consumables: { blade: 1 } },
+    ],
+    consumables: [
+      { id: 'blade', name: 'Razor blade', unitCost: 2.00, storeCap: 200 },
+      { id: 'neck_strip', name: 'Neck strip', unitCost: 0.50, storeCap: 300 },
+      { id: 'clipper_spray', name: 'Clipper spray (per use)', unitCost: 1.50, storeCap: 150 },
+    ],
+    equipment: [
+      { id: 'barber_chair', name: 'Barber chair', cost: 4500 },
+      { id: 'clippers', name: 'Clippers and trimmers', cost: 1800 },
+      { id: 'mirror_station', name: 'Mirror station', cost: 1500 },
+      { id: 'sterilizer', name: 'Steriliser', cost: 900 },
+    ],
+    employees: [
+      { role: 'barber', title: 'Barber', characterId: 'emp_barber', wagePerDay: 140, slots: 1,
+        note: 'emp_static_barber is a static pose only.' },
+    ],
+    customers: {
+      cast: 'barber_shop',
+      types: [
+        { characterId: 'cus_khaki_hat_floral', profile: 'adult man', weight: 3, budget: [50, 120], likes: { haircut: 2, beard_trim: 2 } },
+        { characterId: 'cus_construction_worker', profile: 'adult man', weight: 2, budget: [40, 90], likes: { haircut: 3, line_up: 1 } },
+        { characterId: 'cus_courier', profile: 'young man', weight: 2, budget: [50, 100], likes: { fade: 3, line_up: 2 } },
+        { characterId: 'cus_varsity_bucket_hat', profile: 'teen boy', weight: 3, budget: [30, 80], likes: { fade: 3, kids_cut: 1 } },
+      ],
+    },
+    upgrades: [
+      { id: 'second_chair', title: 'Second chair', cost: 5000, text: 'Two customers at a time (needs a second barber).', effects: { serviceSlots: 1 } },
+      { id: 'waiting_bench', title: 'Waiting bench', cost: 1200, text: 'Customers wait longer before giving up.', effects: { patienceMult: 1.4 } },
+    ],
+    assets: {
+      building: { sprite: 'barber_shop', status: 'ready' },
+      icon: ICONS + 'market_stall.png',
+      interior: { status: 'missing', note: 'No barber chair, mirror or interior props.' },
+      serviceArt: { status: 'missing', note: 'No service icons.' },
+    },
+    missingSystems: ['service_queue', 'multi_business', 'barber_interior_art', 'seated_animation'],
+  },
+
+  {
+    id: 'car_wash',
+    order: 4,
+    name: 'Car Wash',
+    tagline: 'Washes, vacuums and taxi cleans',
+    status: 'planned',
+    model: 'service',
+    playableDef: null,
+    location: { plotId: 'plot_east' },
+    unlock: { totalRevenue: 150000, level: 9, owns: ['barber_shop'] },
+    operating: { utilitiesPerDay: 45 },   // water and electricity
+    services: [
+      { id: 'basic_wash', name: 'Outside wash', price: 60, minutes: 20, consumables: { water_load: 1, soap: 1 } },
+      { id: 'wash_vacuum', name: 'Wash and vacuum', price: 90, minutes: 35, consumables: { water_load: 1, soap: 1 } },
+      { id: 'full_valet', name: 'Full valet', price: 180, minutes: 75, consumables: { water_load: 2, soap: 2, wax: 1 } },
+      { id: 'taxi_wash', name: 'Minibus taxi wash', price: 120, minutes: 40, consumables: { water_load: 2, soap: 1 } },
+    ],
+    consumables: [
+      { id: 'water_load', name: 'Water (per wash)', unitCost: 4.00, storeCap: 200 },
+      { id: 'soap', name: 'Car shampoo (per wash)', unitCost: 3.00, storeCap: 150 },
+      { id: 'wax', name: 'Wax (per valet)', unitCost: 12.00, storeCap: 40 },
+    ],
+    equipment: [
+      { id: 'pressure_washer', name: 'Pressure washer', cost: 6000 },
+      { id: 'vacuum', name: 'Industrial vacuum', cost: 3500 },
+      { id: 'water_tank', name: 'Water tank and pump', cost: 4000 },
+      { id: 'wash_bay', name: 'Wash bay and drainage', cost: 5000 },
+    ],
+    employees: [
+      { role: 'car_wash_attendant', title: 'Car wash attendant', characterId: 'emp_car_wash_attendant', wagePerDay: 110, slots: 1,
+        note: 'emp_static_car_wash_attendant is a static pose only.' },
+    ],
+    customers: {
+      cast: 'car_wash',
+      types: [
+        { characterId: 'cus_businesswoman', profile: 'drives to work', weight: 3, budget: [60, 200], likes: { wash_vacuum: 2, full_valet: 1.5 } },
+        { characterId: 'cus_courier', profile: 'delivery vehicle', weight: 2, budget: [60, 120], likes: { basic_wash: 3 } },
+        { characterId: 'cus_khaki_hat_floral', profile: 'private car owner', weight: 2, budget: [60, 200], likes: { basic_wash: 2, full_valet: 1 } },
+      ],
+    },
+    upgrades: [
+      { id: 'second_bay', title: 'Second wash bay', cost: 6000, text: 'Two vehicles at a time (needs a second attendant).', effects: { serviceSlots: 1, upkeepPerDay: 15 } },
+      { id: 'shade_netting', title: 'Shade netting', cost: 1500, text: 'Customers wait in the shade.', effects: { patienceMult: 1.3 } },
+    ],
+    assets: {
+      building: { sprite: null, status: 'blocked', note: 'All four car wash building images show a branded water tank; clean art is needed.' },
+      icon: ICONS + 'delivery_truck.png',
+      vehicles: { status: 'blocked', note: 'No usable car or taxi art; vehicles are needed for the wash bay.' },
+      interior: { status: 'missing' },
+    },
+    missingSystems: ['service_queue', 'vehicles', 'multi_business', 'car_wash_building_art'],
+  },
+
+  {
+    id: 'hair_salon',
+    order: 5,
+    name: 'Hair Salon',
+    tagline: 'Braids, relaxers, wash and blow',
+    status: 'planned',
+    model: 'service',
+    playableDef: null,
+    location: { plotId: 'plot_corner' },
+    unlock: { totalRevenue: 250000, level: 10, owns: ['car_wash'] },
+    operating: { utilitiesPerDay: 30 },
+    services: [
+      { id: 'wash_blow', name: 'Wash and blow-dry', price: 120, minutes: 45, consumables: { shampoo: 1, treatment: 1 } },
+      { id: 'cornrows', name: 'Cornrows', price: 150, minutes: 60, consumables: { hair_oil: 1 } },
+      { id: 'relaxer', name: 'Relaxer', price: 250, minutes: 90, consumables: { relaxer_kit: 1, shampoo: 1 } },
+      { id: 'braids', name: 'Box braids', price: 350, minutes: 180, consumables: { braiding_hair: 2, hair_oil: 1 } },
+      { id: 'treatment', name: 'Deep treatment', price: 100, minutes: 30, consumables: { treatment: 2 } },
+    ],
+    consumables: [
+      { id: 'shampoo', name: 'Shampoo (per wash)', unitCost: 6.00, storeCap: 100 },
+      { id: 'treatment', name: 'Treatment (per use)', unitCost: 10.00, storeCap: 80 },
+      { id: 'hair_oil', name: 'Hair oil (per use)', unitCost: 4.00, storeCap: 100 },
+      { id: 'relaxer_kit', name: 'Relaxer kit', unitCost: 45.00, storeCap: 30 },
+      { id: 'braiding_hair', name: 'Braiding hair pack', unitCost: 40.00, storeCap: 40 },
+    ],
+    equipment: [
+      { id: 'styling_chair', name: 'Styling chair', cost: 3500 },
+      { id: 'wash_basin', name: 'Wash basin', cost: 4500 },
+      { id: 'hood_dryer', name: 'Hood dryer', cost: 3000 },
+      { id: 'mirror_station', name: 'Mirror station', cost: 1500 },
+    ],
+    employees: [
+      { role: 'hair_stylist', title: 'Hair stylist', characterId: 'emp_hair_stylist', wagePerDay: 150, slots: 1,
+        note: 'emp_static_hair_stylist is a static pose only.' },
+    ],
+    customers: {
+      cast: 'hair_salon',
+      types: [
+        { characterId: 'cus_businesswoman', profile: 'adult woman', weight: 3, budget: [100, 400], likes: { wash_blow: 2, relaxer: 2, braids: 1 } },
+        { characterId: 'cus_gogo_brown_shawl', profile: 'elder woman', weight: 2, budget: [80, 200], likes: { wash_blow: 2, treatment: 2, cornrows: 1 } },
+      ],
+    },
+    upgrades: [
+      { id: 'second_station', title: 'Second styling station', cost: 5000, text: 'Two clients at a time (needs a second stylist).', effects: { serviceSlots: 1 } },
+      { id: 'product_shelf', title: 'Retail product shelf', cost: 2000, text: 'Sell hair products to clients.', effects: { retailCorner: true } },
+    ],
+    assets: {
+      building: { sprite: null, status: 'blocked', note: 'The salon day image shows a branded satellite dish; the other states need a manual check.' },
+      icon: ICONS + 'happy_customer.png',
+      interior: { status: 'missing', note: 'No salon chair, basin or dryer props; seated customer art is blocked.' },
+    },
+    missingSystems: ['service_queue', 'multi_business', 'salon_building_art', 'seated_animation'],
+  },
+];
+
+// What each missing system means, for the opportunity view and the docs.
+export const MISSING_SYSTEM_TEXT = {
+  recipes: 'Cooking orders from ingredient stock',
+  perishables: 'Stock that spoils',
+  service_queue: 'Services sold by time in a chair or bay',
+  vehicles: 'Cars and taxis arriving and parking',
+  multi_business: 'Running more than one business at once',
+  seated_animation: 'Seated customer and staff animation',
+  kota_interior_art: 'Kota kitchen and counter art',
+  barber_interior_art: 'Barber chair and mirror art',
+  car_wash_building_art: 'Clean car wash building art',
+  salon_building_art: 'Clean salon building art',
+};

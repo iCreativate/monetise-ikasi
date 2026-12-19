@@ -1,24 +1,24 @@
 // ═══════════════════════════════════════════════════════════════
 //  MONETISE iKASI — Businesses panel
 // ═══════════════════════════════════════════════════════════════
-// The running spaza (live ledger numbers) and the township sites that
-// later businesses will use, with their real unlock progress.
+// The running spaza (live ledger numbers) and every business in the
+// catalogue, in the approved order, with its real unlock progress.
 
 import { G } from '../../game.js';
 import { GAME_UI } from '../../ui-config.js';
 import { TOWNSHIP_WORLD } from '../../world-config.js';
 import { getDashboard, formatCents } from '../../business.js';
-import { getPlotStatus } from '../../world.js';
+import { getOpportunities } from '../../empire.js';
 import { formatMoney } from '../../format.js';
 import {
-  el, button, card, chip, section, statGrid, keyValueList, progressBar, setText, fill,
+  el, button, card, chip, section, statGrid, keyValueList, setText, fill,
 } from '../ui-kit.js';
+import { businessArt, requirementLabel, STATE_TONE } from './opportunity.js';
 import { openPanel } from '../sheet.js';
 import { focusTiles } from './focus.js';
 
 const S = GAME_UI.strings.businesses;
 const A = GAME_UI.art;
-const PLOT_TITLES = GAME_UI.strings.build.plotKinds;
 
 let r = null;
 
@@ -72,18 +72,18 @@ function mount(view) {
   r.yList = y.root;
   view.append(r.noYesterday, y.root);
 
-  view.append(section(S.expansion));
-  r.sites = [];
-  for (const plot of TOWNSHIP_WORLD.plots) {
-    if (plot.kind === 'spaza') continue;
-    const c = card({ art: GAME_UI.plotArt[plot.kind], title: PLOT_TITLES[plot.kind] || plot.id, cls: 'mi-site' });
+  view.append(section(S.expansion), el('div', 'mi-note', S.expansionIntro));
+  r.opps = [];
+  for (const o of getOpportunities()) {
+    const c = card({ art: businessArt(o.entry), title: o.entry.name, cls: 'mi-site' });
     const tag = chip('', 'locked');
-    const bar = plot.unlock ? progressBar('gold', 'mi-bar-sm') : null;
-    if (bar) c.body.append(bar.root);
-    const view0 = button(S.viewSite, { variant: 'cream', small: true, onClick: () => focusTiles(plot) });
-    c.tail.append(tag, view0);
+    const details = button(S.details, {
+      variant: 'cream', small: true,
+      onClick: () => openPanel('opportunity', o.entry.id, { push: true }),
+    });
+    c.tail.append(tag, details);
     view.append(c.root);
-    r.sites.push({ plot, c, tag, bar });
+    r.opps.push({ id: o.entry.id, c, tag });
   }
 }
 
@@ -120,22 +120,15 @@ function refresh() {
     setText(r.y.sales, yd.sales);
   }
 
-  for (const s of r.sites) {
-    const status = getPlotStatus(s.plot.id);
-    const need = s.plot.unlock?.totalRevenue;
-    if (status === 'locked') {
-      s.tag.setTone('locked');
-      setText(s.tag, S.locked);
-      setText(s.c.sub, fill(S.unlockAt, { need: formatMoney(need || 0) }));
-    } else {
-      s.tag.setTone('good');
-      setText(s.tag, S.available);
-      setText(s.c.sub, s.plot.kind === 'vacant' ? S.vacantNote : S.unlockedNote);
-    }
-    if (s.bar) {
-      s.bar.root.hidden = status !== 'locked';
-      s.bar.set(G.totalRevenue / need, `${formatMoney(Math.min(G.totalRevenue, need))} / ${formatMoney(need)}`);
-    }
+  const opps = getOpportunities();
+  for (const row of r.opps) {
+    const o = opps.find(x => x.entry.id === row.id);
+    row.tag.setTone(STATE_TONE[o.state]);
+    setText(row.tag, S.states[o.state]);
+    const unmet = o.requirements.items.filter(i => !i.met);
+    setText(row.c.sub, o.state === 'owned' ? S.ownedLine
+      : unmet.length ? fill(S.needsLine, { list: unmet.map(requirementLabel).join(', ') })
+        : S.allMetLine);
   }
 }
 

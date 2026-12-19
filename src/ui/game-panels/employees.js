@@ -8,7 +8,8 @@ import { G } from '../../game.js';
 import { GAME_UI } from '../../ui-config.js';
 import { formatMoney } from '../../format.js';
 import { characterLibrary, CharacterAnimator } from '../../character-anim.js';
-import { el, icon, button, chip, progressBar, setText, setClass, fill, devPlaceholder } from '../ui-kit.js';
+import { el, icon, button, chip, progressBar, setText, setClass, fill, card, section } from '../ui-kit.js';
+import { getHiringStatus } from '../../empire.js';
 import { focusPoint } from './focus.js';
 
 const S = GAME_UI.strings.employees;
@@ -72,7 +73,24 @@ function mount(view) {
   r.summaryText = el('span', 'mi-alert-text');
   r.summary.append(icon(A.cashStack, 'mi-stat-ico'), r.summaryText);
   r.list = el('div', 'mi-employees');
-  view.append(r.summary, r.list, devPlaceholder(S.hireTitle, S.hireText, A.staff));
+  view.append(r.summary, r.list, section(S.hireTitle));
+  r.hire = el('div');
+  view.append(r.hire, el('div', 'mi-note', S.hireNote));
+  r.hireSig = '';
+}
+
+// One card per staff role of the running business, with why no one can
+// be hired (hiring itself waits for a role with a free character).
+function refreshHiring() {
+  const slots = G.business ? getHiringStatus(G.business.businessId) : [];
+  const sig = slots.map(x => `${x.role.role}:${x.filled}:${x.reason}`).join('|');
+  if (sig === r.hireSig) return;
+  r.hireSig = sig;
+  r.hire.replaceChildren(...slots.map(x => card({
+    art: A.staff,
+    title: fill(S.hireRole, { title: x.role.title, filled: x.filled, slots: x.slots }),
+    sub: S.hireReasons[x.reason] || x.reason,
+  }).root));
 }
 
 function rebuildIfNeeded() {
@@ -86,6 +104,7 @@ function rebuildIfNeeded() {
 function refresh() {
   if (!r) return;
   rebuildIfNeeded();
+  refreshHiring();
   let wages = 0;
   for (const c of r.cards) {
     const a = c.a;

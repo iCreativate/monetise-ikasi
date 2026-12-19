@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v0.13';
+const CACHE_VERSION = 'v0.14';
 
 const PRECACHE_URLS = [
   './',
@@ -41,6 +41,9 @@ const PRECACHE_URLS = [
   './src/save-config.js',
   './src/save-format.js',
   './src/save-events.js',
+  './src/business-catalog.js',
+  './src/business-registry.js',
+  './src/empire.js',
   './src/save.js',
   './src/offline.js',
   './src/expansion.js',
@@ -81,6 +84,7 @@ const PRECACHE_URLS = [
   './src/ui/game-panels/more.js',
   './src/ui/game-panels/save.js',
   './src/ui/game-panels/achievements.js',
+  './src/ui/game-panels/opportunity.js',
   './styles/game-ui.css',
   './assets/office-bgm.mp3',
   './assets/jazz-bgm.mp3',

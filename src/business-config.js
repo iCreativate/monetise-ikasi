@@ -33,6 +33,7 @@ export const SPAZA_BUSINESS = {
 
   assistant: {
     roleKey: 'shop_assistant',
+    title: 'Shop assistant',
     characterId: 'emp_shop_assistant',
     name: 'Thandi',
     dailyWage: 100,

@@ -10,6 +10,7 @@ import {
 } from './config.js';
 import { getRoomInstances, countRoomsByType } from './map.js';
 import { G } from './game.js';
+import { empireUpkeepPerDay } from './empire.js';
 import {
   getCompetitorAcvPenalty, getCompetitorRetentionPenalty,
   getMarketBoomPayBonus, getViralOrganicMultiplier,
@@ -267,7 +268,9 @@ export function calculateDailyCosts() {
 
   // Free worker (sweat equity) reduces salary costs
   const freeWorkerDiscount = getFreeWorkerSavings();
-  const totalCost = Math.max(0, roomCost + salaryCost + getMarketingBudget() + facilityCost - freeWorkerDiscount);
+  // Running costs of owned business upgrades (electricity for a fridge)
+  const upkeep = empireUpkeepPerDay();
+  const totalCost = Math.max(0, roomCost + salaryCost + getMarketingBudget() + facilityCost + upkeep - freeWorkerDiscount);
   G.metrics.dailyCosts = totalCost;
   return totalCost;
 }

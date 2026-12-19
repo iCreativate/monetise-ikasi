@@ -7,8 +7,10 @@
 // The checksum covers the data JSON, so a truncated or hand-edited save
 // is detected and the backup is used instead. Field list: docs/SAVE_SYSTEM.md.
 
+import { BUSINESS_CATALOG } from './business-catalog.js';
+
 export const SAVE_FORMAT = 'monetise-ikasi-save';
-export const SAVE_VERSION = 2;
+export const SAVE_VERSION = 3;
 
 // FNV-1a 32-bit. Detects damage, not tampering.
 export function checksum(text) {
@@ -46,6 +48,16 @@ export const MIGRATIONS = {
       }
       : null;
     return { ...d, progress, business };
+  },
+  // v2 had no ownership record: the running business was the only one,
+  // owned on its catalogue plot with no upgrades.
+  2(d) {
+    const businesses = {};
+    if (d.business) {
+      const entry = BUSINESS_CATALOG.find(b => b.id === d.business.businessId);
+      businesses[d.business.businessId] = { plotId: entry?.location.plotId || null, upgrades: [], openedDay: 1 };
+    }
+    return { ...d, empire: { businesses } };
   },
 };
 
@@ -90,6 +102,8 @@ export function validateData(d) {
   need(isObj(p) && isNum(p.bonusXp) && isStrArray(p.completed) && isStrArray(p.claimed) && isObj(p.achievements), 'progress');
   need(Array.isArray(d.staff), 'staff');
   need(isObj(d.world) && isObj(d.world.plots) && isStrArray(d.world.expansions), 'world');
+  const e = d.empire;
+  need(isObj(e) && isObj(e.businesses) && Object.values(e.businesses).every(r => isObj(r) && isStrArray(r.upgrades)), 'empire');
   return errors;
 }
 
@@ -102,6 +116,27 @@ function cleanDay(d) {
   const out = {};
   for (const k of DAY_FIELDS) out[k] = k.endsWith('Cents') ? cents(d?.[k]) : count(d?.[k]);
   return out;
+}
+
+// Fits a saved ownership record to the current catalogue: unknown
+// businesses and upgrades are dropped, and an upgrade whose prerequisite
+// is missing is dropped with it.
+export function normaliseEmpire(e) {
+  const businesses = {};
+  for (const [id, r] of Object.entries(e?.businesses || {})) {
+    const entry = BUSINESS_CATALOG.find(b => b.id === id);
+    if (!entry) continue;
+    const upgrades = [];
+    for (const u of entry.upgrades || []) {
+      if (r.upgrades.includes(u.id) && (!u.requires || upgrades.includes(u.requires))) upgrades.push(u.id);
+    }
+    businesses[id] = {
+      plotId: typeof r.plotId === 'string' ? r.plotId : entry.location.plotId,
+      upgrades,
+      openedDay: isNum(r.openedDay) ? r.openedDay : 1,
+    };
+  }
+  return { businesses };
 }
 
 // Fits a saved ledger to the current catalogue (`def` from business-config):

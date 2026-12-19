@@ -268,6 +268,7 @@ body.mi-sheet-open .mi-nav {
 }
 .mi-note { font-size: 0.78em; color: var(--mi-ink-soft); line-height: 1.35; }
 .mi-note-warn { color: #b06a00; font-weight: 800; }
+.mi-missing { margin: 0.3em 0 0.4em 1.2em; padding: 0; font-size: 0.78em; color: var(--mi-ink-soft); line-height: 1.4; }
 .mi-para { margin: 0; font-size: 0.85em; line-height: 1.45; }
 .mi-small { font-size: 0.74em; color: var(--mi-ink-soft); }
 
