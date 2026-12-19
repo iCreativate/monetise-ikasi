@@ -83,6 +83,10 @@ function mountSettings(view) {
     get: () => getUiSettings().scale,
     set: (v) => setUiSetting('scale', v),
   });
+  const graphics = segmented(Object.keys(T.graphicsModes).map(k => [k, T.graphicsModes[k]]), {
+    get: () => getUiSettings().graphics,
+    set: (v) => setUiSetting('graphics', v),
+  });
   const restart = button(T.restart, {
     variant: 'red',
     onClick: async () => {
@@ -97,9 +101,11 @@ function mountSettings(view) {
   speedRow.append(el('span', 'mi-row-label', T.speed), speed.root);
   const sizeRow = el('div', 'mi-row mi-row-stack');
   sizeRow.append(el('span', 'mi-row-label', T.textSize), size.root);
-  box.append(speedRow, sizeRow);
+  const graphicsRow = el('div', 'mi-row mi-row-stack');
+  graphicsRow.append(el('span', 'mi-row-label', T.graphics), graphics.root, el('span', 'mi-note', T.graphicsNote));
+  box.append(speedRow, sizeRow, graphicsRow);
   view.append(box, restart);
-  settings = { rows, speed, size };
+  settings = { rows, speed, size, graphics };
 }
 
 export const settingsPanel = {
@@ -114,6 +120,7 @@ export const settingsPanel = {
     for (const row of settings.rows) row.sync();
     settings.speed.sync();
     settings.size.sync();
+    settings.graphics.sync();
   },
 };
 

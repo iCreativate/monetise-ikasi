@@ -12,6 +12,7 @@ import { CHARACTER_HEIGHT_PX } from '../character-config.js';
 import { getCtx, getSize, getZoom, getCam, toScreen } from '../engine.js';
 import { getTileMap } from '../map.js';
 import { TOWNSHIP_WORLD as T } from '../world-config.js';
+import { spriteSmoothing } from '../ui/ui-settings.js';
 import { G } from '../game.js';
 import { isTownshipEnabled, isRoadTile, getPlotStatus, worldObjectAtTile, getWorldRect } from '../world.js';
 
@@ -210,7 +211,7 @@ export function drawWorldGround() {
   ctx.save();
   setGroundTransform(ctx);
   ctx.imageSmoothingEnabled = true;
-  ctx.imageSmoothingQuality = 'medium';
+  ctx.imageSmoothingQuality = spriteSmoothing() === 'low' ? 'low' : 'medium';
   ctx.drawImage(ground, 0, 0);
   ctx.restore();
 
@@ -416,7 +417,7 @@ export function drawWorldItem(d) {
     ctx.fill();
   }
   const prevQ = ctx.imageSmoothingQuality;
-  ctx.imageSmoothingQuality = 'high';
+  ctx.imageSmoothingQuality = spriteSmoothing();
   if (d.alpha < 1) ctx.globalAlpha = d.alpha;
   ctx.drawImage(d.src, d.sx, 0, d.sw, d.sh, d.dx, d.dy, d.dw, d.dh);
   if (d.alpha < 1) ctx.globalAlpha = 1;

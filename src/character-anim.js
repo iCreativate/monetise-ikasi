@@ -16,6 +16,7 @@
 // ═══════════════════════════════════════════════════════════════
 
 import { CHARACTER_BASE_URL, CHARACTER_HEIGHT_PX, CHARACTER_TIMING } from './character-config.js';
+import { spriteSmoothing } from './ui/ui-settings.js';
 
 export const CHARACTER_STATES = ['idle', 'working', 'sitting', 'walking'];
 
@@ -372,7 +373,7 @@ export class CharacterAnimator {
     }
     const prevSmooth = ctx.imageSmoothingEnabled, prevQ = ctx.imageSmoothingQuality;
     ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = 'high';
+    ctx.imageSmoothingQuality = spriteSmoothing();
     for (let L of layers) {
       let img = this.lib.getImage(L.path);
       if (!img && L.half) {

@@ -48,7 +48,7 @@ The text-size setting multiplies that root size by 0.9, 1 or 1.12. Tested at 844
 | Achievements | Functional | 14 badges with tier, progress and the day earned; awarded automatically |
 | Save game | Functional | Last saved, Save now, warnings (storage blocked, write failed, other tab), idle-income rules, start a new game (deletes the save) |
 | Welcome back | Functional | Dialog after time away: time away, trading, customers, takings, costs, cash, profit, XP; pauses the game |
-| Settings | Functional | Music, sound effects, minimap, game speed, text size, restart (with confirmation; deletes the save). Text size and minimap are stored on the device (`localStorage`). |
+| Settings | Functional | Music, sound effects, minimap, game speed, text size, graphics, restart (with confirmation; deletes the save). Text size, minimap and graphics are stored on the device (`localStorage`). Graphics: *Fast* draws buildings, props, characters and the ground with `imageSmoothingQuality = 'low'`, *Smooth* with `'high'` (`'medium'` for the ground), *Auto* (default) picks Fast on touch screens. On a 4× throttled CPU, Fast doubled the frame rate (median 33 ms → 17 ms); `'medium'` was as slow as `'high'`. |
 | Notifications | Functional | Every toast with its day and tone; unread marker; mark all read; clear (with confirmation) |
 
 Shortcuts: `B` opens Build, `H` opens Employees, `Esc` closes the dialog, then goes back or closes the sheet.

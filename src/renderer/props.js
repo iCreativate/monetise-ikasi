@@ -9,6 +9,7 @@ import { getCtx, toScreen } from '../engine.js';
 import { TILE_H } from '../config.js';
 import { PROP_TYPES, PROP_BASE_URL, PROP_REFERENCE_HEIGHT_PX, PROP_WALL_PUSH } from '../interior-config.js';
 import { rotateOffset } from '../rotation.js';
+import { spriteSmoothing } from '../ui/ui-settings.js';
 
 let manifest = null;      // props.json once loaded
 let manifestState = 'idle'; // idle | loading | ready | failed
@@ -93,7 +94,7 @@ export function drawPropSprite(f, z) {
     ctx.fill();
   }
   const prevQ = ctx.imageSmoothingQuality;
-  ctx.imageSmoothingQuality = 'high';
+  ctx.imageSmoothingQuality = spriteSmoothing();
   ctx.drawImage(img, gx - anchor[0] * scale, gy - anchor[1] * scale, img.width * scale, img.height * scale);
   ctx.imageSmoothingQuality = prevQ;
   return true;

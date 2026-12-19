@@ -6,8 +6,9 @@
 
 import { GAME_UI } from '../ui-config.js';
 
-const DEFAULTS = { scale: 'normal', minimap: false };
+const DEFAULTS = { scale: 'normal', minimap: false, graphics: 'auto' };
 let settings = null;
+let smoothing = null;
 
 function load() {
   try {
@@ -30,8 +31,20 @@ export function applyUiSettings() {
   document.body.classList.toggle('mi-show-minimap', !!s.minimap);
 }
 
+// Canvas 'medium' and 'high' resampling halved the frame rate on a throttled
+// CPU, so phones default to 'low' (plain bilinear filtering).
+export function spriteSmoothing() {
+  if (smoothing === null) {
+    const mode = getUiSettings().graphics;
+    const coarse = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+    smoothing = mode === 'fast' || (mode === 'auto' && coarse) ? 'low' : 'high';
+  }
+  return smoothing;
+}
+
 export function setUiSetting(key, value) {
   getUiSettings()[key] = value;
+  smoothing = null;
   try {
     localStorage.setItem(GAME_UI.settingsStorageKey, JSON.stringify(settings));
   } catch { /* private mode: keep the setting for this session */ }
