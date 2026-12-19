@@ -162,7 +162,8 @@ test('basket: out-of-stock and unaffordable items are left out and reported', ()
 
 test('basket: quantity is cut down to fit the money left', () => {
   const ledger = stockedLedger();
-  const f = fillBasket(DEF, ledger, [{ id: 'soft_drink', qty: 3 }], toCents(30));
+  const drink = DEF.products.find(p => p.id === 'soft_drink').price;
+  const f = fillBasket(DEF, ledger, [{ id: 'soft_drink', qty: 3 }], toCents(drink * 2.5));
   assert.deepEqual(f.basket, [{ id: 'soft_drink', qty: 2 }]);
 });
 

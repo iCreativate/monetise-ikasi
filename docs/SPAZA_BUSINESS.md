@@ -19,18 +19,18 @@ Rand values are balancing defaults, not supplier prices. All are in `src/busines
 
 | Product | Cost | Price | Margin | Shelf | Storeroom | Order qty | Demand |
 |---------|------|-------|--------|-------|-----------|-----------|--------|
-| Cool drink 500 ml | R9.50 | R14.00 | 32% | 24 | 72 | 24 | high |
-| Bottled water 500 ml | R5.00 | R8.00 | 38% | 12 | 48 | 12 | medium |
-| Bread loaf | R15.50 | R19.00 | 18% | 12 | 24 | 10 | high |
-| Milk 1 L | R16.00 | R20.00 | 20% | 10 | 24 | 8 | high |
-| Eggs (6) | R19.00 | R25.00 | 24% | 8 | 18 | 6 | medium |
-| Chips packet | R6.50 | R10.00 | 35% | 24 | 60 | 20 | high |
-| Sweets pack | R4.00 | R6.00 | 33% | 24 | 60 | 20 | medium |
-| Chocolate bar | R9.00 | R13.00 | 31% | 16 | 36 | 12 | medium |
-| Cooking oil 750 ml | R28.00 | R35.00 | 20% | 6 | 12 | 4 | low |
-| Sugar 1 kg | R20.00 | R25.00 | 20% | 6 | 15 | 5 | low |
-| Rice 1 kg | R22.00 | R28.00 | 21% | 6 | 15 | 5 | low |
-| Household essentials | R12.00 | R16.00 | 25% | 10 | 24 | 8 | medium |
+| Cool drink 500 ml | R9.50 | R15.50 | 39% | 24 | 72 | 24 | high |
+| Bottled water 500 ml | R5.00 | R9.00 | 44% | 12 | 48 | 12 | medium |
+| Bread loaf | R15.50 | R21.00 | 26% | 12 | 24 | 10 | high |
+| Milk 1 L | R16.00 | R22.00 | 27% | 10 | 24 | 8 | high |
+| Eggs (6) | R19.00 | R27.50 | 31% | 8 | 18 | 6 | medium |
+| Chips packet | R6.50 | R11.00 | 41% | 24 | 60 | 20 | high |
+| Sweets pack | R4.00 | R6.50 | 38% | 24 | 60 | 20 | medium |
+| Chocolate bar | R9.00 | R14.50 | 38% | 16 | 36 | 12 | medium |
+| Cooking oil 750 ml | R28.00 | R38.50 | 27% | 6 | 12 | 4 | low |
+| Sugar 1 kg | R20.00 | R27.50 | 27% | 6 | 15 | 5 | low |
+| Rice 1 kg | R22.00 | R31.00 | 29% | 6 | 15 | 5 | low |
+| Household essentials | R12.00 | R17.50 | 31% | 10 | 24 | 8 | medium |
 
 Demand labels come from the `demand` weight (≥ 0.6 high, ≥ 0.35 medium).
 
@@ -62,7 +62,18 @@ Simulated in the browser with the real game code (`simulationTick` driven direct
 | Reorders when a product falls to half a shelf | 8–11 sales/day, net −R61 on day 1 then mostly positive, **+R309.50** total, reputation 35 → 72, no walk-outs |
 | Never reorders | Sells out by day 8, walk-outs rise to 10/day, reputation 39 → 20, losing R140/day |
 
-Measured before walking customers were added; with street entry and browsing, sales are about 10% lower (see [SPAZA_CUSTOMERS.md](SPAZA_CUSTOMERS.md#measured-balance)). Sales are capped by counter speed (one assistant plus the owner), so higher reputation fills the queue rather than raising sales. Knobs: `customers.perDay`, `linePauses`, `walkSpeedMult`, `counterCapacity`, `assistant.dailyWage`, product prices.
+Measured before walking customers were added; with street entry and browsing, sales are about 10% lower (see [SPAZA_CUSTOMERS.md](SPAZA_CUSTOMERS.md#measured-balance)).
+
+**Rebalanced in gameplay QA.** With street entry the shop lost about R25–37 a day even when run well. Measuring where customers spend their time showed the counter is not the limit: the conversation is under 3% of a visit and the assistant is idle most of the day, while walking between the street and the shop is about 63%. A visit outlasted a whole game day, so the 14-customer map cap allowed only about 10 visits a day. Shortening the counter lines barely helped (6.1 → 6.9 sales a day). Walking 50% faster (`walkSpeedMult` 1.8 → 2.7) and prices 10% higher (rounded to 50c) did:
+
+| 37 days, reordering player | Sales/day | Net/day (last 4 days) |
+|---|---|---|
+| Before | 5.8 | −R37 |
+| Walk 2.7 only | 7.5 | −R4 |
+| Walk 2.7 + prices +10% | 7.0 | +R18 |
+| Walk 2.7 + prices +10%, 73 days | 7.3 | about +R24 average (cash R3,579 → R5,578.50), single days −R20 to +R20 |
+
+Raising the map cap to 20 added little: the character roster holds it at 16. Knobs: `customers.perDay`, `linePauses`, `walkSpeedMult`, `counterCapacity`, `assistant.dailyWage`, product prices.
 
 ## Tests
 

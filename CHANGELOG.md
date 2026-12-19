@@ -93,6 +93,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - Game start (township on): the company picker offers only the spaza; the spaza is prebuilt on the lot and charged its normal build cost (1200) at start; the camera opens on it. The office entrance marker is hidden. Expansions can list their own corridors. The equipment panel closes on `pointerdown` so taps work. Service worker cache bumped to v0.9.
 - `manifest.json`: icons now point to real PNG files (`assets/icons/`, purposes `any` and `maskable`) instead of the 1200x630 `og-image.jpg` declared as 192 and 512. No game code, `LICENSE` or `README.md` changes.
 
+### Balance
+- The spaza lost about R25–37 a day even when run well. Customers walk 50% faster (`walkSpeedMult` 1.8 → 2.7), because walking, not the counter, limited how many were served, and selling prices are 10% higher, rounded to 50c (bread R19.00 → R21.00). Over 73 simulated days a reordering player now gains about R24 a day. Ledger and customer tests read prices from the config instead of fixed amounts. Details in `docs/SPAZA_BUSINESS.md`. Service worker cache bumped to v0.16 so installed copies get the new prices.
+
 ### Performance
 - Graphics setting (Settings → Graphics: Auto, Fast, Smooth), stored on the device. Fast draws world sprites, props, characters and the ground with low image-smoothing quality; Auto picks Fast on touch screens. With the CPU throttled 4× (mid-range Android estimate), the median frame went from 33 ms to 17 ms. Smooth keeps the previous look.
 

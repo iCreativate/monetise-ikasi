@@ -17,6 +17,8 @@ function test(name, fn) {
 }
 
 const snapshot = (ledger, wallet) => JSON.stringify({ ledger, wallet });
+const price = id => toCents(DEF.products.find(p => p.id === id).price);
+const cost = id => toCents(DEF.products.find(p => p.id === id).wholesale);
 const fresh = (cash = 5000) => ({ ledger: createLedger(DEF), wallet: { cents: toCents(cash) } });
 
 test('catalogue: every product has valid numbers and a positive margin', () => {
@@ -130,13 +132,13 @@ test('sale: stock down, cash up by selling price, revenue and COGS recorded', ()
   const cash0 = wallet.cents;
   const r = sellBasket(DEF, ledger, wallet, newTxId(ledger), [{ id: 'bread', qty: 2 }, { id: 'milk', qty: 1 }]);
   assert.ok(r.ok);
-  assert.equal(r.revenueCents, 2 * 1900 + 2000);
-  assert.equal(r.cogsCents, 2 * 1550 + 1600);
+  assert.equal(r.revenueCents, 2 * price('bread') + price('milk'));
+  assert.equal(r.cogsCents, 2 * cost('bread') + cost('milk'));
   assert.equal(wallet.cents - cash0, r.revenueCents);
   assert.equal(ledger.products.bread.shelf, 8);
   assert.equal(ledger.products.milk.shelf, 7);
-  assert.equal(ledger.today.revenueCents, 5800);
-  assert.equal(ledger.today.cogsCents, 4700);
+  assert.equal(ledger.today.revenueCents, r.revenueCents);
+  assert.equal(ledger.today.cogsCents, r.cogsCents);
   assert.equal(ledger.today.sales, 1);
   assert.equal(ledger.today.unitsSold, 3);
 });
@@ -241,15 +243,16 @@ test('day close: net profit = revenue - COGS - expenses; purchases are not expen
   const { ledger, wallet } = stocked();
   ledger.today = { ...ledger.today, purchasesCents: 0 };
   purchaseStock(DEF, ledger, wallet, 'chips', 20);
-  sellBasket(DEF, ledger, wallet, newTxId(ledger), [{ id: 'chips', qty: 4 }]); // 4000 rev, 2600 cogs
+  sellBasket(DEF, ledger, wallet, newTxId(ledger), [{ id: 'chips', qty: 4 }]);
   recordLostSale(ledger);
   const y = closeDay(ledger, 14000);
-  assert.equal(y.grossCents, 1400);
-  assert.equal(y.netCents, 1400 - 14000);
+  const gross = 4 * (price('chips') - cost('chips'));
+  assert.equal(y.grossCents, gross);
+  assert.equal(y.netCents, gross - 14000);
   assert.equal(y.purchasesCents, 13000);
   assert.equal(y.lostSales, 1);
   assert.equal(ledger.today.revenueCents, 0, 'new day starts empty');
-  assert.equal(ledger.lifetime.revenueCents, 4000);
+  assert.equal(ledger.lifetime.revenueCents, 4 * price('chips'));
 });
 
 test('stock status: low and out warnings', () => {

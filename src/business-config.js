@@ -48,7 +48,7 @@ export const SPAZA_BUSINESS = {
     perDay: 20,              // arrival target at reputation 50; actual sales are capped by service speed
     reputationRef: 50,
     maxVisitors: 14,         // customers on the map at once (walking in, queuing, leaving); roster x maxSameCharacter also caps it
-    walkSpeedMult: 1.8,      // quick in-and-out visits; office visitors stroll at 1.0
+    walkSpeedMult: 2.7,      // walking is most of a visit, so this sets how many shoppers a day get served; office visitors stroll at 1.0
     linePauses: [32, 28, 24], // ticks per counter line (ask, total, pay): sets service speed
     counterRoom: 'shopfront',
     counterCapacity: 3,      // customers inside at once, capped by the room's customer spots
@@ -113,18 +113,18 @@ export const SPAZA_BUSINESS = {
   lowStockFraction: 0.25,    // warn when shelf + storeroom falls to this share of shelfCap
 
   products: [
-    { id: 'soft_drink',  name: 'Cool drink 500 ml',    icon: '🥤', wholesale: 9.50,  price: 14.00, shelfCap: 24, storeCap: 72, reorderQty: 24, demand: 0.85, maxPerBasket: 3, openingQty: 24, display: 'spaza_drinks_fridge', spoken: 'cool drink' },
-    { id: 'water',       name: 'Bottled water 500 ml', icon: '💧', wholesale: 5.00,  price: 8.00,  shelfCap: 12, storeCap: 48, reorderQty: 12, demand: 0.40, maxPerBasket: 2, openingQty: 12, display: 'spaza_water_rack', spoken: 'water' },
-    { id: 'bread',       name: 'Bread loaf',           icon: '🍞', wholesale: 15.50, price: 19.00, shelfCap: 12, storeCap: 24, reorderQty: 10, demand: 0.90, maxPerBasket: 2, openingQty: 10, display: 'spaza_bread_rack', spoken: 'bread' },
-    { id: 'milk',        name: 'Milk 1 L',             icon: '🥛', wholesale: 16.00, price: 20.00, shelfCap: 10, storeCap: 24, reorderQty: 8,  demand: 0.65, maxPerBasket: 2, openingQty: 8, display: 'spaza_drinks_fridge', spoken: 'milk' },
-    { id: 'eggs',        name: 'Eggs (6)',             icon: '🥚', wholesale: 19.00, price: 25.00, shelfCap: 8,  storeCap: 18, reorderQty: 6,  demand: 0.40, maxPerBasket: 1, openingQty: 6, display: 'spaza_display_rack', spoken: 'eggs' },
-    { id: 'chips',       name: 'Chips packet',         icon: '🍟', wholesale: 6.50,  price: 10.00, shelfCap: 24, storeCap: 60, reorderQty: 20, demand: 0.70, maxPerBasket: 3, openingQty: 20, display: 'spaza_snack_rack', spoken: 'chips' },
-    { id: 'sweets',      name: 'Sweets pack',          icon: '🍬', wholesale: 4.00,  price: 6.00,  shelfCap: 24, storeCap: 60, reorderQty: 20, demand: 0.55, maxPerBasket: 3, openingQty: 20, display: 'spaza_display_rack', spoken: 'sweets' },
-    { id: 'chocolate',   name: 'Chocolate bar',        icon: '🍫', wholesale: 9.00,  price: 13.00, shelfCap: 16, storeCap: 36, reorderQty: 12, demand: 0.40, maxPerBasket: 2, openingQty: 12, display: 'spaza_display_rack', spoken: 'chocolate' },
-    { id: 'cooking_oil', name: 'Cooking oil 750 ml',   icon: '🫒', wholesale: 28.00, price: 35.00, shelfCap: 6,  storeCap: 12, reorderQty: 4,  demand: 0.20, maxPerBasket: 1, openingQty: 4, display: 'spaza_wall_shelves', spoken: 'cooking oil' },
-    { id: 'sugar',       name: 'Sugar 1 kg',           icon: '🧂', wholesale: 20.00, price: 25.00, shelfCap: 6,  storeCap: 15, reorderQty: 5,  demand: 0.25, maxPerBasket: 1, openingQty: 5, display: 'spaza_wall_shelves', spoken: 'sugar' },
-    { id: 'rice',        name: 'Rice 1 kg',            icon: '🍚', wholesale: 22.00, price: 28.00, shelfCap: 6,  storeCap: 15, reorderQty: 5,  demand: 0.25, maxPerBasket: 1, openingQty: 5, display: 'spaza_wall_shelves', spoken: 'rice' },
-    { id: 'household',   name: 'Household essentials', icon: '🧼', wholesale: 12.00, price: 16.00, shelfCap: 10, storeCap: 24, reorderQty: 8,  demand: 0.35, maxPerBasket: 2, openingQty: 8, display: 'spaza_wall_shelves', spoken: 'soap' },
+    { id: 'soft_drink',  name: 'Cool drink 500 ml',    icon: '🥤', wholesale: 9.50,  price: 15.50, shelfCap: 24, storeCap: 72, reorderQty: 24, demand: 0.85, maxPerBasket: 3, openingQty: 24, display: 'spaza_drinks_fridge', spoken: 'cool drink' },
+    { id: 'water',       name: 'Bottled water 500 ml', icon: '💧', wholesale: 5.00,  price: 9.00,  shelfCap: 12, storeCap: 48, reorderQty: 12, demand: 0.40, maxPerBasket: 2, openingQty: 12, display: 'spaza_water_rack', spoken: 'water' },
+    { id: 'bread',       name: 'Bread loaf',           icon: '🍞', wholesale: 15.50, price: 21.00, shelfCap: 12, storeCap: 24, reorderQty: 10, demand: 0.90, maxPerBasket: 2, openingQty: 10, display: 'spaza_bread_rack', spoken: 'bread' },
+    { id: 'milk',        name: 'Milk 1 L',             icon: '🥛', wholesale: 16.00, price: 22.00, shelfCap: 10, storeCap: 24, reorderQty: 8,  demand: 0.65, maxPerBasket: 2, openingQty: 8, display: 'spaza_drinks_fridge', spoken: 'milk' },
+    { id: 'eggs',        name: 'Eggs (6)',             icon: '🥚', wholesale: 19.00, price: 27.50, shelfCap: 8,  storeCap: 18, reorderQty: 6,  demand: 0.40, maxPerBasket: 1, openingQty: 6, display: 'spaza_display_rack', spoken: 'eggs' },
+    { id: 'chips',       name: 'Chips packet',         icon: '🍟', wholesale: 6.50,  price: 11.00, shelfCap: 24, storeCap: 60, reorderQty: 20, demand: 0.70, maxPerBasket: 3, openingQty: 20, display: 'spaza_snack_rack', spoken: 'chips' },
+    { id: 'sweets',      name: 'Sweets pack',          icon: '🍬', wholesale: 4.00,  price: 6.50,  shelfCap: 24, storeCap: 60, reorderQty: 20, demand: 0.55, maxPerBasket: 3, openingQty: 20, display: 'spaza_display_rack', spoken: 'sweets' },
+    { id: 'chocolate',   name: 'Chocolate bar',        icon: '🍫', wholesale: 9.00,  price: 14.50, shelfCap: 16, storeCap: 36, reorderQty: 12, demand: 0.40, maxPerBasket: 2, openingQty: 12, display: 'spaza_display_rack', spoken: 'chocolate' },
+    { id: 'cooking_oil', name: 'Cooking oil 750 ml',   icon: '🫒', wholesale: 28.00, price: 38.50, shelfCap: 6,  storeCap: 12, reorderQty: 4,  demand: 0.20, maxPerBasket: 1, openingQty: 4, display: 'spaza_wall_shelves', spoken: 'cooking oil' },
+    { id: 'sugar',       name: 'Sugar 1 kg',           icon: '🧂', wholesale: 20.00, price: 27.50, shelfCap: 6,  storeCap: 15, reorderQty: 5,  demand: 0.25, maxPerBasket: 1, openingQty: 5, display: 'spaza_wall_shelves', spoken: 'sugar' },
+    { id: 'rice',        name: 'Rice 1 kg',            icon: '🍚', wholesale: 22.00, price: 31.00, shelfCap: 6,  storeCap: 15, reorderQty: 5,  demand: 0.25, maxPerBasket: 1, openingQty: 5, display: 'spaza_wall_shelves', spoken: 'rice' },
+    { id: 'household',   name: 'Household essentials', icon: '🧼', wholesale: 12.00, price: 17.50, shelfCap: 10, storeCap: 24, reorderQty: 8,  demand: 0.35, maxPerBasket: 2, openingQty: 8, display: 'spaza_wall_shelves', spoken: 'soap' },
   ],
 
   strings: {
