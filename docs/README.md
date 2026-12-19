@@ -25,6 +25,7 @@
 | [SPAZA_BUSINESS.md](SPAZA_BUSINESS.md) | Spaza shop business: start conditions, catalogue, ledger rules, customers, dashboard, measured balance, tests, gaps |
 | [SPAZA_CUSTOMERS.md](SPAZA_CUSTOMERS.md) | Spaza customers: visit states, shopping decisions, profiles, animation, outstanding artwork, performance, balance, tests |
 | [GAME_UI.md](GAME_UI.md) | Main game UI: HUD, bottom navigation, panels, data sources, XP and missions, what is in development |
+| [BRAND_ASSETS.md](BRAND_ASSETS.md) | Monetise iKasi brand artwork audit, runtime and Android icon outputs, loading/splash use, brand tokens |
 | [BUSINESS_FRAMEWORK.md](BUSINESS_FRAMEWORK.md) | Business catalogue, ownership, unlocks, upgrades, plots, hiring; what is playable and what is configuration only |
 | [SAVE_SYSTEM.md](SAVE_SYSTEM.md) | Save format, versions and migrations, autosave, damaged saves, idle income rules and numbers, XP, ranks, missions, achievements, tests |
 | [BUILDING_VARIANTS.md](BUILDING_VARIANTS.md) | Day / night / damaged / construction registration, scale factors and anchors; spaza dark-variant investigation |
