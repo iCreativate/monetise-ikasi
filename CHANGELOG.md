@@ -101,6 +101,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - Spaza runs no longer show "Tech Tree: … unlocked!" toasts for office rooms that cannot be built there. The unlock bookkeeping itself still runs.
 - The loan dialog, its toasts and the win and bankruptcy toasts use rands via `formatMoney` and say "business" instead of "agency" or "company". The bankruptcy limit in the dialog comes from `BANKRUPTCY_THRESHOLD`.
 - The bankruptcy screen in a spaza run shows the shop's name, days, customers served and staff, with advice drawn from the shop ledger (lost customers, daily costs, loan debt), instead of the office "Fashion Store", project count and project advice. Office runs are unchanged. Strings live in `GAME_UI.strings.bankrupt`.
+- Service worker cache bumped to v0.15. The worker serves cached files first, so installed copies would otherwise keep the code from before these fixes.
 - Loan debt was only mentioned in toasts. The Businesses panel now shows a debt line with the weekly interest rate while the player owes money.
 
 ### Removed
