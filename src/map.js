@@ -47,6 +47,7 @@ export function getRoomDef(typeKey) {
       furniture: theme.furniture,
       workTiles: theme.workTiles || base.workTiles,
       customerTiles: theme.customerTiles,
+      browseTiles: theme.browseTiles,
       interiorTheme: themeKey,
     };
   }
@@ -65,7 +66,7 @@ export function placeRoom(typeKey, tx, ty, w, h, rot = 0) {
 
   const room = {
     id: nextRoomId++, typeKey, type: typeDef, x: tx, y: ty, w, h,
-    rotation: rot, furnitureList: [], workPositions: [], customerPositions: [],
+    rotation: rot, furnitureList: [], workPositions: [], customerPositions: [], browsePositions: [],
     constructionProgress: instant ? 1 : 0,
     constructionTime: buildTicks,
     constructionTick: instant ? buildTicks : 0,
@@ -115,7 +116,8 @@ export function placeRoom(typeKey, tx, ty, w, h, rot = 0) {
   }
 
   // Work and customer positions (rotate local offsets → absolute coords)
-  for (const [tiles, out] of [[typeDef.workTiles, room.workPositions], [typeDef.customerTiles, room.customerPositions]]) {
+  for (const [tiles, out] of [[typeDef.workTiles, room.workPositions], [typeDef.customerTiles, room.customerPositions],
+    [typeDef.browseTiles, room.browsePositions]]) {
     if (!tiles) continue;
     for (const [lx, ly] of tiles) {
       const r = rotateOffset(lx, ly, origW, origH, rot);

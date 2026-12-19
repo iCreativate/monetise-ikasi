@@ -44,6 +44,7 @@ export const PROP_WALL_PUSH = 0.28;
 // top (ly 0) and left (lx 0) are the back walls at every rotation.
 //   customerTiles: where customers stand when the room has no chairs
 //   workTiles:     where staff stand (first free tile wins)
+//   browseTiles:   where customers stand to look at the displays
 // The middle of each edge (lx 3 on top/bottom, ly 2 on left/right) is kept
 // clear because that is where a door opens when a corridor runs along it.
 // Bottom and right are see-through front walls, so props stay off them.
@@ -71,6 +72,9 @@ export const INTERIOR_THEMES = {
     ],
     workTiles: [[4, 1], [5, 1], [2, 1]],
     customerTiles: [[4, 3], [5, 2], [3, 3]],
+    // Free floor in front of the displays where customers stand to choose.
+    // Each customer takes the free tile nearest the display of what they want.
+    browseTiles: [[1, 1], [3, 1], [1, 2], [3, 2]],
   },
 };
 

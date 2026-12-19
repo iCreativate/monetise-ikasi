@@ -3,7 +3,10 @@
 // ═══════════════════════════════════════════════════════════════
 
 import { findPath } from './pathfinding.js';
-import { customerDialogue, checkoutCustomer, customerLeaveSpeech, roomVisitorCapacity } from './business.js';
+import {
+  customerDialogue, checkoutCustomer, customerLeaveSpeech, roomVisitorCapacity, counterSpots,
+  customerDisplayType, customerBrowseTicks, customerShelfDecision, pickCustomerEntry, getBusinessDef,
+} from './business.js';
 import { getWalkable, getRoomInstances, findRoomByType, findAllRoomsByType } from './map.js';
 import {
   MAP_W, MAP_H,
@@ -45,11 +48,12 @@ const _occupiedStates = new Set([
 export function isRoomOccupiedByVisitor(room, visitors) {
   const capacity = roomVisitorCapacity(room);
   if (capacity > 1) {
-    // Shared counters are full when every customer spot is held (spots free up on leave()).
-    const holds = v => v.spot || v.claimedChair;
-    const held = visitors.filter(v => v.targetRoom === room && holds(v) && v.state !== 'gone').length;
-    const arriving = visitors.filter(v => v.targetRoom === room && !holds(v) && v.state === 'entering_room').length;
-    return held + arriving >= capacity;
+    // A shop is full when enough customers are inside (browsing or at the counter).
+    let inside = 0;
+    for (const v of visitors) {
+      if (v.targetRoom === room && v.insideShop && v.state !== 'gone' && ++inside >= capacity) return true;
+    }
+    return false;
   }
   let n = 0;
   for (const v of visitors) {
@@ -58,9 +62,49 @@ export function isRoomOccupiedByVisitor(room, visitors) {
   return false;
 }
 
-function spotTaken(pos, self) {
-  return (Visitor._allVisitors || []).some(v =>
-    v !== self && v.state !== 'gone' && v.spot && v.spot.x === pos.x && v.spot.y === pos.y);
+// field: 'spot' (counter), 'browseSpot' (shelf) or 'queueSpot' (outside the door).
+function spotTaken(pos, self, field = 'spot') {
+  return (Visitor._allVisitors || []).some(v => {
+    const s = v[field];
+    return v !== self && v.state !== 'gone' && s && s.x === pos.x && s.y === pos.y;
+  });
+}
+
+// ─── Shopper routes ─────────────────────────────────────
+// Street routes are long and repeat (entry point → shop door → exit), so
+// they are cached. A cached path is reused only while every tile on it is
+// still walkable; building over it just means a fresh search.
+const PATH_CACHE_MAX = 64;
+const _pathCache = new Map();
+
+function cachedPath(walkable, sx, sy, tx, ty) {
+  const key = (sx << 24) | (sy << 16) | (tx << 8) | ty;
+  const hit = _pathCache.get(key);
+  if (hit && hit.every(p => walkable[p.y]?.[p.x])) return hit;
+  const path = findPath(walkable, sx, sy, tx, ty);
+  if (path && path.length > 1) {
+    if (_pathCache.size >= PATH_CACHE_MAX) _pathCache.delete(_pathCache.keys().next().value);
+    _pathCache.set(key, path);
+  }
+  return path;
+}
+
+// Tiles just outside a door, nearest first, where customers wait when the shop is full.
+function queueSpotsFor(room, walkable) {
+  const door = room.doors?.[0];
+  if (!door) return [];
+  const out = { bottom: [0, 1], top: [0, -1], left: [-1, 0], right: [1, 0] }[door.edge] || [0, 1];
+  const along = out[0] === 0 ? [1, 0] : [0, 1];
+  const spots = [];
+  for (let row = 1; row <= 2; row++) {
+    for (const k of [0, -1, 1, -2, 2]) {
+      const x = door.x + out[0] * row + along[0] * k;
+      const y = door.y + out[1] * row + along[1] * k;
+      const inRoom = x >= room.x && x < room.x + room.w && y >= room.y && y < room.y + room.h;
+      if (!inRoom && walkable[y]?.[x]) spots.push({ x, y });
+    }
+  }
+  return spots;
 }
 
 export class Visitor {
@@ -116,6 +160,17 @@ export class Visitor {
     // Walk-in browsing
     this.browseRoomsVisited = 0;
     this.browseTarget = null;
+
+    // Business customers (shoppers): street entry, shelf browsing, counter, street exit.
+    this.shopper = false;
+    this.characterId = null;
+    this.insideShop = false;
+    this.spot = null;        // counter spot
+    this.browseSpot = null;  // shelf spot
+    this.queueSpot = null;   // outside the door
+    this.faceTile = null;    // tile looked at while standing (shelf or till)
+    this.alpha = 1;
+    this.browseTime = 0;
   }
 
   say(text, duration = 100) {
@@ -125,12 +180,83 @@ export class Visitor {
 
   moveTo(tx, ty) {
     const walkable = getWalkable();
-    const path = findPath(walkable, Math.round(this.x), Math.round(this.y), tx, ty);
+    const sx = Math.round(this.x), sy = Math.round(this.y);
+    const path = this.shopper ? cachedPath(walkable, sx, sy, tx, ty) : findPath(walkable, sx, sy, tx, ty);
     if (path && path.length > 1) {
       this.path = path;
-      this.pathIdx = 1;
+      // Shoppers first step to the centre of their own tile, so a route never
+      // starts with a diagonal shortcut past a shelf or wall corner.
+      this.pathIdx = this.shopper ? 0 : 1;
       return true;
     }
+    return false;
+  }
+
+  // Business customers arrive on foot from a street entry point.
+  spawnAtStreet() {
+    const entry = pickCustomerEntry();
+    if (!entry || !getWalkable()[entry.y]?.[entry.x]) return this.spawnAtLobbyEntrance();
+    this.x = entry.x;
+    this.y = entry.y;
+    return true;
+  }
+
+  _walkToStreetExit() {
+    const exit = pickCustomerEntry();
+    if (exit && this.moveTo(exit.x, exit.y)) return;
+    this.moveToLobbyEntrance();
+  }
+
+  _queueOutside(room) {
+    const walkable = getWalkable();
+    this.queueSpot = null;
+    for (const pos of queueSpotsFor(room, walkable)) {
+      if (spotTaken(pos, this, 'queueSpot')) continue;
+      this.queueSpot = pos;
+      this.moveTo(pos.x, pos.y);
+      this.faceTile = { x: room.doors[0].x, y: room.doors[0].y };
+      break;
+    }
+  }
+
+  // Inside the shop: go and look at the display holding what they came for.
+  _enterShop() {
+    const room = this.targetRoom;
+    this.insideShop = true;
+    this.queueSpot = null;
+    const displayType = customerDisplayType(this);
+    const display = room.furnitureList.find(f => f.type === displayType) || null;
+    let best = null, bestD = Infinity;
+    for (const pos of room.browsePositions || []) {
+      if (spotTaken(pos, this, 'browseSpot')) continue;
+      const d = display ? Math.max(Math.abs(pos.x - display.x), Math.abs(pos.y - display.y)) : 0;
+      if (d < bestD) { bestD = d; best = pos; }
+    }
+    if (!best) { this._goToCounter(); return; }
+    this.browseSpot = best;
+    this.faceTile = display ? { x: display.x, y: display.y } : null;
+    this.moveTo(best.x, best.y);
+    this.state = 'browsing_shelf';
+    this.stateTimer = 0;
+    this.browseTime = customerBrowseTicks();
+  }
+
+  // Take a free counter spot, or keep waiting by the shelf.
+  _goToCounter() {
+    const room = this.targetRoom;
+    const walkable = getWalkable();
+    for (const pos of counterSpots(room)) {
+      if (spotTaken(pos, this) || !walkable[pos.y]?.[pos.x]) continue;
+      this.spot = pos;
+      this.browseSpot = null;
+      this.moveTo(pos.x, pos.y);
+      const till = room.furnitureList.find(f => f.role === 'payment_point');
+      this.faceTile = till ? { x: till.x, y: till.y } : null;
+      this.state = 'entering_room';
+      return true;
+    }
+    this.state = 'waiting_for_counter';
+    this.stateTimer = 0;
     return false;
   }
 
@@ -195,6 +321,7 @@ export class Visitor {
 
   _enterRoom() {
     if (!this.targetRoom) { this.leave(false); return; }
+    if (this.shopper) { this._enterShop(); return; }
 
     // Try to claim a chair
     const chair = findAvailableChair(this.targetRoom);
@@ -252,6 +379,10 @@ export class Visitor {
   leave(happy) {
     this.state = 'leaving';
     this.spot = null;
+    this.browseSpot = null;
+    this.queueSpot = null;
+    this.faceTile = null;
+    this.insideShop = false;
     this.converted = happy && (this.type === 'customer' || this.type === 'client');
     // Release chair
     if (this.claimedChair) {
@@ -268,6 +399,8 @@ export class Visitor {
     const shopSpeech = this.type === 'customer' ? customerLeaveSpeech(this, happy) : null;
     if (shopSpeech) {
       this.say(shopSpeech, 120);
+    } else if (this.shopper) {
+      // Keeps what they said at the shelf or counter on screen.
     } else if (happy) {
       const happySpeech = this.type === 'customer'
         ? pick(['Great find! 🛍️', 'Love it! 👗', 'I\'ll be back!', 'Amazing style! ⭐'])
@@ -276,7 +409,8 @@ export class Visitor {
     } else {
       this.say(pick(['Too slow! 😤', 'Leaving... 😒', 'Not worth it.', 'Bye. 👎']), 120);
     }
-    this.moveToLobbyEntrance();
+    if (this.shopper) this._walkToStreetExit();
+    else this.moveToLobbyEntrance();
   }
 
   update(dt, visitors) {
@@ -298,11 +432,17 @@ export class Visitor {
       this.bobY *= 0.9;
     }
 
+    if (this.shopper) {
+      const fade = getBusinessDef()?.customers.fadeTicks || 1;
+      if (this.state === 'fading_out') this.alpha = Math.max(0, this.alpha - dt / fade);
+      else if (this.alpha < 1) this.alpha = Math.min(1, this.alpha + dt / fade);
+    }
+
     switch (this.state) {
       case 'entering':
         this._tickMovement(dt);
         if (this.path.length === 0 || this.pathIdx >= this.path.length) {
-          this.say(pick(VISITOR_ARRIVAL_SPEECH[this.type] || VISITOR_ARRIVAL_SPEECH.walkin), 80);
+          if (!this.shopper) this.say(pick(VISITOR_ARRIVAL_SPEECH[this.type] || VISITOR_ARRIVAL_SPEECH.walkin), 80);
           if (this.type === 'walkin' && !this.targetRoomType) {
             this.state = 'browsing';
             this.stateTimer = 0;
@@ -335,7 +475,12 @@ export class Visitor {
             }
             this.state = 'queuing_outside';
             this.stateTimer = 0;
-            this.say(pick(VISITOR_QUEUE_SPEECH[this.type] || VISITOR_QUEUE_SPEECH.walkin), 80);
+            if (this.shopper) {
+              this._queueOutside(this.targetRoom);
+              this.say(pick(getBusinessDef().strings.customerQueue), 80);
+            } else {
+              this.say(pick(VISITOR_QUEUE_SPEECH[this.type] || VISITOR_QUEUE_SPEECH.walkin), 80);
+            }
           } else {
             this._enterRoom();
           }
@@ -343,6 +488,7 @@ export class Visitor {
         break;
 
       case 'queuing_outside':
+        if (this.shopper) this._tickMovement(dt);
         this.stateTimer += dt;
         // Patience drains at half rate while queuing
         if (this.patience <= 0) {
@@ -480,11 +626,41 @@ export class Visitor {
         }
         break;
 
+      case 'browsing_shelf':
+        this._tickMovement(dt);
+        if (this.pathIdx < this.path.length) break;
+        this.stateTimer += dt;
+        if (this.stateTimer >= this.browseTime) {
+          const d = customerShelfDecision(this);
+          if (d.buy) {
+            this._goToCounter();
+          } else {
+            if (d.speech) this.say(d.speech, 130);
+            this.leave(false);
+          }
+        }
+        break;
+
+      case 'waiting_for_counter':
+        // Basket chosen, every counter spot taken: wait by the shelf.
+        this.stateTimer += dt;
+        if (this.patience <= 0) {
+          this.leave(false);
+        } else if (this.stateTimer >= (getBusinessDef()?.customers.counterRetryTicks || 15)) {
+          this.stateTimer = 0;
+          this._goToCounter();
+        }
+        break;
+
       case 'leaving':
         this._tickMovement(dt);
         if (this.path.length === 0 || this.pathIdx >= this.path.length) {
-          this.state = 'gone';
+          this.state = this.shopper ? 'fading_out' : 'gone';
         }
+        break;
+
+      case 'fading_out':
+        if (this.alpha <= 0) this.state = 'gone';
         break;
 
       case 'gone':
@@ -584,12 +760,14 @@ export class Visitor {
     const dy = target.y - this.y;
     const dist = Math.sqrt(dx * dx + dy * dy);
 
-    if (dist < 0.1) {
+    const step = this.speed * dt;
+    // Snap instead of overshooting: at 4x speed a step is over half a tile,
+    // and an overshoot would swing the visitor past a wall or shelf corner.
+    if (dist < 0.1 || step >= dist) {
       this.x = target.x;
       this.y = target.y;
       this.pathIdx++;
     } else {
-      const step = this.speed * dt;
       this.x += (dx / dist) * step;
       this.y += (dy / dist) * step;
     }

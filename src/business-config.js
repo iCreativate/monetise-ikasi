@@ -14,6 +14,8 @@
 //   demand      relative chance a customer wants this item (0..1)
 //   maxPerBasket upper bound a single customer takes
 //   openingQty  units bought from the opening stock budget
+//   display     shop prop customers look at for this product (src/interior-config.js)
+//   spoken      how customers say it ("Can I get 2 × bread?")
 
 export const SPAZA_BUSINESS = {
   id: 'spaza_shop',
@@ -37,7 +39,7 @@ export const SPAZA_BUSINESS = {
   customers: {
     perDay: 20,              // arrival target at reputation 50; actual sales are capped by service speed
     reputationRef: 50,
-    maxVisitors: 14,         // customers on the map at once (walking in, queuing, leaving)
+    maxVisitors: 14,         // customers on the map at once (walking in, queuing, leaving); roster x maxSameCharacter also caps it
     walkSpeedMult: 1.8,      // quick in-and-out visits; office visitors stroll at 1.0
     linePauses: [32, 28, 24], // ticks per counter line (ask, total, pay): sets service speed
     counterRoom: 'shopfront',
@@ -46,6 +48,53 @@ export const SPAZA_BUSINESS = {
     maxItems: 4,
     lostSaleReputation: 0.4, // reputation lost when a customer finds nothing they wanted
     saleReputation: 0.25,    // reputation is rounded daily after decay, so smaller gains vanish
+
+    maxInside: 6,            // customers inside the shop at once (browsing + at the counter); capped by browse + counter spots
+    browseTicks: [30, 70],   // time spent looking at a shelf before deciding
+    counterRetryTicks: 15,   // how often a browsing customer checks for a free counter spot
+    justLookingChance: 0.04, // browses, then leaves without buying anything
+    missingWalkOutChance: 0.25, // something on the list is sold out: buys nothing, goes elsewhere
+    fadeTicks: 18,           // fade in at the street entry point, fade out at the exit
+    patienceTicks: 600,      // waiting time a normal-patience customer accepts (queue outside counts half)
+
+    // Walking customers. Everyone on the map is a different person while a
+    // roster character is free; only when all are out does a second copy of
+    // someone appear (set 1 to never repeat; fewer customers then fit on the map).
+    maxSameCharacter: 2,
+    // Only characters with a walk cycle: static-pose customers cannot move
+    // (docs/CHARACTER_MISSING_SHOTS.md).
+    //   weight    relative chance of being the next arrival
+    //   budget    spending money in rands [min, max]
+    //   items     how many different products they want [min, max]
+    //   likes     demand multiplier per product; others = multiplier for the rest
+    //   patience  1 = normal; higher drains slower
+    //   speed     walking speed multiplier on top of walkSpeedMult
+    roster: [
+      { characterId: 'cus_gogo_brown_shawl', profile: 'daily groceries', weight: 3,
+        budget: [90, 200], items: [2, 4], patience: 1.4, speed: 0.8, others: 0.5,
+        likes: { bread: 3, milk: 2.5, sugar: 3, rice: 3, cooking_oil: 3, eggs: 2, household: 2 } },
+      { characterId: 'cus_mother_child', profile: 'family shopping', weight: 3,
+        budget: [90, 200], items: [2, 4], patience: 0.85, speed: 0.85, others: 0.6,
+        likes: { bread: 2.5, milk: 2.5, eggs: 2, chips: 1.5, sweets: 2, household: 1.5 } },
+      { characterId: 'cus_schoolgirl', profile: 'snacks on the way home', weight: 3,
+        budget: [20, 50], items: [1, 3], patience: 0.7, speed: 1.1, others: 0.2,
+        likes: { chips: 3, sweets: 3, chocolate: 2.5, soft_drink: 2, water: 1.5 } },
+      { characterId: 'cus_bucket_hat_rainbow', profile: 'shopping bags in hand', weight: 3,
+        budget: [60, 160], items: [2, 4], patience: 1, speed: 1, others: 1,
+        likes: { soft_drink: 1.5, bread: 1.5, household: 2, chips: 1.2 } },
+      { characterId: 'cus_courier', profile: 'quick stop between deliveries', weight: 1.5,
+        budget: [30, 80], items: [1, 3], patience: 0.65, speed: 1.15, others: 0.3,
+        likes: { soft_drink: 3, water: 3, chips: 2, chocolate: 1.5 } },
+      { characterId: 'cus_khaki_hat_floral', profile: 'bread and a cool drink', weight: 1.5,
+        budget: [50, 140], items: [2, 4], patience: 1.1, speed: 0.9, others: 0.6,
+        likes: { bread: 2, soft_drink: 2, milk: 1.5, sugar: 1.5 } },
+      { characterId: 'cus_businesswoman', profile: 'on the way to work', weight: 1.5,
+        budget: [40, 120], items: [1, 3], patience: 0.75, speed: 1, others: 0.4,
+        likes: { water: 3, chocolate: 2, milk: 1.5, soft_drink: 1.5 } },
+      { characterId: 'cus_construction_worker', profile: 'lunch from the site', weight: 1.5,
+        budget: [50, 130], items: [2, 4], patience: 0.9, speed: 1, others: 0.5,
+        likes: { bread: 3, soft_drink: 2.5, chips: 2, eggs: 1.5, water: 1.5 } },
+    ],
   },
 
   restock: {
@@ -56,18 +105,18 @@ export const SPAZA_BUSINESS = {
   lowStockFraction: 0.25,    // warn when shelf + storeroom falls to this share of shelfCap
 
   products: [
-    { id: 'soft_drink',  name: 'Cool drink 500 ml',    icon: '🥤', wholesale: 9.50,  price: 14.00, shelfCap: 24, storeCap: 72, reorderQty: 24, demand: 0.85, maxPerBasket: 3, openingQty: 24 },
-    { id: 'water',       name: 'Bottled water 500 ml', icon: '💧', wholesale: 5.00,  price: 8.00,  shelfCap: 12, storeCap: 48, reorderQty: 12, demand: 0.40, maxPerBasket: 2, openingQty: 12 },
-    { id: 'bread',       name: 'Bread loaf',           icon: '🍞', wholesale: 15.50, price: 19.00, shelfCap: 12, storeCap: 24, reorderQty: 10, demand: 0.90, maxPerBasket: 2, openingQty: 10 },
-    { id: 'milk',        name: 'Milk 1 L',             icon: '🥛', wholesale: 16.00, price: 20.00, shelfCap: 10, storeCap: 24, reorderQty: 8,  demand: 0.65, maxPerBasket: 2, openingQty: 8 },
-    { id: 'eggs',        name: 'Eggs (6)',             icon: '🥚', wholesale: 19.00, price: 25.00, shelfCap: 8,  storeCap: 18, reorderQty: 6,  demand: 0.40, maxPerBasket: 1, openingQty: 6 },
-    { id: 'chips',       name: 'Chips packet',         icon: '🍟', wholesale: 6.50,  price: 10.00, shelfCap: 24, storeCap: 60, reorderQty: 20, demand: 0.70, maxPerBasket: 3, openingQty: 20 },
-    { id: 'sweets',      name: 'Sweets pack',          icon: '🍬', wholesale: 4.00,  price: 6.00,  shelfCap: 24, storeCap: 60, reorderQty: 20, demand: 0.55, maxPerBasket: 3, openingQty: 20 },
-    { id: 'chocolate',   name: 'Chocolate bar',        icon: '🍫', wholesale: 9.00,  price: 13.00, shelfCap: 16, storeCap: 36, reorderQty: 12, demand: 0.40, maxPerBasket: 2, openingQty: 12 },
-    { id: 'cooking_oil', name: 'Cooking oil 750 ml',   icon: '🫒', wholesale: 28.00, price: 35.00, shelfCap: 6,  storeCap: 12, reorderQty: 4,  demand: 0.20, maxPerBasket: 1, openingQty: 4 },
-    { id: 'sugar',       name: 'Sugar 1 kg',           icon: '🧂', wholesale: 20.00, price: 25.00, shelfCap: 6,  storeCap: 15, reorderQty: 5,  demand: 0.25, maxPerBasket: 1, openingQty: 5 },
-    { id: 'rice',        name: 'Rice 1 kg',            icon: '🍚', wholesale: 22.00, price: 28.00, shelfCap: 6,  storeCap: 15, reorderQty: 5,  demand: 0.25, maxPerBasket: 1, openingQty: 5 },
-    { id: 'household',   name: 'Household essentials', icon: '🧼', wholesale: 12.00, price: 16.00, shelfCap: 10, storeCap: 24, reorderQty: 8,  demand: 0.35, maxPerBasket: 2, openingQty: 8 },
+    { id: 'soft_drink',  name: 'Cool drink 500 ml',    icon: '🥤', wholesale: 9.50,  price: 14.00, shelfCap: 24, storeCap: 72, reorderQty: 24, demand: 0.85, maxPerBasket: 3, openingQty: 24, display: 'spaza_drinks_fridge', spoken: 'cool drink' },
+    { id: 'water',       name: 'Bottled water 500 ml', icon: '💧', wholesale: 5.00,  price: 8.00,  shelfCap: 12, storeCap: 48, reorderQty: 12, demand: 0.40, maxPerBasket: 2, openingQty: 12, display: 'spaza_water_rack', spoken: 'water' },
+    { id: 'bread',       name: 'Bread loaf',           icon: '🍞', wholesale: 15.50, price: 19.00, shelfCap: 12, storeCap: 24, reorderQty: 10, demand: 0.90, maxPerBasket: 2, openingQty: 10, display: 'spaza_bread_rack', spoken: 'bread' },
+    { id: 'milk',        name: 'Milk 1 L',             icon: '🥛', wholesale: 16.00, price: 20.00, shelfCap: 10, storeCap: 24, reorderQty: 8,  demand: 0.65, maxPerBasket: 2, openingQty: 8, display: 'spaza_drinks_fridge', spoken: 'milk' },
+    { id: 'eggs',        name: 'Eggs (6)',             icon: '🥚', wholesale: 19.00, price: 25.00, shelfCap: 8,  storeCap: 18, reorderQty: 6,  demand: 0.40, maxPerBasket: 1, openingQty: 6, display: 'spaza_display_rack', spoken: 'eggs' },
+    { id: 'chips',       name: 'Chips packet',         icon: '🍟', wholesale: 6.50,  price: 10.00, shelfCap: 24, storeCap: 60, reorderQty: 20, demand: 0.70, maxPerBasket: 3, openingQty: 20, display: 'spaza_snack_rack', spoken: 'chips' },
+    { id: 'sweets',      name: 'Sweets pack',          icon: '🍬', wholesale: 4.00,  price: 6.00,  shelfCap: 24, storeCap: 60, reorderQty: 20, demand: 0.55, maxPerBasket: 3, openingQty: 20, display: 'spaza_display_rack', spoken: 'sweets' },
+    { id: 'chocolate',   name: 'Chocolate bar',        icon: '🍫', wholesale: 9.00,  price: 13.00, shelfCap: 16, storeCap: 36, reorderQty: 12, demand: 0.40, maxPerBasket: 2, openingQty: 12, display: 'spaza_display_rack', spoken: 'chocolate' },
+    { id: 'cooking_oil', name: 'Cooking oil 750 ml',   icon: '🫒', wholesale: 28.00, price: 35.00, shelfCap: 6,  storeCap: 12, reorderQty: 4,  demand: 0.20, maxPerBasket: 1, openingQty: 4, display: 'spaza_wall_shelves', spoken: 'cooking oil' },
+    { id: 'sugar',       name: 'Sugar 1 kg',           icon: '🧂', wholesale: 20.00, price: 25.00, shelfCap: 6,  storeCap: 15, reorderQty: 5,  demand: 0.25, maxPerBasket: 1, openingQty: 5, display: 'spaza_wall_shelves', spoken: 'sugar' },
+    { id: 'rice',        name: 'Rice 1 kg',            icon: '🍚', wholesale: 22.00, price: 28.00, shelfCap: 6,  storeCap: 15, reorderQty: 5,  demand: 0.25, maxPerBasket: 1, openingQty: 5, display: 'spaza_wall_shelves', spoken: 'rice' },
+    { id: 'household',   name: 'Household essentials', icon: '🧼', wholesale: 12.00, price: 16.00, shelfCap: 10, storeCap: 24, reorderQty: 8,  demand: 0.35, maxPerBasket: 2, openingQty: 8, display: 'spaza_wall_shelves', spoken: 'soap' },
   ],
 
   strings: {
@@ -130,6 +179,16 @@ export const SPAZA_BUSINESS = {
     customerNothing: ['Do you have {items}?', 'Any {items} today?'],
     assistantSoldOut: ['Sorry, we\'re out of that.', 'Eish, sold out. Come back later.'],
     customerLeavesEmpty: ['Eish, okay.', 'I\'ll try next door.'],
+    // Said at the shelf when the customer leaves without going to the counter.
+    shelfLeave: {
+      nothing: ['Eish, no {items} today.', 'No {items}? I\'ll try next door.'],
+      too_dear: ['Eish, not enough money today.', 'Hayi, I\'ll come back on payday.'],
+      just_looking: ['Just looking, thanks.', 'Only checking prices.'],
+      walk_out: ['No {items}... I\'ll get it all next door.', 'Eish, I\'ll go where they have {items}.'],
+    },
+    customerQueue: ['Busy today!', 'Eish, the queue.', 'I\'ll wait.'],
+    customerPaid: ['Sharp! 👍', 'Ngiyabonga! 😊', 'See you tomorrow!'],
+    customerImpatient: ['Eish, too slow. 😤', 'I\'ll go next door.', 'Hayi... 😒'],
   },
 };
 

@@ -19,6 +19,11 @@ import { toScreen } from './engine.js';
 import { showToast } from './ui/toast.js';
 import { formatMoney } from './format.js';
 import { createParticle } from './simulation.js';
+import { characterLibrary } from './character-anim.js';
+import { TOWNSHIP_WORLD } from './world-config.js';
+import {
+  pickCustomerProfile, rollBudgetCents, chooseWants, fillBasket, decideAtShelf, trimToShelf, basketTotalCents,
+} from './customer.js';
 
 export { SPAZA_BUSINESS };
 
@@ -72,6 +77,7 @@ export function startBusiness(def, spawn) {
   // Opening stock is part of setting up, not a trading-day purchase.
   ledger.today.purchasesCents = 0;
   ledger.openingStockCents = spent;
+  ledger.customerStats = emptyCustomerStats();
   restockAll(def, ledger);
 
   const a = def.assistant;
@@ -121,10 +127,19 @@ export function restockShelvesNow() {
 
 // ─── Customers ─────────────────────────────────────────────
 
+// Customers inside the shop at once: browsing plus at the counter.
 export function roomVisitorCapacity(room) {
   const def = getBusinessDef();
   if (!def || room.typeKey !== def.customers.counterRoom) return 1;
-  return Math.max(1, Math.min(def.customers.counterCapacity, room.customerPositions?.length || 1));
+  const spots = counterSpots(room).length + (room.browsePositions?.length || 0);
+  return Math.max(1, Math.min(def.customers.maxInside, spots || 1));
+}
+
+// Where customers stand to pay.
+export function counterSpots(room) {
+  const def = getBusinessDef();
+  const spots = room.customerPositions || [];
+  return def ? spots.slice(0, def.customers.counterCapacity) : spots;
 }
 
 // Arrivals per tick; service speed at the counter caps actual sales.
@@ -135,30 +150,89 @@ export function customerArrivalChance() {
   return (c.perDay / ECONOMY.day_ticks) * repFactor;
 }
 
-function describeItems(def, items) {
+function emptyCustomerStats() {
+  return { arrived: 0, paid: 0, lost: { nothing: 0, too_dear: 0, just_looking: 0, walk_out: 0, impatient: 0 } };
+}
+
+// Street tiles customers come from and go to, or null to use the lobby door.
+export function pickCustomerEntry() {
+  const entries = TOWNSHIP_WORLD.enabled ? TOWNSHIP_WORLD.plan.customerEntries : null;
+  if (!entries || entries.length === 0) return null;
+  let total = 0;
+  for (const e of entries) total += e.weight || 1;
+  let r = Math.random() * total;
+  for (const e of entries) {
+    r -= e.weight || 1;
+    if (r < 0) return e;
+  }
+  return entries[entries.length - 1];
+}
+
+// A customer must be able to walk in their own art. Until the character data
+// has loaded (or if it fails) everyone falls back to the procedural figure.
+function canWalk(id) {
+  return !characterLibrary.ready || !!characterLibrary.info(id)?.states?.walk;
+}
+
+// Gives a new visitor an identity and a shopping plan. False when every
+// roster character is already on the map.
+export function prepareCustomer(v) {
+  const def = getBusinessDef();
+  if (!def) return false;
+  const active = new Map();
+  for (const o of G.visitors) {
+    if (o.state !== 'gone' && o.characterId) active.set(o.characterId, (active.get(o.characterId) || 0) + 1);
+  }
+  const c = def.customers;
+  const profile = pickCustomerProfile(c.roster, active, Math.random, canWalk, c.maxSameCharacter || 1);
+  if (!profile) return false;
+  v.characterId = profile.characterId;
+  v.budgetCents = rollBudgetCents(profile);
+  v.wants = chooseWants(def, profile);
+  v.basket = null;
+  v.paid = false;
+  v.leftReason = null;
+  v.patienceDrain = 1 / (c.patienceTicks * (profile.patience || 1));
+  v.speed *= def.customers.walkSpeedMult * (profile.speed || 1);
+  if (G.business.customerStats) G.business.customerStats.arrived++;
+  return true;
+}
+
+// The display holding the first thing on the customer's list.
+export function customerDisplayType(v) {
+  const def = getBusinessDef();
+  const first = v.wants?.[0];
+  return first ? def?.products.find(p => p.id === first.id)?.display || null : null;
+}
+
+export function customerBrowseTicks() {
+  const [min, max] = getBusinessDef().customers.browseTicks;
+  return min + Math.random() * (max - min);
+}
+
+// "2 × bread, milk and sugar". withQty false for "no bread and milk today".
+function describeItems(def, items, withQty = true) {
   const names = items.map(it => {
     const p = def.products.find(x => x.id === it.id);
-    return it.qty > 1 ? `${it.qty} × ${p.name.toLowerCase()}` : p.name.toLowerCase();
+    const name = p.spoken || p.name.toLowerCase();
+    return withQty && it.qty > 1 ? `${it.qty} × ${name}` : name;
   });
   return names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0];
 }
 
-// What the customer wants is drawn from demand alone; the basket is the
-// part of that wish list the shelves can supply right now.
-function chooseWants(def) {
-  const c = def.customers;
-  const count = c.minItems + Math.floor(Math.random() * (c.maxItems - c.minItems + 1));
-  const pool = def.products.slice();
-  const wants = [];
-  while (wants.length < count && pool.length > 0) {
-    const total = pool.reduce((s, p) => s + p.demand, 0);
-    let r = Math.random() * total;
-    let i = 0;
-    for (; i < pool.length - 1; i++) { r -= pool[i].demand; if (r <= 0) break; }
-    const p = pool.splice(i, 1)[0];
-    wants.push({ id: p.id, qty: 1 + Math.floor(Math.random() * p.maxPerBasket) });
-  }
-  return wants;
+// Decision at the shelf: { buy: true } or { buy: false, speech }.
+export function customerShelfDecision(v) {
+  const def = getBusinessDef();
+  if (!def) return { buy: false, speech: null };
+  const r = decideAtShelf(def, G.business, v.wants, v.budgetCents);
+  v.basket = r.basket;
+  if (r.buy) return { buy: true };
+  v.leftReason = r.reason;
+  v.satisfaction = Math.min(v.satisfaction, 0.3);
+  const missing = r.reason === 'walk_out' ? v.wants.filter(w => r.outOfStock.includes(w.id)) : v.wants;
+  // Two items is enough for a speech bubble.
+  const speech = fill(pick(def.strings.shelfLeave[r.reason]), { items: describeItems(def, missing.slice(0, 2), false) });
+  return { buy: false, speech };
 }
 
 export function customerDialogue(v) {
@@ -166,31 +240,22 @@ export function customerDialogue(v) {
   if (!def) return null;
   const s = def.strings;
   const pause = def.customers.linePauses;
-  const wants = chooseWants(def);
-  const basket = [];
-  for (const w of wants) {
-    const shelf = G.business.products[w.id].shelf;
-    if (shelf > 0) basket.push({ id: w.id, qty: Math.min(w.qty, shelf) });
-  }
-  v.wants = wants;
-  v.basket = basket;
-  v.paid = false;
+  // Customers who could not reach a shelf decide at the counter, within budget.
+  if (!v.basket) v.basket = fillBasket(def, G.business, v.wants, v.budgetCents).basket;
+  v.basket = trimToShelf(G.business, v.basket);
 
-  if (basket.length === 0) {
+  if (v.basket.length === 0) {
+    v.leftReason = 'nothing';
     v.satisfaction = Math.min(v.satisfaction, 0.3);
     return [
-      ['visitor', fill(pick(s.customerNothing), { items: describeItems(def, wants) }), pause[0]],
+      ['visitor', fill(pick(s.customerNothing), { items: describeItems(def, v.wants) }), pause[0]],
       ['agent', pick(s.assistantSoldOut), pause[1]],
       ['visitor', pick(s.customerLeavesEmpty), pause[2]],
     ];
   }
-  const total = basket.reduce((sum, it) => {
-    const p = def.products.find(x => x.id === it.id);
-    return sum + toCents(p.price) * it.qty;
-  }, 0);
   return [
-    ['visitor', fill(pick(s.customerAsk), { items: describeItems(def, basket) }), pause[0]],
-    ['agent', fill(pick(s.assistantTotal), { total: formatCents(total) }), pause[1]],
+    ['visitor', fill(pick(s.customerAsk), { items: describeItems(def, v.basket) }), pause[0]],
+    ['agent', fill(pick(s.assistantTotal), { total: formatCents(basketTotalCents(def, v.basket)) }), pause[1]],
     ['visitor', pick(s.customerPays), pause[2]],
   ];
 }
@@ -199,6 +264,9 @@ export function customerDialogue(v) {
 export function checkoutCustomer(v) {
   const def = getBusinessDef();
   if (!def || v.paid || !v.basket || v.basket.length === 0) return null;
+  // Stock can change while the customer talks; the ledger rejects anything the shelf cannot cover.
+  v.basket = trimToShelf(G.business, v.basket);
+  if (v.basket.length === 0) { v.leftReason = 'nothing'; return null; }
   if (!v.txId) v.txId = newTxId(G.business);
   const r = withWallet(w => sellBasket(def, G.business, w, v.txId, v.basket));
   if (!r.ok) {
@@ -207,6 +275,7 @@ export function checkoutCustomer(v) {
   }
   v.paid = true;
   v.satisfaction = Math.max(v.satisfaction, 0.7);
+  if (G.business.customerStats) G.business.customerStats.paid++;
   const rands = fromCents(r.revenueCents);
   G.totalRevenue += rands;
   G.dayRevenueAcc += rands;
@@ -224,20 +293,26 @@ export function checkoutCustomer(v) {
   return r;
 }
 
-// Visitor has left the building.
+// Visitor has left the map.
 export function finishCustomerVisit(v) {
   const def = getBusinessDef();
   if (!def || v.paid) return;
   recordLostSale(G.business);
-  if (v.basket && v.basket.length === 0) {
+  const reason = v.leftReason || 'impatient';
+  const stats = G.business.customerStats;
+  if (stats && reason in stats.lost) stats.lost[reason]++;
+  // Only an empty shelf is the shop's fault in the customer's eyes.
+  if (reason === 'nothing') {
     G.reputation = Math.max(0, G.reputation - def.customers.lostSaleReputation);
   }
 }
 
 export function customerLeaveSpeech(v, happy) {
-  if (!getBusinessDef()) return null;
-  if (v.paid) return pick(['Sharp! 👍', 'Ngiyabonga! 😊', 'See you tomorrow!']);
-  return happy ? null : pick(['Eish, too slow. 😤', 'I\'ll go next door.', 'Hayi... 😒']);
+  const def = getBusinessDef();
+  if (!def) return null;
+  if (v.paid) return pick(def.strings.customerPaid);
+  if (v.leftReason) return null;   // already said why at the shelf or counter
+  return happy ? null : pick(def.strings.customerImpatient);
 }
 
 // ─── Per-tick upkeep ───────────────────────────────────────

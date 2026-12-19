@@ -35,7 +35,7 @@ import { tryFireEvent, tickEventBuffs, tickDailyEventBuffs, isOfficeFlooded } fr
 import { Visitor, isRoomOccupiedByVisitor } from './visitor.js';
 import {
   isBusinessActive, getBusinessDef, tickBusiness, closeBusinessDay,
-  customerArrivalChance, finishCustomerVisit,
+  customerArrivalChance, finishCustomerVisit, prepareCustomer,
 } from './business.js';
 import { formatMoney } from './format.js';
 
@@ -1199,14 +1199,26 @@ function spawnVisitor(type, targetRoom) {
   return v;
 }
 
+// Business customer: a roster character arriving from the street. None when
+// every roster character is already on the map.
+function spawnShopper() {
+  const v = new Visitor('customer', 'shopfront');
+  v.shopper = true;
+  if (!v.spawnAtStreet() || !prepareCustomer(v)) return null;
+  v.alpha = 0;
+  G.visitors.push(v);
+  return v;
+}
+
 function tickVisitors(dt) {
   // 1. Update all visitors — pass visitors array for queuing checks
   for (const v of G.visitors) {
     // Patience drain in waiting-like states
-    const waitState = v.state === 'seated_waiting' || v.state === 'agent_arriving' || v.state === 'queuing_outside';
+    const waitState = v.state === 'seated_waiting' || v.state === 'agent_arriving' || v.state === 'queuing_outside'
+      || v.state === 'waiting_for_counter';
     if (waitState) {
       const rate = v.state === 'queuing_outside' ? 0.5 : 1.0;
-      v.patience -= (PATIENCE_DRAIN[v.type] || 0.0003) * dt * rate;
+      v.patience -= (v.patienceDrain || PATIENCE_DRAIN[v.type] || 0.0003) * dt * rate;
     }
     v.update(dt, G.visitors);
   }
@@ -1276,8 +1288,7 @@ function tickVisitors(dt) {
   if (isBusinessActive()) {
     if (G.visitors.length < getMaxVisitors() && findRoomByType('shopfront')
         && Math.random() < customerArrivalChance() * dt) {
-      const v = spawnVisitor('customer', 'shopfront');
-      if (v) v.speed *= getBusinessDef().customers.walkSpeedMult;
+      spawnShopper();
     }
     return;
   }

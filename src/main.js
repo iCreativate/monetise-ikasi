@@ -556,7 +556,12 @@ function gameLoop(time) {
 
 // ─── Start ─────────────────────────────────────────────────
 // Optional: without it, characters keep their procedural drawing.
-loadCharacterLibrary().then(ok => { if (ok) characterLibrary.preload([SPAZA_BUSINESS.assistant.characterId]); });
+loadCharacterLibrary().then(ok => {
+  if (!ok) return;
+  characterLibrary.preload([SPAZA_BUSINESS.assistant.characterId]);
+  // Customers only ever walk or stand on their own neutral walk frame.
+  characterLibrary.preload(SPAZA_BUSINESS.customers.roster.map(r => r.characterId), ['walk']);
+});
 updateUI();
 updateStrategyPanel();
 requestAnimationFrame(gameLoop);

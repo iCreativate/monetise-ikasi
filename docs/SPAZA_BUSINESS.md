@@ -43,7 +43,7 @@ Demand labels come from the `demand` weight (≥ 0.6 high, ≥ 0.35 medium).
 - *Sale*: all-or-nothing basket. Repeated lines for one product are combined before checking shelf stock; storeroom stock is not sellable. Cash rises by the selling price, revenue and COGS are recorded, and the transaction id is remembered so the same sale cannot be applied twice.
 - *Day close*: net profit = revenue − COGS − operating expenses (wages, rent). Stock purchases are not expenses; they become stock value and reach profit through COGS. The game's daily profit history uses the same formula.
 
-**Customers (`src/business.js`, `src/visitor.js`).** Arrivals: 20 a day at reputation 50, scaled by reputation, up to 14 on the map. Each customer picks 1–4 products by demand weight. At the counter they ask for what is on the shelf ("Molo! Bread loaf and milk 1 l, please."), the assistant quotes the real total, and the sale is committed when the conversation ends. If nothing they want is in stock they leave empty-handed, it counts as a walk-out and reputation drops by 0.4. Each complete sale adds 0.25 reputation (reputation is rounded daily after a 0.3 decay, so smaller gains vanish).
+**Customers (`src/customer.js`, `src/business.js`, `src/visitor.js`).** Arrivals: 20 a day at reputation 50, scaled by reputation, up to 14 on the map and 6 in the shop. Customers are library characters who walk in from the street, browse the display holding what they want, pick a basket that fits the shelf and their spending money, and pay at the counter; the assistant quotes the real total and the sale is committed when the conversation ends. Some leave without buying (nothing in stock, too dear, just looking, or a missing item). Finding nothing costs 0.4 reputation; each complete sale adds 0.25 (reputation is rounded daily after a 0.3 decay, so smaller gains vanish). Full detail: [SPAZA_CUSTOMERS.md](SPAZA_CUSTOMERS.md).
 
 The counter serves up to 3 customers at once (one per customer spot). Customers never stand on staff spots. The assistant waits at the counter instead of wandering, and serves from where she stands.
 
@@ -62,9 +62,11 @@ Simulated in the browser with the real game code (`simulationTick` driven direct
 | Reorders when a product falls to half a shelf | 8–11 sales/day, net −R61 on day 1 then mostly positive, **+R309.50** total, reputation 35 → 72, no walk-outs |
 | Never reorders | Sells out by day 8, walk-outs rise to 10/day, reputation 39 → 20, losing R140/day |
 
-Sales are capped by counter speed (one assistant plus the owner), so higher reputation fills the queue rather than raising sales. Knobs: `customers.perDay`, `linePauses`, `walkSpeedMult`, `counterCapacity`, `assistant.dailyWage`, product prices.
+Measured before walking customers were added; with street entry and browsing, sales are about 10% lower (see [SPAZA_CUSTOMERS.md](SPAZA_CUSTOMERS.md#measured-balance)). Sales are capped by counter speed (one assistant plus the owner), so higher reputation fills the queue rather than raising sales. Knobs: `customers.perDay`, `linePauses`, `walkSpeedMult`, `counterCapacity`, `assistant.dailyWage`, product prices.
 
 ## Tests
+
+`node tools/customer-test.mjs` — 16 shopping-decision checks (see [SPAZA_CUSTOMERS.md](SPAZA_CUSTOMERS.md#tests)).
 
 `node tools/business-ledger-test.mjs` — 25 checks: catalogue validity, opening stock within budget and paid from cash, purchases, insufficient funds, exact-funds purchase, storeroom limits, invalid quantities and products, restock limits, sales updating stock/cash/revenue/COGS, out-of-stock and storeroom-only stock, combined basket lines, duplicate transactions, invalid baskets and prices, a 5,000-step random run with no negative stock or cash, money conservation (cash + stock at cost changes only by gross profit), weighted average cost, day close, low/out status, and plain-data serialisation.
 

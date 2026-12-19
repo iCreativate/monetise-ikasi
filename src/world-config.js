@@ -59,6 +59,14 @@ export const TOWNSHIP_WORLD = {
     // Yard path from Main Road to the back of the lot.
     corridors: [[32, 22, 32, 32]],
     lobbyPos: { x: 33, y: 30 },
+    // Where spaza customers appear and disappear: road tiles leading to the
+    // shop. weight = share of arrivals; exits are picked the same way.
+    customerEntries: [
+      { id: 'taxi_rank',        x: 26, y: 35, weight: 3 },   // off a taxi at the rank
+      { id: 'main_road_west',   x: 19, y: 34, weight: 2 },
+      { id: 'main_road_east',   x: 38, y: 34, weight: 2 },
+      { id: 'taxi_route_north', x: 22, y: 28, weight: 1.5 },
+    ],
     // Placed when the map is built and charged at its normal build cost when
     // the game starts, as if the player had built it first.
     prebuiltRooms: [
