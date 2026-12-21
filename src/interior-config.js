@@ -168,6 +168,36 @@ export const INTERIOR_THEMES = {
     waitTiles: [[2, 9], [3, 9], [5, 9], [6, 9], [7, 9], [9, 9]],
   },
 
+  // Kota shop, stage 4, the full restaurant (docs/KOTA_BUSINESS.md):
+  // 10 x 10 room with kitchen, three-till counter, host stand and dining hall.
+  kota_4: {
+    room: 'kota_kitchen',
+    scene: 'kota_4',
+    furniture: [],
+    walkableTiles: [[0, 9], [1, 9], [2, 9], [3, 9], [4, 9], [5, 9], [6, 9], [7, 9], [8, 9], [9, 9], [4, 8], [5, 8], [8, 8]],
+    doors: [[4, 9, 'bottom'], [8, 9, 'bottom']],
+    workTiles: [],
+    stations: {
+      grill: [6.2, 1.5],
+      stove: [5.4, 1.55],
+      prep: [5.8, 2.3],
+      chips: [6.4, 2.35],
+      window: [4.5, 3.4],
+      head_cook: [6.7, 1.8],
+      counter_till: [4.0, 3.45],
+      pass_chips: [6.8, 2.8],
+      server: [4.1, 4.6],
+      senior_chef: [5.0, 1.9],
+      manager: [5.7, 4.3],
+      host: [5.2, 4.5],
+      senior_server: [4.7, 5.1],
+    },
+    customerTiles: [[4, 8], [8, 8]],
+    staticCustomerTiles: [[4.4, 4.8], [3.5, 5.5], [4.8, 5.8], [4, 8]],
+    browseTiles: [],
+    waitTiles: [[2, 9], [3, 9], [5, 9], [6, 9], [7, 9], [9, 9]],
+  },
+
   // Supermarket floor (premises level 5) built from the same prop art while
   // the supermarket cut-aways are unusable (docs/BUSINESS_ART_AUDIT.md).
   // Room-local 8 x 7. Doors open at (3, 6) on the road and (7, 3) on the yard

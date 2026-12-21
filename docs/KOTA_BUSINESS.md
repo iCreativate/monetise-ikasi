@@ -1,6 +1,6 @@
 # Kota Takeaway
 
-The second playable business. It runs beside the spaza with its own ledger, cook, customers and premises. Stage 1 is a counter takeaway, stage 2 (premises level 2) a food joint, and stage 3 (premises level 3) a mini restaurant. Stages 4–5 (full restaurant, franchise) are not built yet; see `docs/KOTA_AUDIT.md` for the plan and the owner decisions.
+The second playable business. It runs beside the spaza with its own ledger, cook, customers and premises. Stage 1 is a counter takeaway, stage 2 (premises level 2) a food joint, stage 3 (premises level 3) a mini restaurant, and stage 4 (premises level 4) a full restaurant. Stage 5 (franchise) is not built yet; see `docs/KOTA_AUDIT.md` for the plan and the owner decisions.
 
 ## Playing it
 
@@ -41,6 +41,7 @@ A quarter kota (R30) costs R10.70 in ingredients and a full house kota (R55) cos
 - Till and card machine (R1,500, R3 a day, food joint only): lets the cashier work.
 - Chip warmer at the window (R1,200, R6 a day electricity, food joint only): lets the kitchen assistant work.
 - Self-service dining tables (R3,500, R8 a day, mini restaurant only): lets the server work and lifts demand for full kotas and russian & chips by 15%.
+- Host stand and POS (R6,000, R12 a day, full restaurant only): lets the restaurant manager, host and senior server work and lifts demand for full kotas (+20%), russian & chips (+15%) and cold drinks (+15%).
 
 Kota upgrades are bought in Build → Upgrades, which lists every owned business's upgrades.
 
@@ -88,6 +89,25 @@ Four new roles join the existing five, all posted at fixed stations in the kitch
 ### Customers
 
 Eight mini-restaurant static customers (`cus_kota_mr_*`) join `staticRoster` at level 3 and appear at the counter, dining hall or entrance spots.
+
+## Stage 4: full restaurant
+
+Premises level 4 costs R90,000 once total takings reach R350,000. The room is rebuilt as a 10 × 10 room (`world-config.js` `premisesLayouts.kota_4`, theme `kota_4`, x 24..33) drawn from image 7 (renovation) and image 8 (open). Traffic is 3.6 times stage 1, up to 20 customers at once, static share 55%, rent R95 a day more.
+
+### Staff at fixed stations
+
+Four new roles join the existing nine:
+
+| Role | Station | Hire needs | Cast | Effect |
+|---|---|---|---|---|
+| Restaurant manager | front-of-house | level 4, host stand | Vusi, Nomsa | +25% cooking speed and +8% dine-in tip |
+| Senior chef | kitchen line | level 4, second fryer | Jabulani, Zinhle | Cooks and adds +25% cooking speed |
+| Host | host stand | level 4, host stand | Precious, Sello | Takes orders and payments; 50% shorter order and collection pauses |
+| Senior server | dining floor | level 4, host stand | Tshepo, Mpho | +12% dine-in tip and 30% shorter collection pause |
+
+### Customers
+
+Eight full-restaurant static customers (`cus_kota_fr_*`) join `staticRoster` at level 4.
 
 ## Save
 

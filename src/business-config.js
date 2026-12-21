@@ -242,6 +242,22 @@ export const KOTA_BUSINESS = {
       cast: [{ characterId: 'emp_kota_mr_kitchen_green', name: 'Bheki' }, { characterId: 'emp_kota_mr_kitchen_hairnet', name: 'Palesa' }],
       dailyWage: 90, stationRoom: 'kota_kitchen', station: 'pass_chips', makes: ['slap_chips', 'cold_drink'],
     },
+    kota_manager: {
+      cast: [{ characterId: 'emp_kota_fr_manager_m', name: 'Vusi' }, { characterId: 'emp_kota_fr_manager_f', name: 'Nomsa' }],
+      dailyWage: 200, stationRoom: 'kota_kitchen', station: 'manager', prepSpeed: 0.25, dineTipMult: 0.08,
+    },
+    kota_senior_chef: {
+      cast: [{ characterId: 'emp_kota_fr_chef_m', name: 'Jabulani' }, { characterId: 'emp_kota_fr_chef_f', name: 'Zinhle' }],
+      dailyWage: 185, stationRoom: 'kota_kitchen', station: 'senior_chef', cooks: true, prepSpeed: 0.25,
+    },
+    kota_host: {
+      cast: [{ characterId: 'emp_kota_fr_host_f', name: 'Precious' }, { characterId: 'emp_kota_fr_host_m', name: 'Sello' }],
+      dailyWage: 120, stationRoom: 'kota_kitchen', station: 'host', takesOrders: true, orderPauseMult: 0.5, collectPauseMult: 0.5,
+    },
+    kota_senior_server: {
+      cast: [{ characterId: 'emp_kota_fr_server_m', name: 'Tshepo' }, { characterId: 'emp_kota_fr_server_f', name: 'Mpho' }],
+      dailyWage: 125, stationRoom: 'kota_kitchen', station: 'senior_server', dineTipMult: 0.12, collectPauseMult: 0.7,
+    },
   },
 
   kitchen: {
@@ -341,6 +357,23 @@ export const KOTA_BUSINESS = {
         likes: { slap_chips: 3, cold_drink: 2 } },
       { characterId: 'cus_kota_mr_gogo', minLevel: 3, profile: 'quiet sit-down', weight: 1, budget: [35, 75], items: [1, 2], patience: 1.3,
         likes: { kota_quarter: 2.5, slap_chips: 2 } },
+      // Full restaurant cast (stage 4).
+      { characterId: 'cus_kota_fr_father', minLevel: 4, profile: 'family dinner', weight: 2, budget: [80, 170], items: [2, 3], patience: 1.1,
+        likes: { kota_full: 3, russian_chips: 2, cold_drink: 2 } },
+      { characterId: 'cus_kota_fr_mother', minLevel: 4, profile: 'family outing', weight: 2, budget: [75, 160], items: [2, 3], patience: 1.1,
+        likes: { kota_full: 2.5, kota_quarter: 2, cold_drink: 2 } },
+      { characterId: 'cus_kota_fr_child', minLevel: 4, profile: 'kids meal', weight: 1.5, budget: [25, 55], items: [1, 2], patience: 0.9,
+        likes: { slap_chips: 3, cold_drink: 2.5 } },
+      { characterId: 'cus_kota_fr_teen_girl', minLevel: 4, profile: 'after-school hangout', weight: 2, budget: [35, 75], items: [1, 2], patience: 0.9,
+        likes: { kota_quarter: 3, slap_chips: 2, cold_drink: 2 } },
+      { characterId: 'cus_kota_fr_bucket_hat', minLevel: 4, profile: 'weekend vibes', weight: 2, budget: [55, 120], items: [1, 2], patience: 1,
+        likes: { kota_full: 3, cold_drink: 2 } },
+      { characterId: 'cus_kota_fr_tracksuit', minLevel: 4, profile: 'lunch with friends', weight: 2, budget: [50, 110], items: [1, 2], patience: 1,
+        likes: { russian_chips: 2.5, kota_full: 2, cold_drink: 2 } },
+      { characterId: 'cus_kota_fr_grandpa', minLevel: 4, profile: 'Sunday lunch', weight: 1.5, budget: [50, 100], items: [1, 2], patience: 1.3,
+        likes: { kota_full: 2.5, kota_quarter: 2 } },
+      { characterId: 'cus_kota_fr_grandma', minLevel: 4, profile: 'Sunday lunch', weight: 1.5, budget: [50, 100], items: [1, 2], patience: 1.3,
+        likes: { kota_quarter: 2.5, slap_chips: 2, cold_drink: 1.5 } },
     ],
   },
 

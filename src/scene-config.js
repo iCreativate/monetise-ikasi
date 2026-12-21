@@ -91,6 +91,19 @@ export const SCENES = {
         holes: [[[860, 770], [990, 825], [990, 1020], [860, 975]]] },
     ],
   },
+  // Kota stage 4, the full restaurant (images 7 and 8): 10 x 10 slab fit.
+  kota_4: {
+    tiles: { w: 10, h: 10 },
+    fit: 'slab',
+    stateImages: { exterior: 'building', open: 'open' },
+    foreground: [
+      // Order counter and three tills: counter cashiers stand behind it, diners in front.
+      { depth: 8.3, outer: [[1340, 725], [1390, 705], [1615, 795], [1615, 885], [1340, 795]] },
+      // Front entrance gable: inside diners are behind it, walkers at the door in front.
+      { depth: 12.2, outer: [[720, 620], [1030, 620], [1030, 1090], [720, 1090]],
+        holes: [[[820, 820], [960, 875], [960, 1060], [820, 1010]]] },
+    ],
+  },
 };
 
 // Screen px per source px at zoom 1: the floor's x and y edges fitted to

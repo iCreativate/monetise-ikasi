@@ -63,6 +63,12 @@ SCENES = {
     'fit': 'slab',
     'scale': 0.45,
   },
+  'kota_4': {
+    'dir': 'monetise-ikasi-artwork/buildings/kota-shop/',
+    'states': {'building': '7. Restaurant.png', 'open': '8. Restaurant.png'},
+    'fit': 'slab',
+    'scale': 0.45,
+  },
 }
 
 

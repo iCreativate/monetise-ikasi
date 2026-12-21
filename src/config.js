@@ -73,6 +73,10 @@ export const AGENT_SALARY = {
   kota_server: 105,
   kota_dining_cashier: 100,
   kota_fry_cook: 90,
+  kota_manager: 200,
+  kota_senior_chef: 185,
+  kota_host: 120,
+  kota_senior_server: 125,
 };
 
 export const HIRE_COST = 800;
@@ -571,6 +575,10 @@ export const AGENT_ROLES = {
   kota_server: { title: 'Server', office: 'kota_kitchen', color: '#e08e36', emoji: '🍽️', accessory: 'none' },
   kota_dining_cashier: { title: 'Counter Cashier', office: 'kota_kitchen', color: '#9a3b4f', emoji: '💳', accessory: 'none' },
   kota_fry_cook: { title: 'Pass Assistant', office: 'kota_kitchen', color: '#5b8a5a', emoji: '🍟', accessory: 'cap' },
+  kota_manager: { title: 'Restaurant Manager', office: 'kota_kitchen', color: '#2f3e46', emoji: '💼', accessory: 'none' },
+  kota_senior_chef: { title: 'Senior Chef', office: 'kota_kitchen', color: '#a8382b', emoji: '👨‍🍳', accessory: 'cap' },
+  kota_host: { title: 'Host', office: 'kota_kitchen', color: '#6b4e71', emoji: '📋', accessory: 'none' },
+  kota_senior_server: { title: 'Senior Server', office: 'kota_kitchen', color: '#3b6e8c', emoji: '🍽️', accessory: 'none' },
 };
 
 // ─── Office guide (business identity, money drivers) ───────

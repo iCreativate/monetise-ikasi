@@ -168,6 +168,11 @@ export const BUSINESS_CATALOG = [
       { role: 'kota_server', title: 'Server', wagePerDay: 105, slots: 1, minLevel: 3, needs: ['dining_area'] },
       { role: 'kota_dining_cashier', title: 'Counter cashier', wagePerDay: 100, slots: 1, minLevel: 3, needs: ['till_point'] },
       { role: 'kota_fry_cook', title: 'Pass assistant', wagePerDay: 90, slots: 1, minLevel: 3, needs: ['chip_warmer'] },
+      // Full restaurant cast (stage 4, docs/KOTA_CAST.md).
+      { role: 'kota_manager', title: 'Restaurant manager', wagePerDay: 200, slots: 1, minLevel: 4, needs: ['host_stand'] },
+      { role: 'kota_senior_chef', title: 'Senior chef', wagePerDay: 185, slots: 1, minLevel: 4, needs: ['second_fryer'] },
+      { role: 'kota_host', title: 'Host', wagePerDay: 120, slots: 1, minLevel: 4, needs: ['host_stand'] },
+      { role: 'kota_senior_server', title: 'Senior server', wagePerDay: 125, slots: 1, minLevel: 4, needs: ['host_stand'] },
     ],
     customers: {
       cast: 'kota_takeaway',
@@ -192,6 +197,9 @@ export const BUSINESS_CATALOG = [
       { id: 'dining_area', title: 'Self-service dining tables', cost: 3500, minLevel: 3,
         text: 'Tables and a self-service pass inside: lets a server work and brings more full kota and russian orders.',
         effects: { upkeepPerDay: 8, demandMult: { kota_full: 1.15, russian_chips: 1.15 } } },
+      { id: 'host_stand', title: 'Host stand and POS', cost: 6000, minLevel: 4,
+        text: 'A front-of-house stand and POS system: lets a host, restaurant manager and senior server work and brings bigger sit-down orders.',
+        effects: { upkeepPerDay: 12, demandMult: { kota_full: 1.2, russian_chips: 1.15, cold_drink: 1.15 } } },
     ],
     assets: {
       building: { sprite: 'kota_shop', status: 'ready' },
@@ -214,6 +222,10 @@ export const BUSINESS_CATALOG = [
         requires: { totalRevenue: 150000 },
         text: 'A proper restaurant with a self-service dining hall, two tills and a larger kitchen: room for a head cook, server, counter cashier and pass assistant.',
         effects: { trafficMult: 2.6, maxVisitors: 16, staticShare: 0.5, upkeepPerDay: 55 }, art: 'ready' },
+      { level: 4, stage: 'full_restaurant', title: 'Full Kota restaurant', access: 'dine_in', layout: 'kota_4', cost: 90000,
+        requires: { totalRevenue: 350000 },
+        text: 'A flagship double-volume township restaurant with three tills, a host stand and a full kitchen: room for a manager, senior chef, host and senior server.',
+        effects: { trafficMult: 3.6, maxVisitors: 20, staticShare: 0.55, upkeepPerDay: 95 }, art: 'ready' },
     ],
     missingSystems: [],
   },

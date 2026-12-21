@@ -127,6 +127,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - **Drawn from the owner's image 1** (`assets/world/scenes/kota_1_building.png`, exported by `tools/asset-audit/p7-scenes-export.py`), placed on the site like a world building with the cook seen through the hatch.
 - **Save version 6** adds `ledgers` and staff `businessId`; older saves load with every employee at the spaza. After a reload the Kota's staff start at its door. The Kota does not trade while the player is away but its daily costs are charged. Service worker cache bumped to v0.22.
 
+### Kota full restaurant (stage 4)
+- **Premises level 4 for the Kota** (R90,000 after R350,000 takings): renovates the mini restaurant into the full restaurant from images 7 and 8 (`assets/world/scenes/kota_4_{building,open}.png`, layout and theme `kota_4`, 10 × 10), with 3.6× stage 1 traffic and 55% static customer share.
+- **Four new cast roles at fixed stations**: restaurant manager (+25% prep speed, +8% dine-in tip), senior chef (cooks + 25% prep speed), host (takes orders, 50% shorter pauses) and senior server (+12% dine-in tip, 30% shorter collection pause).
+- **New upgrade**: host stand and POS (R6,000, R12/day, level 4) unlocks the manager, host and senior server and lifts sit-down demand.
+- **Eight full-restaurant static customers** (`cus_kota_fr_*`) added to `staticRoster` at level 4.
+
 ### Kota mini restaurant (stage 3)
 - **Premises level 3 for the Kota** (R45,000 after R150,000 takings): renovates the food joint into the mini restaurant from images 5 and 6 (`assets/world/scenes/kota_3_{building,open}.png`, layout and theme `kota_3`, 10 × 10), with 2.6 times stage 1 traffic and 50% static customer share.
 - **Four new cast roles at fixed stations**: head cook (cooks + 20% prep speed, needs second fryer), server (10% dine-in tip on collected orders + faster collection, needs self-service dining tables), counter cashier (takes orders, needs till) and pass assistant (makes chips and drinks, needs chip warmer).
