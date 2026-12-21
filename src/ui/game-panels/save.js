@@ -6,6 +6,7 @@ import { GAME_UI } from '../../ui-config.js';
 import { SAVE_CONFIG, OFFLINE } from '../../save-config.js';
 import { saveNow, getSaveStatus } from '../../save.js';
 import { formatMoney } from '../../format.js';
+import { getCatalogEntry } from '../../business-registry.js';
 import { showToast } from '../toast.js';
 import { el, button, card, section, keyValueList, setText, setClass, fill, confirmDialog, infoDialog } from '../ui-kit.js';
 
@@ -63,6 +64,14 @@ export function showAwaySummary(s) {
 
   const body = el('div', 'mi-away');
   body.append(kv.root);
+  if (s.businesses?.length > 1) {
+    for (const x of s.businesses) {
+      const name = getCatalogEntry(x.id)?.name || x.id;
+      body.append(el('div', 'mi-note', fill(W.perBusiness, {
+        name, served: x.served, takings: formatMoney(x.revenueCents / 100, { cents: true }),
+      })));
+    }
+  }
   const NOTES = { sold_out: W.soldOut, no_sales: W.noSales, no_cash: W.noCash };
   const note = NOTES[s.stopped] || (s.customers === 0 ? W.quiet : '');
   if (note) body.append(el('div', 'mi-note mi-away-note', note));

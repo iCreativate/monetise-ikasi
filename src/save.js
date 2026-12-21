@@ -15,17 +15,17 @@ import { G } from './game.js';
 import { ECONOMY, COMPANY_TYPES } from './config.js';
 import { SAVE_CONFIG, OFFLINE } from './save-config.js';
 import { encodeSave, decodeSave, normaliseBusiness, normaliseEmpire, normaliseFoodLedger } from './save-format.js';
-import { awayWindow, awayCustomersPerDay, tradeWhileAway } from './offline.js';
+import { awayWindow, awayCustomersPerDay, runAway, shopTrader, foodTrader, kitchenOrdersPerDay } from './offline.js';
 import { onSaveRequest } from './save-events.js';
 import { BUSINESSES } from './business-config.js';
 import { staffSnapshot } from './business.js';
-import { resolveBusinessDef, isOperational } from './empire.js';
+import { resolveBusinessDef, isOperational, ownedFittings, premisesLevelOf } from './empire.js';
 import { getPurchasedExpansionIds } from './floorplan.js';
 import { restoreExpansions } from './expansion.js';
 import { calculateDailyCosts } from './economy.js';
-import { isFoodBusiness, closeFoodDays } from './food.js';
+import { isFoodBusiness, closeFoodDays, foodBusinessIds, foodDef, foodLedger, foodStaff, menuAvailability } from './food.js';
 import { getCatalogEntry } from './business-registry.js';
-import { toCents, fromCents } from './inventory.js';
+import { toCents, fromCents, closeDay } from './inventory.js';
 import { earnedXp } from './progress.js';
 import { GAME_UI } from './ui-config.js';
 import { showToast } from './ui/toast.js';
@@ -216,14 +216,44 @@ export function applySavedState(save) {
 
 // ─── Time away ─────────────────────────────────────────────
 
-// Trades the shop for the time since lastActiveAt (capped), applies the
-// result to G, saves at once and returns a summary, or null when there is
-// nothing to settle.
+// One trader per open business (offline.js). A food business trades only
+// with a cook whose equipment is owned, and no faster than its kitchen cooks.
+function awayTraders() {
+  const dayTicks = ECONOMY.day_ticks;
+  const traders = [];
+  if (G.business && isOperational(G.business.businessId)) {
+    const def = resolveBusinessDef(G.business.businessId);
+    traders.push(shopTrader({
+      def, ledger: G.business, dayTicks,
+      customersPerDay: awayCustomersPerDay(def, G.business, G.reputation, OFFLINE, dayTicks),
+    }));
+  }
+  for (const id of foodBusinessIds()) {
+    if (!isOperational(id)) continue;
+    const def = foodDef(id);
+    const L = foodLedger(id);
+    const owned = ownedFittings(id);
+    const roles = getCatalogEntry(id)?.employees || [];
+    const cooks = foodStaff(id).filter(a => def.staff[a.roleKey]?.cooks
+      && (roles.find(e => e.role === a.roleKey)?.needs || []).every(e => owned.includes(e))).length;
+    const onMenu = menuAvailability(id).filter(m => m.onMenu).map(m => m.item.id);
+    const perDay = Math.min(
+      awayCustomersPerDay(def, L, G.reputation, OFFLINE, dayTicks),
+      kitchenOrdersPerDay(def, cooks, onMenu, dayTicks),
+    );
+    if (perDay > 0) traders.push(foodTrader({ def, ledger: L, customersPerDay: perDay, dayTicks, onMenu, level: premisesLevelOf(id) }));
+  }
+  return traders;
+}
+
+// Trades every open business for the time since lastActiveAt (capped),
+// applies the result to G, saves at once and returns a summary, or null when
+// there is nothing to settle.
 export function settleTimeAway(now = Date.now()) {
   const win = awayWindow(state.lastActiveAt, now, OFFLINE);
-  // Only an open business trades while the player is away.
-  const def = G.business && isOperational(G.business.businessId) ? resolveBusinessDef(G.business.businessId) : null;
-  if (!state.active || state.readOnly || win.tooShort || !def || G.gameOver) {
+  // Only open businesses trade while the player is away; with none open, no time passes.
+  const traders = state.active && !state.readOnly && !win.tooShort && !G.gameOver ? awayTraders() : [];
+  if (!traders.length) {
     state.lastActiveAt = Math.max(state.lastActiveAt, now);
     return null;
   }
@@ -231,19 +261,18 @@ export function settleTimeAway(now = Date.now()) {
   const xpBefore = earnedXp();
   const moneyBefore = G.money;
   const dayBefore = G.day;
+  const shopTrading = traders.some(t => t.id === G.business?.businessId);
   let interest = 0;
-  const result = tradeWhileAway({
-    def,
-    ledger: G.business,
+  const result = runAway({
+    traders,
     walletCents: toCents(G.money),
     countedMs: win.countedMs,
-    customersPerDay: awayCustomersPerDay(def, G.business, G.reputation, OFFLINE, ECONOMY.day_ticks),
     startDayTicks: G.dayTicks,
     dayTicks: ECONOMY.day_ticks,
     endDay() {
       // Same order as the live day cycle: new day, its costs, then the week.
-      // Food businesses do not trade while away (docs/KOTA_BUSINESS.md); their
-      // days close with their own costs and the shop's ledger books the rest.
+      // Food businesses close their days with their own costs; the shop's
+      // ledger books the rest.
       G.day++;
       const costs = calculateDailyCosts();
       const food = closeFoodDays();
@@ -251,21 +280,38 @@ export function settleTimeAway(now = Date.now()) {
         G.week++;
         interest += G.applyWeeklyInterest();
       }
-      return { chargeCents: toCents(costs), ledgerCents: toCents(Math.max(0, costs - food.expenses)) };
+      const ledgerCents = toCents(Math.max(0, costs - food.expenses));
+      // A shop that is not trading (closed or still being set up) still closes its day, as in live play.
+      if (G.business && !shopTrading) {
+        closeDay(G.business, ledgerCents);
+        if (G.business.stats) G.business.stats.expensesCents = (G.business.stats.expensesCents || 0) + ledgerCents;
+      }
+      return { chargeCents: toCents(costs), ledgerCents };
     },
     cfg: OFFLINE,
   });
 
+  const sum = { customers: 0, served: 0, lost: 0, unitsSold: 0, revenueCents: 0, cogsCents: 0, profitableDays: 0 };
+  for (const t of traders) for (const k in sum) sum[k] += t.stats[k];
   G.money = fromCents(result.walletCents);
   G.dayTicks = result.endDayTicks;
-  G.totalRevenue += fromCents(result.summary.revenueCents);
-  G.dayRevenueAcc = fromCents(G.business.today.revenueCents);
+  G.totalRevenue += fromCents(sum.revenueCents);
+  let todayCents = G.business?.today.revenueCents || 0;
+  for (const id of foodBusinessIds()) todayCents += foodLedger(id).today.revenueCents;
+  G.dayRevenueAcc = fromCents(todayCents);
   G.uiDirty = true;
   state.lastActiveAt = Math.max(state.lastActiveAt, now);
   saveNow('time_away');
 
   return {
-    ...result.summary,
+    ...sum,
+    expensesCents: result.expensesCents,
+    daysClosed: result.daysClosed,
+    tradedTicks: result.tradedTicks,
+    tradedHours: result.tradedHours,
+    netCashCents: result.walletCents - toCents(moneyBefore),
+    stopped: result.stopped,
+    businesses: traders.map(t => ({ id: t.id, ...t.stats, stopped: t.stopped })),
     awayMs: win.elapsedMs,
     countedMs: win.countedMs,
     capped: win.capped,

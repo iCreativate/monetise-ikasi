@@ -134,7 +134,7 @@ Save version 6 stores `ledgers` (one per food business) and each staff member's 
 
 ## Limits
 
-- **No idle trading.** The Kota sells only while the game runs. Time away charges its daily costs (rent, wage, utilities) but earns nothing, so a long absence costs money. The spaza's idle income is unchanged.
+- **Idle trading is simplified.** While the player is away the Kota trades on the same clock as the spaza (`docs/SAVE_SYSTEM.md`): its measured customers order from the menu, the kitchen uses ingredients by recipe and customers pay, limited by how many orders its cooks can make. Tips, waiting customers giving up and reputation changes happen only in live play.
 - **Ingredients do not spoil.** The catalogue lists `perishableDays`, but nothing uses them yet.
 - **Limited animation for the food-joint cast.** The eight food-joint staff now have walk cycles (registered 21 Dec 2026, `tools/asset-audit/p9-kota-fj-walk.py`), in all eight directions, but they walk only from the pavement to the door and stand still at their station while working; idle, work and rest clips still do not exist, and static customers fade in and out instead of walking. Missing shots are listed in `docs/CHARACTER_MISSING_SHOTS.md`.
 - **The cook's pose.** Sipho stands at his station in the idle pose while cooking; there is no cooking animation.

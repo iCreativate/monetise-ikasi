@@ -4,13 +4,15 @@
 
 import assert from 'node:assert/strict';
 import { SPAZA_BUSINESS as DEF, KOTA_BUSINESS as KOTA } from '../src/business-config.js';
-import { createFoodLedger, buyIngredients } from '../src/kitchen.js';
+import { createFoodLedger, buyIngredients, closeFoodDay } from '../src/kitchen.js';
 import { OFFLINE } from '../src/save-config.js';
 import {
   SAVE_FORMAT, SAVE_VERSION, checksum, encodeSave, decodeSave, normaliseBusiness, normaliseEmpire,
   normaliseFoodLedger,
 } from '../src/save-format.js';
-import { awayWindow, awayCustomersPerDay, tradeWhileAway } from '../src/offline.js';
+import {
+  awayWindow, awayCustomersPerDay, tradeWhileAway, runAway, shopTrader, foodTrader, kitchenOrdersPerDay,
+} from '../src/offline.js';
 import {
   toCents, createLedger, purchaseStock, restockAll, sellBasket, newTxId, inventoryValueCents,
 } from '../src/inventory.js';
@@ -535,6 +537,84 @@ test('time away: the wallet pays every business, the shop ledger books only its 
   assert.equal(r.summary.expensesCents, COSTS_PER_DAY + kotaCosts);
   assert.equal(b.yesterday.expensesCents, COSTS_PER_DAY);
   assert.equal(b.stats.expensesCents, COSTS_PER_DAY);
+});
+
+// ─── Food businesses while away ───────────────────────────
+
+const KOTA_MENU = KOTA.menu.map(m => m.id);
+
+function stockedKota() {
+  const L = createFoodLedger(KOTA, 'kota_takeaway');
+  const w = { cents: toCents(100000) };
+  for (const g of KOTA.ingredients) buyIngredients(KOTA, L, w, g.id, g.storeCap || 60);
+  L.customerStats = { arrived: 0, served: 0, lost: { out_of_stock: 0, budget: 0, not_on_menu: 0, impatient: 0, closed: 0 } };
+  L.stats = { daysClosed: 0, profitableDays: 0, expensesCents: 0 };
+  return L;
+}
+
+test('kitchen capacity: no cook or no menu means no orders; more cooks cook more', () => {
+  assert.equal(kitchenOrdersPerDay(KOTA, 0, KOTA_MENU, DAY_TICKS), 0);
+  assert.equal(kitchenOrdersPerDay(KOTA, 1, [], DAY_TICKS), 0);
+  const one = kitchenOrdersPerDay(KOTA, 1, KOTA_MENU, DAY_TICKS);
+  assert.ok(one > 0);
+  assert.equal(kitchenOrdersPerDay(KOTA, 2, KOTA_MENU, DAY_TICKS), one * 2);
+});
+
+test('food trader: sales use the recipe, cost of sales and the live ledger', () => {
+  const L = stockedKota();
+  const usedBefore = Object.values(L.ingredients).reduce((t, g) => t + g.store, 0);
+  const t = foodTrader({ def: KOTA, ledger: L, customersPerDay: 20, dayTicks: DAY_TICKS, onMenu: KOTA_MENU, rng: seeded(3) });
+  const r = runAway({ traders: [t], walletCents: toCents(1000), countedMs: 1 * HOUR, startDayTicks: 0,
+    dayTicks: DAY_TICKS, endDay: () => toCents(195), cfg: OFFLINE });
+  assert.ok(t.stats.served > 0, 'some customers were served');
+  assert.equal(t.stats.customers, t.stats.served + t.stats.lost);
+  assert.equal(L.lifetime.sales, t.stats.served);
+  assert.equal(L.lifetime.revenueCents, t.stats.revenueCents);
+  assert.equal(L.customerStats.served, t.stats.served);
+  const usedAfter = Object.values(L.ingredients).reduce((t2, g) => t2 + g.store, 0);
+  assert.ok(usedAfter < usedBefore, 'ingredients were used');
+  assert.ok(t.stats.cogsCents > 0 && t.stats.cogsCents < t.stats.revenueCents);
+  assert.equal(r.walletCents, toCents(1000) + t.stats.revenueCents - toCents(195));
+});
+
+test('food trader: an empty storeroom sells nothing and stops the clock', () => {
+  const L = createFoodLedger(KOTA, 'kota_takeaway');
+  const t = foodTrader({ def: KOTA, ledger: L, customersPerDay: 20, dayTicks: DAY_TICKS, onMenu: KOTA_MENU, rng: seeded(1) });
+  const r = runAway({ traders: [t], walletCents: toCents(1000), countedMs: 8 * HOUR, startDayTicks: 0,
+    dayTicks: DAY_TICKS, endDay: () => toCents(195), cfg: OFFLINE });
+  assert.equal(r.stopped, 'sold_out');
+  assert.equal(r.daysClosed, 0);
+  assert.equal(r.walletCents, toCents(1000));
+});
+
+test('shared clock: shop and kitchen trade together and each day is charged once', () => {
+  const b = business();
+  const L = stockedKota();
+  const shop = shopTrader({ def: DEF, ledger: b, customersPerDay: 10, dayTicks: DAY_TICKS, rng: seeded(5) });
+  const food = foodTrader({ def: KOTA, ledger: L, customersPerDay: 12, dayTicks: DAY_TICKS, onMenu: KOTA_MENU, rng: seeded(6) });
+  let days = 0;
+  const r = runAway({ traders: [shop, food], walletCents: toCents(2000), countedMs: 3 * HOUR, startDayTicks: 0,
+    dayTicks: DAY_TICKS, cfg: OFFLINE,
+    endDay: () => { days++; closeFoodDay(L, toCents(195)); return { chargeCents: toCents(315), ledgerCents: toCents(120) }; } });
+  assert.equal(days, 3);
+  assert.equal(r.daysClosed, 3);
+  assert.ok(shop.stats.served > 0 && food.stats.served > 0);
+  assert.equal(r.walletCents, toCents(2000) + shop.stats.revenueCents + food.stats.revenueCents - 3 * toCents(315));
+  assert.equal(b.yesterday.expensesCents, toCents(120), 'the shop books only its own costs');
+  assert.equal(b.stats.daysClosed, 3);
+});
+
+test('shared clock: one business selling out does not stop the other', () => {
+  const b = business({ stocked: false });
+  const L = stockedKota();
+  const shop = shopTrader({ def: DEF, ledger: b, customersPerDay: 10, dayTicks: DAY_TICKS, rng: seeded(5) });
+  const food = foodTrader({ def: KOTA, ledger: L, customersPerDay: 12, dayTicks: DAY_TICKS, onMenu: KOTA_MENU, rng: seeded(6) });
+  const r = runAway({ traders: [shop, food], walletCents: toCents(2000), countedMs: 2 * HOUR, startDayTicks: 0,
+    dayTicks: DAY_TICKS, cfg: OFFLINE, endDay: () => toCents(100) });
+  assert.equal(shop.stopped, 'sold_out');
+  assert.equal(shop.stats.customers, 0);
+  assert.ok(food.stats.served > 0);
+  assert.equal(r.daysClosed, 2);
 });
 
 console.log(results.join('\n'));

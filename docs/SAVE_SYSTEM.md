@@ -109,28 +109,28 @@ Every write first copies the previous readable save to `monetise-ikasi.save.back
    - At most **8 hours** count (`OFFLINE.maxHours`).
    - Absences under 2 minutes are not settled.
 2. **Game time:** each real hour away is one game day (`gameDaysPerHour`). Live play runs a day in about 10 seconds at 1×, so being away always earns far less per real minute than playing.
-3. **Customers per day away** are based on the shop's own live demand, measured only during live play:
+3. **Every open business trades** on one shared clock (`runAway` in `src/offline.js`): the spaza (`shopTrader`) and each food business (`foodTrader`). A business that is closed or still being set up does not trade, but its rent and wages are still charged, as in live play. With no business open, no time passes.
+4. **Customers per day away** are based on each business's own live demand, measured only during live play:
    - The base rate is `demand.arrivals / live days`.
    - It is capped at the arrival rate the current reputation allows (`perDay × max(0.2, reputation / 50)`).
    - It is multiplied by `awayEfficiency` 0.75.
    - Until there is one live day of history, the base rate is the fallback of 6, so 4.5 customers a day.
    - Arrivals are spread evenly through the day; there is no random flat amount.
-4. **Each customer** goes through the same code as a live customer:
+   - A food business also cannot serve more orders than its cooks can make (`kitchenOrdersPerDay`: cooks × orders per cook ÷ average preparation time). It needs at least one cook whose equipment is owned.
+5. **Each spaza customer** goes through the same code as a live customer:
    - Thandi first refills the shelves from the storeroom.
    - Profile, budget and wish list are chosen as live (`customer.js`).
    - The shelf decision is the live one (`decideAtShelf`). Customers can find nothing, find it too dear, only browse, or walk out because something is missing.
    - A sale is the ledger's all-or-nothing `sellBasket`. **No stock, no sale.**
-5. **Each day that ends while away** goes through the live day-cycle steps:
+6. **Each food customer** orders from the menu on sale with the live order choice (`chooseFoodOrder`: likes, budget, number of items). The kitchen takes the ingredients from the storeroom by recipe (`startCooking`) and the customer pays on collection (`sellOrder`). An order the storeroom cannot make is a lost sale. No tips are earned while away.
+7. **Each day that ends while away** goes through the live day-cycle steps:
    - the day number advances;
    - wages and rent are charged (`calculateDailyCosts()`, including the first-room grace period);
-   - the day's accounts close (`closeDay`), and day stats count it;
+   - every business's accounts close (`closeDay`, `closeFoodDays`) with its own costs, and day stats count it;
    - every fifth day the week advances and loan interest is added to debt.
-6. **The shop closes early**, and nothing more happens until the player is back, when:
-   - shelves and storeroom are empty;
-   - a whole day inside the absence ends without a single sale (the stock left is not what customers want), which limits wasted wages to one day;
-   - cash is at or below zero after paying a day.
-7. Reputation does not change while away.
-8. Unchanged while away: random events, staff mood and energy, and stock orders. The player buys stock; the shop never orders it.
+8. **A business stops trading early** when its stock is gone (spaza shelves and storeroom, or no menu item the storeroom can make) or when a whole day inside the absence ends without a single sale (what is left is not what customers want). The others keep trading. **The clock stops**, and nothing more happens until the player is back, when every business has stopped or cash is at or below zero after paying a day.
+9. Reputation does not change while away.
+10. Unchanged while away: random events, staff mood and energy, and stock orders. The player buys stock; the shop never orders it.
 
 XP from sales made while away comes automatically from the ledger, like live XP. Missions and achievements reached while away are recorded when play resumes.
 
