@@ -29,7 +29,10 @@ Starts a static server and headless Chrome (needs Google Chrome and python3; set
 |-----|-----------------|---------------|-----------|
 | Spaza only, after the owner stopped serving customers (12 days) | 5.4 paid of 8.2 | R336 | **−R12** |
 | Spaza only, after reputation stopped being rounded each day (12 days) | 5.4 paid of 8.3 | R307 | **−R19** (reputation 35 → 43) |
+| Spaza and Kota together after all stabilisation fixes (12 days) | Spaza 5.3 paid of 8.1; Kota 1.75 sales | Spaza R333; Kota R57 | Spaza **−R11**; Kota **−R162** |
 
+- Neither business pays at level 1 with one employee. The Kota's arrivals are still limited by its 6-character roster (see the baseline notes); that and the spaza's margins are the first balancing work.
+- Earlier runs could show a small amount "off the books" on some days. That was the tool, not the game: the page's frame loop calls `simulationTick(0)` between measured days and a customer can still pay then. The tool now carries its cash mark across days.
 - The owner had been serving about one customer a day for free. Without that the spaza loses a little every day it trades, so it needs balancing (stabilisation phase 3).
 
 ## Office game simulator

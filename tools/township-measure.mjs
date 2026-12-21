@@ -149,6 +149,9 @@ for (let d = 0; d < DAYS; d++) {
     const F = await import('/src/food.js');
     const { lowStockProducts } = await import('/src/inventory.js');
     G.gameSpeed = 0;
+    // The page's frame loop keeps calling simulationTick(0) between runs, and
+    // a customer can still pay then; that cash belongs to this day's books.
+    const drift = window.__cashMark != null ? G.money - window.__cashMark : 0;
     // Morning restock, as an attentive player would.
     if (G.business) {
       const def = B.getBusinessDef();
@@ -156,7 +159,7 @@ for (let d = 0; d < DAYS; d++) {
     }
     for (const id of F.foodBusinessIds()) F.restockLowIngredients(id);
     const startDay = G.day;
-    const cashBefore = G.money;
+    const cashBefore = G.money - drift;
     const arrivedBefore = G.business?.customerStats?.arrived || 0;
     const paidBefore = G.business?.customerStats?.paid || 0;
     for (let i = 0; i < 2000 && G.day === startDay && !G.gameOver; i++) simulationTick(stepDt);
@@ -172,8 +175,9 @@ for (let d = 0; d < DAYS; d++) {
       const L = F.foodLedger(id);
       food[id] = { ...book(L.yesterday), served: L.customerStats?.served, lost: L.customerStats?.lost };
     }
-    // Cash that moved without passing through any business's books (tips,
-    // events, leftover office systems).
+    window.__cashMark = G.money;
+    // Cash that moved without passing through any business's books (events,
+    // leftover office systems).
     let booked = 0;
     const books = [book(G.business?.yesterday), ...Object.values(food)].filter(Boolean);
     for (const b of books) booked += (b.revenue || 0) - (b.expenses || 0);
