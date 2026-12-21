@@ -163,6 +163,11 @@ export const BUSINESS_CATALOG = [
       { role: 'kota_prep', title: 'Prep assistant', wagePerDay: 95, slots: 1, minLevel: 2, needs: ['prep_counter'] },
       { role: 'kota_cashier', title: 'Cashier', wagePerDay: 100, slots: 1, minLevel: 2, needs: ['till_point'] },
       { role: 'kota_kitchen_hand', title: 'Kitchen assistant', wagePerDay: 90, slots: 1, minLevel: 2, needs: ['chip_warmer'] },
+      // Mini restaurant cast (stage 3, docs/KOTA_CAST.md).
+      { role: 'kota_head_cook', title: 'Head cook', wagePerDay: 160, slots: 1, minLevel: 3, needs: ['second_fryer'] },
+      { role: 'kota_server', title: 'Server', wagePerDay: 105, slots: 1, minLevel: 3, needs: ['dining_area'] },
+      { role: 'kota_dining_cashier', title: 'Counter cashier', wagePerDay: 100, slots: 1, minLevel: 3, needs: ['till_point'] },
+      { role: 'kota_fry_cook', title: 'Pass assistant', wagePerDay: 90, slots: 1, minLevel: 3, needs: ['chip_warmer'] },
     ],
     customers: {
       cast: 'kota_takeaway',
@@ -184,6 +189,9 @@ export const BUSINESS_CATALOG = [
         text: 'A cashier takes orders and payments at the window, so the cooks keep cooking and the queue moves faster.', effects: { upkeepPerDay: 3 } },
       { id: 'chip_warmer', title: 'Chip warmer at the window', cost: 1200, minLevel: 2,
         text: 'A kitchen assistant serves slap chips and cold drinks from the window while the cooks make kotas. Electricity R6 a day.', effects: { upkeepPerDay: 6 } },
+      { id: 'dining_area', title: 'Self-service dining tables', cost: 3500, minLevel: 3,
+        text: 'Tables and a self-service pass inside: lets a server work and brings more full kota and russian orders.',
+        effects: { upkeepPerDay: 8, demandMult: { kota_full: 1.15, russian_chips: 1.15 } } },
     ],
     assets: {
       building: { sprite: 'kota_shop', status: 'ready' },
@@ -202,6 +210,10 @@ export const BUSINESS_CATALOG = [
         requires: { totalRevenue: 60000 },
         text: 'A bigger takeaway with a kitchen behind the counter and a walk-up window: room for a cook, a prep assistant, a cashier and a kitchen assistant.',
         effects: { trafficMult: 1.8, maxVisitors: 12, staticShare: 0.4, upkeepPerDay: 30 }, art: 'ready' },
+      { level: 3, stage: 'mini_restaurant', title: 'Mini Kota restaurant', access: 'dine_in', layout: 'kota_3', cost: 45000,
+        requires: { totalRevenue: 150000 },
+        text: 'A proper restaurant with a self-service dining hall, two tills and a larger kitchen: room for a head cook, server, counter cashier and pass assistant.',
+        effects: { trafficMult: 2.6, maxVisitors: 16, staticShare: 0.5, upkeepPerDay: 55 }, art: 'ready' },
     ],
     missingSystems: [],
   },

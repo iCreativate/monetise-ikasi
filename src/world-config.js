@@ -100,6 +100,14 @@ export const TOWNSHIP_WORLD = {
           { id: 'school_street_east', x: 40, y: 13, weight: 2 },
           { id: 'taxi_route_kota',    x: 22, y: 19, weight: 1.5 },
         ] },
+      // Mini restaurant (stage 3): 10 x 10 room, x 24..33 clear of Taxi
+      // Route (x 21..23) and the barber plot (x 34).
+      kota_3: { type: 'kota_kitchen', theme: 'kota_3', x: 24, y: 2, w: 10, h: 10,
+        customerEntries: [
+          { id: 'school_street_west', x: 16, y: 13, weight: 2 },
+          { id: 'school_street_east', x: 40, y: 13, weight: 2 },
+          { id: 'taxi_route_kota',    x: 22, y: 19, weight: 1.5 },
+        ] },
     },
     startCamera: { x: 31, y: 29, zoom: 1.1, mobileZoom: 0.85 },
   },

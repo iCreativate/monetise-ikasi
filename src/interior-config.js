@@ -141,6 +141,33 @@ export const INTERIOR_THEMES = {
     waitTiles: [[4, 9], [6, 8], [6, 9], [7, 9], [8, 9], [8, 8]],
   },
 
+  // Kota shop, stage 3, the mini restaurant (docs/KOTA_BUSINESS.md):
+  // 10 x 10 room. Kitchen on the right, order counter in the middle,
+  // self-service dining hall on the left, pavement on row 9.
+  kota_3: {
+    room: 'kota_kitchen',
+    scene: 'kota_3',
+    furniture: [],
+    walkableTiles: [[0, 9], [1, 9], [2, 9], [3, 9], [4, 9], [5, 9], [6, 9], [7, 9], [8, 9], [9, 9], [4, 8], [5, 8], [8, 8]],
+    doors: [[4, 9, 'bottom'], [8, 9, 'bottom']],
+    workTiles: [],
+    stations: {
+      grill: [6.1, 1.8],         // stage 1 cook at the main grill
+      stove: [5.3, 1.85],        // stage 2 line cook at the stove
+      prep: [5.8, 2.7],          // prep assistant at the kitchen prep table
+      chips: [6.3, 2.7],         // stage 2 kitchen assistant by the pass
+      window: [4.25, 3.15],      // stage 2 cashier at till 2
+      head_cook: [6.5, 2.1],     // stage 3 head cook at the back line
+      counter_till: [3.75, 3.2], // stage 3 counter cashier at till 1
+      pass_chips: [6.7, 3.1],    // stage 3 kitchen assistant at the pass
+      server: [3.9, 4.3],        // stage 3 server at the self-service pass
+    },
+    customerTiles: [[4, 8], [8, 8]],
+    staticCustomerTiles: [[4.35, 4.3], [2.5, 3.9], [4.2, 6.8], [4, 8]],
+    browseTiles: [],
+    waitTiles: [[2, 9], [3, 9], [5, 9], [6, 9], [7, 9], [9, 9]],
+  },
+
   // Supermarket floor (premises level 5) built from the same prop art while
   // the supermarket cut-aways are unusable (docs/BUSINESS_ART_AUDIT.md).
   // Room-local 8 x 7. Doors open at (3, 6) on the road and (7, 3) on the yard

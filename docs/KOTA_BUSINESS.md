@@ -1,6 +1,6 @@
 # Kota Takeaway
 
-The second playable business. It runs beside the spaza with its own ledger, cook, customers and premises. Stage 1 is a counter takeaway and stage 2 (premises level 2) a food joint. Stages 3–5 (mini restaurant, full restaurant, franchise) are not built yet; see `docs/KOTA_AUDIT.md` for the plan and the owner decisions.
+The second playable business. It runs beside the spaza with its own ledger, cook, customers and premises. Stage 1 is a counter takeaway, stage 2 (premises level 2) a food joint, and stage 3 (premises level 3) a mini restaurant. Stages 4–5 (full restaurant, franchise) are not built yet; see `docs/KOTA_AUDIT.md` for the plan and the owner decisions.
 
 ## Playing it
 
@@ -40,6 +40,7 @@ A quarter kota (R30) costs R10.70 in ingredients and a full house kota (R55) cos
 - Outside benches (R1,800, after the fryer): full kotas and cold drinks are liked 1.2 times as much (`demandMult` on the roster's likes).
 - Till and card machine (R1,500, R3 a day, food joint only): lets the cashier work.
 - Chip warmer at the window (R1,200, R6 a day electricity, food joint only): lets the kitchen assistant work.
+- Self-service dining tables (R3,500, R8 a day, mini restaurant only): lets the server work and lifts demand for full kotas and russian & chips by 15%.
 
 Kota upgrades are bought in Build → Upgrades, which lists every owned business's upgrades.
 
@@ -68,6 +69,25 @@ The walking roster still comes in along School Street and orders at the window (
 ### Drawing
 
 The picture is placed in a 9 × 9 box one row below the room's top (`slabTiles`), which sizes the people to the art. Two foreground pieces with a `depth` are redrawn over the people behind them: the counter (depth 4.8, so the kitchen staff stand behind it and counter customers in front) and the window front with its awning (depth 8.9, with the window cut out, so the cashier and kitchen assistant show through and window customers stand in front).
+
+## Stage 3: mini restaurant
+
+Premises level 3 costs R45,000 once total takings reach R150,000. The room is rebuilt as a 10 × 10 room (`world-config.js` `premisesLayouts.kota_3`, theme `kota_3`, x 24..33) drawn from image 5 (renovation) and image 6 (open). Traffic is 2.6 times stage 1, up to 16 customers at once, static share 50%, rent R55 a day more.
+
+### Staff at fixed stations
+
+Four new roles join the existing five, all posted at fixed stations in the kitchen, at the two tills and at the self-service pass:
+
+| Role | Station | Hire needs | Cast | Effect |
+|---|---|---|---|---|
+| Head cook | back line | level 3, second fryer | Mandla, Lindiwe | Cooks and adds 20% to cooking speed |
+| Server | self-service pass | level 3, dining tables | Kagiso, Naledi | Adds a 10% dine-in tip to collected orders; 25% shorter collection pause |
+| Counter cashier | till 1 | level 3, till | Lerato, Sizwe | Takes orders and payments; 45% shorter order and collection pauses |
+| Pass assistant | pass | level 3, chip warmer | Bheki, Palesa | Makes slap chips and cold drink orders |
+
+### Customers
+
+Eight mini-restaurant static customers (`cus_kota_mr_*`) join `staticRoster` at level 3 and appear at the counter, dining hall or entrance spots.
 
 ## Save
 

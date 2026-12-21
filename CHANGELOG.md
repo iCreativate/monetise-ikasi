@@ -127,6 +127,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - **Drawn from the owner's image 1** (`assets/world/scenes/kota_1_building.png`, exported by `tools/asset-audit/p7-scenes-export.py`), placed on the site like a world building with the cook seen through the hatch.
 - **Save version 6** adds `ledgers` and staff `businessId`; older saves load with every employee at the spaza. After a reload the Kota's staff start at its door. The Kota does not trade while the player is away but its daily costs are charged. Service worker cache bumped to v0.22.
 
+### Kota mini restaurant (stage 3)
+- **Premises level 3 for the Kota** (R45,000 after R150,000 takings): renovates the food joint into the mini restaurant from images 5 and 6 (`assets/world/scenes/kota_3_{building,open}.png`, layout and theme `kota_3`, 10 × 10), with 2.6 times stage 1 traffic and 50% static customer share.
+- **Four new cast roles at fixed stations**: head cook (cooks + 20% prep speed, needs second fryer), server (10% dine-in tip on collected orders + faster collection, needs self-service dining tables), counter cashier (takes orders, needs till) and pass assistant (makes chips and drinks, needs chip warmer).
+- **New upgrade**: self-service dining tables (R3,500, R8/day, level 3) lifts full kota and russian & chips demand by 15% and unlocks the server.
+- **Eight mini-restaurant static customers** (`cus_kota_mr_*`) added to `staticRoster` at level 3.
+
 ### Kota food joint (stage 2)
 - **Premises level 2 for the Kota** (R18,000 after R60,000 takings): the shop is renovated into the food joint from the owner's images 3 and 4 (`assets/world/scenes/kota_2_{building,open}.png`, layout and theme `kota_2`), with 1.8 times the traffic.
 - **Four new roles from the Kota cast, posted at fixed stations**: cook (stove), prep assistant (25% faster cooking, needs the prep counter), cashier (takes orders, shorter pauses, needs the new till upgrade) and kitchen assistant (makes chip and drink orders, needs the new chip warmer upgrade). Roles carry `minLevel`, `needs` and a `cast`; hiring reports `premises_level` and `needs_equipment`. Posted staff never walk; Sipho moves to the grill.

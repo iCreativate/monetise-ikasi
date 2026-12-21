@@ -269,6 +269,7 @@ export const GAME_UI = {
         counter: 'Customers buy at the window; they do not come inside.',
         walk_in: 'Customers walk in, browse the aisles and pay at the till.',
         takeaway: 'Customers order at the window or the counter inside and take their food away.',
+        dine_in: 'Customers order at the counter or window and dine in at the self-service tables.',
       },
       premisesNext: 'Next: {title}',
       premisesUpkeep: 'Running costs {amount} a day',

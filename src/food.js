@@ -229,7 +229,15 @@ export function collectOrder(order, v) {
   if (!def || !L) return { ok: false, reason: 'unknown' };
   const r = withWallet(w => sellOrder(def, L, w, order.id, order));
   if (!r.ok) return r;
-  const rands = fromCents(r.revenueCents);
+  // A server on shift at the self-service pass adds a dine-in tip.
+  const tipMult = staffOnShift(order.businessId).reduce((t, a) => t + (def.staff[a.roleKey]?.dineTipMult || 0), 0);
+  const tipCents = tipMult ? Math.round(r.revenueCents * tipMult) : 0;
+  if (tipCents) {
+    G.money = fromCents(toCents(G.money) + tipCents);
+    L.today.revenueCents += tipCents;
+    L.lifetime.revenueCents += tipCents;
+  }
+  const rands = fromCents(r.revenueCents + tipCents);
   G.totalRevenue += rands;
   G.dayRevenueAcc += rands;
   G.reputation = Math.min(100, G.reputation + def.customers.saleReputation);
