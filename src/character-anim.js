@@ -143,6 +143,15 @@ export function dirFromDelta(dx, dy, prev = null, margin = CHARACTER_TIMING.dire
   return side ? (sx >= 0 ? 'E' : 'W') : (sy >= 0 ? 'S' : 'N');
 }
 
+// Frame index for a cycle phase. Snaps a phase that lands a hair off a frame
+// boundary (repeated float addition drifts), so a cycle that divides exactly
+// into ticks (6 frames over 0.9 s at 60 fps) still times evenly.
+function frameOf(phase, frames) {
+  const p = phase * frames;
+  const r = Math.round(p);
+  return (Math.abs(p - r) < 1e-9 ? r : Math.floor(p)) % frames;
+}
+
 export function depthOf(tileX, tileY) { return tileX + tileY; }   // same key as src/renderer/index.js
 
 // Stable depth sort used for characters; ties fall back to y like the main renderer.
@@ -269,8 +278,8 @@ export class CharacterAnimator {
         const before = this.phase;
         this.phase = (this.phase + adv) % 1;
         this.pending.waited += adv;
-        const fr = Math.floor(this.phase * d.frames) % d.frames;
-        const crossed = Math.floor(before * d.frames) !== fr;
+        const fr = frameOf(this.phase, d.frames);
+        const crossed = frameOf(before, d.frames) !== fr;
         if ((crossed && d.neutral.includes(fr)) || this.pending.waited >= this.timing.maxStopWaitCycles) {
           const next = this.pending.state;
           this.pending = null;
@@ -308,7 +317,7 @@ export class CharacterAnimator {
     if (this.key === 'walk') {
       const d = s.dirs[this.dir] || s.dirs.S;
       row = d.row; mirror = d.mirror;
-      col = this.hold ? d.neutral[0] : Math.floor(this.phase * d.frames) % d.frames;
+      col = this.hold ? d.neutral[0] : frameOf(this.phase, d.frames);
       label = (this.hold ? 'stand/' : 'walk/') + this.dir;
     } else if (this.key === 'idle') {
       col = s.loop === 'loop' ? Math.floor(this.t * s.fps) % s.frames : 0;

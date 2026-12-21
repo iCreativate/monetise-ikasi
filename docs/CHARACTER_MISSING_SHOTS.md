@@ -19,14 +19,14 @@ A missing shot is **never borrowed from another character**. The manager falls b
 | `emp_static_car_wash_attendant` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
 | `emp_static_hair_stylist` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
 | `emp_kota_cook_2` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
-| `emp_kota_fj_cook_cap` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
-| `emp_kota_fj_cook_headwrap` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
-| `emp_kota_fj_prep_gloves` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
-| `emp_kota_fj_prep_braids` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
-| `emp_kota_fj_cashier_m` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
-| `emp_kota_fj_cashier_f` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
-| `emp_kota_fj_kitchen_beanie` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
-| `emp_kota_fj_kitchen_scarf` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
+| `emp_kota_fj_cook_cap` | walk S (6), walk N (6), walk E (6), walk W (6) | idle, work, sit | — |
+| `emp_kota_fj_cook_headwrap` | walk S (6), walk N (6), walk E (6), walk W (6) | idle, work, sit | — |
+| `emp_kota_fj_prep_gloves` | walk S (6), walk N (6), walk E (6), walk W (6) | idle, work, sit | — |
+| `emp_kota_fj_prep_braids` | walk S (6), walk N (6), walk E (6), walk W (6) | idle, work, sit | — |
+| `emp_kota_fj_cashier_m` | walk S (6), walk N (6), walk E (6), walk W (6) | idle, work, sit | — |
+| `emp_kota_fj_cashier_f` | walk S (6), walk N (6), walk E (6), walk W (6) | idle, work, sit | — |
+| `emp_kota_fj_kitchen_beanie` | walk S (6), walk N (6), walk E (6), walk W (6) | idle, work, sit | — |
+| `emp_kota_fj_kitchen_scarf` | walk S (6), walk N (6), walk E (6), walk W (6) | idle, work, sit | — |
 | `emp_kota_mr_head_cook_m` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
 | `emp_kota_mr_head_cook_f` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
 | `emp_kota_mr_kitchen_green` | static pose only | walk S, walk N, walk E, walk W, idle, work, sit | — |
@@ -107,8 +107,8 @@ A missing shot is **never borrowed from another character**. The manager falls b
 
 ## Counts
 
-- Characters: 91. With walking: 14. Without any walk (static only): 77.
-- Missing walk shots: 308 (4 views x 77 characters).
+- Characters: 91. With walking: 22. Without any walk (static only): 69.
+- Missing walk shots: 276 (4 views x 69 characters).
 - Missing idle/work/sit shots (counted per state): 258.
 - Not counted above: idle, work and sit have no back (N) or side (E, W) views for any character; they are front-only for all 5 animated employees.
 

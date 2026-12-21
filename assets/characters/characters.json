@@ -1,6 +1,6 @@
 {
  "version": 1,
- "build": "7213103cf0",
+ "build": "a391b2c66c",
  "reference": {
   "figureHeightPx": 162.5,
   "note": "Every animated figure is normalised to this height at atlas (runtime) scale; draw scale = wanted height / figureHeightPx."
@@ -2413,8 +2413,121 @@
    "role": "employee",
    "business": "kota takeaway",
    "description": "Cook (navy cap, striped shirt, tongs)",
-   "identity": "static-only",
+   "identity": "confirmed-visual",
    "states": {
+    "walk": {
+     "image": "emp_kota_fj_cook_cap/walk.png",
+     "imageHalf": "emp_kota_fj_cook_cap/walk@half.png",
+     "cell": [
+      122,
+      170
+     ],
+     "anchor": [
+      56,
+      166
+     ],
+     "dirs": {
+      "S": {
+       "row": 0,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      },
+      "SW": {
+       "row": 1,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        1,
+        2,
+        3,
+        4
+       ]
+      },
+      "W": {
+       "row": 2,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        0,
+        2,
+        3,
+        5
+       ]
+      },
+      "NW": {
+       "row": 3,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      },
+      "N": {
+       "row": 4,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        1,
+        2,
+        3,
+        4
+       ]
+      },
+      "NE": {
+       "row": 5,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        1
+       ]
+      },
+      "E": {
+       "row": 6,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        1,
+        4
+       ]
+      },
+      "SE": {
+       "row": 7,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        1,
+        2,
+        4,
+        5
+       ]
+      }
+     },
+     "cycleSeconds": 0.9,
+     "bakedShadow": false,
+     "rowScaleCorrection": {
+      "S": 1.0,
+      "SW": 1.029,
+      "W": 1.029,
+      "NW": 1.05,
+      "N": 1.026,
+      "NE": 1.035,
+      "E": 1.029,
+      "SE": 1.011
+     }
+    },
     "static": {
      "image": "kota/staff/food_joint/emp_kota_fj_cook_cap.png",
      "imageHalf": "kota/staff/food_joint/emp_kota_fj_cook_cap@half.png",
@@ -2431,12 +2544,13 @@
     }
    },
    "missing": [
-    "walk",
     "idle",
     "work",
     "sit"
    ],
-   "warnings": [],
+   "warnings": [
+    "walk: tongs appear in only some source frames (prop pop-in); regenerate the sheet"
+   ],
    "kota": {
     "stage": "food_joint",
     "jobRole": "cook",
@@ -2448,8 +2562,116 @@
    "role": "employee",
    "business": "kota takeaway",
    "description": "Cook (print head wrap, green apron)",
-   "identity": "static-only",
+   "identity": "confirmed-visual",
    "states": {
+    "walk": {
+     "image": "emp_kota_fj_cook_headwrap/walk.png",
+     "imageHalf": "emp_kota_fj_cook_headwrap/walk@half.png",
+     "cell": [
+      98,
+      170
+     ],
+     "anchor": [
+      47,
+      166
+     ],
+     "dirs": {
+      "S": {
+       "row": 0,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      },
+      "SW": {
+       "row": 1,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        4
+       ]
+      },
+      "W": {
+       "row": 2,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        2
+       ]
+      },
+      "NW": {
+       "row": 3,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        0,
+        4
+       ]
+      },
+      "N": {
+       "row": 4,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      },
+      "NE": {
+       "row": 5,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        3,
+        5
+       ]
+      },
+      "E": {
+       "row": 6,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        2,
+        4
+       ]
+      },
+      "SE": {
+       "row": 7,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        3,
+        5
+       ]
+      }
+     },
+     "cycleSeconds": 0.9,
+     "bakedShadow": false,
+     "rowScaleCorrection": {
+      "S": 1.0,
+      "SW": 1.014,
+      "W": 1.02,
+      "NW": 1.038,
+      "N": 1.02,
+      "NE": 1.032,
+      "E": 1.026,
+      "SE": 1.02
+     }
+    },
     "static": {
      "image": "kota/staff/food_joint/emp_kota_fj_cook_headwrap.png",
      "imageHalf": "kota/staff/food_joint/emp_kota_fj_cook_headwrap@half.png",
@@ -2466,7 +2688,6 @@
     }
    },
    "missing": [
-    "walk",
     "idle",
     "work",
     "sit"
@@ -2483,8 +2704,122 @@
    "role": "employee",
    "business": "kota takeaway",
    "description": "Prep assistant (blue apron, gloves)",
-   "identity": "static-only",
+   "identity": "confirmed-visual",
    "states": {
+    "walk": {
+     "image": "emp_kota_fj_prep_gloves/walk.png",
+     "imageHalf": "emp_kota_fj_prep_gloves/walk@half.png",
+     "cell": [
+      90,
+      168
+     ],
+     "anchor": [
+      44,
+      166
+     ],
+     "dirs": {
+      "S": {
+       "row": 0,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      },
+      "SW": {
+       "row": 1,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        3,
+        5
+       ]
+      },
+      "W": {
+       "row": 2,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      },
+      "NW": {
+       "row": 3,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        1,
+        2,
+        3,
+        4
+       ]
+      },
+      "N": {
+       "row": 4,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      },
+      "NE": {
+       "row": 5,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        0,
+        2,
+        3
+       ]
+      },
+      "E": {
+       "row": 6,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        3
+       ]
+      },
+      "SE": {
+       "row": 7,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        1,
+        3
+       ]
+      }
+     },
+     "cycleSeconds": 0.9,
+     "bakedShadow": false,
+     "rowScaleCorrection": {
+      "S": 1.0,
+      "SW": 1.006,
+      "W": 1.006,
+      "NW": 1.023,
+      "N": 1.011,
+      "NE": 1.02,
+      "E": 1.008,
+      "SE": 1.006
+     }
+    },
     "static": {
      "image": "kota/staff/food_joint/emp_kota_fj_prep_gloves.png",
      "imageHalf": "kota/staff/food_joint/emp_kota_fj_prep_gloves@half.png",
@@ -2501,7 +2836,6 @@
     }
    },
    "missing": [
-    "walk",
     "idle",
     "work",
     "sit"
@@ -2518,8 +2852,118 @@
    "role": "employee",
    "business": "kota takeaway",
    "description": "Prep assistant (braids, maroon apron)",
-   "identity": "static-only",
+   "identity": "confirmed-visual",
    "states": {
+    "walk": {
+     "image": "emp_kota_fj_prep_braids/walk.png",
+     "imageHalf": "emp_kota_fj_prep_braids/walk@half.png",
+     "cell": [
+      84,
+      168
+     ],
+     "anchor": [
+      41,
+      166
+     ],
+     "dirs": {
+      "S": {
+       "row": 0,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      },
+      "SW": {
+       "row": 1,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        3
+       ]
+      },
+      "W": {
+       "row": 2,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      },
+      "NW": {
+       "row": 3,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        4,
+        5
+       ]
+      },
+      "N": {
+       "row": 4,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      },
+      "NE": {
+       "row": 5,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        2,
+        3
+       ]
+      },
+      "E": {
+       "row": 6,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        1
+       ]
+      },
+      "SE": {
+       "row": 7,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        2,
+        3
+       ]
+      }
+     },
+     "cycleSeconds": 0.9,
+     "bakedShadow": false,
+     "rowScaleCorrection": {
+      "S": 1.0,
+      "SW": 1.006,
+      "W": 1.017,
+      "NW": 1.014,
+      "N": 1.011,
+      "NE": 1.023,
+      "E": 1.023,
+      "SE": 1.009
+     }
+    },
     "static": {
      "image": "kota/staff/food_joint/emp_kota_fj_prep_braids.png",
      "imageHalf": "kota/staff/food_joint/emp_kota_fj_prep_braids@half.png",
@@ -2536,7 +2980,6 @@
     }
    },
    "missing": [
-    "walk",
     "idle",
     "work",
     "sit"
@@ -2553,8 +2996,109 @@
    "role": "employee",
    "business": "kota takeaway",
    "description": "Cashier (yellow polo)",
-   "identity": "static-only",
+   "identity": "confirmed-visual",
    "states": {
+    "walk": {
+     "image": "emp_kota_fj_cashier_m/walk.png",
+     "imageHalf": "emp_kota_fj_cashier_m/walk@half.png",
+     "cell": [
+      88,
+      170
+     ],
+     "anchor": [
+      44,
+      167
+     ],
+     "dirs": {
+      "S": {
+       "row": 0,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        1,
+        2,
+        4,
+        5
+       ]
+      },
+      "SW": {
+       "row": 1,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        1,
+        2,
+        4
+       ]
+      },
+      "W": {
+       "row": 2,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        4
+       ]
+      },
+      "NW": {
+       "row": 3,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        1,
+        3,
+        4
+       ]
+      },
+      "N": {
+       "row": 4,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        0,
+        4,
+        5
+       ]
+      },
+      "NE": {
+       "row": 5,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        1,
+        4
+       ]
+      },
+      "E": {
+       "row": 6,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        2
+       ]
+      },
+      "SE": {
+       "row": 7,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        1,
+        4
+       ]
+      }
+     },
+     "cycleSeconds": 0.9,
+     "bakedShadow": false,
+     "rowScaleCorrection": {
+      "S": 1.0,
+      "SW": 1.006,
+      "W": 1.02,
+      "NW": 1.02,
+      "N": 1.023,
+      "NE": 1.011,
+      "E": 1.011,
+      "SE": 1.017
+     }
+    },
     "static": {
      "image": "kota/staff/food_joint/emp_kota_fj_cashier_m.png",
      "imageHalf": "kota/staff/food_joint/emp_kota_fj_cashier_m@half.png",
@@ -2571,7 +3115,6 @@
     }
    },
    "missing": [
-    "walk",
     "idle",
     "work",
     "sit"
@@ -2588,8 +3131,127 @@
    "role": "employee",
    "business": "kota takeaway",
    "description": "Cashier (yellow polo, locs, lanyard)",
-   "identity": "static-only",
+   "identity": "confirmed-visual",
    "states": {
+    "walk": {
+     "image": "emp_kota_fj_cashier_f/walk.png",
+     "imageHalf": "emp_kota_fj_cashier_f/walk@half.png",
+     "cell": [
+      86,
+      168
+     ],
+     "anchor": [
+      41,
+      166
+     ],
+     "dirs": {
+      "S": {
+       "row": 0,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      },
+      "SW": {
+       "row": 1,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        1,
+        2,
+        4
+       ]
+      },
+      "W": {
+       "row": 2,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        0,
+        2,
+        4,
+        5
+       ]
+      },
+      "NW": {
+       "row": 3,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      },
+      "N": {
+       "row": 4,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      },
+      "NE": {
+       "row": 5,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        1,
+        3,
+        4,
+        5
+       ]
+      },
+      "E": {
+       "row": 6,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        2,
+        4,
+        5
+       ]
+      },
+      "SE": {
+       "row": 7,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        3
+       ]
+      }
+     },
+     "cycleSeconds": 0.9,
+     "bakedShadow": false,
+     "rowScaleCorrection": {
+      "S": 1.0,
+      "SW": 1.017,
+      "W": 1.023,
+      "NW": 1.05,
+      "N": 1.02,
+      "NE": 1.032,
+      "E": 1.014,
+      "SE": 1.003
+     }
+    },
     "static": {
      "image": "kota/staff/food_joint/emp_kota_fj_cashier_f.png",
      "imageHalf": "kota/staff/food_joint/emp_kota_fj_cashier_f@half.png",
@@ -2606,7 +3268,6 @@
     }
    },
    "missing": [
-    "walk",
     "idle",
     "work",
     "sit"
@@ -2623,8 +3284,121 @@
    "role": "employee",
    "business": "kota takeaway",
    "description": "Kitchen assistant (beanie, cloth on shoulder)",
-   "identity": "static-only",
+   "identity": "confirmed-visual",
    "states": {
+    "walk": {
+     "image": "emp_kota_fj_kitchen_beanie/walk.png",
+     "imageHalf": "emp_kota_fj_kitchen_beanie/walk@half.png",
+     "cell": [
+      92,
+      170
+     ],
+     "anchor": [
+      45,
+      167
+     ],
+     "dirs": {
+      "S": {
+       "row": 0,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      },
+      "SW": {
+       "row": 1,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        3,
+        4,
+        5
+       ]
+      },
+      "W": {
+       "row": 2,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        3,
+        4,
+        5
+       ]
+      },
+      "NW": {
+       "row": 3,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        2,
+        4
+       ]
+      },
+      "N": {
+       "row": 4,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      },
+      "NE": {
+       "row": 5,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        1,
+        2,
+        4
+       ]
+      },
+      "E": {
+       "row": 6,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        2,
+        3
+       ]
+      },
+      "SE": {
+       "row": 7,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        3,
+        4
+       ]
+      }
+     },
+     "cycleSeconds": 0.9,
+     "bakedShadow": false,
+     "rowScaleCorrection": {
+      "S": 1.0,
+      "SW": 1.006,
+      "W": 1.006,
+      "NW": 1.035,
+      "N": 1.014,
+      "NE": 1.011,
+      "E": 1.008,
+      "SE": 1.008
+     }
+    },
     "static": {
      "image": "kota/staff/food_joint/emp_kota_fj_kitchen_beanie.png",
      "imageHalf": "kota/staff/food_joint/emp_kota_fj_kitchen_beanie@half.png",
@@ -2641,7 +3415,6 @@
     }
    },
    "missing": [
-    "walk",
     "idle",
     "work",
     "sit"
@@ -2658,8 +3431,116 @@
    "role": "employee",
    "business": "kota takeaway",
    "description": "Kitchen assistant (head scarf, grey apron)",
-   "identity": "static-only",
+   "identity": "confirmed-visual",
    "states": {
+    "walk": {
+     "image": "emp_kota_fj_kitchen_scarf/walk.png",
+     "imageHalf": "emp_kota_fj_kitchen_scarf/walk@half.png",
+     "cell": [
+      88,
+      170
+     ],
+     "anchor": [
+      42,
+      166
+     ],
+     "dirs": {
+      "S": {
+       "row": 0,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      },
+      "SW": {
+       "row": 1,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        2,
+        3
+       ]
+      },
+      "W": {
+       "row": 2,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        1,
+        3
+       ]
+      },
+      "NW": {
+       "row": 3,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      },
+      "N": {
+       "row": 4,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      },
+      "NE": {
+       "row": 5,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        3
+       ]
+      },
+      "E": {
+       "row": 6,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        3
+       ]
+      },
+      "SE": {
+       "row": 7,
+       "frames": 6,
+       "mirror": false,
+       "neutral": [
+        2,
+        3
+       ]
+      }
+     },
+     "cycleSeconds": 0.9,
+     "bakedShadow": false,
+     "rowScaleCorrection": {
+      "S": 1.0,
+      "SW": 1.006,
+      "W": 1.011,
+      "NW": 1.023,
+      "N": 1.011,
+      "NE": 1.017,
+      "E": 1.011,
+      "SE": 1.006
+     }
+    },
     "static": {
      "image": "kota/staff/food_joint/emp_kota_fj_kitchen_scarf.png",
      "imageHalf": "kota/staff/food_joint/emp_kota_fj_kitchen_scarf@half.png",
@@ -2676,7 +3557,6 @@
     }
    },
    "missing": [
-    "walk",
     "idle",
     "work",
     "sit"

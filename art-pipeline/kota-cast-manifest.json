@@ -12,7 +12,7 @@
    "business": "kota takeaway",
    "description": "Cook (navy cap, striped shirt, tongs)",
    "link_confidence": "static-only",
-   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist. Walk cycle registered by p9-kota-fj-walk.py (21 Dec 2026); re-run p9 after any p3-export.",
    "kota": {
     "stage": "food_joint",
     "jobRole": "cook",
@@ -47,7 +47,7 @@
    "business": "kota takeaway",
    "description": "Cook (print head wrap, green apron)",
    "link_confidence": "static-only",
-   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist. Walk cycle registered by p9-kota-fj-walk.py (21 Dec 2026); re-run p9 after any p3-export.",
    "kota": {
     "stage": "food_joint",
     "jobRole": "cook",
@@ -82,7 +82,7 @@
    "business": "kota takeaway",
    "description": "Prep assistant (blue apron, gloves)",
    "link_confidence": "static-only",
-   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist. Walk cycle registered by p9-kota-fj-walk.py (21 Dec 2026); re-run p9 after any p3-export.",
    "kota": {
     "stage": "food_joint",
     "jobRole": "prep_assistant",
@@ -117,7 +117,7 @@
    "business": "kota takeaway",
    "description": "Prep assistant (braids, maroon apron)",
    "link_confidence": "static-only",
-   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist. Walk cycle registered by p9-kota-fj-walk.py (21 Dec 2026); re-run p9 after any p3-export.",
    "kota": {
     "stage": "food_joint",
     "jobRole": "prep_assistant",
@@ -152,7 +152,7 @@
    "business": "kota takeaway",
    "description": "Cashier (yellow polo)",
    "link_confidence": "static-only",
-   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist. Walk cycle registered by p9-kota-fj-walk.py (21 Dec 2026); re-run p9 after any p3-export.",
    "kota": {
     "stage": "food_joint",
     "jobRole": "cashier",
@@ -187,7 +187,7 @@
    "business": "kota takeaway",
    "description": "Cashier (yellow polo, locs, lanyard)",
    "link_confidence": "static-only",
-   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist. Walk cycle registered by p9-kota-fj-walk.py (21 Dec 2026); re-run p9 after any p3-export.",
    "kota": {
     "stage": "food_joint",
     "jobRole": "cashier",
@@ -222,7 +222,7 @@
    "business": "kota takeaway",
    "description": "Kitchen assistant (beanie, cloth on shoulder)",
    "link_confidence": "static-only",
-   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist. Walk cycle registered by p9-kota-fj-walk.py (21 Dec 2026); re-run p9 after any p3-export.",
    "kota": {
     "stage": "food_joint",
     "jobRole": "kitchen_assistant",
@@ -257,7 +257,7 @@
    "business": "kota takeaway",
    "description": "Kitchen assistant (head scarf, grey apron)",
    "link_confidence": "static-only",
-   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist.",
+   "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist. Walk cycle registered by p9-kota-fj-walk.py (21 Dec 2026); re-run p9 after any p3-export.",
    "kota": {
     "stage": "food_joint",
     "jobRole": "kitchen_assistant",

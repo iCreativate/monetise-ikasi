@@ -127,6 +127,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - **Drawn from the owner's image 1** (`assets/world/scenes/kota_1_building.png`, exported by `tools/asset-audit/p7-scenes-export.py`), placed on the site like a world building with the cook seen through the hatch.
 - **Save version 6** adds `ledgers` and staff `businessId`; older saves load with every employee at the spaza. After a reload the Kota's staff start at its door. The Kota does not trade while the player is away but its daily costs are charged. Service worker cache bumped to v0.22.
 
+### Kota food-joint staff walk cycles
+- **Walk cycles for all eight food-joint staff** (`emp_kota_fj_*`), cut by `tools/asset-audit/p9-kota-fj-walk.py` from the new 8-direction × 6-frame sheets in `monetise-ikasi-artwork/characters/animations/new animations/` and registered as `states.walk` in `characters.json`. Static poses stay as the idle fallback; idle, work, sit and rest still do not exist. One centered sheet (`emp_kota_fj_prep_braids`) is cut by alpha bounds, not a uniform grid. Known flaw: Thabo's tongs pop in and out between source frames.
+- `src/character-anim.js`: frame-boundary snap so 6-frame cycles time evenly at 0.9 s (floating-point accumulation slipped one tick per cycle).
+
 ### Kota franchise flagship (stage 5)
 - **Premises level 5 for the Kota** (R180,000 after R750,000 takings): upgrades the flagship to franchise operations (reusing `kota_4` art) with 5× stage 1 traffic, up to 24 customers at once and 60% static customer share.
 - **Three new cast roles at fixed stations**: branch manager (+30% prep speed, +10% tip), franchise chef (cooks + 30% prep speed) and delivery rider (+15% delivery fee/tip, 35% shorter collection pause).
