@@ -23,6 +23,14 @@ Starts a static server and headless Chrome (needs Google Chrome and python3; set
 - No cash moved outside the books in the combined run. In a Kota-only run R20 a day is charged by `calculateDailyCosts` but booked by no ledger, because the spaza ledger that normally takes the remainder does not exist.
 - These are measurements of the code as it was, not balancing decisions.
 
+### After the stabilisation fixes
+
+| Run | Customers a day | Revenue a day | Net a day |
+|-----|-----------------|---------------|-----------|
+| Spaza only, after the owner stopped serving customers (12 days) | 5.4 paid of 8.2 | R336 | **−R12** |
+
+- The owner had been serving about one customer a day for free. Without that the spaza loses a little every day it trades, so it needs balancing (stabilisation phase 3).
+
 ## Office game simulator
 
 ### Quick Start

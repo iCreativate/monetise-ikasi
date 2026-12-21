@@ -924,8 +924,10 @@ function updateParticles(dt) {
   }
 }
 
-// Staff of another business (a Kota cook) stay at their own premises.
+// Staff of another business (a Kota cook) stay at their own premises. In a
+// business run the owner is not shop staff: serving is what wages pay for.
 function servesSpaza(a) {
+  if (G.businessRun && a.isCEO) return false;
   return !a.businessId || a.businessId === G.business?.businessId;
 }
 
