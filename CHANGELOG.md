@@ -184,6 +184,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - The Kota's Business opportunity sheet no longer throws while building (it read the spaza's `products` list, which the Kota does not have). It now lists the Kota's menu with prices.
 - Buying a food business no longer takes the money when its premises cannot be placed on the site. The premises are placed first; on failure the record, ledger and plot are put back, nothing is paid, and the sheet says the site is blocked (`premises_blocked`).
 - The owner no longer serves spaza customers in township runs (`servesSpaza` in `src/simulation.js` matched the owner, who has no business). Measured effect: the spaza goes from about +R9 to about −R12 a day (`docs/balance.md`); balancing follows separately.
+- The spaza's "Today" expenses show only the shop's own costs (R120 at level 1), the same share its ledger books at day close, instead of every business's costs (R315 with a level 1 Kota). New `shopDailyCosts()` in `src/simulation.js`.
 
 ### Fixed
 - Spaza runs no longer fire the office game's random events (angel and VC offers, grants, floods, sweat-equity hires). They paused the game with an office dialog around day 13 and moved cash and staff outside the shop ledger. Set by `officeEvents: false` on the spaza; office runs keep them.

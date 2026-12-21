@@ -37,7 +37,7 @@ import {
   isBusinessActive, isBusinessOperational, getBusinessDef, tickBusiness, closeBusinessDay,
   customerArrivalChance, finishCustomerVisit, prepareCustomer,
 } from './business.js';
-import { tickFood, closeFoodDays } from './food.js';
+import { tickFood, closeFoodDays, allFoodDailyCosts } from './food.js';
 import { formatMoney } from './format.js';
 
 // ─── Task Assignment ───────────────────────────────────────
@@ -922,6 +922,12 @@ function updateParticles(dt) {
     p.x += p.vx; p.y += p.vy; p.vy += 0.04; p.life -= dt * 0.015;
     if (p.life <= 0) G.particles.splice(i, 1);
   }
+}
+
+// Rands a day booked to the shop's ledger at day close: every daily cost
+// except what the food businesses book themselves.
+export function shopDailyCosts() {
+  return Math.max(0, calculateDailyCosts() - allFoodDailyCosts());
 }
 
 // Staff of another business (a Kota cook) stay at their own premises. In a

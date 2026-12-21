@@ -8,7 +8,6 @@
 
 import { G } from './game.js';
 import { ECONOMY, CURRENCY_SYMBOL } from './config.js';
-import { calculateDailyCosts } from './economy.js';
 import { SPAZA_BUSINESS } from './business-config.js';
 import {
   toCents, fromCents, createLedger, purchaseStock, affordableQty, restockAll,
@@ -19,7 +18,7 @@ import { Agent } from './agent.js';
 import { toScreen } from './engine.js';
 import { showToast } from './ui/toast.js';
 import { formatMoney } from './format.js';
-import { createParticle } from './simulation.js';
+import { createParticle, shopDailyCosts } from './simulation.js';
 import { characterLibrary } from './character-anim.js';
 import { requestSave } from './save-events.js';
 import { TOWNSHIP_WORLD } from './world-config.js';
@@ -443,7 +442,7 @@ export function getDashboard() {
   const t = G.business.today;
   const grossCents = t.revenueCents - t.cogsCents;
   // Wages and rent are charged in one amount when the day closes.
-  const expensesCents = toCents(calculateDailyCosts());
+  const expensesCents = toCents(shopDailyCosts());
   return {
     def,
     cashCents: toCents(G.money),
