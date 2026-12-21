@@ -70,7 +70,7 @@ These are the best **extension points** for a spaza shop — not a greenfield re
 | Visitors | `visitor.js` | Clients/candidates/walk-ins/customers | 🔧 Spaza customers |
 | Pathfinding | `pathfinding.js` | A* on walkable grid | ✅ Keep |
 | Team building / standup | `simulation.js` | Alignment meetings | 🔧 Optional community events |
-| AI CEO | `ai-ceo.js` | External advisor / auto-play | ⚠️ Optional; network; rebrand or disable |
+| AI CEO | `ai-ceo.js` | External advisor / auto-play | ⚠️ Optional; network. Hidden in township runs (welcome button and HUD toggle); office runs only |
 
 ---
 

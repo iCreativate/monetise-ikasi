@@ -224,17 +224,8 @@ body.mi-ui #company-start-btn {
   text-shadow: 0 0.08em 0 rgba(120, 50, 0, 0.45);
   font-family: var(--mi-font); font-weight: 900 !important;
 }
-body.mi-ui #mission-ai-btn {
-  background: linear-gradient(#7fe3d8, var(--mi-teal)) !important;
-  color: #fff !important;
-  border: none !important;
-  border-radius: 999px !important;
-  box-shadow: inset 0 0.12em 0 rgba(255, 255, 255, 0.4), 0 0.22em 0 var(--mi-teal-deep) !important;
-  text-shadow: 0 0.08em 0 rgba(0, 60, 60, 0.4);
-}
 body.mi-ui #mission-start-btn:active,
-body.mi-ui #company-start-btn:active:not(:disabled),
-body.mi-ui #mission-ai-btn:active { transform: translateY(0.12em); }
+body.mi-ui #company-start-btn:active:not(:disabled) { transform: translateY(0.12em); }
 
 body.mi-ui .company-picker-grid { display: flex !important; flex-wrap: wrap; justify-content: center; }
 body.mi-ui .company-card {

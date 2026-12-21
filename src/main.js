@@ -526,6 +526,8 @@ let startWithAiCeo = false;
 const missionAiBtn = document.getElementById('mission-ai-btn');
 if (missionAiBtn) {
   missionAiBtn.addEventListener('click', () => {
+    // The AI CEO plays the office game (rooms, projects, loans); it has no township strategy.
+    if (township) return;
     resumeAudioCtx();
     sfxClick();
     startWithAiCeo = true;

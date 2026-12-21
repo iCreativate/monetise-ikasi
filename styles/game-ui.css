@@ -42,6 +42,7 @@ body.mi-ui #business-panel,
 body.mi-ui #build-panel,
 body.mi-ui #hud-popover,
 body.mi-ui #office-popover,
+body.mi-ui #mission-ai-btn,
 body.mi-ui #minimap { display: none !important; }
 body.mi-ui.mi-started.mi-show-minimap #minimap {
   display: block !important;
