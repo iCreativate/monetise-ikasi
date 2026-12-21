@@ -26,7 +26,7 @@ The text-size setting multiplies that root size by 0.9, 1 or 1.12. Tested at 844
 | UI value | Source |
 |----------|--------|
 | Cash | `G.money` |
-| Level, XP bar | `src/progress.js` `getLevelInfo()`. XP is derived from the business ledger every time it is read: +5 per customer served, +1 per R10 of takings, plus mission and achievement XP (`G.progress.bonusXp`). The tooltip shows the rank. Rules: `docs/SAVE_SYSTEM.md`. |
+| Level, XP bar | `src/progress.js` `getLevelInfo()`. XP is derived from every business's ledger every time it is read: +5 per customer served, +1 per R10 of takings, plus mission and achievement XP (`G.progress.bonusXp`). The tooltip shows the rank. Rules: `docs/SAVE_SYSTEM.md`. |
 | Day, day bar | `G.day`, `G.dayTicks / ECONOMY.day_ticks` |
 | Speed | `G.gameSpeed` through `setSpeed()` |
 | Bell count | `G.notices` unread items |

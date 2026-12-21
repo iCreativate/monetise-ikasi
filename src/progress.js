@@ -1,8 +1,9 @@
 // ═══════════════════════════════════════════════════════════════
 //  MONETISE iKASI — Player XP, levels, ranks, missions, achievements
 // ═══════════════════════════════════════════════════════════════
-// Trading XP is derived from the business ledger every time it is read,
-// so it can never drift from real sales (live or while away). Only
+// Trading XP is derived from the business ledgers (the spaza's and every
+// food business's) every time it is read, so it can never drift from real
+// sales (live or while away). Only
 // mission/achievement state and reward XP are stored (G.progress, plain
 // data). Every reward is keyed by id and paid at most once.
 
@@ -24,11 +25,30 @@ function fill(template, vars) {
   return template.replace(/\{(\w+)\}/g, (_, k) => (vars[k] ?? ''));
 }
 
+// Every trading ledger the player owns: the shop's and each food business's.
+function tradingLedgers() {
+  const list = Object.values(G.ledgers || {});
+  return G.business ? [G.business, ...list] : list;
+}
+
+function lifetimeTotals() {
+  let sales = 0, revenueCents = 0;
+  for (const L of tradingLedgers()) {
+    sales += L.lifetime?.sales || 0;
+    revenueCents += L.lifetime?.revenueCents || 0;
+  }
+  return { sales, revenueCents };
+}
+
+// Day counts are not added across businesses (two shops open on one day is
+// still one day): the best business counts.
+function bestStat(key) {
+  return Math.max(0, ...tradingLedgers().map(L => L.stats?.[key] || 0));
+}
+
 export function earnedXp() {
-  const L = G.business?.lifetime;
-  const tradeXp = L
-    ? L.sales * PLAYER_XP.perSale + Math.floor(L.revenueCents / 100 / PLAYER_XP.randsPerXp)
-    : 0;
+  const { sales, revenueCents } = lifetimeTotals();
+  const tradeXp = sales * PLAYER_XP.perSale + Math.floor(revenueCents / 100 / PLAYER_XP.randsPerXp);
   return tradeXp + G.progress.bonusXp;
 }
 
@@ -62,13 +82,19 @@ function goalValue(goal) {
   const b = G.business;
   const L = b?.lifetime;
   switch (goal.type) {
-    case 'sales': return L?.sales || 0;
-    case 'revenue': return L ? L.revenueCents / 100 : 0;
-    case 'dayRevenue':
-      return Math.max(b?.today.revenueCents || 0, b?.yesterday?.revenueCents || 0) / 100;
+    case 'sales': return lifetimeTotals().sales;
+    case 'revenue': return lifetimeTotals().revenueCents / 100;
+    case 'dayRevenue': {
+      let today = 0, yesterday = 0;
+      for (const x of tradingLedgers()) {
+        today += x.today?.revenueCents || 0;
+        yesterday += x.yesterday?.revenueCents || 0;
+      }
+      return Math.max(today, yesterday) / 100;
+    }
     case 'stockOrder': return L && L.purchasesCents > (b.openingStockCents || 0) ? 1 : 0;
-    case 'profitableDays': return b?.stats?.profitableDays || 0;
-    case 'daysOpen': return b?.stats?.daysClosed || 0;
+    case 'profitableDays': return bestStat('profitableDays');
+    case 'daysOpen': return bestStat('daysClosed');
     case 'stockValue': {
       const def = b ? BUSINESSES[b.businessId] : null;
       return def ? inventoryValueCents(def, b) / 100 : 0;
@@ -162,7 +188,7 @@ export function pendingRewards() {
 // Throttled from the UI loop. Completion latches, so a goal that is only
 // true for a moment (one good day, a full storeroom) stays done.
 export function updateProgress() {
-  if (!G.business) return;
+  if (!tradingLedgers().length) return;
   const P = G.progress;
   const pending = pendingRewards();
   for (const def of pending.missions) {

@@ -175,13 +175,13 @@ In the browser, 3 hours away from a part-stocked shop paid 9 customers, R306 tak
 
 ## Player progression
 
-**XP** is derived from the ledger every time it is read, plus stored reward XP:
+**XP** is derived from the trading ledgers (the spaza's and every food business's) every time it is read, plus stored reward XP:
 - +5 per customer served;
 - +1 per R10 of takings;
 - mission rewards (claimed by the player);
 - achievement rewards (paid automatically).
 
-A typical spaza customer is worth about 9 XP. Rewards are XP only, never cash, so they can't inflate the economy.
+A typical spaza customer is worth about 9 XP. Mission and achievement goals for customers served, takings and best day's takings add up every business; goals that count days (profitable days, days trading) use the business with the most, so two businesses open on one day still count one day. Stock goals count the spaza only. Rewards are XP only, never cash, so they can't inflate the economy.
 
 **Levels** need `[0, 100, 250, 500, 850, 1300, 1900, 2700, 3800, 5200, 7000, 9500, 12500, 16500, 21500]` total XP.
 
