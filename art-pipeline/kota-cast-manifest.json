@@ -11,7 +11,7 @@
    "role": "employee",
    "business": "kota takeaway",
    "description": "Cook (navy cap, striped shirt, tongs)",
-   "link_confidence": "static-only",
+   "link_confidence": "confirmed-visual",
    "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist. Walk cycle registered by p9-kota-fj-walk.py (21 Dec 2026); re-run p9 after any p3-export.",
    "kota": {
     "stage": "food_joint",
@@ -37,6 +37,172 @@
       37,
       167
      ]
+    },
+    "walk": {
+     "type": "walk",
+     "pipeline": "p9-kota-fj-walk",
+     "source_file": "monetise-ikasi-artwork/characters/animations/new animations/#_Thabo_\u2014_Corrected_Walking_5d68cb42.png",
+     "source_size": [
+      2720,
+      1530
+     ],
+     "grid": "8x6",
+     "rows": 8,
+     "cols": 6,
+     "frames_total": 48,
+     "transparency": "RGBA, transparent background (alpha 0-255), soft edges kept",
+     "background_specks_left_out": {
+      "pixels": 54,
+      "max_alpha": 3,
+      "rule": "source pixels farther than 12 px from the figure"
+     },
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "frame_size_source_px": [
+      122,
+      185
+     ],
+     "frame_anchor_source_px": [
+      57,
+      180
+     ],
+     "frame_note": "Frames are the original pixels (no resampling), placed on one cell size per character and aligned on the feet. Frame boundaries were measured from the alpha channel, not divided evenly.",
+     "views": "8 directions; the runtime animator uses S, W, N, E",
+     "clips": [
+      {
+       "name": "walk_south",
+       "direction": "S",
+       "source_row": 1,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_south/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_south/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_south/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_south/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_south/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_south/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_south/05.png"
+       ]
+      },
+      {
+       "name": "walk_southwest",
+       "direction": "SW",
+       "source_row": 2,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_southwest/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_southwest/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_southwest/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_southwest/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_southwest/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_southwest/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_southwest/05.png"
+       ]
+      },
+      {
+       "name": "walk_west",
+       "direction": "W",
+       "source_row": 3,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_west/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_west/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_west/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_west/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_west/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_west/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_west/05.png"
+       ]
+      },
+      {
+       "name": "walk_northwest",
+       "direction": "NW",
+       "source_row": 4,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_northwest/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_northwest/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_northwest/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_northwest/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_northwest/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_northwest/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_northwest/05.png"
+       ]
+      },
+      {
+       "name": "walk_north",
+       "direction": "N",
+       "source_row": 5,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_north/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_north/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_north/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_north/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_north/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_north/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_north/05.png"
+       ]
+      },
+      {
+       "name": "walk_northeast",
+       "direction": "NE",
+       "source_row": 6,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_northeast/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_northeast/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_northeast/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_northeast/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_northeast/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_northeast/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_northeast/05.png"
+       ]
+      },
+      {
+       "name": "walk_east",
+       "direction": "E",
+       "source_row": 7,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_east/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_east/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_east/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_east/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_east/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_east/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_east/05.png"
+       ]
+      },
+      {
+       "name": "walk_southeast",
+       "direction": "SE",
+       "source_row": 8,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_southeast/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_southeast/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_southeast/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_southeast/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_southeast/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_southeast/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_cap/walk_southeast/05.png"
+       ]
+      }
+     ],
+     "runtime_cell": [
+      114,
+      172
+     ],
+     "runtime_anchor": [
+      54,
+      170
+     ],
+     "review_status": "NEEDS REVIEW",
+     "limitations": [
+      "walk_north: tongs switch hands in the source (left hand in frames 0-1, right hand from frame 2); not repaired",
+      "walk_northwest: tongs hidden behind the body in all six frames (consistent, not a defect)",
+      "source figures are centred in the canvas (x 738-1980), not spread across the full width"
+     ]
     }
    }
   },
@@ -46,7 +212,7 @@
    "role": "employee",
    "business": "kota takeaway",
    "description": "Cook (print head wrap, green apron)",
-   "link_confidence": "static-only",
+   "link_confidence": "confirmed-visual",
    "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist. Walk cycle registered by p9-kota-fj-walk.py (21 Dec 2026); re-run p9 after any p3-export.",
    "kota": {
     "stage": "food_joint",
@@ -72,6 +238,168 @@
       39,
       162
      ]
+    },
+    "walk": {
+     "type": "walk",
+     "pipeline": "p9-kota-fj-walk",
+     "source_file": "monetise-ikasi-artwork/characters/animations/new animations/Generating_walking_sprite_sheet_54865fcd.png",
+     "source_size": [
+      2720,
+      1530
+     ],
+     "grid": "8x6",
+     "rows": 8,
+     "cols": 6,
+     "frames_total": 48,
+     "transparency": "RGBA, transparent background (alpha 0-255), soft edges kept",
+     "background_specks_left_out": {
+      "pixels": 133,
+      "max_alpha": 2,
+      "rule": "source pixels farther than 12 px from the figure"
+     },
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "frame_size_source_px": [
+      104,
+      199
+     ],
+     "frame_anchor_source_px": [
+      50,
+      186
+     ],
+     "frame_note": "Frames are the original pixels (no resampling), placed on one cell size per character and aligned on the feet. Frame boundaries were measured from the alpha channel, not divided evenly.",
+     "views": "8 directions; the runtime animator uses S, W, N, E",
+     "clips": [
+      {
+       "name": "walk_south",
+       "direction": "S",
+       "source_row": 1,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_south/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_south/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_south/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_south/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_south/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_south/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_south/05.png"
+       ]
+      },
+      {
+       "name": "walk_southwest",
+       "direction": "SW",
+       "source_row": 2,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_southwest/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_southwest/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_southwest/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_southwest/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_southwest/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_southwest/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_southwest/05.png"
+       ]
+      },
+      {
+       "name": "walk_west",
+       "direction": "W",
+       "source_row": 3,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_west/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_west/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_west/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_west/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_west/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_west/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_west/05.png"
+       ]
+      },
+      {
+       "name": "walk_northwest",
+       "direction": "NW",
+       "source_row": 4,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_northwest/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_northwest/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_northwest/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_northwest/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_northwest/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_northwest/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_northwest/05.png"
+       ]
+      },
+      {
+       "name": "walk_north",
+       "direction": "N",
+       "source_row": 5,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_north/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_north/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_north/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_north/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_north/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_north/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_north/05.png"
+       ]
+      },
+      {
+       "name": "walk_northeast",
+       "direction": "NE",
+       "source_row": 6,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_northeast/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_northeast/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_northeast/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_northeast/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_northeast/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_northeast/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_northeast/05.png"
+       ]
+      },
+      {
+       "name": "walk_east",
+       "direction": "E",
+       "source_row": 7,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_east/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_east/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_east/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_east/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_east/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_east/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_east/05.png"
+       ]
+      },
+      {
+       "name": "walk_southeast",
+       "direction": "SE",
+       "source_row": 8,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_southeast/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_southeast/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_southeast/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_southeast/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_southeast/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_southeast/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cook_headwrap/walk_southeast/05.png"
+       ]
+      }
+     ],
+     "runtime_cell": [
+      98,
+      170
+     ],
+     "runtime_anchor": [
+      47,
+      166
+     ],
+     "review_status": "READY",
+     "limitations": []
     }
    }
   },
@@ -81,7 +409,7 @@
    "role": "employee",
    "business": "kota takeaway",
    "description": "Prep assistant (blue apron, gloves)",
-   "link_confidence": "static-only",
+   "link_confidence": "confirmed-visual",
    "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist. Walk cycle registered by p9-kota-fj-walk.py (21 Dec 2026); re-run p9 after any p3-export.",
    "kota": {
     "stage": "food_joint",
@@ -107,6 +435,168 @@
       31,
       167
      ]
+    },
+    "walk": {
+     "type": "walk",
+     "pipeline": "p9-kota-fj-walk",
+     "source_file": "monetise-ikasi-artwork/characters/animations/new animations/Generating_walking_animation_spr\u2026_d3e9b22d.png",
+     "source_size": [
+      2720,
+      1530
+     ],
+     "grid": "8x6",
+     "rows": 8,
+     "cols": 6,
+     "frames_total": 48,
+     "transparency": "RGBA, transparent background (alpha 0-255), soft edges kept",
+     "background_specks_left_out": {
+      "pixels": 535,
+      "max_alpha": 3,
+      "rule": "source pixels farther than 12 px from the figure"
+     },
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "frame_size_source_px": [
+      101,
+      197
+     ],
+     "frame_anchor_source_px": [
+      50,
+      190
+     ],
+     "frame_note": "Frames are the original pixels (no resampling), placed on one cell size per character and aligned on the feet. Frame boundaries were measured from the alpha channel, not divided evenly.",
+     "views": "8 directions; the runtime animator uses S, W, N, E",
+     "clips": [
+      {
+       "name": "walk_south",
+       "direction": "S",
+       "source_row": 1,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_south/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_south/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_south/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_south/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_south/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_south/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_south/05.png"
+       ]
+      },
+      {
+       "name": "walk_southwest",
+       "direction": "SW",
+       "source_row": 2,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_southwest/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_southwest/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_southwest/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_southwest/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_southwest/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_southwest/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_southwest/05.png"
+       ]
+      },
+      {
+       "name": "walk_west",
+       "direction": "W",
+       "source_row": 3,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_west/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_west/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_west/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_west/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_west/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_west/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_west/05.png"
+       ]
+      },
+      {
+       "name": "walk_northwest",
+       "direction": "NW",
+       "source_row": 4,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_northwest/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_northwest/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_northwest/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_northwest/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_northwest/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_northwest/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_northwest/05.png"
+       ]
+      },
+      {
+       "name": "walk_north",
+       "direction": "N",
+       "source_row": 5,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_north/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_north/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_north/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_north/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_north/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_north/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_north/05.png"
+       ]
+      },
+      {
+       "name": "walk_northeast",
+       "direction": "NE",
+       "source_row": 6,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_northeast/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_northeast/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_northeast/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_northeast/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_northeast/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_northeast/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_northeast/05.png"
+       ]
+      },
+      {
+       "name": "walk_east",
+       "direction": "E",
+       "source_row": 7,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_east/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_east/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_east/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_east/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_east/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_east/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_east/05.png"
+       ]
+      },
+      {
+       "name": "walk_southeast",
+       "direction": "SE",
+       "source_row": 8,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_southeast/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_southeast/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_southeast/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_southeast/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_southeast/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_southeast/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_gloves/walk_southeast/05.png"
+       ]
+      }
+     ],
+     "runtime_cell": [
+      90,
+      168
+     ],
+     "runtime_anchor": [
+      44,
+      166
+     ],
+     "review_status": "READY",
+     "limitations": []
     }
    }
   },
@@ -116,7 +606,7 @@
    "role": "employee",
    "business": "kota takeaway",
    "description": "Prep assistant (braids, maroon apron)",
-   "link_confidence": "static-only",
+   "link_confidence": "confirmed-visual",
    "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist. Walk cycle registered by p9-kota-fj-walk.py (21 Dec 2026); re-run p9 after any p3-export.",
    "kota": {
     "stage": "food_joint",
@@ -142,6 +632,170 @@
       29,
       159
      ]
+    },
+    "walk": {
+     "type": "walk",
+     "pipeline": "p9-kota-fj-walk",
+     "source_file": "monetise-ikasi-artwork/characters/animations/new animations/Character_walking_animation_spri\u2026_f833d7b8.png",
+     "source_size": [
+      2720,
+      1530
+     ],
+     "grid": "8x6",
+     "rows": 8,
+     "cols": 6,
+     "frames_total": 48,
+     "transparency": "RGBA, transparent background (alpha 0-255), soft edges kept",
+     "background_specks_left_out": {
+      "pixels": 105,
+      "max_alpha": 2,
+      "rule": "source pixels farther than 12 px from the figure"
+     },
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "frame_size_source_px": [
+      94,
+      199
+     ],
+     "frame_anchor_source_px": [
+      49,
+      188
+     ],
+     "frame_note": "Frames are the original pixels (no resampling), placed on one cell size per character and aligned on the feet. Frame boundaries were measured from the alpha channel, not divided evenly.",
+     "views": "8 directions; the runtime animator uses S, W, N, E",
+     "clips": [
+      {
+       "name": "walk_south",
+       "direction": "S",
+       "source_row": 1,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_south/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_south/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_south/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_south/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_south/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_south/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_south/05.png"
+       ]
+      },
+      {
+       "name": "walk_southwest",
+       "direction": "SW",
+       "source_row": 2,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_southwest/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_southwest/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_southwest/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_southwest/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_southwest/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_southwest/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_southwest/05.png"
+       ]
+      },
+      {
+       "name": "walk_west",
+       "direction": "W",
+       "source_row": 3,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_west/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_west/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_west/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_west/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_west/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_west/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_west/05.png"
+       ]
+      },
+      {
+       "name": "walk_northwest",
+       "direction": "NW",
+       "source_row": 4,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_northwest/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_northwest/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_northwest/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_northwest/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_northwest/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_northwest/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_northwest/05.png"
+       ]
+      },
+      {
+       "name": "walk_north",
+       "direction": "N",
+       "source_row": 5,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_north/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_north/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_north/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_north/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_north/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_north/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_north/05.png"
+       ]
+      },
+      {
+       "name": "walk_northeast",
+       "direction": "NE",
+       "source_row": 6,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_northeast/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_northeast/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_northeast/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_northeast/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_northeast/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_northeast/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_northeast/05.png"
+       ]
+      },
+      {
+       "name": "walk_east",
+       "direction": "E",
+       "source_row": 7,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_east/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_east/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_east/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_east/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_east/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_east/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_east/05.png"
+       ]
+      },
+      {
+       "name": "walk_southeast",
+       "direction": "SE",
+       "source_row": 8,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_southeast/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_southeast/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_southeast/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_southeast/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_southeast/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_southeast/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_prep_braids/walk_southeast/05.png"
+       ]
+      }
+     ],
+     "runtime_cell": [
+      84,
+      168
+     ],
+     "runtime_anchor": [
+      41,
+      166
+     ],
+     "review_status": "READY",
+     "limitations": [
+      "source figures are centred in the canvas (x 841-1879), not spread across the full width"
+     ]
     }
    }
   },
@@ -151,7 +805,7 @@
    "role": "employee",
    "business": "kota takeaway",
    "description": "Cashier (yellow polo)",
-   "link_confidence": "static-only",
+   "link_confidence": "confirmed-visual",
    "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist. Walk cycle registered by p9-kota-fj-walk.py (21 Dec 2026); re-run p9 after any p3-export.",
    "kota": {
     "stage": "food_joint",
@@ -177,6 +831,168 @@
       30,
       167
      ]
+    },
+    "walk": {
+     "type": "walk",
+     "pipeline": "p9-kota-fj-walk",
+     "source_file": "monetise-ikasi-artwork/characters/animations/new animations/Generate_walking_animation_sprit\u2026_d584572a.png",
+     "source_size": [
+      2720,
+      1530
+     ],
+     "grid": "8x6",
+     "rows": 8,
+     "cols": 6,
+     "frames_total": 48,
+     "transparency": "RGBA, transparent background (alpha 0-255), soft edges kept",
+     "background_specks_left_out": {
+      "pixels": 469,
+      "max_alpha": 2,
+      "rule": "source pixels farther than 12 px from the figure"
+     },
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "frame_size_source_px": [
+      97,
+      199
+     ],
+     "frame_anchor_source_px": [
+      49,
+      189
+     ],
+     "frame_note": "Frames are the original pixels (no resampling), placed on one cell size per character and aligned on the feet. Frame boundaries were measured from the alpha channel, not divided evenly.",
+     "views": "8 directions; the runtime animator uses S, W, N, E",
+     "clips": [
+      {
+       "name": "walk_south",
+       "direction": "S",
+       "source_row": 1,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_south/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_south/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_south/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_south/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_south/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_south/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_south/05.png"
+       ]
+      },
+      {
+       "name": "walk_southwest",
+       "direction": "SW",
+       "source_row": 2,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_southwest/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_southwest/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_southwest/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_southwest/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_southwest/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_southwest/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_southwest/05.png"
+       ]
+      },
+      {
+       "name": "walk_west",
+       "direction": "W",
+       "source_row": 3,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_west/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_west/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_west/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_west/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_west/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_west/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_west/05.png"
+       ]
+      },
+      {
+       "name": "walk_northwest",
+       "direction": "NW",
+       "source_row": 4,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_northwest/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_northwest/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_northwest/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_northwest/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_northwest/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_northwest/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_northwest/05.png"
+       ]
+      },
+      {
+       "name": "walk_north",
+       "direction": "N",
+       "source_row": 5,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_north/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_north/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_north/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_north/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_north/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_north/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_north/05.png"
+       ]
+      },
+      {
+       "name": "walk_northeast",
+       "direction": "NE",
+       "source_row": 6,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_northeast/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_northeast/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_northeast/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_northeast/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_northeast/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_northeast/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_northeast/05.png"
+       ]
+      },
+      {
+       "name": "walk_east",
+       "direction": "E",
+       "source_row": 7,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_east/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_east/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_east/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_east/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_east/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_east/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_east/05.png"
+       ]
+      },
+      {
+       "name": "walk_southeast",
+       "direction": "SE",
+       "source_row": 8,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_southeast/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_southeast/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_southeast/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_southeast/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_southeast/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_southeast/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_m/walk_southeast/05.png"
+       ]
+      }
+     ],
+     "runtime_cell": [
+      88,
+      170
+     ],
+     "runtime_anchor": [
+      44,
+      167
+     ],
+     "review_status": "READY",
+     "limitations": []
     }
    }
   },
@@ -186,7 +1002,7 @@
    "role": "employee",
    "business": "kota takeaway",
    "description": "Cashier (yellow polo, locs, lanyard)",
-   "link_confidence": "static-only",
+   "link_confidence": "confirmed-visual",
    "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist. Walk cycle registered by p9-kota-fj-walk.py (21 Dec 2026); re-run p9 after any p3-export.",
    "kota": {
     "stage": "food_joint",
@@ -212,6 +1028,168 @@
       45,
       161
      ]
+    },
+    "walk": {
+     "type": "walk",
+     "pipeline": "p9-kota-fj-walk",
+     "source_file": "monetise-ikasi-artwork/characters/animations/new animations/Character_walking_animation_spri\u2026_7d815d9d.png",
+     "source_size": [
+      2720,
+      1530
+     ],
+     "grid": "8x6",
+     "rows": 8,
+     "cols": 6,
+     "frames_total": 48,
+     "transparency": "RGBA, transparent background (alpha 0-255), soft edges kept",
+     "background_specks_left_out": {
+      "pixels": 354,
+      "max_alpha": 3,
+      "rule": "source pixels farther than 12 px from the figure"
+     },
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "frame_size_source_px": [
+      93,
+      199
+     ],
+     "frame_anchor_source_px": [
+      45,
+      187
+     ],
+     "frame_note": "Frames are the original pixels (no resampling), placed on one cell size per character and aligned on the feet. Frame boundaries were measured from the alpha channel, not divided evenly.",
+     "views": "8 directions; the runtime animator uses S, W, N, E",
+     "clips": [
+      {
+       "name": "walk_south",
+       "direction": "S",
+       "source_row": 1,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_south/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_south/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_south/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_south/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_south/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_south/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_south/05.png"
+       ]
+      },
+      {
+       "name": "walk_southwest",
+       "direction": "SW",
+       "source_row": 2,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_southwest/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_southwest/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_southwest/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_southwest/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_southwest/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_southwest/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_southwest/05.png"
+       ]
+      },
+      {
+       "name": "walk_west",
+       "direction": "W",
+       "source_row": 3,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_west/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_west/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_west/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_west/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_west/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_west/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_west/05.png"
+       ]
+      },
+      {
+       "name": "walk_northwest",
+       "direction": "NW",
+       "source_row": 4,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_northwest/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_northwest/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_northwest/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_northwest/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_northwest/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_northwest/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_northwest/05.png"
+       ]
+      },
+      {
+       "name": "walk_north",
+       "direction": "N",
+       "source_row": 5,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_north/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_north/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_north/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_north/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_north/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_north/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_north/05.png"
+       ]
+      },
+      {
+       "name": "walk_northeast",
+       "direction": "NE",
+       "source_row": 6,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_northeast/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_northeast/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_northeast/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_northeast/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_northeast/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_northeast/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_northeast/05.png"
+       ]
+      },
+      {
+       "name": "walk_east",
+       "direction": "E",
+       "source_row": 7,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_east/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_east/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_east/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_east/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_east/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_east/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_east/05.png"
+       ]
+      },
+      {
+       "name": "walk_southeast",
+       "direction": "SE",
+       "source_row": 8,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_southeast/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_southeast/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_southeast/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_southeast/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_southeast/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_southeast/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_cashier_f/walk_southeast/05.png"
+       ]
+      }
+     ],
+     "runtime_cell": [
+      86,
+      168
+     ],
+     "runtime_anchor": [
+      41,
+      166
+     ],
+     "review_status": "READY",
+     "limitations": []
     }
    }
   },
@@ -221,7 +1199,7 @@
    "role": "employee",
    "business": "kota takeaway",
    "description": "Kitchen assistant (beanie, cloth on shoulder)",
-   "link_confidence": "static-only",
+   "link_confidence": "confirmed-visual",
    "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist. Walk cycle registered by p9-kota-fj-walk.py (21 Dec 2026); re-run p9 after any p3-export.",
    "kota": {
     "stage": "food_joint",
@@ -247,6 +1225,170 @@
       29,
       167
      ]
+    },
+    "walk": {
+     "type": "walk",
+     "pipeline": "p9-kota-fj-walk",
+     "source_file": "monetise-ikasi-artwork/characters/animations/new animations/Walking_animation_sprite_sheet_g\u2026_ffd8de39.png",
+     "source_size": [
+      2720,
+      1530
+     ],
+     "grid": "8x6",
+     "rows": 8,
+     "cols": 6,
+     "frames_total": 48,
+     "transparency": "RGBA, transparent background (alpha 0-255), soft edges kept",
+     "background_specks_left_out": {
+      "pixels": 34,
+      "max_alpha": 2,
+      "rule": "source pixels farther than 12 px from the figure"
+     },
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "frame_size_source_px": [
+      101,
+      197
+     ],
+     "frame_anchor_source_px": [
+      50,
+      188
+     ],
+     "frame_note": "Frames are the original pixels (no resampling), placed on one cell size per character and aligned on the feet. Frame boundaries were measured from the alpha channel, not divided evenly.",
+     "views": "8 directions; the runtime animator uses S, W, N, E",
+     "clips": [
+      {
+       "name": "walk_south",
+       "direction": "S",
+       "source_row": 1,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_south/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_south/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_south/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_south/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_south/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_south/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_south/05.png"
+       ]
+      },
+      {
+       "name": "walk_southwest",
+       "direction": "SW",
+       "source_row": 2,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_southwest/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_southwest/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_southwest/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_southwest/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_southwest/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_southwest/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_southwest/05.png"
+       ]
+      },
+      {
+       "name": "walk_west",
+       "direction": "W",
+       "source_row": 3,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_west/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_west/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_west/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_west/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_west/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_west/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_west/05.png"
+       ]
+      },
+      {
+       "name": "walk_northwest",
+       "direction": "NW",
+       "source_row": 4,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_northwest/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_northwest/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_northwest/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_northwest/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_northwest/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_northwest/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_northwest/05.png"
+       ]
+      },
+      {
+       "name": "walk_north",
+       "direction": "N",
+       "source_row": 5,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_north/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_north/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_north/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_north/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_north/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_north/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_north/05.png"
+       ]
+      },
+      {
+       "name": "walk_northeast",
+       "direction": "NE",
+       "source_row": 6,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_northeast/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_northeast/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_northeast/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_northeast/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_northeast/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_northeast/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_northeast/05.png"
+       ]
+      },
+      {
+       "name": "walk_east",
+       "direction": "E",
+       "source_row": 7,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_east/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_east/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_east/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_east/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_east/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_east/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_east/05.png"
+       ]
+      },
+      {
+       "name": "walk_southeast",
+       "direction": "SE",
+       "source_row": 8,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_southeast/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_southeast/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_southeast/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_southeast/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_southeast/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_southeast/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_beanie/walk_southeast/05.png"
+       ]
+      }
+     ],
+     "runtime_cell": [
+      92,
+      170
+     ],
+     "runtime_anchor": [
+      45,
+      167
+     ],
+     "review_status": "NEEDS REVIEW",
+     "limitations": [
+      "walk_west: adjacent frame pairs (0,1), (2,3), (4,5) differ only slightly; stiffer stride than other directions"
+     ]
     }
    }
   },
@@ -256,7 +1398,7 @@
    "role": "employee",
    "business": "kota takeaway",
    "description": "Kitchen assistant (head scarf, grey apron)",
-   "link_confidence": "static-only",
+   "link_confidence": "confirmed-visual",
    "note": "Kota cast (p8-kota-cast.py): one static front-view pose; no walk, idle, work or sit frames exist. Walk cycle registered by p9-kota-fj-walk.py (21 Dec 2026); re-run p9 after any p3-export.",
    "kota": {
     "stage": "food_joint",
@@ -282,6 +1424,168 @@
       30,
       161
      ]
+    },
+    "walk": {
+     "type": "walk",
+     "pipeline": "p9-kota-fj-walk",
+     "source_file": "monetise-ikasi-artwork/characters/animations/new animations/Walking_animation_sprite_sheet_g\u2026_78da25d0.png",
+     "source_size": [
+      2720,
+      1530
+     ],
+     "grid": "8x6",
+     "rows": 8,
+     "cols": 6,
+     "frames_total": 48,
+     "transparency": "RGBA, transparent background (alpha 0-255), soft edges kept",
+     "background_specks_left_out": {
+      "pixels": 191,
+      "max_alpha": 2,
+      "rule": "source pixels farther than 12 px from the figure"
+     },
+     "ground_baseline": "feet bottom (no baked shadow)",
+     "frame_size_source_px": [
+      96,
+      198
+     ],
+     "frame_anchor_source_px": [
+      47,
+      188
+     ],
+     "frame_note": "Frames are the original pixels (no resampling), placed on one cell size per character and aligned on the feet. Frame boundaries were measured from the alpha channel, not divided evenly.",
+     "views": "8 directions; the runtime animator uses S, W, N, E",
+     "clips": [
+      {
+       "name": "walk_south",
+       "direction": "S",
+       "source_row": 1,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_south/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_south/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_south/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_south/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_south/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_south/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_south/05.png"
+       ]
+      },
+      {
+       "name": "walk_southwest",
+       "direction": "SW",
+       "source_row": 2,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_southwest/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_southwest/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_southwest/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_southwest/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_southwest/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_southwest/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_southwest/05.png"
+       ]
+      },
+      {
+       "name": "walk_west",
+       "direction": "W",
+       "source_row": 3,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_west/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_west/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_west/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_west/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_west/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_west/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_west/05.png"
+       ]
+      },
+      {
+       "name": "walk_northwest",
+       "direction": "NW",
+       "source_row": 4,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_northwest/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_northwest/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_northwest/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_northwest/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_northwest/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_northwest/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_northwest/05.png"
+       ]
+      },
+      {
+       "name": "walk_north",
+       "direction": "N",
+       "source_row": 5,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_north/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_north/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_north/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_north/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_north/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_north/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_north/05.png"
+       ]
+      },
+      {
+       "name": "walk_northeast",
+       "direction": "NE",
+       "source_row": 6,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_northeast/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_northeast/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_northeast/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_northeast/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_northeast/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_northeast/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_northeast/05.png"
+       ]
+      },
+      {
+       "name": "walk_east",
+       "direction": "E",
+       "source_row": 7,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_east/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_east/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_east/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_east/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_east/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_east/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_east/05.png"
+       ]
+      },
+      {
+       "name": "walk_southeast",
+       "direction": "SE",
+       "source_row": 8,
+       "frames": 6,
+       "frames_dir": "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_southeast/",
+       "frame_paths": [
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_southeast/00.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_southeast/01.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_southeast/02.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_southeast/03.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_southeast/04.png",
+        "art-pipeline/frames/kota-fj-walk/emp_kota_fj_kitchen_scarf/walk_southeast/05.png"
+       ]
+      }
+     ],
+     "runtime_cell": [
+      88,
+      170
+     ],
+     "runtime_anchor": [
+      42,
+      166
+     ],
+     "review_status": "READY",
+     "limitations": []
     }
    }
   },

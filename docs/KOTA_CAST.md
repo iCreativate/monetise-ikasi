@@ -154,3 +154,9 @@ The figures are registered in `assets/characters/characters.json` with a `static
 | Walking (any direction), arriving, leaving | Not supported: no walk cycle. The figure must not move |
 
 **Food joint staff exception (21 December 2026):** the eight food-joint staff (`emp_kota_fj_*`) now also have `walk` cycles, cut by `tools/asset-audit/p9-kota-fj-walk.py` from the sheets in `monetise-ikasi-artwork/characters/animations/new animations/` (8 directions × 6 frames; the animator uses S, W, N, E). They keep their `static` pose as the idle fallback (`identity: "confirmed-visual"`, `missing: [idle, work, sit]`). In play they are still posted at fixed stations, so they stand still; the walk cycles are registered ready for movement (breaks, arrivals). Re-run p9 after any p3-export, which rebuilds `assets/characters/` without these atlases.
+
+p9 also writes every frame on its own (`art-pipeline/frames/kota-fj-walk/<id>/walk_south` … `walk_southeast`, `00.png`–`05.png`). These are the original pixels, unscaled, on one feet-aligned cell size per character, and they are recorded under `states.walk` in `art-pipeline/kota-cast-manifest.json` with a `review_status` and `limitations`. Two characters are **NEEDS REVIEW**:
+- Thabo (`emp_kota_fj_cook_cap`): in the north row his tongs switch from his left hand (frames 0–1) to his right (frames 2–5). In the northwest row they are hidden behind his body in all six frames, which is consistent.
+- Sbu (`emp_kota_fj_kitchen_beanie`): the west row has near-duplicate frame pairs.
+
+Neither defect has been repaired; both need corrected source sheets.

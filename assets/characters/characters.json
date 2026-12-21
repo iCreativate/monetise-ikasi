@@ -2541,7 +2541,9 @@
     "work",
     "sit"
    ],
-   "warnings": [],
+   "warnings": [
+    "walk N: tongs switch hands between frames 1 and 2 (source sheet)"
+   ],
    "kota": {
     "stage": "food_joint",
     "jobRole": "cook",

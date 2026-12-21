@@ -16,6 +16,11 @@
 # (same as p3-export), frames are aligned on their feet, and neutral
 # (feet-together) frames are picked by stance width like p3.
 #
+# Every frame is also written at source resolution (no resampling), on one
+# feet-aligned cell size per character, to
+#   art-pipeline/frames/kota-fj-walk/<id>/walk_<direction>/00..05.png
+# and recorded under states.walk in the Kota cast manifest.
+#
 # Backs up characters.json and the Kota cast manifest into
 # art-pipeline/backups/ before editing either.
 # RE-RUN this script after any p3-export: p3 rebuilds assets/characters
@@ -29,6 +34,7 @@ import sys
 
 import numpy as np
 from PIL import Image
+from scipy import ndimage
 
 sys.path.insert(0, os.path.dirname(__file__))
 from p2_common import save_png
@@ -45,7 +51,21 @@ FRAMES_DIR = 'art-pipeline/frames/kota-fj-walk/'
 REF_RT_HEIGHT = 162.5
 ALPHA_T = 24
 PAD = 2
+KEEP_R = 12  # px around the figure (alpha > ALPHA_T) whose faint pixels a frame keeps
 DIRS = ['S', 'SW', 'W', 'NW', 'N', 'NE', 'E', 'SE']
+CLIP_NAMES = ['walk_south', 'walk_southwest', 'walk_west', 'walk_northwest',
+              'walk_north', 'walk_northeast', 'walk_east', 'walk_southeast']
+
+LIMITATIONS = {
+    'emp_kota_fj_cook_cap': [
+        'walk_north: tongs switch hands in the source (left hand in frames 0-1, right hand from frame 2); not repaired',
+        'walk_northwest: tongs hidden behind the body in all six frames (consistent, not a defect)',
+        'source figures are centred in the canvas (x 738-1980), not spread across the full width',
+    ],
+    'emp_kota_fj_prep_braids': ['source figures are centred in the canvas (x 841-1879), not spread across the full width'],
+    'emp_kota_fj_kitchen_beanie': ['walk_west: adjacent frame pairs (0,1), (2,3), (4,5) differ only slightly; stiffer stride than other directions'],
+}
+NEEDS_REVIEW = {'emp_kota_fj_cook_cap', 'emp_kota_fj_kitchen_beanie'}
 
 # filename suffix -> character id (matched visually, docs/KOTA_CAST.md)
 SHEETS = {
@@ -59,7 +79,9 @@ SHEETS = {
     '_ffd8de39': 'emp_kota_fj_kitchen_beanie',
 }
 
-WARNINGS = {}
+WARNINGS = {
+    'emp_kota_fj_cook_cap': 'walk N: tongs switch hands between frames 1 and 2 (source sheet)',
+}
 
 
 def even(n):
@@ -111,12 +133,24 @@ def measure_sheet(path):
     alpha = arr[:, :, 3] > ALPHA_T
     rows = bands(alpha.any(axis=1), 30)
     assert len(rows) == 8, '%s: expected 8 rows, found %d' % (path, len(rows))
+    # faint anti-aliased edges belong to the figure; the sheets also carry
+    # scattered near-invisible background specks, which frames leave out
+    near = ndimage.distance_transform_edt(~alpha) <= KEEP_R
+    any_alpha = (arr[:, :, 3] > 0) & near
     out = []
-    for (ry0, ry1) in rows:
+    for ri, (ry0, ry1) in enumerate(rows):
         cols = bands(alpha[ry0:ry1, :].any(axis=0), 15)
         assert len(cols) == 6, '%s row y=%d: expected 6 cols, found %d' % (path, ry0, len(cols))
+        # each frame's slot runs to the middle of the gaps around it
+        sy0 = 0 if ri == 0 else (rows[ri - 1][1] + ry0) // 2
+        sy1 = im.height if ri == 7 else (ry1 + rows[ri + 1][0]) // 2
         frames = []
-        for (cx0, cx1) in cols:
+        for ci, (cx0, cx1) in enumerate(cols):
+            sx0 = 0 if ci == 0 else (cols[ci - 1][1] + cx0) // 2
+            sx1 = im.width if ci == 5 else (cx1 + cols[ci + 1][0]) // 2
+            slot = any_alpha[sy0:sy1, sx0:sx1]
+            ys, xs = np.where(slot.any(axis=1))[0], np.where(slot.any(axis=0))[0]
+            full_box = (sx0 + int(xs.min()), sy0 + int(ys.min()), sx0 + int(xs.max()) + 1, sy0 + int(ys.max()) + 1)
             sub = alpha[ry0:ry1, cx0:cx1]
             ys = np.where(sub.any(axis=1))[0]
             xs = np.where(sub.any(axis=0))[0]
@@ -124,14 +158,55 @@ def measure_sheet(path):
             fx0, fx1 = cx0 + int(xs.min()), cx0 + int(xs.max()) + 1
             crop = im.crop((fx0, fy0, fx1, fy1))
             acx, feet_from_top = feet_centre(crop)
+            keep = Image.fromarray(any_alpha[full_box[1]:full_box[3], full_box[0]:full_box[2]])
+            full_crop = Image.new('RGBA', keep.size, (0, 0, 0, 0))
+            full_crop.paste(im.crop(full_box), (0, 0), keep)
             frames.append(dict(box=(fx0, fy0, fx1, fy1), crop=crop,
-                               anchor_x=acx, anchor_y=feet_from_top))
+                               anchor_x=acx, anchor_y=feet_from_top,
+                               full_box=full_box, full_crop=full_crop))
         out.append(frames)
     return im, out
 
 
+def export_frames(cid, rows):
+    """Every frame at source resolution (no resampling) in one cell size per
+    character, aligned on the feet, so frames can be swapped without jitter.
+    -> (cell [w, h], feet anchor [x, y], {clip: [paths]})."""
+    # feet anchor inside the full (faint-edge inclusive) crop, in whole pixels
+    for r in rows:
+        for f in r:
+            f['fax'] = int(round(f['anchor_x'])) + f['box'][0] - f['full_box'][0]
+            f['fay'] = int(f['anchor_y']) + f['box'][1] - f['full_box'][1]
+    every = [f for r in rows for f in r]
+    L = max(f['fax'] for f in every)
+    R = max(f['full_crop'].width - f['fax'] for f in every)
+    U = max(f['fay'] for f in every)
+    D = max(f['full_crop'].height - f['fay'] for f in every)
+    cw, ch = L + R + 2 * PAD, U + D + 2 * PAD
+    ax, ay = L + PAD, U + PAD
+    base = os.path.join(FRAMES_DIR, cid)
+    if os.path.isdir(base):
+        shutil.rmtree(base)
+    paths = {}
+    for r, frames in enumerate(rows):
+        clip = CLIP_NAMES[r]
+        os.makedirs(os.path.join(base, clip), exist_ok=True)
+        paths[clip] = []
+        for i, f in enumerate(frames):
+            cell = Image.new('RGBA', (cw, ch), (0, 0, 0, 0))
+            cell.paste(f['full_crop'], (ax - f['fax'], ay - f['fay']))
+            # the frame must hold the source pixels unchanged and complete
+            assert int((np.array(cell.getchannel('A')) > 0).sum()) == int((np.array(f['full_crop'].getchannel('A')) > 0).sum()), \
+                '%s %s %d: frame clipped' % (cid, clip, i)
+            p = os.path.join(base, clip, '%02d.png' % i)
+            cell.save(p)
+            paths[clip].append(p)
+    return [cw, ch], [ax, ay], paths
+
+
 def export_character(cid, path):
     _, rows = measure_sheet(path)
+    frame_cell, frame_anchor, frame_paths = export_frames(cid, rows)
     clips = []
     for r, frames in enumerate(rows):
         hs = [f['anchor_y'] for f in frames]  # crop top -> feet
@@ -156,9 +231,6 @@ def export_character(cid, path):
             cell.alpha_composite(patch, (int(round(ax - f['anchor_x'] * k['s'])),
                                          int(round(ay - f['anchor_y'] * k['s']))))
             row.append(cell)
-            fdir = os.path.join(FRAMES_DIR, cid, k['name'])
-            os.makedirs(fdir, exist_ok=True)
-            f['crop'].save(os.path.join(fdir, '%02d.png' % fi))
         packed.append(row)
 
     atlas = Image.new('RGBA', (6 * CW, 8 * CH), (0, 0, 0, 0))
@@ -180,7 +252,37 @@ def export_character(cid, path):
     walk = dict(image=cid + '/walk.png', imageHalf=cid + '/walk@half.png',
                 cell=[CW, CH], anchor=[ax, ay], dirs=dirs, cycleSeconds=0.9,
                 bakedShadow=False, rowScaleCorrection=correction)
-    return walk
+    im = Image.open(path)
+    src_a = np.array(im.convert('RGBA'))[:, :, 3]
+    kept = np.zeros(src_a.shape, bool)
+    for f in (f for r in rows for f in r):
+        x0, y0, x1, y1 = f['full_box']
+        kept[y0:y1, x0:x1] |= np.array(f['full_crop'].getchannel('A')) > 0
+    specks = (src_a > 0) & ~kept
+    record = dict(
+        type='walk',
+        pipeline='p9-kota-fj-walk',
+        source_file=path,
+        source_size=list(im.size),
+        grid='8x6',
+        rows=8, cols=6, frames_total=48,
+        transparency='RGBA, transparent background (alpha 0-255), soft edges kept',
+        background_specks_left_out=dict(pixels=int(specks.sum()), max_alpha=int(src_a[specks].max()) if specks.any() else 0,
+                                        rule='source pixels farther than %d px from the figure' % KEEP_R),
+        ground_baseline='feet bottom (no baked shadow)',
+        frame_size_source_px=frame_cell,
+        frame_anchor_source_px=frame_anchor,
+        frame_note='Frames are the original pixels (no resampling), placed on one cell size per character and aligned on the feet. '
+                   'Frame boundaries were measured from the alpha channel, not divided evenly.',
+        views='8 directions; the runtime animator uses S, W, N, E',
+        clips=[dict(name=CLIP_NAMES[r], direction=DIRS[r], source_row=r + 1, frames=len(rows[r]),
+                    frames_dir=os.path.join(FRAMES_DIR, cid, CLIP_NAMES[r]) + '/',
+                    frame_paths=frame_paths[CLIP_NAMES[r]]) for r in range(8)],
+        runtime_cell=walk['cell'], runtime_anchor=walk['anchor'],
+        review_status='NEEDS REVIEW' if cid in NEEDS_REVIEW else 'READY',
+        limitations=LIMITATIONS.get(cid, []),
+    )
+    return walk, record
 
 
 def content_build():
@@ -206,7 +308,7 @@ def main():
     for suffix, cid in SHEETS.items():
         matches = [os.path.join(SRC_DIR, f) for f in os.listdir(SRC_DIR) if f.endswith(suffix + '.png')]
         assert len(matches) == 1, '%s: expected one sheet, found %s' % (suffix, matches)
-        walk = export_character(cid, matches[0])
+        walk, record = export_character(cid, matches[0])
 
         entry = data['characters'][cid]
         states = dict(entry.get('states', {}))
@@ -218,6 +320,8 @@ def main():
         if cid in WARNINGS and WARNINGS[cid] not in entry['warnings']:
             entry['warnings'].append(WARNINGS[cid])
         if cid in cast_by_id:
+            cast_by_id[cid]['states']['walk'] = record
+            cast_by_id[cid]['link_confidence'] = 'confirmed-visual'
             note = cast_by_id[cid].get('note', '')
             add = ' Walk cycle registered by p9-kota-fj-walk.py (21 Dec 2026); re-run p9 after any p3-export.'
             if 'p9-kota-fj-walk' not in note:

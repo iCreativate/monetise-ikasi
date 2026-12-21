@@ -555,7 +555,8 @@ def main():
             entry['kota'] = c['kota']
         rep = {}
         idle_frames = None
-        if 'walk' in st:
+        # p9-kota-fj-walk.py cuts its own sheets and must be re-run after this script
+        if 'walk' in st and st['walk'].get('pipeline') != 'p9-kota-fj-walk':
             walk, info, rows = export_walk(c)
             entry['states']['walk'] = walk
             if 'group' in c.get('note', '').lower() or cid == 'cus_mother_child':
