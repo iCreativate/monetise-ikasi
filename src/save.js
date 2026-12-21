@@ -7,8 +7,9 @@
 //
 // Duplicate idle income is prevented by one rule: time away is always
 // measured from lastActiveAt, and lastActiveAt only moves forward. It is
-// stamped on every save while playing and set to "now" in the same save
-// that records a settlement, so each moment can be paid for once.
+// stamped on every save while the page is visible (a hidden tab's game loop
+// does not run, so its autosaves must not stamp) and set to "now" in the same
+// save that records a settlement, so each moment can be paid for once.
 
 import { G } from './game.js';
 import { ECONOMY, COMPANY_TYPES } from './config.js';
@@ -83,7 +84,7 @@ export function saveNow(reason = 'manual') {
   if (!ls) { state.lastError = 'unavailable'; return false; }
 
   const now = Date.now();
-  state.lastActiveAt = Math.max(state.lastActiveAt, now);
+  if (!pageHidden()) state.lastActiveAt = Math.max(state.lastActiveAt, now);
   try {
     const text = encodeSave(buildSaveData(), { savedAt: now, lastActiveAt: state.lastActiveAt, sessionId });
     const prev = ls.getItem(SAVE_CONFIG.storageKey);
@@ -99,6 +100,10 @@ export function saveNow(reason = 'manual') {
     console.warn(`Save failed (${reason}):`, e);
     return false;
   }
+}
+
+function pageHidden() {
+  return typeof document !== 'undefined' && document.hidden;
 }
 
 function saveSoon(reason) {
@@ -286,6 +291,8 @@ export function startSaving({ onAway } = {}) {
   setInterval(() => saveNow('autosave'), SAVE_CONFIG.autosaveSeconds * 1000);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
+      // The absence starts now; later saves while hidden keep this stamp.
+      state.lastActiveAt = Math.max(state.lastActiveAt, Date.now());
       saveNow('hidden');
     } else {
       // A hidden tab does not run the game loop, so the time it was hidden

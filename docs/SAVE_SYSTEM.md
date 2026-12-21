@@ -137,7 +137,7 @@ XP from sales made while away comes automatically from the ledger, like live XP.
 ### Duplicate earnings
 
 Time away is always measured from `lastActiveAt`, and `lastActiveAt` only moves forward:
-- It is stamped with the current time on every save while playing.
+- It is stamped with the current time on every save while the page is visible. Autosaves in a hidden tab keep the stamp from the moment the tab was hidden, because the game loop does not run there.
 - It is set to "now" in the same write that records a settlement.
 
 Consequences:
