@@ -180,6 +180,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 ### Stabilisation
 - `tools/township-measure.mjs`: plays a fresh township game in headless Chrome as an attentive player and prints each business's daily books, plus cash that moved outside them. Baseline in `docs/balance.md`: the spaza makes about +R9 a day; the Kota at level 1 loses about R90–170 a day because only about 5 of its 19 expected customers can appear (its 6-character roster allows one copy of each on the map).
 - The AI CEO is hidden in township runs: the welcome briefing's AI CEO button is no longer shown and does nothing if reached. It played the office game (office rooms, unattached hires, land and loans) with the player's cash. Office runs keep it.
+- Township runs no longer end at R1,000,000 total revenue. The office win (a "thriving fashion store" toast and a startup-valuation screen in dollars, which came back every game day after Keep Playing) is skipped when `G.businessRun` is set; progression continues through missions and premises levels.
 
 ### Fixed
 - Spaza runs no longer fire the office game's random events (angel and VC offers, grants, floods, sweat-equity hires). They paused the game with an office dialog around day 13 and moved cash and staff outside the shop ledger. Set by `officeEvents: false` on the spaza; office runs keep them.

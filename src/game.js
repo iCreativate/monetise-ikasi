@@ -214,7 +214,8 @@ export const G = {
   },
 
   checkWinCondition() {
-    if (this.totalRevenue >= WIN_REVENUE && !this.gameWon) {
+    // The office game ends at WIN_REVENUE; township runs keep growing (missions and premises levels).
+    if (!this.businessRun && this.totalRevenue >= WIN_REVENUE && !this.gameWon) {
       this.gameWon = true;
       this.gameOver = true;
       trackEvent('game-win', { day: this.day, company: this.companyType, revenue: this.totalRevenue, ceo_stake: this.capTable.ceo });
