@@ -9,7 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CharacterLibrary, CharacterAnimator, dirFromDelta, sortByDepth, depthOf, CHARACTER_STATES } from '../src/character-anim.js';
+import { CharacterLibrary, CharacterAnimator, dirFromDelta, dirFromDelta8, hasEightDirs, DIRS8, sortByDepth, depthOf, CHARACTER_STATES } from '../src/character-anim.js';
 import { BUSINESS_CAST } from '../src/character-config.js';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -91,7 +91,7 @@ for (const id of lib.ids()) {
 
   if (sup.walking) {
     a.setState('walking', { immediate: true });
-    for (const dir of ['S', 'N', 'E', 'W']) {
+    for (const dir of Object.keys(info.states.walk.dirs)) {
       a.setDirection(dir);
       a.phase = 0;
       const seen = new Set();
@@ -209,6 +209,71 @@ for (const [biz, cast] of Object.entries(BUSINESS_CAST)) {
     sheets.set(w.image, id);
   }
   check('walk atlases are per character folder', [...sheets.entries()].every(([img, id]) => img.startsWith(id + '/')));
+}
+
+// ── 7. eight-direction walk (Kota food-joint staff) ──
+{
+  const D8 = (dx, dy, prev) => dirFromDelta8(dx, dy, prev);
+  const moves = { '1,0': 'SE', '0,1': 'SW', '-1,0': 'NW', '0,-1': 'NE', '1,1': 'S', '-1,-1': 'N', '1,-1': 'E', '-1,1': 'W' };
+  for (const [k, want] of Object.entries(moves)) {
+    const [dx, dy] = k.split(',').map(Number);
+    check(`8-dir tile move (${k}) is ${want}`, D8(dx, dy) === want, D8(dx, dy));
+    check(`8-dir tile move (${k}) is ${want} from any previous view`, DIRS8.every(p => D8(dx, dy, p) === want));
+    check(`8-dir (${k}) is scale-free`, D8(dx * 0.013, dy * 0.013) === want);
+  }
+  check('8-dir zero delta keeps previous', D8(0, 0, 'NW') === 'NW');
+  // 30° off the SE centre: past the 22.5° edge but inside the hysteresis band
+  const a = Math.PI / 4 + Math.PI / 6, u = Math.cos(a), v = Math.sin(a);
+  const tdx = (u + v) / 2, tdy = (v - u) / 2;
+  check('8-dir hysteresis holds near a sector edge', D8(tdx, tdy, 'SE') === 'SE' && D8(tdx, tdy, null) === 'S');
+
+  const FJ = {
+    emp_kota_fj_cook_cap: 'kota_line_cook', emp_kota_fj_cook_headwrap: 'kota_line_cook',
+    emp_kota_fj_prep_gloves: 'kota_prep', emp_kota_fj_prep_braids: 'kota_prep',
+    emp_kota_fj_cashier_m: 'kota_cashier', emp_kota_fj_cashier_f: 'kota_cashier',
+    emp_kota_fj_kitchen_beanie: 'kota_kitchen_hand', emp_kota_fj_kitchen_scarf: 'kota_kitchen_hand',
+  };
+  for (const id of Object.keys(FJ)) {
+    const info = lib.info(id);
+    const w = info && info.states.walk;
+    check(`${id} has its own eight-direction walk`, hasEightDirs(w) && w.image === id + '/walk.png');
+    if (!w) continue;
+    check(`${id} eight rows, six frames, none mirrored`, DIRS8.every(d => w.dirs[d].frames === 6 && !w.dirs[d].mirror)
+      && new Set(DIRS8.map(d => w.dirs[d].row)).size === 8);
+    check(`${id} keeps its static fallback`, !!info.states.static);
+    const an = new CharacterAnimator(id, lib);
+    an.setState('walking', { immediate: true });
+    for (const [k, want] of Object.entries(moves)) {
+      const [dx, dy] = k.split(',').map(Number);
+      an.face(dx, dy);
+      const f = an.currentFrame();
+      check(`${id} moving (${k}) plays row ${want}`, an.dir === want && f.row === w.dirs[want].row && f.key === 'walk');
+    }
+    // stopping: the step finishes, then the character stands in its own static pose
+    an.setState('idle');
+    for (let i = 0; i < 120; i++) an.update(1 / 60);
+    check(`${id} stops on its static pose`, an.key === 'static' && an.currentFrame().atlas === info.states.static);
+    const ph = an.phase;
+    for (let i = 0; i < 60; i++) an.update(1 / 60);
+    check(`${id} walk does not advance while standing`, an.phase === ph);
+    // a walk atlas that fails to load: its own static pose, never someone else's
+    const lib2 = new CharacterLibrary();
+    lib2.setData(data); lib2.warnOnce = () => {};
+    lib2.images.set(w.image, { img: null, ok: false, failed: true });
+    lib2.images.set(w.imageHalf, { img: null, ok: false, failed: true });
+    const an2 = new CharacterAnimator(id, lib2);
+    an2.setState('walking', { immediate: true });
+    const sub = an2._standInFrame('walk');
+    check(`${id} failed walk falls back to its own static`, !!sub && sub.atlas === info.states.static && sub.atlas.image.includes(id));
+  }
+}
+// a four-direction character is unaffected
+{
+  const id = lib.ids().find(i => lib.info(i).states.walk && !hasEightDirs(lib.info(i).states.walk));
+  const an = new CharacterAnimator(id, lib);
+  an.setState('walking', { immediate: true });
+  an.face(1, 0);
+  check('four-direction character keeps the 4-view mapping', an.dir === 'E');
 }
 
 console.log('\nstate matrix (key used; * = substitute; - = none)');

@@ -105,7 +105,7 @@ Business ids (`kota_takeaway`, `barber_shop`, `car_wash`, `hair_salon`) are prov
 - **Scale** is one uniform factor per clip (no stretch). Draw scale = wanted height px x zoom / reference figure height. The half-size atlas is used when scale is 0.5 or less; the full atlas is used while the half atlas loads.
 - **Timing**: walk cycle 0.9 s regardless of frame count; idle 4 fps; work 2 fps; sit transition 6 fps; state cross-fade 0.12 s; direction cross-fade 0.08 s.
 - **Transitions**: a character changing from walking to another state finishes its current step to a neutral frame (feet together, at most 0.6 of a cycle) before cross-fading. Standing up plays the sit transition in reverse.
-- **Direction**: `dirFromDelta(dx, dy)` maps tile-space movement to a screen view, with hysteresis (margin 1.15) so a heading on a boundary does not flicker. Axis-aligned tile moves give side views; diagonal tile moves give front/back views.
+- **Direction**: `dirFromDelta(dx, dy)` maps tile-space movement to a screen view, with hysteresis (margin 1.15) so a heading on a boundary does not flicker. Axis-aligned tile moves give side views; diagonal tile moves give front/back views. Characters whose walk atlas has all eight views use `dirFromDelta8` instead (one view per tile move). If a character's atlas fails to load, the animator draws that character's own idle or static pose and logs the failed path once; it never borrows another character's art.
 - **Depth**: `sortByDepth` uses `x + y`, then `y`, then insertion order, the same key as `src/renderer/index.js`. `drawCharactersSorted` is for interleaving with furniture when wired in.
 - **Draw is read-only**: drawing never changes simulation state.
 

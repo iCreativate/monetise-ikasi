@@ -21,6 +21,7 @@ export const CHARACTER_TIMING = {
   directionFadeSeconds: 0.08,
   maxStopWaitCycles: 0.6,  // finish the current step (up to this much of a cycle) before changing from walking
   directionMargin: 1.15,   // hysteresis so a heading on a boundary does not flicker between views
+  directionHysteresisDeg: 8,   // eight-direction art: degrees past a sector edge before the view changes
 };
 
 // Business ids used by the township game. A business lists its animated

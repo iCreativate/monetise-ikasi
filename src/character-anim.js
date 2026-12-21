@@ -13,6 +13,8 @@
 //  Directions are the four screen views the artwork has:
 //    S = towards the viewer, N = away, E = facing screen-right, W = screen-left.
 //  A side view that exists only for one facing is mirrored for the other.
+//  Characters whose walk atlas also has SW, NW, NE and SE rows use all eight;
+//  the eight tile moves of the pathfinder map one-to-one onto those views.
 // ═══════════════════════════════════════════════════════════════
 
 import { CHARACTER_BASE_URL, CHARACTER_HEIGHT_PX, CHARACTER_TIMING } from './character-config.js';
@@ -101,6 +103,11 @@ export class CharacterLibrary {
     return e.ok ? e.img : null;
   }
 
+  failed(path) {
+    const e = this.images.get(path);
+    return !!(e && e.failed);
+  }
+
   preload(ids, keys = ['walk', 'idle', 'work', 'sit', 'static'], withHalf = false) {
     for (const id of ids) {
       const c = this.info(id);
@@ -141,6 +148,32 @@ export function dirFromDelta(dx, dy, prev = null, margin = CHARACTER_TIMING.dire
     else if (!prevSide && side && ax < ay * margin) side = false;
   }
   return side ? (sx >= 0 ? 'E' : 'W') : (sy >= 0 ? 'S' : 'N');
+}
+
+// Eight views, clockwise from screen-right. In tile space rotated by 45°
+// (u = dx - dy across the screen, v = dx + dy down it) each pathfinder move
+// lands in the middle of its sector: +x is SE, +y is SW, (+1, +1) is S.
+export const DIRS8 = ['E', 'SE', 'S', 'SW', 'W', 'NW', 'N', 'NE'];
+const DIRS4 = ['S', 'N', 'E', 'W'];
+const SECTOR = Math.PI / 4;
+
+export function dirFromDelta8(dx, dy, prev = null, hysteresisDeg = CHARACTER_TIMING.directionHysteresisDeg) {
+  const u = dx - dy, v = dx + dy;
+  if (u === 0 && v === 0) return prev || 'S';
+  const ang = Math.atan2(v, u);
+  const pi = prev ? DIRS8.indexOf(prev) : -1;
+  if (pi >= 0) {
+    // stay in the previous view until the heading is clearly past its sector edge
+    let off = Math.abs(ang - pi * SECTOR) % (2 * Math.PI);
+    if (off > Math.PI) off = 2 * Math.PI - off;
+    if (off <= SECTOR / 2 + hysteresisDeg * Math.PI / 180) return prev;
+  }
+  return DIRS8[((Math.round(ang / SECTOR) % 8) + 8) % 8];
+}
+
+// A walk atlas with a row for every one of the eight views.
+export function hasEightDirs(walk) {
+  return !!walk && DIRS8.every(d => walk.dirs[d]);
 }
 
 // Frame index for a cycle phase. Snaps a phase that lands a hair off a frame
@@ -196,7 +229,12 @@ export class CharacterAnimator {
   }
 
   // heading in tile space (dx, dy): sets the direction with hysteresis
-  face(dx, dy) { this.setDirection(dirFromDelta(dx, dy, this.dir, this.timing.directionMargin)); }
+  face(dx, dy) {
+    const walk = this.lib.ready ? this.lib.info(this.id)?.states.walk : null;
+    this.setDirection(hasEightDirs(walk)
+      ? dirFromDelta8(dx, dy, this.dir, this.timing.directionHysteresisDeg)
+      : dirFromDelta(dx, dy, DIRS4.includes(this.dir) ? this.dir : null, this.timing.directionMargin));
+  }
 
   setState(state, o = {}) {
     if (!CHARACTER_STATES.includes(state)) throw new Error('unknown character state: ' + state);
@@ -338,6 +376,18 @@ export class CharacterAnimator {
     return { key: this.key, atlas: s, row, col, mirror, label, bakedShadow: !!s.bakedShadow, group: !!c.group };
   }
 
+  // The character's own still pose, for when the atlas being played could not be loaded.
+  _standInFrame(exceptKey) {
+    const c = this.lib.info(this.id);
+    for (const k of ['idle', 'static']) {
+      const s = c.states[k];
+      if (s && k !== exceptKey && !this.lib.failed(s.image)) {
+        return { key: k, atlas: s, row: 0, col: 0, mirror: false, label: k, bakedShadow: !!s.bakedShadow, group: !!c.group };
+      }
+    }
+    return null;
+  }
+
   // Draw description for a frame at a draw size: image path, source rect, anchor and scale.
   // scale = screen px per atlas px. The half-size atlas is used when the figure is drawn at half scale or less.
   _layerOf(f, alpha, heightPx, zoom, forceFull = false) {
@@ -372,8 +422,16 @@ export class CharacterAnimator {
   // Returns true if something was drawn; false means "use the procedural character".
   draw(ctx, sx, sy, zoom = 1, o = {}) {
     const heightPx = o.heightPx || this.heightPx;
-    const layers = this.layers(zoom, heightPx);
+    let layers = this.layers(zoom, heightPx);
     if (!layers.length) return false;
+    const top = layers[layers.length - 1];
+    if (this.lib.failed(top.frame.atlas.image)) {
+      const f = this._standInFrame(top.key);
+      this.lib.warnOnce(this.id + ': ' + top.key + ' atlas failed to load (' + top.frame.atlas.image + '), showing '
+        + (f ? 'its own ' + f.key + ' pose' : 'the procedural figure'));
+      if (!f) return false;
+      layers = [this._layerOf(f, 1, heightPx, zoom)];
+    }
     let drawn = false;
     if (o.shadow !== false && !layers[layers.length - 1].bakedShadow) {
       const H = heightPx * zoom;

@@ -54,7 +54,8 @@ The numbers come from the current runtime (`src/character-anim.js`, `src/charact
 
 - **Every frame in a row faces the same way.** Several existing side rows mix left- and right-facing frames; that is the most common defect found so far and fails acceptance.
 - E and W are delivered as **separate, natively drawn rows**. A W row may be a mirror of the same character's own E row only when the character is left-right symmetrical **and** the owner signs it off. Characters with a one-sided prop (handbag, satchel, walking stick, clipboard, bag held in one hand, tool apron pocket) always need both rows drawn.
-- Diagonal views are not required. The engine maps diagonal movement to S or N and axis-aligned movement to E or W (`dirFromDelta`).
+- Diagonal views are not required. With four views the engine maps diagonal movement to S or N and axis-aligned movement to E or W (`dirFromDelta`).
+- A walk atlas that has all eight views (S, SW, W, NW, N, NE, E, SE; the Kota food-joint staff) is played in eight directions (`dirFromDelta8`): each of the pathfinder's eight tile moves has its own view (+x is SE, +y is SW, +x+y is S, +x−y is E), with 8° of hysteresis at sector edges. Missing diagonal rows are never faked; such a character keeps the four-view mapping.
 
 ## 4. Walk
 

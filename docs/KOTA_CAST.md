@@ -153,10 +153,18 @@ The figures are registered in `assets/characters/characters.json` with a `static
 | Sitting, eating | Not supported: there is no sitting pose. The static pose would be standing, so seated dining must not use these figures |
 | Walking (any direction), arriving, leaving | Not supported: no walk cycle. The figure must not move |
 
-**Food joint staff exception (21 December 2026):** the eight food-joint staff (`emp_kota_fj_*`) now also have `walk` cycles, cut by `tools/asset-audit/p9-kota-fj-walk.py` from the sheets in `monetise-ikasi-artwork/characters/animations/new animations/` (8 directions × 6 frames; the animator uses S, W, N, E). They keep their `static` pose as the idle fallback (`identity: "confirmed-visual"`, `missing: [idle, work, sit]`). In play they are still posted at fixed stations, so they stand still; the walk cycles are registered ready for movement (breaks, arrivals). Re-run p9 after any p3-export, which rebuilds `assets/characters/` without these atlases.
+**Food joint staff exception (21 December 2026):** the eight food-joint staff (`emp_kota_fj_*`) now also have `walk` cycles, cut by `tools/asset-audit/p9-kota-fj-walk.py` from the sheets in `monetise-ikasi-artwork/characters/animations/new animations/` (8 directions × 6 frames, all eight played by the animator). They keep their `static` pose as the idle fallback (`identity: "confirmed-visual"`, `missing: [idle, work, sit]`). In play they are still posted at fixed stations, so they stand still; the walk cycles are registered ready for movement (breaks, arrivals). Re-run p9 after any p3-export, which rebuilds `assets/characters/` without these atlases.
 
 p9 also writes every frame on its own (`art-pipeline/frames/kota-fj-walk/<id>/walk_south` … `walk_southeast`, `00.png`–`05.png`). These are the original pixels, unscaled, on one feet-aligned cell size per character, and they are recorded under `states.walk` in `art-pipeline/kota-cast-manifest.json` with a `review_status` and `limitations`. Two characters are **NEEDS REVIEW**:
 - Thabo (`emp_kota_fj_cook_cap`): in the north row his tongs switch from his left hand (frames 0–1) to his right (frames 2–5). In the northwest row they are hidden behind his body in all six frames, which is consistent.
 - Sbu (`emp_kota_fj_kitchen_beanie`): the west row has near-duplicate frame pairs.
 
 Neither defect has been repaired; both need corrected source sheets.
+
+**Outstanding (integration, 21 December 2026):**
+- **Staff never take a walking step yet.** From stage 2 the kitchen interior is not walkable (only the pavement and doors are), and staff are placed straight onto their posts. Until staff are given a real route to their posts, the walk cycles play only if a food-joint staff member is moved some other way.
+- **Outfits differ.** Five walk sheets dress the character differently from the static pose shown when they stop. Thabo, Nomvula and Lwazi match.
+  - Ayanda: black uniform and blue gloves, against a maroon apron.
+  - Bongani and Zanele: orange polos without lanyard or apron, against yellow polos.
+  - Sbu and Thandi: dark uniforms, against beige and grey aprons.
+- Fixing the outfits needs matching art: either new static poses or new walk sheets.

@@ -132,6 +132,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - **Individual walk frames** for the same eight staff: p9 now also writes all 48 frames per character, as the original pixels (no resampling, soft edges kept), on one feet-aligned cell size per character, to `art-pipeline/frames/kota-fj-walk/<id>/walk_<direction>/00–05.png` (`walk_south` … `walk_southeast`; regenerable, not committed). Each character's `states.walk` in `art-pipeline/kota-cast-manifest.json` records the source file, grid, frame size, direction per row, frame paths, transparency, review status and known limitations. Only near-invisible background specks (alpha ≤ 3) more than 12 px from a figure are left out. The runtime atlases are unchanged.
 - **Needs review:** Thabo (`emp_kota_fj_cook_cap`), whose tongs switch hands in the north row (also listed as a warning in `characters.json`), and Sbu (`emp_kota_fj_kitchen_beanie`), whose west stride has near-duplicate frame pairs. Neither has been repaired.
 - `tools/asset-audit/p3-export.py` leaves walk states written by p9 to p9.
+- **Eight-direction walking:** `src/character-anim.js` now plays all eight views for characters whose walk atlas has them (the eight food-joint staff). New `dirFromDelta8` gives each of the pathfinder's eight tile moves its own view, with hysteresis set by `CHARACTER_TIMING.directionHysteresisDeg`. Characters with four views keep the existing mapping.
+- **Load failures:** if a character's atlas fails to load, the animator draws that character's own idle or static pose and logs the failed path once.
+- `tools/character-anim-test.mjs`: timing checks for every view an atlas has, plus checks for the eight-direction mapping, each staff member's own atlas, stopping on the static pose, and the load-failure stand-in.
+- **Limits:**
+  - Food-joint staff are still placed straight onto their posts (the kitchen interior is not walkable), so they do not yet walk in play.
+  - Five of the eight walk sheets dress the character differently from their static pose (`docs/KOTA_CAST.md`).
 - `src/character-anim.js`: frame-boundary snap so 6-frame cycles time evenly at 0.9 s (floating-point accumulation slipped one tick per cycle).
 
 ### Kota franchise flagship (stage 5)
