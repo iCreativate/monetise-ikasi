@@ -348,6 +348,7 @@ export const GAME_UI = {
       confirmBody: 'You pay {price} for the premises and keep {after}. The business starts empty: buy equipment, stock and hire staff before you can open. Expected cost to open: about {startup}.',
       confirmButton: 'Buy for {price}',
       bought: 'You bought the {name}! Set it up to open for trade.',
+      premisesBlocked: 'The site is blocked, so nothing was bought. Clear anything built on the plot and try again.',
       comingSoonTitle: 'Coming soon',
       comingSoonText: 'This business is planned. Its prices and costs are set so you can plan ahead, but it cannot be opened yet. Still to come:',
       location: 'Location',

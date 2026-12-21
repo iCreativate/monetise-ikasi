@@ -182,6 +182,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - The AI CEO is hidden in township runs: the welcome briefing's AI CEO button is no longer shown and does nothing if reached. It played the office game (office rooms, unattached hires, land and loans) with the player's cash. Office runs keep it.
 - Township runs no longer end at R1,000,000 total revenue. The office win (a "thriving fashion store" toast and a startup-valuation screen in dollars, which came back every game day after Keep Playing) is skipped when `G.businessRun` is set; progression continues through missions and premises levels.
 - The Kota's Business opportunity sheet no longer throws while building (it read the spaza's `products` list, which the Kota does not have). It now lists the Kota's menu with prices.
+- Buying a food business no longer takes the money when its premises cannot be placed on the site. The premises are placed first; on failure the record, ledger and plot are put back, nothing is paid, and the sheet says the site is blocked (`premises_blocked`).
 
 ### Fixed
 - Spaza runs no longer fire the office game's random events (angel and VC offers, grants, floods, sweat-equity hires). They paused the game with an office dialog around day 13 and moved cash and staff outside the shop ledger. Set by `officeEvents: false` on the spaza; office runs keep them.

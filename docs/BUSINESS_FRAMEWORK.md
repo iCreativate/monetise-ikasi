@@ -15,7 +15,7 @@ A new game starts with `NEW_GAME.startCash` (R5,000, `src/new-game-config.js`) a
 | Operational | Customers arrive and buy; idle income runs while away | **Close temporarily** |
 | Temporarily closed | No customers, no sales, no idle income; wages and rent still run | **Reopen** |
 
-Purchased / under setup / ready to open are derived from the setup steps (`businessStatus`); the record stores only `setup`, `operational` or `closed`. Once opened, a business stays operational or closed whatever its stock. Every check runs before money moves, so cash cannot go below zero through a purchase; a failed check reports the reason (`cant_afford` includes the shortfall). A business cannot be bought twice.
+Purchased / under setup / ready to open are derived from the setup steps (`businessStatus`); the record stores only `setup`, `operational` or `closed`. Once opened, a business stays operational or closed whatever its stock. Every check runs before money moves, so cash cannot go below zero through a purchase; a failed check reports the reason (`cant_afford` includes the shortfall). A food business's premises are placed before it is paid for; if the site is blocked the purchase is undone and reported as `premises_blocked`. A business cannot be bought twice.
 
 Before a business opens:
 - no customers spawn and nothing sells (`isBusinessOperational()` gates arrivals, checkout, idle trading and stock warnings);

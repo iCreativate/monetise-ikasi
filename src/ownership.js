@@ -51,18 +51,26 @@ export function buyBusiness(id) {
   const food = def?.model === 'food';
   if (!def || (!food && G.business && G.business.businessId !== def.id)) return { ok: false, reason: 'not_playable' };
 
-  G.money -= check.price;
   if (!G.empire) G.empire = emptyEmpire();
   const plotId = entry.location.plotId;
+  const plotBefore = G.world.plots[plotId];
   G.world.plots[plotId] = 'owned';
   G.empire.businesses[id] = newBusinessRecord(plotId, Math.round(check.price * 100));
-  logTransaction(id, 'purchase', -check.price * 100, entry.name);
   if (food) {
     createFoodBusiness(id, def);
-    ensurePremises(id);
+    // The premises layout comes from the business record, so it is placed
+    // after the record exists and undone (unpaid) if the site is blocked.
+    if (!ensurePremises(id)) {
+      delete G.empire.businesses[id];
+      delete G.ledgers[id];
+      G.world.plots[plotId] = plotBefore;
+      return { ok: false, reason: 'premises_blocked' };
+    }
   } else {
     createBusinessLedger(def);
   }
+  G.money -= check.price;
+  logTransaction(id, 'purchase', -check.price * 100, entry.name);
   G.uiDirty = true;
   requestSave('business_purchase');
   return { ok: true, price: check.price };

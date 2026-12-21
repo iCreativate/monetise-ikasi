@@ -194,6 +194,7 @@ async function confirmBuy(entry) {
   const res = buyBusiness(entry.id);
   if (!res.ok) {
     if (res.reason === 'cant_afford') showToast(fill(S.availability.cant_afford, { short: formatMoney(res.shortfall) }), { kind: 'warning' });
+    if (res.reason === 'premises_blocked') showToast(S.premisesBlocked, { kind: 'warning' });
     return;
   }
   showToast(fill(S.bought, { name: entry.name }), { kind: 'success' });
