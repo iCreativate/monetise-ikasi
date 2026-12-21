@@ -173,6 +173,10 @@ export const BUSINESS_CATALOG = [
       { role: 'kota_senior_chef', title: 'Senior chef', wagePerDay: 185, slots: 1, minLevel: 4, needs: ['second_fryer'] },
       { role: 'kota_host', title: 'Host', wagePerDay: 120, slots: 1, minLevel: 4, needs: ['host_stand'] },
       { role: 'kota_senior_server', title: 'Senior server', wagePerDay: 125, slots: 1, minLevel: 4, needs: ['host_stand'] },
+      // Franchise cast (stage 5, docs/KOTA_CAST.md).
+      { role: 'kota_branch_manager', title: 'Branch manager', wagePerDay: 240, slots: 1, minLevel: 5, needs: ['delivery_fleet'] },
+      { role: 'kota_franchise_chef', title: 'Franchise chef', wagePerDay: 210, slots: 1, minLevel: 5, needs: ['second_fryer'] },
+      { role: 'kota_delivery', title: 'Delivery rider', wagePerDay: 140, slots: 1, minLevel: 5, needs: ['delivery_fleet'] },
     ],
     customers: {
       cast: 'kota_takeaway',
@@ -200,6 +204,9 @@ export const BUSINESS_CATALOG = [
       { id: 'host_stand', title: 'Host stand and POS', cost: 6000, minLevel: 4,
         text: 'A front-of-house stand and POS system: lets a host, restaurant manager and senior server work and brings bigger sit-down orders.',
         effects: { upkeepPerDay: 12, demandMult: { kota_full: 1.2, russian_chips: 1.15, cold_drink: 1.15 } } },
+      { id: 'delivery_fleet', title: 'Delivery scooters and dispatch', cost: 12000, minLevel: 5,
+        text: 'Branded delivery scooters and a franchise dispatch board: lets a branch manager and delivery rider work and lifts takeaway demand.',
+        effects: { upkeepPerDay: 20, demandMult: { kota_full: 1.25, kota_quarter: 1.2, cold_drink: 1.2 } } },
     ],
     assets: {
       building: { sprite: 'kota_shop', status: 'ready' },
@@ -226,6 +233,10 @@ export const BUSINESS_CATALOG = [
         requires: { totalRevenue: 350000 },
         text: 'A flagship double-volume township restaurant with three tills, a host stand and a full kitchen: room for a manager, senior chef, host and senior server.',
         effects: { trafficMult: 3.6, maxVisitors: 20, staticShare: 0.55, upkeepPerDay: 95 }, art: 'ready' },
+      { level: 5, stage: 'franchise', title: 'Kota franchise flagship', access: 'dine_in', layout: 'kota_4', cost: 180000,
+        requires: { totalRevenue: 750000 },
+        text: 'Franchise headquarters with delivery dispatch and branded operations: room for a branch manager, franchise chef and delivery rider.',
+        effects: { trafficMult: 5.0, maxVisitors: 24, staticShare: 0.6, upkeepPerDay: 140 }, art: 'ready' },
     ],
     missingSystems: [],
   },

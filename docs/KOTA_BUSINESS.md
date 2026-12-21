@@ -1,6 +1,6 @@
 # Kota Takeaway
 
-The second playable business. It runs beside the spaza with its own ledger, cook, customers and premises. Stage 1 is a counter takeaway, stage 2 (premises level 2) a food joint, stage 3 (premises level 3) a mini restaurant, and stage 4 (premises level 4) a full restaurant. Stage 5 (franchise) is not built yet; see `docs/KOTA_AUDIT.md` for the plan and the owner decisions.
+The second playable business. It runs beside the spaza with its own ledger, cook, customers and premises. Stage 1 is a counter takeaway, stage 2 (premises level 2) a food joint, stage 3 (premises level 3) a mini restaurant, stage 4 (premises level 4) a full restaurant, and stage 5 (premises level 5) a franchise flagship. See `docs/KOTA_AUDIT.md` for the plan and the owner decisions.
 
 ## Playing it
 
@@ -42,6 +42,7 @@ A quarter kota (R30) costs R10.70 in ingredients and a full house kota (R55) cos
 - Chip warmer at the window (R1,200, R6 a day electricity, food joint only): lets the kitchen assistant work.
 - Self-service dining tables (R3,500, R8 a day, mini restaurant only): lets the server work and lifts demand for full kotas and russian & chips by 15%.
 - Host stand and POS (R6,000, R12 a day, full restaurant only): lets the restaurant manager, host and senior server work and lifts demand for full kotas (+20%), russian & chips (+15%) and cold drinks (+15%).
+- Delivery scooters and dispatch (R12,000, R20 a day, franchise only): lets the branch manager and delivery rider work and lifts demand for full kotas (+25%), quarter kotas (+20%) and cold drinks (+20%).
 
 Kota upgrades are bought in Build → Upgrades, which lists every owned business's upgrades.
 
@@ -108,6 +109,24 @@ Four new roles join the existing nine:
 ### Customers
 
 Eight full-restaurant static customers (`cus_kota_fr_*`) join `staticRoster` at level 4.
+
+## Stage 5: franchise flagship
+
+Premises level 5 costs R180,000 once total takings reach R750,000. It reuses the flagship `kota_4` layout (images 7 and 8) with 5× stage 1 traffic, up to 24 customers at once, static share 60%, rent R140 a day more.
+
+### Staff at fixed stations
+
+Three new roles join the existing thirteen:
+
+| Role | Station | Hire needs | Cast | Effect |
+|---|---|---|---|---|
+| Branch manager | front-of-house | level 5, delivery fleet | Themba, Kgomotso | +30% cooking speed and +10% dine-in tip |
+| Franchise chef | kitchen line | level 5, second fryer | Musa, Dineo | Cooks and adds +30% cooking speed |
+| Delivery rider | delivery bay | level 5, delivery fleet | Sifiso, Boitumelo | +15% delivery fee/tip on orders and 35% shorter collection pause |
+
+### Customers
+
+Two franchise static customers (`cus_kota_fc_blazer_bag`, `cus_kota_fc_teen`) join `staticRoster` at level 5.
 
 ## Save
 

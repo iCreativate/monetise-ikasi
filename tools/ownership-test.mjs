@@ -240,7 +240,8 @@ test('premises upgrade: one level at a time, only once open, earned and paid for
   assert.equal(premisesUpgradeCheck(kota, { record: rec, money: 1e9, facts: facts(1e9) }).next.stage, 'food_joint');
   assert.equal(premisesUpgradeCheck(kota, { record: { ...rec, level: 2 }, money: 1e9, facts: facts(1e9) }).next.stage, 'mini_restaurant');
   assert.equal(premisesUpgradeCheck(kota, { record: { ...rec, level: 3 }, money: 1e9, facts: facts(1e9) }).next.stage, 'full_restaurant');
-  assert.equal(premisesUpgradeCheck(kota, { record: { ...rec, level: 4 }, money: 1e9, facts: facts(1e9) }).reason, 'max_level');
+  assert.equal(premisesUpgradeCheck(kota, { record: { ...rec, level: 4 }, money: 1e9, facts: facts(1e9) }).next.stage, 'franchise');
+  assert.equal(premisesUpgradeCheck(kota, { record: { ...rec, level: 5 }, money: 1e9, facts: facts(1e9) }).reason, 'max_level');
   assert.equal(premisesUpgradeCheck(getCatalogEntry('barber_shop'), { record: rec, money: 1e9, facts: facts(1e9) }).reason, 'unknown');
 });
 

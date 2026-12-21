@@ -127,6 +127,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - **Drawn from the owner's image 1** (`assets/world/scenes/kota_1_building.png`, exported by `tools/asset-audit/p7-scenes-export.py`), placed on the site like a world building with the cook seen through the hatch.
 - **Save version 6** adds `ledgers` and staff `businessId`; older saves load with every employee at the spaza. After a reload the Kota's staff start at its door. The Kota does not trade while the player is away but its daily costs are charged. Service worker cache bumped to v0.22.
 
+### Kota franchise flagship (stage 5)
+- **Premises level 5 for the Kota** (R180,000 after R750,000 takings): upgrades the flagship to franchise operations (reusing `kota_4` art) with 5× stage 1 traffic, up to 24 customers at once and 60% static customer share.
+- **Three new cast roles at fixed stations**: branch manager (+30% prep speed, +10% tip), franchise chef (cooks + 30% prep speed) and delivery rider (+15% delivery fee/tip, 35% shorter collection pause).
+- **New upgrade**: delivery scooters and dispatch (R12,000, R20/day, level 5) unlocks the branch manager and delivery rider and lifts takeaway demand.
+- **Two franchise static customers** (`cus_kota_fc_blazer_bag`, `cus_kota_fc_teen`) added to `staticRoster` at level 5. All 56 Kota cast figures are now integrated.
+
 ### Kota full restaurant (stage 4)
 - **Premises level 4 for the Kota** (R90,000 after R350,000 takings): renovates the mini restaurant into the full restaurant from images 7 and 8 (`assets/world/scenes/kota_4_{building,open}.png`, layout and theme `kota_4`, 10 × 10), with 3.6× stage 1 traffic and 55% static customer share.
 - **Four new cast roles at fixed stations**: restaurant manager (+25% prep speed, +8% dine-in tip), senior chef (cooks + 25% prep speed), host (takes orders, 50% shorter pauses) and senior server (+12% dine-in tip, 30% shorter collection pause).

@@ -258,6 +258,18 @@ export const KOTA_BUSINESS = {
       cast: [{ characterId: 'emp_kota_fr_server_m', name: 'Tshepo' }, { characterId: 'emp_kota_fr_server_f', name: 'Mpho' }],
       dailyWage: 125, stationRoom: 'kota_kitchen', station: 'senior_server', dineTipMult: 0.12, collectPauseMult: 0.7,
     },
+    kota_branch_manager: {
+      cast: [{ characterId: 'emp_kota_fc_manager_m', name: 'Themba' }, { characterId: 'emp_kota_fc_manager_f', name: 'Kgomotso' }],
+      dailyWage: 240, stationRoom: 'kota_kitchen', station: 'branch_manager', prepSpeed: 0.3, dineTipMult: 0.1,
+    },
+    kota_franchise_chef: {
+      cast: [{ characterId: 'emp_kota_fc_chef_m', name: 'Musa' }, { characterId: 'emp_kota_fc_chef_f', name: 'Dineo' }],
+      dailyWage: 210, stationRoom: 'kota_kitchen', station: 'franchise_chef', cooks: true, prepSpeed: 0.3,
+    },
+    kota_delivery: {
+      cast: [{ characterId: 'emp_kota_fc_delivery_m', name: 'Sifiso' }, { characterId: 'emp_kota_fc_delivery_f', name: 'Boitumelo' }],
+      dailyWage: 140, stationRoom: 'kota_kitchen', station: 'delivery', dineTipMult: 0.15, collectPauseMult: 0.65,
+    },
   },
 
   kitchen: {
@@ -374,6 +386,11 @@ export const KOTA_BUSINESS = {
         likes: { kota_full: 2.5, kota_quarter: 2 } },
       { characterId: 'cus_kota_fr_grandma', minLevel: 4, profile: 'Sunday lunch', weight: 1.5, budget: [50, 100], items: [1, 2], patience: 1.3,
         likes: { kota_quarter: 2.5, slap_chips: 2, cold_drink: 1.5 } },
+      // Franchise cast (stage 5).
+      { characterId: 'cus_kota_fc_blazer_bag', minLevel: 5, profile: 'executive takeaway', weight: 2.5, budget: [90, 190], items: [2, 3], patience: 0.9,
+        likes: { kota_full: 3, russian_chips: 2, cold_drink: 2 } },
+      { characterId: 'cus_kota_fc_teen', minLevel: 5, profile: 'brand fan', weight: 2, budget: [45, 95], items: [1, 2], patience: 1,
+        likes: { kota_quarter: 3, slap_chips: 2.5, cold_drink: 2 } },
     ],
   },
 
