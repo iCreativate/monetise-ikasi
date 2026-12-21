@@ -52,7 +52,7 @@ export const SPAZA_BUSINESS = {
     minItems: 1,
     maxItems: 4,
     lostSaleReputation: 0.4, // reputation lost when a customer finds nothing they wanted
-    saleReputation: 0.25,    // reputation is rounded daily after decay, so smaller gains vanish
+    saleReputation: 0.25,    // per paid customer; the daily decay is 0.3 once anyone is hired
 
     maxInside: 6,            // customers inside the shop at once (browsing + at the counter); capped by browse + counter spots
     browseTicks: [30, 70],   // time spent looking at a shelf before deciding

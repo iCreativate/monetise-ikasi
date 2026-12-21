@@ -451,12 +451,16 @@ function processDayCycle(dt) {
       G.uiDirty = true;
     }
 
-    // Reputation maintenance: Support office stabilizes reputation
+    // Reputation maintenance: Support office stabilizes reputation. Township
+    // sales move reputation by fractions, so business runs keep the fraction
+    // and the owner alone does not count as a hire.
+    const roundRep = G.businessRun ? (x => x) : Math.round;
+    const hasHires = G.businessRun ? G.agents.some(a => !a.isCEO) : G.agents.length > 0;
     if (hasSupportStaffed()) {
-      G.reputation = Math.round(Math.min(100, G.reputation + ECONOMY.support_rep_gain));
-    } else if (G.agents.length > 0) {
+      G.reputation = roundRep(Math.min(100, G.reputation + ECONOMY.support_rep_gain));
+    } else if (hasHires) {
       // Only decay if the player has hired anyone (don't punish empty studios)
-      G.reputation = Math.round(Math.max(0, G.reputation - ECONOMY.support_rep_decay));
+      G.reputation = roundRep(Math.max(0, G.reputation - ECONOMY.support_rep_decay));
     }
 
     // Update Data Lab efficiency bonus for agents

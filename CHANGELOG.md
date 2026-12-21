@@ -186,6 +186,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - The owner no longer serves spaza customers in township runs (`servesSpaza` in `src/simulation.js` matched the owner, who has no business). Measured effect: the spaza goes from about +R9 to about −R12 a day (`docs/balance.md`); balancing follows separately.
 - The spaza's "Today" expenses show only the shop's own costs (R120 at level 1), the same share its ledger books at day close, instead of every business's costs (R315 with a level 1 Kota). New `shopDailyCosts()` in `src/simulation.js`.
 - Kota sales now earn XP and count towards missions and achievements (customers served, takings, best day, profitable days, days trading). Only the spaza's ledger was read before. Day-count goals use the business with the most days, so they are not doubled.
+- Township reputation keeps its fractions at day close. It was rounded to a whole number every day, which wiped out the 0.25 a paid customer adds, and the owner alone counted as a hire for the daily decay. Measured: a spaza's reputation now climbs from about 35 to 43 over 12 days. Office runs are unchanged.
 
 ### Fixed
 - Spaza runs no longer fire the office game's random events (angel and VC offers, grants, floods, sweat-equity hires). They paused the game with an office dialog around day 13 and moved cash and staff outside the shop ledger. Set by `officeEvents: false` on the spaza; office runs keep them.

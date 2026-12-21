@@ -8,7 +8,7 @@ Two tools. `tools/township-measure.mjs` measures the township businesses by play
 node tools/township-measure.mjs --days 12 --business both   # spaza | kota | both
 ```
 
-Starts a static server and headless Chrome (needs Google Chrome and python3; set `CHROME` for another binary), starts a fresh township game and plays it the way an attentive player would: buy, buy all equipment, stock, hire one person, open, and restock every morning. The Kota's unlock and price are covered by injected cash so its trading can be measured on its own. The simulation is stepped directly at in-game speed 4 (`simulationTick(4)`, 150 steps a day). Per day it prints each business's customers, revenue, cost of sales, running costs and net profit, plus any cash that moved outside every business's books. Customer arrivals are random: compare averages over several days.
+Starts a static server and headless Chrome (needs Google Chrome and python3; set `CHROME` for another binary), starts a fresh township game and plays it the way an attentive player would: buy, buy all equipment, stock, hire one person, open, and restock every morning. The Kota's unlock and price are covered by injected cash so its trading can be measured on its own. The simulation is stepped directly at in-game speed 4 (`simulationTick(4)`, 150 steps a day). Per day it prints reputation and each business's customers, revenue, cost of sales, running costs and net profit, plus any cash that moved outside every business's books. Customer arrivals are random: compare averages over several days.
 
 ### Baseline (22 Dec 2026, before the stabilisation fixes)
 
@@ -28,6 +28,7 @@ Starts a static server and headless Chrome (needs Google Chrome and python3; set
 | Run | Customers a day | Revenue a day | Net a day |
 |-----|-----------------|---------------|-----------|
 | Spaza only, after the owner stopped serving customers (12 days) | 5.4 paid of 8.2 | R336 | **−R12** |
+| Spaza only, after reputation stopped being rounded each day (12 days) | 5.4 paid of 8.3 | R307 | **−R19** (reputation 35 → 43) |
 
 - The owner had been serving about one customer a day for free. Without that the spaza loses a little every day it trades, so it needs balancing (stabilisation phase 3).
 

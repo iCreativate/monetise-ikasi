@@ -180,6 +180,7 @@ for (let d = 0; d < DAYS; d++) {
     return {
       day: startDay,
       cash: Math.round(G.money),
+      reputation: Math.round(G.reputation * 10) / 10,
       offBooks: Math.round((G.money - cashBefore - booked) * 100) / 100,
       projects: G.projects?.length || 0,
       gameOver: G.gameOver,
@@ -194,7 +195,7 @@ for (let d = 0; d < DAYS; d++) {
   days.push(row);
   const s = row.spaza;
   const k = row.food.kota_takeaway;
-  console.log(`day ${row.day}  cash R${row.cash} (off the books R${row.offBooks})` +
+  console.log(`day ${row.day}  cash R${row.cash}  reputation ${row.reputation} (off the books R${row.offBooks})` +
     (s ? `  spaza: ${s.paid}/${s.arrived} paid, rev R${s.revenue}, cogs R${s.cogs}, costs R${s.expenses}, net R${s.net}` : '') +
     (k ? `  kota: ${k.sales} sales, rev R${k.revenue}, cogs R${k.cogs}, costs R${k.expenses}, net R${k.net}` : ''));
   if (row.gameOver) break;
