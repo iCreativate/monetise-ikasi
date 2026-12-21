@@ -177,6 +177,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 ### Performance
 - Graphics setting (Settings → Graphics: Auto, Fast, Smooth), stored on the device. Fast draws world sprites, props, characters and the ground with low image-smoothing quality; Auto picks Fast on touch screens. With the CPU throttled 4× (mid-range Android estimate), the median frame went from 33 ms to 17 ms. Smooth keeps the previous look.
 
+### Stabilisation
+- `tools/township-measure.mjs`: plays a fresh township game in headless Chrome as an attentive player and prints each business's daily books, plus cash that moved outside them. Baseline in `docs/balance.md`: the spaza makes about +R9 a day; the Kota at level 1 loses about R90–170 a day because only about 5 of its 19 expected customers can appear (its 6-character roster allows one copy of each on the map).
+
 ### Fixed
 - Spaza runs no longer fire the office game's random events (angel and VC offers, grants, floods, sweat-equity hires). They paused the game with an office dialog around day 13 and moved cash and staff outside the shop ledger. Set by `officeEvents: false` on the spaza; office runs keep them.
 - Spaza runs no longer show "Tech Tree: … unlocked!" toasts for office rooms that cannot be built there. The unlock bookkeeping itself still runs.
