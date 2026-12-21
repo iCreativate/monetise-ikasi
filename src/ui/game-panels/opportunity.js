@@ -136,10 +136,11 @@ function build(view, entry) {
     [S.total, formatMoney(startupCost(entry, plot, 'available'))],
   ]).root);
 
-  if (def) {
+  const menu = def?.menu || entry.products;
+  if (def?.products) {
     view.append(section(S.products), el('div', 'mi-note', fill(S.spazaProducts, { n: def.products.length })));
-  } else if (entry.products) {
-    view.append(section(S.menu), pairs(entry.products.map(p => [p.name, formatMoney(p.price)])).root);
+  } else if (menu) {
+    view.append(section(S.menu), pairs(menu.map(p => [p.name, formatMoney(p.price)])).root);
   } else {
     view.append(section(S.services), pairs(entry.services.map(x => [
       `${x.name} · ${fill(S.serviceTime, { minutes: x.minutes })}`, formatMoney(x.price),
