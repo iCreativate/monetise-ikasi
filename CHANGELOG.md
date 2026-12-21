@@ -198,7 +198,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - Loan debt was only mentioned in toasts. The Businesses panel now shows a debt line with the weekly interest rate while the player owes money.
 
 ### Removed
-- None.
+- Upstream's Google Analytics (`G-R20WE1ZBV4`), Umami and Fathom scripts from `index.html`: they sent Monetise iKasi players' visits and game events to TeamDay's accounts. `trackEvent` stays as a no-op hook for the game's own analytics later.
+- `CNAME` (`tycoon.teamday.ai`): a GitHub Pages deploy would have claimed upstream's domain. Add a new one when the game has its own domain.
 
 ## Baseline — upstream Business Tycoon
 

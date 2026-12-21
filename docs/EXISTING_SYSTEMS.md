@@ -131,8 +131,9 @@ Avatar images under `assets/team/` are **hire-card portraits**, not world sprite
 
 | Item | Location | Notes |
 |------|----------|-------|
-| Google Analytics | `index.html` | Upstream ID — remove/replace for Monetise |
-| Umami / Fathom | `index.html` | Upstream — remove/replace |
+| Google Analytics | `index.html` | Upstream ID removed. No analytics script is loaded until Monetise iKasi has its own |
+| Umami / Fathom | `index.html` | Upstream IDs removed. `trackEvent` in `src/game.js` stays and does nothing without a script |
+| `CNAME` | repo root | Removed (it pointed GitHub Pages at upstream's `tycoon.teamday.ai`); add one when the game has its own domain |
 | EvolC / Claude CEO agent | `.mcp.json`, `.claude/` | Upstream tooling — ignore or delete later; not runtime-critical |
 
 ---

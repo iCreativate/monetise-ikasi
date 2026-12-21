@@ -4,7 +4,7 @@
 
 import { START_MONEY, WIN_REVENUE, BANKRUPTCY_THRESHOLD, ECONOMY } from './config.js';
 
-// ─── Analytics helper (Umami custom events) ────────────────
+// ─── Analytics helper (Umami custom events; no-op until an analytics script is added) ──
 export function trackEvent(name, data) {
   try { if (typeof umami !== 'undefined') umami.track(name, data); } catch(e) {}
 }
