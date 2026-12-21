@@ -50,7 +50,7 @@ DIRS = ['S', 'SW', 'W', 'NW', 'N', 'NE', 'E', 'SE']
 # filename suffix -> character id (matched visually, docs/KOTA_CAST.md)
 SHEETS = {
     '_7d815d9d': 'emp_kota_fj_cashier_f',
-    '_aeccfab4': 'emp_kota_fj_cook_cap',
+    '_5d68cb42': 'emp_kota_fj_cook_cap',
     '_f833d7b8': 'emp_kota_fj_prep_braids',
     '_d584572a': 'emp_kota_fj_cashier_m',
     '_d3e9b22d': 'emp_kota_fj_prep_gloves',
@@ -59,9 +59,7 @@ SHEETS = {
     '_ffd8de39': 'emp_kota_fj_kitchen_beanie',
 }
 
-WARNINGS = {
-    'emp_kota_fj_cook_cap': 'walk: tongs appear in only some source frames (prop pop-in); regenerate the sheet',
-}
+WARNINGS = {}
 
 
 def even(n):
@@ -211,13 +209,14 @@ def main():
         walk = export_character(cid, matches[0])
 
         entry = data['characters'][cid]
-        states = {'walk': walk}
-        states.update(entry.get('states', {}))
+        states = dict(entry.get('states', {}))
+        states['walk'] = walk
         entry['states'] = states
         entry['identity'] = 'confirmed-visual'
         entry['missing'] = [m for m in entry.get('missing', []) if m != 'walk']
-        if cid in WARNINGS and WARNINGS[cid] not in entry.get('warnings', []):
-            entry.setdefault('warnings', []).append(WARNINGS[cid])
+        entry['warnings'] = [w for w in entry.get('warnings', []) if 'tongs' not in w]
+        if cid in WARNINGS and WARNINGS[cid] not in entry['warnings']:
+            entry['warnings'].append(WARNINGS[cid])
         if cid in cast_by_id:
             note = cast_by_id[cid].get('note', '')
             add = ' Walk cycle registered by p9-kota-fj-walk.py (21 Dec 2026); re-run p9 after any p3-export.'

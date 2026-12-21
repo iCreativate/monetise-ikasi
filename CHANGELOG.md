@@ -128,7 +128,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - **Save version 6** adds `ledgers` and staff `businessId`; older saves load with every employee at the spaza. After a reload the Kota's staff start at its door. The Kota does not trade while the player is away but its daily costs are charged. Service worker cache bumped to v0.22.
 
 ### Kota food-joint staff walk cycles
-- **Walk cycles for all eight food-joint staff** (`emp_kota_fj_*`), cut by `tools/asset-audit/p9-kota-fj-walk.py` from the new 8-direction × 6-frame sheets in `monetise-ikasi-artwork/characters/animations/new animations/` and registered as `states.walk` in `characters.json`. Static poses stay as the idle fallback; idle, work, sit and rest still do not exist. One centered sheet (`emp_kota_fj_prep_braids`) is cut by alpha bounds, not a uniform grid. Known flaw: Thabo's tongs pop in and out between source frames.
+- **Walk cycles for all eight food-joint staff** (`emp_kota_fj_*`), cut by `tools/asset-audit/p9-kota-fj-walk.py` from the new 8-direction × 6-frame sheets in `monetise-ikasi-artwork/characters/animations/new animations/` and registered as `states.walk` in `characters.json`. Static poses stay as the idle fallback; idle, work, sit and rest still do not exist. One centered sheet (`emp_kota_fj_prep_braids`) is cut by alpha bounds, not a uniform grid. Thabo's walk sheet was replaced with the regenerated `#_Thabo_—_Corrected_Walking_5d68cb42.png` (consistent tongs across all 48 frames).
 - `src/character-anim.js`: frame-boundary snap so 6-frame cycles time evenly at 0.9 s (floating-point accumulation slipped one tick per cycle).
 
 ### Kota franchise flagship (stage 5)
