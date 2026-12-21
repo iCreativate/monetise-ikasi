@@ -30,7 +30,7 @@ import { showToast } from './ui/toast.js';
 import { initHudPopovers } from './ui/hud-popover.js';
 import { aiCeoTick, toggleAiCeo, enableAiCeo } from './ai-ceo.js';
 import { TOWNSHIP_WORLD } from './world-config.js';
-import { isTownshipEnabled, getTownshipPlan, buildTownshipMap, startTownship, updateWorld, selectWorld, getStartCamera, syncAllPremisesLayouts, getPremisesRoom } from './world.js';
+import { isTownshipEnabled, getTownshipPlan, buildTownshipMap, startTownship, updateWorld, selectWorld, getStartCamera, syncAllPremisesLayouts, staffArrivalPoint } from './world.js';
 import { SPAZA_BUSINESS, restoreBusiness } from './business.js';
 import { KOTA_BUSINESS } from './business-config.js';
 import { foodDef } from './food.js';
@@ -222,11 +222,11 @@ function beginRun(companyType, restored = null) {
   G.ceo = ceo;
   const staffSpawn = { x: ceoLp.x + 3, y: ceoLp.y + 1 };
   if (township && restored && (restored.business || Object.keys(G.ledgers).length || restored.staff.length)) {
-    // Staff of another business (a Kota cook) start at their own premises' door.
+    // Staff of another business (a Kota cook) start outside their own premises and walk in.
     restoreBusiness(restored.business, restored.staff, s => {
-      const door = s.businessId && s.businessId !== restored.business?.businessId
-        && getPremisesRoom(s.businessId)?.doors?.[0];
-      return door ? { x: door.x, y: door.y } : staffSpawn;
+      const arrival = s.businessId && s.businessId !== restored.business?.businessId
+        && staffArrivalPoint(s.businessId, foodDef(s.businessId)?.staffArrivalSteps || 0);
+      return arrival || staffSpawn;
     }, s => foodDef(s.businessId)?.staff?.[s.roleKey]?.station || null);
     showBusinessButton();
   }
@@ -597,7 +597,8 @@ loadCharacterLibrary().then(ok => {
   if (!ok) return;
   const kotaStaff = Object.values(KOTA_BUSINESS.staff);
   characterLibrary.preload([SPAZA_BUSINESS.assistant.characterId, ...kotaStaff.map(s => s.characterId).filter(Boolean)]);
-  characterLibrary.preload(kotaStaff.flatMap(s => (s.cast || []).map(c => c.characterId)), ['static']);
+  // Cast members with a walk cycle walk in from the pavement before taking their post.
+  characterLibrary.preload(kotaStaff.flatMap(s => (s.cast || []).map(c => c.characterId)), ['static', 'walk']);
   // Customers only ever walk or stand on their own neutral walk frame.
   characterLibrary.preload([...SPAZA_BUSINESS.customers.roster, ...KOTA_BUSINESS.customers.roster].map(r => r.characterId), ['walk']);
   characterLibrary.preload(KOTA_BUSINESS.customers.staticRoster.map(r => r.characterId), ['static']);

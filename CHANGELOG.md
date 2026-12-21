@@ -136,7 +136,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - **Load failures:** if a character's atlas fails to load, the animator draws that character's own idle or static pose and logs the failed path once.
 - `tools/character-anim-test.mjs`: timing checks for every view an atlas has, plus checks for the eight-direction mapping, each staff member's own atlas, stopping on the static pose, and the load-failure stand-in.
 - **Limits:**
-  - Food-joint staff are still placed straight onto their posts (the kitchen interior is not walkable), so they do not yet walk in play.
+  - The walk ends at the door: the kitchen interior is not walkable, so from there staff are placed on their post.
+- **Staff walk in:** Kota staff with a walk cycle, when hired or restored from a save, now appear on the pavement `staffArrivalSteps` (5) grid steps from the door (`staffArrivalPoint` in `src/world.js`). They walk to the door with the existing pathfinding, then take their post (`Agent.returnToStation`). Static-only staff, or any case without loaded character data or a path, are placed as before. While walking in they are not yet on shift. The cast's walk sheets are now preloaded. Service worker cache bumped to v0.23.
   - Five of the eight walk sheets dress the character differently from their static pose (`docs/KOTA_CAST.md`).
 - `src/character-anim.js`: frame-boundary snap so 6-frame cycles time evenly at 0.9 s (floating-point accumulation slipped one tick per cycle).
 

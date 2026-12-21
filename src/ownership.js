@@ -22,7 +22,7 @@ import {
 import { createBusinessLedger, hireAssistant, hasStaffRole } from './business.js';
 import { createFoodBusiness, hireFoodStaff } from './food.js';
 import { getActivePlan } from './floorplan.js';
-import { syncPremisesLayout, ensurePremises, getPremisesRoom } from './world.js';
+import { syncPremisesLayout, ensurePremises, getPremisesRoom, staffArrivalPoint } from './world.js';
 import { requestSave } from './save-events.js';
 
 // Everything the purchase sheet needs to explain whether a business can be bought.
@@ -116,10 +116,10 @@ export function hireStaff(id, roleKey = null) {
   if (!check.ok) return check;
   const lp = getActivePlan()?.lobbyPos || { x: 10, y: 18 };
   const spawn = { x: lp.x + 3, y: lp.y + 1 };
-  // Food staff arrive at their own premises' door.
-  const door = check.roleKey && getPremisesRoom(id)?.doors?.[0];
+  // Food staff arrive on the pavement outside their own premises and walk in.
+  const arrival = check.roleKey && staffArrivalPoint(id, check.def.staffArrivalSteps || 0);
   const agent = check.roleKey
-    ? hireFoodStaff(id, check.def, check.roleKey, door ? { x: door.x, y: door.y } : spawn, check.characterId)
+    ? hireFoodStaff(id, check.def, check.roleKey, arrival || spawn, check.characterId)
     : hireAssistant(check.def, spawn);
   logTransaction(id, 'hire', 0, agent.name);
   G.uiDirty = true;

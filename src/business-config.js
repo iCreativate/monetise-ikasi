@@ -196,6 +196,7 @@ export const KOTA_BUSINESS = {
   model: 'food',
   premisesRoom: 'kota_kitchen',
   utilitiesPerDay: 35,       // gas and electricity for the fryers, charged every day the shop is owned
+  staffArrivalSteps: 5,      // new and returning staff appear this many pavement steps from the door and walk in
 
   // Staff roles. Wages match AGENT_SALARY and the catalogue (where each
   // role's premises level and needed equipment are set).

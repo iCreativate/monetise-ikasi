@@ -52,7 +52,7 @@ Premises level 2 costs R18,000 once total takings reach R60,000 (Businesses → 
 
 ### Staff at fixed stations
 
-Image 4 has room for people only behind the counter and inside the window, so every food-joint role is posted at a station (`stations` in the `kota_2` theme) and never walks. A posted employee stands in the static pose, shows `working` while busy, and takes no breaks. The level 1 cook (Sipho) moves to the grill after the renovation.
+Image 4 has room for people only behind the counter and inside the window, so every food-joint role is posted at a station (`stations` in the `kota_2` theme). Staff with a walk cycle walk from the pavement to the door when they are hired or a save is loaded; from there they are placed on their post (the interior is not walkable). A posted employee stands in the static pose, shows `working` while busy, and takes no breaks. The level 1 cook (Sipho) moves to the grill after the renovation.
 
 | Role | Station | Hire needs | Cast | Effect |
 |---|---|---|---|---|
@@ -136,7 +136,7 @@ Save version 6 stores `ledgers` (one per food business) and each staff member's 
 
 - **No idle trading.** The Kota sells only while the game runs. Time away charges its daily costs (rent, wage, utilities) but earns nothing, so a long absence costs money. The spaza's idle income is unchanged.
 - **Ingredients do not spoil.** The catalogue lists `perishableDays`, but nothing uses them yet.
-- **Limited animation for the food-joint cast.** The eight food-joint staff now have walk cycles (registered 21 Dec 2026, `tools/asset-audit/p9-kota-fj-walk.py`), but they are posted at stations so they stand still while working; idle, work and rest clips still do not exist, and static customers fade in and out instead of walking. Missing shots are listed in `docs/CHARACTER_MISSING_SHOTS.md`.
+- **Limited animation for the food-joint cast.** The eight food-joint staff now have walk cycles (registered 21 Dec 2026, `tools/asset-audit/p9-kota-fj-walk.py`), in all eight directions, but they walk only from the pavement to the door and stand still at their station while working; idle, work and rest clips still do not exist, and static customers fade in and out instead of walking. Missing shots are listed in `docs/CHARACTER_MISSING_SHOTS.md`.
 - **The cook's pose.** Sipho stands at his station in the idle pose while cooking; there is no cooking animation.
 - **No seating.** The tables in image 4 are scenery; dine-in is planned as a self-service stand in a later stage.
 - No product art: the menu and ingredients are text.

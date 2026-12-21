@@ -97,6 +97,33 @@ export function getPremisesRoom(businessId) {
   return getRoomInstances().find(r => r.premisesOf === businessId) || null;
 }
 
+// Where a member of a business's staff appears before walking in: a walkable
+// tile outside the premises, up to `steps` grid steps from its door (the
+// door itself when nothing outside is reachable).
+export function staffArrivalPoint(businessId, steps) {
+  const room = getPremisesRoom(businessId);
+  const door = room?.doors?.[0];
+  if (!door) return null;
+  const walk = getWalkable();
+  const inside = (x, y) => x >= room.x && x < room.x + room.w && y >= room.y && y < room.y + room.h;
+  const seen = new Set([door.y * MAP_W + door.x]);
+  let ring = [{ x: door.x, y: door.y }], best = null;
+  for (let d = 0; d < steps && ring.length; d++) {
+    const next = [];
+    for (const p of ring) {
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const x = p.x + dx, y = p.y + dy;
+        if (x < 0 || x >= MAP_W || y < 0 || y >= MAP_H || !walk[y]?.[x] || seen.has(y * MAP_W + x)) continue;
+        seen.add(y * MAP_W + x);
+        next.push({ x, y });
+      }
+    }
+    ring = next;
+    best = ring.find(p => !inside(p.x, p.y)) || best;
+  }
+  return best || { x: door.x, y: door.y };
+}
+
 // Moves a business's premises to the footprint of its current level
 // (after an upgrade or when a save is loaded). renovate: the shop is closed
 // to customers while it is rebuilt. Returns true when the room changed.

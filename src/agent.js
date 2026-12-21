@@ -16,6 +16,18 @@ import { getWalkable, getRoomInstances } from './map.js';
 import { G } from './game.js';
 import { getTechEfficiencyBonus } from './events.js';
 import { showToast } from './ui/toast.js';
+import { characterLibrary } from './character-anim.js';
+
+function insideRoom(r, p) {
+  const x = Math.round(p.x), y = Math.round(p.y);
+  return !!r && x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h;
+}
+
+// Only someone with their own walk cycle is moved on foot to a post; static-only
+// characters (or any, while the character data is not loaded) are placed.
+function walksInOwnArt(characterId) {
+  return !!characterId && characterLibrary.ready && !!characterLibrary.info(characterId)?.states?.walk;
+}
 
 /** Build a Set of "x,y" keys for tiles occupied by other agents (rounded positions). */
 function getOccupiedTiles(excludeAgent) {
@@ -165,10 +177,18 @@ export class Agent {
 
   // stationRoom is a room type key; true when the agent is at (or heading to) one of its work positions.
   returnToStation() {
-    // A fixed post in their own premises' layout: placed there, never walked
-    // to (static-only characters cannot walk), even while builders are in.
+    // A fixed post in their own premises' layout. Posts stand inside the shop
+    // art, off the walkable grid: staff who can walk come to the door on foot
+    // and take the post from there; everyone else is placed straight on it.
     const own = this.businessId && getRoomInstances().find(r => r.typeKey === this.stationRoom && r.premisesOf === this.businessId);
     const post = this.station && own?.stations?.[this.station];
+    const door = own?.doors?.[0];
+    if (post && door && !insideRoom(own, this) && walksInOwnArt(this.characterId) && this.moveTo(door.x, door.y)) {
+      this.posted = false;
+      this.toPost = true;
+      return true;
+    }
+    this.toPost = false;
     this.posted = !!post;
     if (post) {
       this.x = post.x;
@@ -329,7 +349,10 @@ export class Agent {
           this.bobY = Math.sin(this.frame * 0.4) * 2;
         } else {
           this.bobY = 0;
-          if (this.task) {
+          if (this.toPost) {
+            // at the premises door: take the post
+            this.returnToStation();
+          } else if (this.task) {
             // Arrived at work — nudge to adjacent tile if someone is already here
             const occupied = getOccupiedTiles(this);
             if (occupied.has(`${Math.round(this.x)},${Math.round(this.y)}`)) {

@@ -117,7 +117,8 @@ export const INTERIOR_THEMES = {
   // 9 x 10; the kitchen is behind the order counter (ly 2), the takeaway
   // window strip at the front left (ly 6-7), the pavement on ly 8-9.
   //   stations:           fixed posts for staff, by the role's station key
-  //                       (may be between tiles: posted staff never walk)
+  //                       (may be between tiles and off the walkable grid:
+  //                       staff with a walk cycle walk to the door, then take it)
   //   staticCustomerTiles where customers without a walk cycle appear,
   //                       order, wait and pay (the inside counter and the
   //                       window); walking customers use customerTiles
