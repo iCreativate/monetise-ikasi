@@ -194,6 +194,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - Spaza customers free the counter sooner: the wrap-up after paying is `wrapUpTicks` (12, was a fixed 30) and customers queuing outside the kiosk re-check every `counterRetryTicks` (15, was 30). Office visitors are unchanged.
 - **Level 1 businesses now make a profit (stabilisation phase 3).** Spaza counter lines [32, 28, 24] → [16, 12, 10] ticks. Kota hatch lines [28, 24] → [18, 14], collection 20 → 12, up to 14 customers on the map (was 8) and up to 3 copies of a character (was 1). Prices and costs are unchanged. Measured over 12 days with one employee each: spaza about +R80 a day alone, Kota about +R60 alone, together +R39 and +R57 (were −R11 and −R162). See `docs/balance.md`.
 - `tools/township-measure.mjs` prints why spaza customers left.
+- Service worker cache bumped to v0.25.
 
 ### Fixed
 - Spaza runs no longer fire the office game's random events (angel and VC offers, grants, floods, sweat-equity hires). They paused the game with an office dialog around day 13 and moved cash and staff outside the shop ledger. Set by `officeEvents: false` on the spaza; office runs keep them.
