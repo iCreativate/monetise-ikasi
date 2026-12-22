@@ -34,6 +34,10 @@ Nothing is multiplied: takings are menu prices, cost of goods is the average ing
 
 A quarter kota (R30) costs R10.70 in ingredients and a full house kota (R55) costs R21.80. With the shop's R195 a day in fixed costs, it breaks even at about 10 quarter kotas a day.
 
+### At the hatch
+
+The hatch has two spots and seven waiting spots. A customer walks in from the street without reserving a spot and takes a free hatch spot when they get there; otherwise they wait, leaving two waiting spots free for customers whose food is being made. After ordering, a customer whose order is already cooking stays at the hatch; one whose order is still waiting for the cook steps aside and comes back to collect. Holding a hatch spot during the long walk in, or walking aside and back for food that is nearly ready, kept the hatch busy without serving anyone.
+
 ### Upgrades
 
 - Second fryer (R3,000, R10 a day): each cook works on two orders at once (`prepSlots`).

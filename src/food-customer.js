@@ -28,6 +28,9 @@ import {
 } from './food.js';
 
 const QUEUE_CHECK_TICKS = 12;
+// Waiting spots a queuing customer leaves free, so someone whose food is
+// cooking can step aside and clear the hatch for the next order.
+const FOOD_WAIT_KEPT = 2;
 const WAIT_STATES = new Set(['queuing', 'at_hatch', 'ordering', 'waiting_food', 'to_collect']);
 
 function canWalk(id) {
@@ -109,6 +112,30 @@ export class FoodCustomer extends Visitor {
     return this._at(pos) || this.moveTo(pos.x, pos.y);
   }
 
+  // Walks in from the street towards the hatch without holding a spot: the
+  // walk is long, and a held hatch would turn away customers already queuing.
+  _approach(pos) {
+    this.spot = null;
+    this.spotKind = 'approach';
+    this.faceTile = { x: pos.x, y: pos.y - 1 };
+    return this._at(pos) || this.moveTo(pos.x, pos.y);
+  }
+
+  // At the hatch area: a free hatch spot, else a place to wait, else queue on the spot.
+  _claimOnArrival() {
+    const hatch = this._freeSpot('hatch');
+    if (hatch && this._goTo(hatch, 'hatch')) {
+      if (this._at(hatch)) this._setState('at_hatch');
+      return;
+    }
+    const free = (this.targetRoom.waitPositions || []).filter(p => !this._spotTaken(p));
+    const wait = free.length > FOOD_WAIT_KEPT ? free[0] : null;
+    if (wait) this._goTo(wait, 'wait');
+    else { this.spot = null; this.spotKind = null; }
+    this._setState('queuing');
+    if (Math.random() < 0.4) this.say(pick(this.def.strings.customerQueue), 80);
+  }
+
   _setState(state) {
     this.state = state;
     this.stateTimer = 0;
@@ -181,7 +208,8 @@ export class FoodCustomer extends Visitor {
     switch (this.state) {
       case 'arriving': {
         if (walking) break;
-        if (this.spotKind === 'hatch' && this._at(this.spot)) this._setState('at_hatch');
+        if (this.spotKind === 'approach') this._claimOnArrival();
+        else if (this.spotKind === 'hatch' && this._at(this.spot)) this._setState('at_hatch');
         else {
           this._setState('queuing');
           if (Math.random() < 0.4) this.say(pick(def.strings.customerQueue), 80);
@@ -214,8 +242,10 @@ export class FoodCustomer extends Visitor {
           if (taker) taker.say(fill(pick(lines), { total }), 90);
         }
         if (this.stateTimer >= orderPause + replyPause) {
-          // Step aside so the next customer can order; a fixed customer waits where they are.
-          const aside = this.fixed ? null : this._freeSpot('wait');
+          // Step aside so the next customer can order, unless the food is
+          // already on: walking aside and back holds the hatch longer than
+          // the cooking. A fixed customer waits where they are.
+          const aside = this.fixed || this.order.state !== 'queued' ? null : this._freeSpot('wait');
           if (aside) this._goTo(aside, 'wait');
           this._setState('waiting_food');
         }
@@ -314,9 +344,8 @@ export function spawnFoodCustomer(businessId, def, room) {
   if (!profile) return null;
   const v = new FoodCustomer(businessId, def, room, profile);
   if (!v.spawnAtStreet(v.streetEntries)) return null;
-  const hatch = v._freeSpot('hatch');
-  const target = hatch ? ['hatch', hatch] : ['wait', v._freeSpot('wait')];
-  if (!target[1] || !v._goTo(target[1], target[0])) return null;
+  const hatch = room.customerPositions?.[0];
+  if (!hatch || !v._approach(hatch)) return null;
   G.visitors.push(v);
   return v;
 }
