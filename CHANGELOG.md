@@ -210,6 +210,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - Customers react: above the market price fewer take an item (each customer has their own limit, tuned so the market price is the most profitable price per item), footfall follows the business's price level, and reputation per sale rises with fair prices and falls when prices are more than about 17% over market. Lower prices let a customer's budget buy more. This works the same live and while away. A Kota order is charged the price shown when it was ordered.
 - Save version 8 adds the prices; older saves load at market prices (`docs/SAVE_SYSTEM.md`).
 - `tools/pricing-test.mjs` (14 tests, including the profit by price level); `tools/finance-check.mjs --price-share` checks in the real game that every sale is charged at the player's prices and that prices survive a reload. At market prices the measured profit is unchanged (`docs/balance.md`).
+- Service worker cache bumped to v0.27.
 
 ### Fixed
 - Spaza runs no longer fire the office game's random events (angel and VC offers, grants, floods, sweat-equity hires). They paused the game with an office dialog around day 13 and moved cash and staff outside the shop ledger. Set by `officeEvents: false` on the spaza; office runs keep them.
