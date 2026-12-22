@@ -203,6 +203,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - Save version 7: adds the history; older saves keep their lifetime running costs, and the split by line starts at the next day close (`docs/SAVE_SYSTEM.md`).
 - `tools/finance-test.mjs` (11 tests) and `tools/finance-check.mjs` (headless game: daily and total cash reconciliation, charge equals the cost lines, wages equal salaries, a closed Kota still pays, stock reconciliation, history survives a reload). New `docs/FINANCE.md`.
 - **Financial dashboard** in Businesses → Manage: money today (takings, stock bought, capital, running costs due, cash), today's profit and loss line by line (gross profit, wages, rent, utilities, upkeep, net), yesterday, the last 30 days (a profit or loss bar per day, improving / steady / falling trend, best and worst day, totals), investment, and lifetime figures by cost line. Strings in `src/ui-config.js`.
+- Service worker cache bumped to v0.26 (precaches `src/finance.js`).
 
 ### Fixed
 - Spaza runs no longer fire the office game's random events (angel and VC offers, grants, floods, sweat-equity hires). They paused the game with an office dialog around day 13 and moved cash and staff outside the shop ledger. Set by `officeEvents: false` on the spaza; office runs keep them.
