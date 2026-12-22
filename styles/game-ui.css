@@ -314,6 +314,17 @@ body.mi-sheet-open .mi-nav {
 .mi-kv-val.neg, .mi-root .neg { color: var(--mi-bad); }
 .mi-kv-val.pos { color: var(--mi-good); }
 
+/* Daily net profit: one column per closed day, profit up from the middle line, loss down. */
+.mi-bars {
+  display: flex; align-items: stretch; gap: 0.12em; height: 4.6em; padding: 0.3em 0.5em;
+  background: #fff; border: 0.14em solid var(--mi-line); border-radius: 0.8em;
+  background-image: linear-gradient(to bottom, transparent calc(50% - 0.5px), #e9d3a8 calc(50% - 0.5px), #e9d3a8 calc(50% + 0.5px), transparent calc(50% + 0.5px));
+}
+.mi-day-col { position: relative; flex: 1 1 0; min-width: 0.2em; max-width: 1.2em; }
+.mi-day-bar { position: absolute; left: 0; right: 0; border-radius: 0.15em; }
+.mi-day-bar.pos { bottom: 50%; background: var(--mi-good); }
+.mi-day-bar.neg { top: 50%; background: var(--mi-bad); }
+
 .mi-alert-row {
   display: flex; align-items: center; flex-wrap: wrap; gap: 0.4em;
   padding: 0.45em 0.6em; border-radius: 0.8em;

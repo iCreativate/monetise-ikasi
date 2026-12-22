@@ -12,6 +12,8 @@ import { getDashboard, formatCents } from '../../business.js';
 import { isFoodBusiness, getFoodDashboard } from '../../food.js';
 import { getCatalogEntry, premisesLevels } from '../../business-registry.js';
 import { getPortfolio, checkPremisesUpgrade } from '../../empire.js';
+import { businessHistory, COST_LINES } from '../../finance.js';
+import { FINANCE } from '../../business-config.js';
 import {
   buyEquipment, checkEquipmentPurchase, hireStaff, checkHire, openBusiness, closeBusiness, upgradePremises,
 } from '../../ownership.js';
@@ -139,21 +141,51 @@ function build(view, entry) {
   r.alertRow = alertRow;
   r.tradeRoot.append(alertRow);
 
-  r.tradeRoot.append(section(B.today));
+  // Money in and out today, then the day's profit and loss.
+  r.tradeRoot.append(section(S.moneyToday), el('div', 'mi-note', S.moneyIntro));
+  const money = keyValueList([
+    ['earned', S.earned], ['stock', S.stockSpent], ['capital', S.capitalSpent],
+    ['due', S.dueAtClose], ['cash', S.cashShared],
+  ]);
+  r.money = money.refs;
+  r.tradeRoot.append(money.root);
+
+  r.tradeRoot.append(section(S.profitToday));
   const today = keyValueList([
-    ['revenue', B.revenue], ['cogs', B.cogs], ['gross', B.gross],
-    ['expenses', B.expenses], ['net', B.net], ['sales', B.sales], ['lost', B.walkouts],
+    ['revenue', B.revenue], ['cogs', B.cogs], ['gross', S.grossProfit],
+    ['wages', S.wages], ['rent', S.rent], ['utilities', S.utilities], ['upkeep', S.upkeep],
+    ['net', S.netToday], ['sales', B.sales], ['lost', B.walkouts],
     ...(r.food ? [['wasted', S.wasted]] : []),
   ]);
   r.today = today.refs;
-  r.tradeRoot.append(today.root);
+  r.tradeRoot.append(today.root, el('div', 'mi-note', S.profitNote));
 
   r.tradeRoot.append(section(B.yesterday));
   r.noYesterday = el('div', 'mi-note', B.noYesterday);
-  const y = keyValueList([['revenue', B.revenue], ['expenses', B.expenses], ['net', B.net], ['sales', B.sales]]);
+  const y = keyValueList([
+    ['revenue', B.revenue], ['cogs', S.yesterdayCogs], ['costs', S.yesterdayCosts], ['net', B.net], ['sales', B.sales],
+  ]);
   r.y = y.refs;
   r.yList = y.root;
   r.tradeRoot.append(r.noYesterday, y.root);
+
+  // ── History ──
+  r.histTitle = section(null);
+  r.histLabel = el('span');
+  r.trend = chip('', 'neutral');
+  r.histTitle.append(r.histLabel, ' ', r.trend);
+  r.histEmpty = el('div', 'mi-note', S.historyEmpty);
+  r.bars = el('div', 'mi-bars');
+  r.barsKey = '';
+  r.trendNote = el('div', 'mi-note', fill(S.trendNote, { n: FINANCE.trendDays }));
+  const hist = keyValueList([
+    ['recent', fill(S.recentNet, { n: FINANCE.trendDays })], ['profitable', S.profitableDays],
+    ['best', S.bestDay], ['worst', S.worstDay], ['revenue', S.periodRevenue], ['costs', S.periodCosts],
+    ['stock', S.periodStock], ['capital', S.periodCapital],
+  ]);
+  r.hist = hist.refs;
+  r.histList = hist.root;
+  r.tradeRoot.append(r.histTitle, r.histEmpty, r.bars, r.trendNote, hist.root);
 
   r.closeBtn = button(S.closeButton, {
     variant: 'cream',
@@ -191,14 +223,65 @@ function build(view, entry) {
   view.append(r.premisesRoot);
 
   // ── Figures ──
-  view.append(section(S.figures));
+  view.append(section(S.capitalHeading));
+  const cap = keyValueList([
+    ['purchase', S.capitalPurchase], ['setup', S.capitalSetup], ['upgrades', S.capitalUpgrades],
+    ['premises', S.capitalPremises], ['invested', S.invested], ['value', S.value],
+  ]);
+  r.cap = cap.refs;
+  view.append(cap.root);
+
+  view.append(section(S.lifetimeHeading));
   const fig = keyValueList([
-    ['purchase', S.purchaseCost], ['invested', S.invested], ['value', S.value],
-    ['revenue', S.revenue], ['expenses', S.expenses], ['net', S.net],
-    ['employees', S.employees], ['upgrades', S.upgrades],
+    ['revenue', S.revenue], ['cogs', S.lifetimeCogs], ['gross', S.lifetimeGross],
+    ['wages', S.wages], ['rent', S.rent], ['utilities', S.utilities], ['upkeep', S.upkeep],
+    ['earlier', S.earlierCosts], ['costs', S.lifetimeCosts], ['net', S.net],
+    ['stock', S.lifetimeStock], ['employees', S.employees], ['upgrades', S.upgrades],
   ]);
   r.fig = fig.refs;
+  r.earlierRow = fig.refs.earlier.parentNode;
   view.append(fig.root);
+}
+
+// A bar per closed day: profit above the line, loss below.
+function drawBars(rows) {
+  const last = rows[rows.length - 1];
+  const key = last ? `${r.id}:${rows.length}:${last.day}:${last.netCents}` : '';
+  if (key === r.barsKey) return;
+  r.barsKey = key;
+  const peak = Math.max(1, ...rows.map(x => Math.abs(x.netCents)));
+  r.bars.replaceChildren(...rows.map(x => {
+    const col = el('div', 'mi-day-col');
+    const bar = el('div', `mi-day-bar ${x.netCents < 0 ? 'neg' : 'pos'}`);
+    bar.style.height = `${Math.max(2, Math.round(Math.abs(x.netCents) / peak * 50))}%`;
+    col.title = fill(S.barTitle, { day: x.day ?? '?', net: formatCents(x.netCents) });
+    col.append(bar);
+    return col;
+  }));
+}
+
+function refreshHistory() {
+  const h = businessHistory(r.id);
+  setText(r.histLabel, fill(S.history, { n: FINANCE.historyDays }));
+  r.histEmpty.hidden = h.days > 0;
+  r.bars.hidden = h.days === 0;
+  r.histList.hidden = h.days === 0;
+  r.trendNote.hidden = !h.trend;
+  r.trend.hidden = !h.trend;
+  if (h.trend) {
+    setText(r.trend, S.trend[h.trend]);
+    r.trend.setTone(h.trend === 'up' ? 'good' : h.trend === 'down' ? 'warn' : 'neutral');
+  }
+  if (!h.days) return;
+  drawBars(h.rows);
+  signedMoney(r.hist.recent, h.recentNetCents);
+  setText(r.hist.profitable, fill(S.profitableValue, { n: h.profitableDays, total: h.days }));
+  signedMoney(r.hist.best, h.bestNetCents);
+  signedMoney(r.hist.worst, h.worstNetCents);
+  setText(r.hist.revenue, formatCents(h.totals.revenueCents));
+  setText(r.hist.costs, formatCents(h.totals.expensesCents));
+  setText(r.hist.stock, formatCents(h.totals.purchasesCents));
+  setText(r.hist.capital, formatCents(h.totals.capitalCents));
 }
 
 function mount(view) {
@@ -245,10 +328,19 @@ function refreshTrading(p) {
   r.alertRow.classList.toggle('warn', low > 0);
 
   const t = d.today;
+  setText(r.money.earned, formatCents(t.revenueCents));
+  setText(r.money.stock, formatCents(t.purchasesCents));
+  setText(r.money.capital, formatCents(t.capitalCents || 0));
+  setText(r.money.due, formatCents(t.expensesCents));
+  signedMoney(r.money.cash, d.cashCents);
+
   setText(r.today.revenue, formatCents(t.revenueCents));
   setText(r.today.cogs, formatCents(t.cogsCents));
   signedMoney(r.today.gross, t.grossCents);
-  setText(r.today.expenses, formatCents(t.expensesCents));
+  setText(r.today.wages, formatCents(t.costs.wagesCents));
+  setText(r.today.rent, formatCents(t.costs.rentCents));
+  setText(r.today.utilities, formatCents(t.costs.utilitiesCents));
+  setText(r.today.upkeep, formatCents(t.costs.upkeepCents));
   signedMoney(r.today.net, t.netCents);
   setText(r.today.sales, t.sales);
   setText(r.today.lost, t.lostSales);
@@ -259,10 +351,12 @@ function refreshTrading(p) {
   r.yList.hidden = !yd;
   if (yd) {
     setText(r.y.revenue, formatCents(yd.revenueCents));
-    setText(r.y.expenses, formatCents(yd.expensesCents));
+    setText(r.y.cogs, formatCents(yd.cogsCents));
+    setText(r.y.costs, formatCents(yd.expensesCents));
     signedMoney(r.y.net, yd.netCents);
     setText(r.y.sales, yd.sales);
   }
+  refreshHistory();
 }
 
 function refreshPremises(p) {
@@ -314,12 +408,30 @@ function refresh() {
   r.openReason.hidden = canOpen || p.status === 'operational';
   setText(r.openReason, S.notReady);
 
-  setText(r.fig.purchase, formatCents(p.purchaseCents));
-  setText(r.fig.invested, formatCents(p.investedCents));
-  setText(r.fig.value, formatCents(p.valueCents));
+  setText(r.cap.purchase, formatCents(p.capital.purchaseCents));
+  setText(r.cap.setup, formatCents(p.capital.setupCents));
+  setText(r.cap.upgrades, formatCents(p.capital.upgradesCents));
+  setText(r.cap.premises, formatCents(p.capital.premisesCents));
+  setText(r.cap.invested, formatCents(p.investedCents));
+  setText(r.cap.value, formatCents(p.valueCents));
+
+  const lines = p.costs || {};
+  let itemised = 0;
+  for (const k of COST_LINES) itemised += lines[k] || 0;
+  // Saves from before costs were itemised carry one lump for those days.
+  const earlier = Math.max(0, p.opexCents - itemised);
   setText(r.fig.revenue, formatCents(p.revenueCents));
-  setText(r.fig.expenses, formatCents(p.expensesCents));
+  setText(r.fig.cogs, formatCents(p.cogsCents));
+  signedMoney(r.fig.gross, p.revenueCents - p.cogsCents);
+  setText(r.fig.wages, formatCents(lines.wagesCents || 0));
+  setText(r.fig.rent, formatCents(lines.rentCents || 0));
+  setText(r.fig.utilities, formatCents(lines.utilitiesCents || 0));
+  setText(r.fig.upkeep, formatCents(lines.upkeepCents || 0));
+  r.earlierRow.hidden = earlier === 0;
+  setText(r.fig.earlier, formatCents(earlier));
+  setText(r.fig.costs, formatCents(p.opexCents));
   signedMoney(r.fig.net, p.netCents);
+  setText(r.fig.stock, formatCents(p.stockBoughtCents));
   setText(r.fig.employees, p.employees);
   setText(r.fig.upgrades, fill(S.upgradesValue, { n: p.upgrades, total: p.upgradesTotal }));
 }
