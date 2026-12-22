@@ -56,7 +56,8 @@ export const SPAZA_BUSINESS = {
 
     maxInside: 6,            // customers inside the shop at once (browsing + at the counter); capped by browse + counter spots
     browseTicks: [30, 70],   // time spent looking at a shelf before deciding
-    counterRetryTicks: 15,   // how often a browsing customer checks for a free counter spot
+    counterRetryTicks: 15,   // how often a browsing or queuing customer checks for room at the counter
+    wrapUpTicks: 12,         // after paying, before the assistant is free for the next customer
     justLookingChance: 0.04, // browses, then leaves without buying anything
     missingWalkOutChance: 0.25, // something on the list is sold out: buys nothing, goes elsewhere
     fadeTicks: 18,           // fade in at the street entry point, fade out at the exit

@@ -496,8 +496,8 @@ export class Visitor {
           this.leave(false);
           break;
         }
-        // Re-check every ~30 ticks
-        if (this.stateTimer >= 30) {
+        // Re-check every ~30 ticks (a spaza customer as often as the counter retry)
+        if (this.stateTimer >= (this.shopper ? getBusinessDef()?.customers.counterRetryTicks || 15 : 30)) {
           this.stateTimer = 0;
           if (!this.targetRoom || !isRoomOccupiedByVisitor(this.targetRoom, visitors || [])) {
             this._enterRoom();
@@ -575,7 +575,7 @@ export class Visitor {
 
       case 'wrapping_up':
         this.stateTimer += dt;
-        if (this.stateTimer >= 30) {
+        if (this.stateTimer >= (this.shopper ? getBusinessDef()?.customers.wrapUpTicks ?? 30 : 30)) {
           this.leave(this.satisfaction > 0.5);
         }
         break;
