@@ -75,7 +75,9 @@ Measured before walking customers were added; with street entry and browsing, sa
 | Walk 2.7 + prices +10% | 7.0 | +R18 |
 | Walk 2.7 + prices +10%, 73 days | 7.3 | about +R24 average (cash R3,579 → R5,578.50), single days −R20 to +R20 |
 
-Raising the map cap to 20 added little: the character roster holds it at 16. Knobs: `customers.perDay`, `linePauses`, `walkSpeedMult`, `counterCapacity`, `assistant.dailyWage`, product prices.
+Raising the map cap to 20 added little: the character roster holds it at 16. Knobs: `customers.perDay`, `linePauses`, `wrapUpTicks`, `counterRetryTicks`, `walkSpeedMult`, `counterCapacity`, `assistant.dailyWage`, product prices.
+
+**Rebalanced in stabilisation phase 3.** Once the owner stopped serving for free, the level 1 kiosk lost about R10–20 a day. It serves one customer at a time, and per customer the counter was held by a 30-tick wrap-up after paying and up to 30 ticks before the next customer outside noticed. Spaza customers now wrap up in `wrapUpTicks` (12), re-check the door every `counterRetryTicks` (15), and the counter lines are shorter (`linePauses` [16, 12, 10]). Measured over 12 days with `tools/township-measure.mjs`: about 10 paying customers and +R80 a day alone, about 8 and +R39 a day beside the Kota (`docs/balance.md`).
 
 ## Tests
 

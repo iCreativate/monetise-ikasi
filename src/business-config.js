@@ -46,7 +46,7 @@ export const SPAZA_BUSINESS = {
     reputationRef: 50,
     maxVisitors: 14,         // customers on the map at once (walking in, queuing, leaving); roster x maxSameCharacter also caps it
     walkSpeedMult: 2.7,      // walking is most of a visit, so this sets how many shoppers a day get served; office visitors stroll at 1.0
-    linePauses: [32, 28, 24], // ticks per counter line (ask, total, pay): sets service speed
+    linePauses: [16, 12, 10], // ticks per counter line (ask, total, pay): sets service speed
     counterRoom: 'shopfront',
     counterCapacity: 3,      // customers inside at once, capped by the room's customer spots
     minItems: 1,
@@ -309,13 +309,15 @@ export const KOTA_BUSINESS = {
   customers: {
     perDay: 26,              // arrival target at reputation 50; the kitchen's speed caps actual sales
     reputationRef: 50,
-    maxVisitors: 8,          // this shop's customers on the map at once
+    maxVisitors: 14,         // this shop's customers on the map at once; most of them are walking to or from the street
     walkSpeedMult: 2.7,
     fadeTicks: 18,
     patienceTicks: 700,      // waiting time (queue, order and food) a normal-patience customer accepts
-    orderPauses: [28, 24],   // ticks per line at the hatch: the order, the cook's reply
-    collectPause: 20,        // ticks to take the food and pay
-    maxSameCharacter: 1,
+    orderPauses: [18, 14],   // ticks per line at the hatch: the order, the cook's reply
+    collectPause: 12,        // ticks to take the food and pay
+    // The level 1 roster has six walkers, shared with the spaza; fewer
+    // copies leave the hatch short of customers.
+    maxSameCharacter: 3,
     saleReputation: 0.25,
     lostSaleReputation: 0.4, // nothing on the menu they wanted could be made
     // Only characters with a walk cycle. likes: chance weight per menu item.

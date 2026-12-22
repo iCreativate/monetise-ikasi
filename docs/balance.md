@@ -31,9 +31,26 @@ Starts a static server and headless Chrome (needs Google Chrome and python3; set
 | Spaza only, after reputation stopped being rounded each day (12 days) | 5.4 paid of 8.3 | R307 | **−R19** (reputation 35 → 43) |
 | Spaza and Kota together after all stabilisation fixes (12 days) | Spaza 5.3 paid of 8.1; Kota 1.75 sales | Spaza R333; Kota R57 | Spaza **−R11**; Kota **−R162** |
 
-- Neither business pays at level 1 with one employee. The Kota's arrivals are still limited by its 6-character roster (see the baseline notes); that and the spaza's margins are the first balancing work.
+- Neither business paid at level 1 with one employee. Phase 3 below found the cause was service speed, not margins.
 - Earlier runs could show a small amount "off the books" on some days. That was the tool, not the game: the page's frame loop calls `simulationTick(0)` between measured days and a customer can still pay then. The tool now carries its cash mark across days.
 - The owner had been serving about one customer a day for free. Without that the spaza loses a little every day it trades, so it needs balancing (stabilisation phase 3).
+
+### Phase 3: service speed (22 Dec 2026)
+
+Prices and ingredient costs were left alone: a quarter kota already makes 64% and the spaza about 34% on cost. Both businesses lost money because too few customers got served in a 600-tick day. A probe counting where each customer spends their time found:
+
+- **Kota.** A customer who appeared on the street reserved a hatch spot for the whole walk in (about 250 ticks), so the two hatch spots were held by people still walking while customers already there queued. Customers who had ordered also walked to a waiting spot and back, holding the hatch longer than the cooking took. The cook was idle most of the day with finished orders waiting.
+- **Spaza.** The level 1 kiosk serves one customer at a time. After each sale the assistant stayed tied to the customer for a fixed 30-tick wrap-up, and customers outside re-checked the door only every 30 ticks.
+
+Changes: a Kota customer walks to the hatch without reserving it and takes a free hatch or waiting spot on arrival; queuing customers leave two waiting spots for people whose food is cooking; a customer whose order is already cooking waits at the hatch. Spaza customers use `wrapUpTicks` (12) and re-check the door every `counterRetryTicks` (15). Config: spaza `linePauses` [32, 28, 24] → [16, 12, 10]; Kota `orderPauses` [28, 24] → [18, 14], `collectPause` 20 → 12, `maxVisitors` 8 → 14, `maxSameCharacter` 1 → 3 (six walkers at level 1, shared with the spaza).
+
+| Run (12 days, level 1, one employee each) | Customers a day | Revenue a day | Net a day |
+|-----|-----------------|---------------|-----------|
+| Spaza only | 10.3 paid of 11.6 | R596 | **+R80** |
+| Kota only | 11.3 sales | R425 | **+R60** |
+| Both together | Spaza 8.0 paid of 8.5; Kota 11.3 sales | Spaza R489; Kota R415 | Spaza **+R39**; Kota **+R57** |
+
+Trials on the way: the code changes alone left the Kota at −R67 and the spaza at −R7 a day; more Kota customers without the hatch fixes stopped at about 8 sales a day however short the pauses. Together the spaza earns less than alone because the Kota uses some of its customer characters.
 
 ## Office game simulator
 

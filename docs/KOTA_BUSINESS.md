@@ -32,7 +32,7 @@ Each cook on shift (in the kitchen and not on a break) works on `slotsPerCook` o
 
 Nothing is multiplied: takings are menu prices, cost of goods is the average ingredient cost, and the daily costs are the kitchen's rent (R30, `ROOM_COSTS.kota_kitchen`), the cook's wage (R130), utilities (R35) and any upgrade upkeep. These are booked to the Kota ledger at day close and taken from the shared wallet with the spaza's costs (`simulation.js` books the spaza's ledger with the remainder).
 
-A quarter kota (R30) costs R10.70 in ingredients and a full house kota (R55) costs R21.80. With the shop's R195 a day in fixed costs, it breaks even at about 10 quarter kotas a day.
+A quarter kota (R30) costs R10.70 in ingredients and a full house kota (R55) costs R21.80. With the shop's R195 a day in fixed costs, it breaks even at about 10 quarter kotas a day. Measured at stage 1 with one cook it sells about 11 orders a day and makes about R60 a day (`docs/balance.md`, phase 3).
 
 ### At the hatch
 
