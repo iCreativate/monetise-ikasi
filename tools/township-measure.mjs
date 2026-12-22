@@ -192,6 +192,7 @@ for (let d = 0; d < DAYS; d++) {
         ...book(G.business.yesterday),
         arrived: (G.business.customerStats?.arrived || 0) - arrivedBefore,
         paid: (G.business.customerStats?.paid || 0) - paidBefore,
+        lost: G.business.customerStats?.lost,
       },
       food,
     };
@@ -212,7 +213,7 @@ const avg = (pick) => {
 console.log('\naverage per day');
 if (days[0]?.spaza) {
   console.log(`  spaza: ${avg(r => r.spaza.paid)} customers paid of ${avg(r => r.spaza.arrived)} arrived, ` +
-    `revenue R${avg(r => r.spaza.revenue)}, net R${avg(r => r.spaza.net)}`);
+    `revenue R${avg(r => r.spaza.revenue)}, net R${avg(r => r.spaza.net)} (lost so far: ${JSON.stringify(days.at(-1).spaza.lost)})`);
 }
 if (days[0]?.food.kota_takeaway) {
   const k = days.at(-1).food.kota_takeaway;
