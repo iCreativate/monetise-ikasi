@@ -17,13 +17,14 @@ import {
 import {
   empireFacts, ownsBusiness, getBusinessRecord, plotStatus, plotDef, newBusinessRecord,
   emptyEmpire, logTransaction, getSetup, getBusinessStatus, resolveBusinessDef, checkPremisesUpgrade,
-  getHiringStatus,
+  getHiringStatus, ledgerFor,
 } from './empire.js';
 import { createBusinessLedger, hireAssistant, hasStaffRole } from './business.js';
 import { createFoodBusiness, hireFoodStaff } from './food.js';
 import { getActivePlan } from './floorplan.js';
 import { syncPremisesLayout, ensurePremises, getPremisesRoom, staffArrivalPoint } from './world.js';
 import { requestSave } from './save-events.js';
+import { setPrice } from './pricing.js';
 
 // Everything the purchase sheet needs to explain whether a business can be bought.
 export function checkBusinessPurchase(id) {
@@ -185,4 +186,21 @@ export function closeBusiness(id) {
   G.uiDirty = true;
   requestSave('business_close');
   return { ok: true };
+}
+
+// The price an owned business charges for one product or menu item, in
+// cents, kept within PRICING's range. Takes effect for the next customer.
+export function setItemPrice(id, itemId, priceCents) {
+  const entry = getCatalogEntry(id);
+  const def = entry && getBusinessRecord(id) ? resolveBusinessDef(entry.playableDef) : null;
+  const ledger = def ? ledgerFor(id) : null;
+  if (!ledger) return { ok: false, reason: 'not_owned' };
+  const item = (def.products || def.menu || []).find(x => x.id === itemId);
+  if (!item) return { ok: false, reason: 'unknown_item' };
+  const r = setPrice(ledger, item, priceCents);
+  if (r.ok) {
+    G.uiDirty = true;
+    requestSave('price');
+  }
+  return r;
 }

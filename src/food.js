@@ -14,6 +14,7 @@ import { ECONOMY } from './config.js';
 import { BUSINESSES, FINANCE } from './business-config.js';
 import { toCents, fromCents } from './inventory.js';
 import { businessCostLines, allCostLines, costTotalCents } from './finance.js';
+import { trafficFactor, saleReputationFactor } from './pricing.js';
 import {
   createFoodLedger, buyIngredients, affordableIngredientQty, ingredientSpace, reservedUnits, portionsLeft,
   startCooking, newTxId, sellOrder, wasteOrder, recordLostSale, closeFoodDay, ingredientValueCents,
@@ -216,7 +217,7 @@ export function takeOrder(id, customerId, items) {
     state: 'queued',
     prepLeft: items.reduce((t, it) => t + (menuItem(def, it.id)?.prepTicks || 0) * it.qty, 0),
     cogsCents: 0,
-    totalCents: orderTotalCents(def, items),
+    totalCents: orderTotalCents(def, items, L),
   };
   G.orders.push(order);
   return order;
@@ -240,7 +241,8 @@ export function collectOrder(order, v) {
   const rands = fromCents(r.revenueCents + tipCents);
   G.totalRevenue += rands;
   G.dayRevenueAcc += rands;
-  G.reputation = Math.min(100, G.reputation + def.customers.saleReputation);
+  const fair = saleReputationFactor(order.items, (itemId) => menuItem(def, itemId), L);
+  G.reputation = Math.max(0, Math.min(100, G.reputation + def.customers.saleReputation * fair));
   L.customerStats.served++;
   const s = toScreen(v.x, v.y);
   const p = createParticle(s.x, s.y, 'money');
@@ -329,11 +331,12 @@ function tickWarnings(def, L) {
   }
 }
 
-// Arrivals per tick: perDay at the reference reputation, over a day.
-export function foodArrivalChance(def, reputation = G.reputation) {
+// Arrivals per tick: perDay at the reference reputation, over a day,
+// moved by the kitchen's price level (pricing.js).
+export function foodArrivalChance(def, reputation = G.reputation, ledger = null) {
   const c = def.customers;
   const repFactor = Math.max(0.4, Math.min(1.6, (reputation || 0) / c.reputationRef));
-  return c.perDay * repFactor / ECONOMY.day_ticks;
+  return c.perDay * repFactor * trafficFactor(def, ledger) / ECONOMY.day_ticks;
 }
 
 function tickArrivals(id, def, L, room, dt) {
@@ -342,7 +345,7 @@ function tickArrivals(id, def, L, room, dt) {
   let mine = 0;
   for (const v of G.visitors) if (v.businessId === id && v.state !== 'gone') mine++;
   if (mine >= def.customers.maxVisitors) return;
-  if (Math.random() >= foodArrivalChance(def) * dt) return;
+  if (Math.random() >= foodArrivalChance(def, G.reputation, L) * dt) return;
   if (spawnFoodCustomer(id, def, room)) {
     L.customerStats.arrived++;
     if (L.demand) L.demand.arrivals++;

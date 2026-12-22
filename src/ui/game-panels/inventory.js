@@ -11,6 +11,8 @@ import {
   getDashboard, getBusinessDef, orderProduct, orderLimits, restockShelvesNow, suggestedOrder, formatCents,
 } from '../../business.js';
 import { toCents, marginPercent } from '../../inventory.js';
+import { priceCents } from '../../pricing.js';
+import { priceControl } from './price-control.js';
 import { formatMoney } from '../../format.js';
 import { showToast } from '../toast.js';
 import { sfxMoney, sfxError } from '../../sfx.js';
@@ -146,7 +148,7 @@ function refreshList() {
     setText(ref.status, S.status[item.status] || '');
     ref.shelf.set(st.shelf / p.shelfCap, `${S.shelf} ${st.shelf}/${p.shelfCap}`);
     ref.shelf.tone(st.shelf === 0 ? 'red' : st.shelf / p.shelfCap < 0.34 ? 'orange' : 'green');
-    setText(ref.sub, `${S.store} ${st.store}/${p.storeCap} · ${fill(S.price, { price: formatMoney(p.price, { cents: true }) })} · ${fill(S.margin, { margin: marginPercent(p).toFixed(0) })}`);
+    setText(ref.sub, `${S.store} ${st.store}/${p.storeCap} · ${fill(S.price, { price: formatCents(priceCents(p, G.business)) })} · ${fill(S.margin, { margin: marginPercent(p, G.business).toFixed(0) })}`);
     setClass(ref.row, 'is-out', item.status === 'out');
   }
 }
@@ -178,6 +180,7 @@ function mountOrder(view) {
   order.prices = el('div', 'mi-order-prices');
   info.append(order.name, order.status, order.prices);
   hero.append(order.art, info);
+  order.price = priceControl();
 
   const facts = keyValueList([
     ['wholesale', S.wholesale], ['price', S.sellPrice], ['margin', S.marginLabel], ['demand', S.demand],
@@ -200,7 +203,7 @@ function mountOrder(view) {
   order.buy = button('', { variant: 'green', cls: 'mi-btn-wide', iconSrc: A.cashStack, onClick: buyNow });
   qtyBox.append(qtyHead, quick, totals.root, order.reason, order.buy);
 
-  view.append(hero, qtyBox, facts.root);
+  view.append(hero, order.price.root, qtyBox, facts.root);
 }
 
 async function buyNow() {
@@ -237,6 +240,7 @@ function showOrder(productId) {
     order.art.replaceChildren(productIcon(p, 'mi-order-ico'));
     setText(order.name, p.name);
   }
+  order.price.show(G.business?.businessId, def, p);
   const limits = orderLimits(productId);
   order.limits = limits;
   order.step.setRange(1, Math.max(1, limits.maxQty));
@@ -255,10 +259,12 @@ function refreshOrder() {
 
   order.status.setTone(STATUS_TONE[item.status] || 'neutral');
   setText(order.status, S.status[item.status] || '');
-  setText(order.prices, `${fill(S.price, { price: formatMoney(p.price, { cents: true }) })} · ${fill(S.margin, { margin: marginPercent(p).toFixed(0) })}`);
+  const own = priceCents(p, G.business);
+  setText(order.prices, `${fill(S.price, { price: formatCents(own) })} · ${fill(S.margin, { margin: marginPercent(p, G.business).toFixed(0) })}`);
   setText(order.facts.wholesale, formatMoney(p.wholesale, { cents: true }));
-  setText(order.facts.price, formatMoney(p.price, { cents: true }));
-  setText(order.facts.margin, `${marginPercent(p).toFixed(0)}%`);
+  setText(order.facts.price, formatCents(own));
+  setText(order.facts.margin, `${marginPercent(p, G.business).toFixed(0)}%`);
+  order.price.refresh();
   setText(order.facts.demand, demandLabel(p.demand));
   setText(order.facts.shelf, `${st.shelf} / ${p.shelfCap}`);
   setText(order.facts.store, `${st.store} / ${p.storeCap}`);

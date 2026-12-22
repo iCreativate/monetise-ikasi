@@ -433,3 +433,25 @@ export const FINANCE = {
   trendDays: 7,            // the dashboard compares the last week with the week before
   flatTrendShare: 0.1,     // average daily net within 10% (at least R1) counts as level
 };
+
+// Prices the player sets (pricing.js). The catalogue price of each product
+// or menu item is the local market price ("list price").
+export const PRICING = {
+  minShare: 0.8,           // lowest price allowed, as a share of the list price
+  maxShare: 1.3,           // highest price allowed
+  stepCents: 50,           // prices move in 50c steps
+  // How quickly customers turn an item down above the list price. By
+  // default an item's own sensitivity is list / (list - cost), which makes
+  // the list price the most profitable price for that item on its own; an
+  // item may set `elasticity` to override. Never below minElasticity.
+  minElasticity: 1.5,
+  // Footfall follows the shop's average price level (demand-weighted):
+  // customers a day x (level ^ -trafficElasticity), within trafficRange.
+  trafficElasticity: 0.6,
+  trafficRange: [0.8, 1.2],
+  // Reputation earned per paid customer is saleReputation x a factor:
+  // 1 + fairBonus x discount below list, 1 - dearPenalty x markup above
+  // it (negative above about 17% over list), never below -1.
+  fairBonus: 2,
+  dearPenalty: 6,
+};

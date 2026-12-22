@@ -9,13 +9,14 @@
 
 import { BUSINESS_CATALOG } from './business-catalog.js';
 import { FINANCE } from './business-config.js';
+import { cleanPrices } from './pricing.js';
 
 const isObj = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
 const isNum = (x) => typeof x === 'number' && Number.isFinite(x);
 const isStrArray = (x) => Array.isArray(x) && x.every(s => typeof s === 'string');
 
 export const SAVE_FORMAT = 'monetise-ikasi-save';
-export const SAVE_VERSION = 7;
+export const SAVE_VERSION = 8;
 
 // FNV-1a 32-bit. Detects damage, not tampering.
 export function checksum(text) {
@@ -105,6 +106,13 @@ export const MIGRATIONS = {
     const ledgers = {};
     for (const [id, L] of Object.entries(isObj(d.ledgers) ? d.ledgers : {})) ledgers[id] = withHistory(L);
     return { ...d, business: withHistory(d.business), ledgers };
+  },
+  // v7 sold everything at the catalogue price.
+  7(d) {
+    const withPrices = (L) => (isObj(L) ? { ...L, prices: {} } : L);
+    const ledgers = {};
+    for (const [id, L] of Object.entries(isObj(d.ledgers) ? d.ledgers : {})) ledgers[id] = withPrices(L);
+    return { ...d, business: withPrices(d.business), ledgers };
   },
 };
 
@@ -276,6 +284,7 @@ export function normaliseBusiness(def, b) {
     yesterday,
     lifetime: cleanDay(b.lifetime),
     history: cleanHistory(b.history),
+    prices: cleanPrices(def, b.prices),
     recentTx: Array.isArray(b.recentTx) ? b.recentTx.filter(t => typeof t === 'string').slice(-200) : [],
     nextTxId: Math.max(1, count(b.nextTxId)),
     openingStockCents: cents(b.openingStockCents),
@@ -328,6 +337,7 @@ export function normaliseFoodLedger(def, id, L) {
     yesterday: cleanClosedDay(y, cleanFoodDay),
     lifetime: cleanFoodDay(L.lifetime),
     history: cleanHistory(L.history),
+    prices: cleanPrices(def, L.prices),
     recentTx: Array.isArray(L.recentTx) ? L.recentTx.filter(t => typeof t === 'string').slice(-200) : [],
     nextTxId: Math.max(1, count(L.nextTxId)),
     customerStats: { arrived: count(L.customerStats?.arrived), served: count(L.customerStats?.served), lost },

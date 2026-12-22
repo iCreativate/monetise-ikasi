@@ -430,6 +430,19 @@ export const GAME_UI = {
       artLabels: { building: 'Building', interior: 'Interior', productArt: 'Product pictures', serviceArt: 'Service pictures', vehicles: 'Vehicles', upgradeVisuals: 'Upgrade visuals' },
     },
 
+    pricing: {
+      yourPrice: 'Your price',
+      reset: 'Market price',
+      range: 'Market price {list} · you can charge {min} to {max}',
+      willPay: '{share}% of customers who want it will pay this',
+      margin: '{margin}% margin · {profit} gross profit each (at market cost)',
+      belowCost: 'Below cost: you lose {amount} on each one sold.',
+      cheap: 'Below market price: more customers and reputation, less profit on each.',
+      dear: 'Too dear for many customers: reputation falls with each sale.',
+      steep: 'Above market price: some customers will not buy it.',
+      compact: 'Market {list} · {margin}% margin · {share}% will pay',
+    },
+
     inventory: {
       title: 'Inventory',
       subtitle: 'Shelves, storeroom and ordering',

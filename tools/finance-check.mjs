@@ -8,9 +8,11 @@
 //    - wages equal the salaries of the business's own staff
 //    - a closed business takes nothing but still pays its costs
 //    - stock held moved by stock bought less cost of goods
-//    - history and cost lines survive a save and reload
+//    - every sale is charged at the business's own prices (--price-share
+//      sets every price to that share of list at the start; 1 = list)
+//    - history, cost lines and prices survive a save and reload
 //    - no console errors; the dashboard is screenshotted
-//    node tools/finance-check.mjs [--days 6] [--business spaza|kota|both] [--shot out.png]
+//    node tools/finance-check.mjs [--days 6] [--business spaza|kota|both] [--price-share 1.1] [--shot out.png]
 //  Needs Google Chrome and python3. Exits 1 if a check fails.
 // ═══════════════════════════════════════════════════════════════
 
@@ -27,6 +29,7 @@ const arg = (name, fallback) => {
 const DAYS = Number(arg('days', 6));
 const WHICH = arg('business', 'both');
 const SHOT = arg('shot', null);
+const PRICE_SHARE = Number(arg('price-share', 1));
 const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const HTTP_PORT = 8790 + Math.floor(Math.random() * 100);
@@ -161,6 +164,23 @@ const setup = await run(async (which) => {
   }
   return out;
 }, WHICH);
+
+const priced = await run(async (share) => {
+  const O = await import('/src/ownership.js');
+  const { ownedBusinessIds, resolveBusinessDef } = await import('/src/empire.js');
+  const { getCatalogEntry } = await import('/src/business-registry.js');
+  const { listPriceCents } = await import('/src/pricing.js');
+  const out = {};
+  for (const id of ownedBusinessIds()) {
+    const def = resolveBusinessDef(getCatalogEntry(id).playableDef);
+    for (const it of def.products || def.menu) {
+      const r = O.setItemPrice(id, it.id, Math.round(listPriceCents(it) * share));
+      out[`${id}/${it.id}`] = r.priceCents;
+    }
+  }
+  return out;
+}, PRICE_SHARE);
+console.log('prices', JSON.stringify(priced));
 console.log('setup', JSON.stringify(setup));
 
 const rand = c => `R${(c / 100).toFixed(2)}`;
@@ -258,6 +278,28 @@ const stock = await run(async () => {
   }
   return out;
 });
+// Every unit sold was charged at the business's own price (prices are fixed for the run).
+const takings = await run(async () => {
+  const { ownedBusinessIds, ledgerFor, resolveBusinessDef } = await import('/src/empire.js');
+  const { getCatalogEntry } = await import('/src/business-registry.js');
+  const { priceCents } = await import('/src/pricing.js');
+  const out = {};
+  for (const id of ownedBusinessIds()) {
+    const L = ledgerFor(id);
+    const def = resolveBusinessDef(getCatalogEntry(id).playableDef);
+    let expected = 0;
+    for (const it of def.products || def.menu) {
+      const sold = L.kind === 'food' ? L.menu[it.id].soldTotal : L.products[it.id].soldTotal;
+      expected += sold * priceCents(it, L);
+    }
+    out[id] = { expected, booked: L.lifetime.revenueCents };
+  }
+  return out;
+});
+for (const [id, t] of Object.entries(takings)) {
+  check(t.expected === t.booked, `${id}: takings = units sold x its own prices`, `${rand(t.booked)} vs ${rand(t.expected)}`);
+}
+
 for (const [id, s] of Object.entries(stock)) {
   const diff = s.held - (s.bought - s.cogs - s.cooking);
   // Average cost is rounded to the cent per unit, so a few rand of drift is expected over a few days.
@@ -270,7 +312,7 @@ const snapshot = async () => {
   const out = {};
   for (const id of ownedBusinessIds()) {
     const L = ledgerFor(id);
-    out[id] = JSON.stringify({ history: L.history, costs: L.stats.costs, expenses: L.stats.expensesCents, yesterday: L.yesterday.costs, capital: L.lifetime.capitalCents });
+    out[id] = JSON.stringify({ history: L.history, costs: L.stats.costs, expenses: L.stats.expensesCents, yesterday: L.yesterday.costs, capital: L.lifetime.capitalCents, prices: L.prices });
   }
   return out;
 };
@@ -287,7 +329,7 @@ await run(async () => {
   await wait(1200);
 });
 const after = await run(snapshot);
-for (const id of Object.keys(before)) check(before[id] === after[id], `${id}: history and cost lines unchanged after reload`);
+for (const id of Object.keys(before)) check(before[id] === after[id], `${id}: history, cost lines and prices unchanged after reload`);
 
 if (SHOT) {
   const shots = await run(async () => {
@@ -309,6 +351,20 @@ if (SHOT) {
     const file = SHOT.replace(/\.png$/, `-${id}.png`);
     writeFileSync(file, Buffer.from(r.result.data, 'base64'));
     console.log(`  screenshot ${file}`);
+    // Where the prices are set: the kitchen menu, or one product's order view.
+    await run(async (bid) => {
+      const { openGameSection } = await import('/src/ui/game-ui.js');
+      const { getBusinessDef } = await import('/src/business.js');
+      if (bid === 'spaza_shop') openGameSection('order', getBusinessDef().products.find(p => p.id === 'bread').id);
+      else openGameSection('kitchen', bid);
+      await new Promise(r => setTimeout(r, 600));
+      document.querySelector('.mi-root .mi-price')?.scrollIntoView({ block: 'start' });
+      await new Promise(r => setTimeout(r, 300));
+    }, id);
+    const p = await send('Page.captureScreenshot', { format: 'png' });
+    const pfile = SHOT.replace(/\.png$/, `-${id}-prices.png`);
+    writeFileSync(pfile, Buffer.from(p.result.data, 'base64'));
+    console.log(`  screenshot ${pfile}`);
   }
 }
 

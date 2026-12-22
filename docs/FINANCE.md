@@ -46,11 +46,31 @@ With no loans or events, for any period:
 - **Investment:** purchase, setup (equipment), upgrades, premises, total invested, value.
 - **Lifetime:** takings, cost of goods, gross profit, each cost line, earlier costs (running costs from before version 7 saves, which were not split by line; hidden when zero), running costs, net profit, stock bought, employees, upgrades.
 
+## Prices (step B1)
+
+Each business sets its own price for every product or menu item (`src/pricing.js`, numbers in `PRICING` in `business-config.js`). The catalogue price is the local market ("list") price; a business without a price of its own charges it. Prices are kept in the ledger as `prices { itemId: cents }` (saved; an item at list price has no entry) and changed with `setItemPrice(businessId, itemId, cents)` in `ownership.js`.
+
+- **Range:** 80 % to 130 % of list, in 50c steps. Below cost is allowed; the control says how much each sale loses.
+- **Who still buys:** each item a customer wants carries their own roll (0–1). Above list price they take it only if roll < (list / price) ^ e. The sensitivity e is list / (list − market cost), at least 1.5, so the list price is the most profitable price for an item on its own; an item may override it with `elasticity`. At or below list everyone who wants it takes it, and a lower price stretches a fixed budget further. Turned-down items count as "too dear" (spaza) or "budget" (Kota). The same rule runs live, at the spaza window or shelf, in the kitchen, and while the player is away.
+- **Footfall:** customers a day × (price level ^ −0.6), within 0.8–1.2, where the price level is the business's prices / list, weighted by demand.
+- **Reputation:** each paid customer adds `saleReputation` × a factor: 1 + 2 × the discount below list, or 1 − 6 × the markup above it (so about 17 % over list starts costing reputation), never below −1.
+- **Kitchen orders** are charged the price shown when the order was taken, even if it changes while the food cooks.
+
+Measured on the spaza (Monte Carlo through the real customer decisions, `tools/pricing-test.mjs`), gross profit per arriving customer with every price at one share of list, footfall included:
+
+| Price level | 80 % | 90 % | 100 % | 110 % | 120 % | 130 % |
+|-------------|------|------|-------|-------|-------|-------|
+| Customers who buy | 96 % | 96 % | 96 % | 91 % | 83 % | 76 % |
+| Gross profit per customer | R9.75 | R14.95 | **R19.18** | R18.00 | R16.07 | R14.61 |
+
+So market prices earn the most; discounts buy reputation and footfall at a cost; dear prices lose customers and reputation. When the counter, not footfall, limits sales, a small markup can pay for a while at the cost of reputation.
+
 ## Not done yet
 
-Step A only. Waiting for approval (Step B): player-set prices within a range with demand reacting; equipment wear, service cost and slowdown; spoilage of stock; consequences of running out of cash beyond the existing bankruptcy. Step C: rules for service businesses (barber, hair salon, car wash) and the shisanyama. Those four businesses are not playable yet (art), so the books have been checked on the spaza and the Kota only.
+Waiting for approval: equipment wear, service cost and slowdown (B2); spoilage of stock, tracked by delivery (B3); unpaid wages when cash runs out (B4). Step C: rules for service businesses (barber, hair salon, car wash) and the shisanyama. Those four businesses are not playable yet (art), so the books and prices have been checked on the spaza and the Kota only.
 
 ## Tests
 
 - `node tools/finance-test.mjs` (11 tests): cost lines and net; stock bought is not a running cost; capital never reaches net; each day booked once (lifetime = sum of days); 30-day cap; a bare amount booked as upkeep; kitchen lines, recipe use and waste; a random month of both ledgers reconciles cash, profit and stock to the cent; history survives save and load; long or damaged history cleaned; v6 → v7 migration.
-- `node tools/finance-check.mjs [--days 6] [--business spaza|kota|both] [--shot out.png]` (headless Chrome): every day, each business's booked cost lines equal its own costs, wages equal its staff's salaries, net = takings − cost of goods − costs, the day is in history, the day's charge equals the sum of the cost lines and the cash moved equals the books; the Kota is closed on day 3 and takes nothing while still paying R195; since the start, cash and stock held reconcile; history and cost lines survive a save and reload; no console errors; optional screenshot of each dashboard.
+- `node tools/pricing-test.mjs` (14 tests): range and steps, setting and clamping, sales at own prices, list price most profitable per item, who still buys, too dear, budget stretch, kitchen order prices, footfall, reputation, loading, v7 → v8 migration, and the profit table above.
+- `node tools/finance-check.mjs [--days 6] [--business spaza|kota|both] [--price-share 1.1] [--shot out.png]` (headless Chrome): every day, each business's booked cost lines equal its own costs, wages equal its staff's salaries, net = takings − cost of goods − costs, the day is in history, the day's charge equals the sum of the cost lines and the cash moved equals the books; the Kota is closed on day 3 and takes nothing while still paying R195; since the start, cash and stock held reconcile; takings equal units sold × the business's own prices (`--price-share` sets every price to that share of list first); history, cost lines and prices survive a save and reload; no console errors; optional screenshots of each dashboard and price control.

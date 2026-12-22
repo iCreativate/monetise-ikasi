@@ -12,6 +12,9 @@ import {
   getFoodDashboard, orderIngredients, restockLowIngredients, ingredientLimits,
 } from '../../food.js';
 import { toCents, fromCents } from '../../inventory.js';
+import { priceCents } from '../../pricing.js';
+import { foodLedger, foodDef } from '../../food.js';
+import { priceControl } from './price-control.js';
 import { formatMoney } from '../../format.js';
 import { showToast } from '../toast.js';
 import { sfxMoney, sfxError } from '../../sfx.js';
@@ -111,10 +114,12 @@ function build() {
     const status = chip('', 'good');
     top.append(el('span', 'mi-product-name', m.item.name), status);
     const sub = el('div', 'mi-product-sub');
-    body.append(top, sub);
+    const price = priceControl({ compact: true });
+    price.show(k.id, foodDef(k.id), m.item);
+    body.append(top, sub, price.root);
     row.append(body);
     menu.append(row);
-    k.items[m.item.id] = { row, status, sub };
+    k.items[m.item.id] = { row, status, sub, price };
   }
   view.append(menu);
 
@@ -178,9 +183,10 @@ function refresh() {
     setText(ref.status, S.itemStatus[state]);
     const names = m.missingEquipment.map(id => getCatalogEntry(k.id)?.equipment.find(e => e.id === id)?.name || id).join(', ');
     setText(ref.sub, m.onMenu
-      ? fill(S.portions, { n: m.portions, price: formatMoney(m.item.price, { cents: true }) })
+      ? fill(S.portions, { n: m.portions, price: money(priceCents(m.item, foodLedger(k.id))) })
       : fill(S.needs, { names }));
     setClass(ref.row, 'is-out', state !== 'on');
+    ref.price.refresh();
   }
 
   for (const i of d.ingredients) {

@@ -205,6 +205,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - **Financial dashboard** in Businesses → Manage: money today (takings, stock bought, capital, running costs due, cash), today's profit and loss line by line (gross profit, wages, rent, utilities, upkeep, net), yesterday, the last 30 days (a profit or loss bar per day, improving / steady / falling trend, best and worst day, totals), investment, and lifetime figures by cost line. Strings in `src/ui-config.js`.
 - Service worker cache bumped to v0.26 (precaches `src/finance.js`).
 
+### Player-set prices (economy step B1)
+- **Each business sets its own prices.** Every spaza product (Inventory → product) and Kota menu item (Kitchen) has a price control between 80% and 130% of the market price, in 50c steps, with a reset to market price. It shows how many customers who want the item will pay that price, the margin, and a warning when the price is below cost or too dear. New `src/pricing.js`, `src/ui/game-panels/price-control.js`, `setItemPrice()` in `src/ownership.js`, `PRICING` in `src/business-config.js`.
+- Customers react: above the market price fewer take an item (each customer has their own limit, tuned so the market price is the most profitable price per item), footfall follows the business's price level, and reputation per sale rises with fair prices and falls when prices are more than about 17% over market. Lower prices let a customer's budget buy more. This works the same live and while away. A Kota order is charged the price shown when it was ordered.
+- Save version 8 adds the prices; older saves load at market prices (`docs/SAVE_SYSTEM.md`).
+- `tools/pricing-test.mjs` (14 tests, including the profit by price level); `tools/finance-check.mjs --price-share` checks in the real game that every sale is charged at the player's prices and that prices survive a reload. At market prices the measured profit is unchanged (`docs/balance.md`).
+
 ### Fixed
 - Spaza runs no longer fire the office game's random events (angel and VC offers, grants, floods, sweat-equity hires). They paused the game with an office dialog around day 13 and moved cash and staff outside the shop ledger. Set by `officeEvents: false` on the spaza; office runs keep them.
 - Spaza runs no longer show "Tech Tree: … unlocked!" toasts for office rooms that cannot be built there. The unlock bookkeeping itself still runs.

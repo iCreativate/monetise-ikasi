@@ -458,6 +458,24 @@ body.mi-sheet-open .mi-nav {
   background: var(--mi-pill); color: #fff; border-radius: 0.5em; padding: 0.15em 0.3em;
 }
 
+/* Price the player sets for one item (price-control.js). */
+.mi-price {
+  display: flex; flex-direction: column; gap: 0.4em; padding: 0.6em 0.65em;
+  background: #fff; border: 0.14em solid var(--mi-line); border-radius: 0.9em;
+}
+.mi-price-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5em; }
+.mi-price .mi-step-val { min-width: 4.2em; }
+.mi-price-notes { display: flex; flex-direction: column; gap: 0.15em; }
+.mi-price-note { font-size: 0.72em; color: var(--mi-ink-soft); font-weight: 700; }
+.mi-price-warn[data-tone="good"] { color: var(--mi-good); }
+.mi-price-warn[data-tone="warn"] { color: #c46a00; }
+.mi-price-warn[data-tone="bad"] { color: var(--mi-bad); }
+.mi-price-compact { padding: 0; border: 0; background: none; gap: 0.25em; }
+.mi-price-compact .mi-price-head { justify-content: flex-start; }
+.mi-price-compact .mi-step-btn { width: 1.9em; height: 1.9em; }
+.mi-price-compact .mi-step-val { font-size: 0.95em; min-width: 4em; }
+.mi-price-compact .mi-price-note { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
 /* ── Missions ── */
 .mi-level-card {
   display: flex; align-items: center; gap: 0.6em; padding: 0.6em 0.7em;

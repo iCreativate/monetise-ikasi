@@ -9,7 +9,7 @@ The second playable business. It runs beside the spaza with its own ledger, cook
 3. Setup checklist: double deep fryer (R3,500), flat-top griddle (R2,000), prep counter and serving hatch (R1,800), drinks fridge (R2,500), opening ingredients, and the cook (Sipho, R130 a day).
 4. Open. Customers walk in along School Street, order at the hatch, wait, collect and pay.
 
-The Kitchen panel (Businesses → Kota → Kitchen) shows the cook on shift, the order queue, the menu (with the equipment each item still needs), ingredient stock with a buy button per ingredient and "Order low ingredients", and today's cooked, wasted and lost orders.
+The Kitchen panel (Businesses → Kota → Kitchen) shows the cook on shift, the order queue, the menu (with the equipment each item still needs, and a price control per item: `docs/FINANCE.md`), ingredient stock with a buy button per ingredient and "Order low ingredients", and today's cooked, wasted and lost orders.
 
 ## How it works
 
@@ -30,7 +30,7 @@ Each cook on shift (in the kitchen and not on a break) works on `slotsPerCook` o
 
 ### Money
 
-Nothing is multiplied: takings are menu prices, cost of goods is the average ingredient cost, and the daily costs are the kitchen's rent (R30, `ROOM_COSTS.kota_kitchen`), the cook's wage (R130), utilities (R35) and any upgrade upkeep. These are booked to the Kota ledger at day close, line by line, and taken from the shared wallet with the spaza's costs; each business is charged only its own (`src/finance.js`, `docs/FINANCE.md`).
+Nothing is multiplied: takings are the kitchen's own menu prices (the catalogue price unless the player set one; the price agreed when the order is taken is what the customer pays), cost of goods is the average ingredient cost, and the daily costs are the kitchen's rent (R30, `ROOM_COSTS.kota_kitchen`), the cook's wage (R130), utilities (R35) and any upgrade upkeep. These are booked to the Kota ledger at day close, line by line, and taken from the shared wallet with the spaza's costs; each business is charged only its own (`src/finance.js`, `docs/FINANCE.md`).
 
 A quarter kota (R30) costs R10.70 in ingredients and a full house kota (R55) costs R21.80. With the shop's R195 a day in fixed costs, it breaks even at about 10 quarter kotas a day. Measured at stage 1 with one cook it sells about 11 orders a day and makes about R60 a day (`docs/balance.md`, phase 3).
 

@@ -9,6 +9,8 @@
 // before mutating anything, so a failed call changes neither the
 // wallet nor the stock.
 
+import { priceCents as priceOf } from './pricing.js';
+
 const DUPLICATE_WINDOW = 200;
 
 export function toCents(rands) {
@@ -120,6 +122,7 @@ export function createLedger(def) {
     lifetime: emptyDay(),
     recentTx: [],
     nextTxId: 1,
+    prices: {},
   };
 }
 
@@ -237,7 +240,7 @@ export function sellBasket(def, ledger, wallet, txId, items) {
   for (const [id, qty] of wanted) {
     const p = productDef(def, id);
     const s = ledger.products[id];
-    const priceCents = toCents(p.price);
+    const priceCents = priceOf(p, ledger);
     if (!Number.isFinite(priceCents) || priceCents <= 0) return reject('invalid_price');
     if (s.shelf < qty) return reject('out_of_stock');
     revenueCents += priceCents * qty;
@@ -303,6 +306,8 @@ export function lowStockProducts(def, ledger) {
   });
 }
 
-export function marginPercent(p) {
-  return p.price > 0 ? ((p.price - p.wholesale) / p.price) * 100 : 0;
+// Margin on the selling price: the business's own price when a ledger is given.
+export function marginPercent(p, ledger = null) {
+  const price = priceOf(p, ledger);
+  return price > 0 ? ((price - toCents(p.wholesale)) / price) * 100 : 0;
 }

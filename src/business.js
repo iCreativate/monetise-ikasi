@@ -20,6 +20,7 @@ import { showToast } from './ui/toast.js';
 import { formatMoney } from './format.js';
 import { createParticle } from './simulation.js';
 import { businessCostLines, costTotalCents } from './finance.js';
+import { trafficFactor, saleReputationFactor } from './pricing.js';
 import { characterLibrary } from './character-anim.js';
 import { requestSave } from './save-events.js';
 import { TOWNSHIP_WORLD } from './world-config.js';
@@ -214,7 +215,7 @@ export function customerArrivalChance() {
   const def = getBusinessDef();
   const c = def.customers;
   const repFactor = Math.max(0.2, G.reputation / c.reputationRef);
-  return (c.perDay / ECONOMY.day_ticks) * repFactor;
+  return (c.perDay / ECONOMY.day_ticks) * repFactor * trafficFactor(def, G.business);
 }
 
 function emptyCustomerStats() {
@@ -324,7 +325,7 @@ export function customerDialogue(v) {
   }
   return [
     ['visitor', fill(pick(s.customerAsk), { items: describeItems(def, v.basket) }), pause[0]],
-    ['agent', fill(pick(s.assistantTotal), { total: formatCents(basketTotalCents(def, v.basket)) }), pause[1]],
+    ['agent', fill(pick(s.assistantTotal), { total: formatCents(basketTotalCents(def, v.basket, G.business)) }), pause[1]],
     ['visitor', pick(s.customerPays), pause[2]],
   ];
 }
@@ -353,7 +354,8 @@ export function checkoutCustomer(v) {
   G.visitorStats.dailyPurchases++;
   G.visitorStats.dailyPurchaseRevenue += rands;
   const missed = v.wants.length > v.basket.length;
-  G.reputation = Math.min(100, G.reputation + (missed ? 0 : def.customers.saleReputation));
+  const gain = def.customers.saleReputation * saleReputationFactor(v.basket, (id) => def.products.find(p => p.id === id), G.business);
+  G.reputation = Math.max(0, Math.min(100, G.reputation + (missed ? Math.min(0, gain) : gain)));
 
   const sc = toScreen(v.x, v.y);
   for (let i = 0; i < 4; i++) {

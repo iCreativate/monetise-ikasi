@@ -8,6 +8,7 @@
 // ═══════════════════════════════════════════════════════════════
 
 import { toCents, closeLedgerDay } from './inventory.js';
+import { priceCents, acceptChance } from './pricing.js';
 
 const DUPLICATE_WINDOW = 200;
 
@@ -35,6 +36,7 @@ export function createFoodLedger(def, businessId = def.id) {
     lifetime: emptyFoodDay(),
     recentTx: [],
     nextTxId: 1,
+    prices: {},
   };
 }
 
@@ -141,8 +143,10 @@ function weightedPick(options, weight, rng) {
 
 // A customer's order: `count` picks weighted by what they like among the
 // items on the menu today (`available`), kept while the budget allows and
-// the free stock can make them. reason: ok | out_of_stock (they wanted
-// something the storeroom cannot make) | budget | not_on_menu.
+// the free stock can make them. Above its list price an item is kept only
+// if the customer will pay that much (pricing.js); turning it down counts
+// as `budget`. reason: ok | out_of_stock (they wanted something the
+// storeroom cannot make) | budget | not_on_menu.
 export function chooseFoodOrder(def, ledger, { likes, budgetCents, count, available, reserved = {}, rng = Math.random }) {
   const options = def.menu.filter(m => available.includes(m.id) && (likes[m.id] || 0) > 0);
   const wanted = [];
@@ -153,7 +157,9 @@ export function chooseFoodOrder(def, ledger, { likes, budgetCents, count, availa
   let totalCents = 0;
   for (const id of wanted) {
     const m = menuItem(def, id);
-    const price = toCents(m.price);
+    const price = priceCents(m, ledger);
+    const accept = acceptChance(def, m, ledger);
+    if (accept < 1 && rng() >= accept) continue;
     if (totalCents + price > budgetCents) continue;
     if (!canMakeOrder(def, ledger, [{ id, qty: 1 }], held)) {
       if (!missing.includes(id)) missing.push(id);
@@ -169,8 +175,9 @@ export function chooseFoodOrder(def, ledger, { likes, budgetCents, count, availa
   return { items, wanted, missing, totalCents, reason };
 }
 
-export function orderTotalCents(def, items) {
-  return items.reduce((sum, it) => sum + toCents(menuItem(def, it.id).price) * it.qty, 0);
+// At the business's own prices when a ledger is given.
+export function orderTotalCents(def, items, ledger = null) {
+  return items.reduce((sum, it) => sum + priceCents(menuItem(def, it.id), ledger) * it.qty, 0);
 }
 
 // ─── Cooking and selling ───────────────────────────────────
@@ -212,7 +219,8 @@ export function sellOrder(def, ledger, wallet, txId, order) {
     return fail('not_ready');
   }
   if (!Number.isInteger(wallet.cents)) return fail('invalid_price');
-  const revenueCents = orderTotalCents(def, order.items);
+  // The price agreed when the order was taken, even if it changed since.
+  const revenueCents = Number.isInteger(order.totalCents) ? order.totalCents : orderTotalCents(def, order.items, ledger);
   const units = order.items.reduce((n, it) => n + it.qty, 0);
   wallet.cents += revenueCents;
   for (const acc of [ledger.today, ledger.lifetime]) {

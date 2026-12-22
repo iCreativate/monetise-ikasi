@@ -14,6 +14,7 @@
 // until the player is back. Rules and worked numbers: docs/SAVE_SYSTEM.md.
 
 import { restockAll, newTxId, sellBasket, recordLostSale, closeDay } from './inventory.js';
+import { trafficFactor } from './pricing.js';
 import { pickCustomerProfile, rollBudgetCents, chooseWants, decideAtShelf } from './customer.js';
 import {
   chooseFoodOrder, startCooking, sellOrder, portionsLeft,
@@ -23,10 +24,11 @@ import {
 const HOUR_MS = 3600 * 1000;
 
 // Customers per game day while away, from what the shop really attracted
-// in live play. Capped at the arrival rate the shop's reputation allows.
+// in live play. Capped at the arrival rate the shop's reputation and
+// prices allow.
 export function awayCustomersPerDay(def, business, reputation, cfg, dayTicks) {
   const c = def.customers;
-  const ceiling = c.perDay * Math.max(0.2, reputation / c.reputationRef);
+  const ceiling = c.perDay * Math.max(0.2, reputation / c.reputationRef) * trafficFactor(def, business);
   const liveDays = (business.demand?.ticks || 0) / dayTicks;
   const measured = liveDays >= cfg.minLiveDays ? business.demand.arrivals / liveDays : cfg.fallbackPerDay;
   return Math.max(0, Math.min(measured, ceiling)) * cfg.awayEfficiency;

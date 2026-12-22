@@ -179,7 +179,7 @@ export function segmented(options, { get, set }) {
   return { root, sync };
 }
 
-export function stepper({ min = 1, max = 99, value = 1, onChange }) {
+export function stepper({ min = 1, max = 99, value = 1, onChange, format = null }) {
   const root = el('div', 'mi-stepper');
   const minus = el('button', 'mi-step-btn');
   minus.type = 'button';
@@ -193,7 +193,7 @@ export function stepper({ min = 1, max = 99, value = 1, onChange }) {
   root.append(minus, val, plus);
   const state = { min, max, value };
   const sync = () => {
-    setText(val, state.value);
+    setText(val, format ? format(state.value) : state.value);
     minus.disabled = state.value <= state.min;
     plus.disabled = state.value >= state.max;
   };

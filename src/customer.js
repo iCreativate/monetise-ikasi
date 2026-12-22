@@ -7,6 +7,7 @@
 // ═══════════════════════════════════════════════════════════════
 
 import { toCents } from './inventory.js';
+import { priceCents, acceptChance } from './pricing.js';
 
 function weightedIndex(weights, rng) {
   let total = 0;
@@ -56,14 +57,16 @@ export function chooseWants(def, profile, rng = Math.random) {
     const i = weightedIndex(pool.map(e => e.w), rng);
     if (i < 0) break;
     const { p } = pool.splice(i, 1)[0];
-    wants.push({ id: p.id, qty: randInt(1, p.maxPerBasket, rng) });
+    // roll: how far this customer will go above the list price for it (pricing.js).
+    wants.push({ id: p.id, qty: randInt(1, p.maxPerBasket, rng), roll: rng() });
   }
   return wants;
 }
 
 // What the customer can actually take home: never more than the shelf
-// holds, never more than the money in their pocket. Wants are filled in
-// order, so the best-liked items get the money first.
+// holds, never more than the money in their pocket, and nothing priced
+// above what they will pay for it (`roll`, pricing.js). Wants are filled
+// in order, so the best-liked items get the money first.
 export function fillBasket(def, ledger, wants, budgetCents) {
   const basket = [];
   const outOfStock = [];
@@ -73,7 +76,8 @@ export function fillBasket(def, ledger, wants, budgetCents) {
     const p = def.products.find(x => x.id === w.id);
     const shelf = ledger.products[w.id]?.shelf || 0;
     if (!p || shelf <= 0) { outOfStock.push(w.id); continue; }
-    const price = toCents(p.price);
+    if (w.roll != null && w.roll >= acceptChance(def, p, ledger)) { unaffordable.push(w.id); continue; }
+    const price = priceCents(p, ledger);
     let qty = Math.min(w.qty, shelf);
     while (qty > 0 && totalCents + price * qty > budgetCents) qty--;
     if (qty <= 0) { unaffordable.push(w.id); continue; }
@@ -111,11 +115,11 @@ export function trimToShelf(ledger, basket) {
   return out;
 }
 
-export function basketTotalCents(def, basket) {
+export function basketTotalCents(def, basket, ledger = null) {
   let total = 0;
   for (const it of basket) {
     const p = def.products.find(x => x.id === it.id);
-    if (p) total += toCents(p.price) * it.qty;
+    if (p) total += priceCents(p, ledger) * it.qty;
   }
   return total;
 }

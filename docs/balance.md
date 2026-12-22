@@ -64,6 +64,10 @@ Running costs are now charged per owned business, the same lines its ledger book
 
 Within the day-to-day spread of the phase 3 runs (10-day runs of the same build gave spaza +R62 and Kota +R39). `tools/finance-check.mjs` confirms each day that the cash moved equals the books.
 
+### Player-set prices, step B1 (22 Dec 2026)
+
+Prices are tuned so the market (list) price is the best price for each item on its own (`docs/FINANCE.md`, table there). At list prices nothing changes: 20 days, both businesses, spaza +R40 and Kota +R65 a day (spaza 8.2 paid of 8.5; Kota 11.5 sales), within the spread above. `tools/finance-check.mjs --price-share 1.1` plays with every price 10 % over list and checks every sale is charged at the player's price.
+
 ## Office game simulator
 
 ### Quick Start
