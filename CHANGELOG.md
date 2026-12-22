@@ -196,6 +196,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - `tools/township-measure.mjs` prints why spaza customers left.
 - Service worker cache bumped to v0.25.
 
+### Business books (economy step A)
+- **Each business keeps its own books, line by line.** Running costs are worked out per owned business in the new `src/finance.js`: wages (its own staff), rent (its premises rooms), utilities and upkeep. They are charged once a day at close and booked to that business's ledger, and the cash charged is their sum (`townshipDailyCosts`), so the two can no longer differ. A township run no longer pays office costs or the spaza room's rent when only the Kota is owned. `shopDailyCosts()` and `foodDailyCosts()` are replaced. Each business's own costs, and so its profit, are unchanged (`docs/balance.md`).
+- Purchase, equipment, upgrade and premises spending is booked as capital for the day (`capitalCents`) and never counted in net profit. Stock bought stays a purchase; it reaches profit as cost of goods when sold or wasted.
+- Ledgers keep their last 30 closed days (`history`, `FINANCE.historyDays`) and lifetime totals by cost line (`stats.costs`); the portfolio adds cost of goods, running costs by line and stock bought. Days closed while away are included.
+- Save version 7: adds the history; older saves keep their lifetime running costs, and the split by line starts at the next day close (`docs/SAVE_SYSTEM.md`).
+- `tools/finance-test.mjs` (11 tests) and `tools/finance-check.mjs` (headless game: daily and total cash reconciliation, charge equals the cost lines, wages equal salaries, a closed Kota still pays, stock reconciliation, history survives a reload). New `docs/FINANCE.md`.
+
 ### Fixed
 - Spaza runs no longer fire the office game's random events (angel and VC offers, grants, floods, sweat-equity hires). They paused the game with an office dialog around day 13 and moved cash and staff outside the shop ledger. Set by `officeEvents: false` on the spaza; office runs keep them.
 - Spaza runs no longer show "Tech Tree: … unlocked!" toasts for office rooms that cannot be built there. The unlock bookkeeping itself still runs.

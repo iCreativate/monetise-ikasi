@@ -7,7 +7,7 @@
 //  tools/kitchen-test.mjs runs this module in Node.
 // ═══════════════════════════════════════════════════════════════
 
-import { toCents } from './inventory.js';
+import { toCents, closeLedgerDay } from './inventory.js';
 
 const DUPLICATE_WINDOW = 200;
 
@@ -15,7 +15,7 @@ const DUPLICATE_WINDOW = 200;
 // wasteCents is also in cogsCents, so gross profit already pays for it.
 export function emptyFoodDay() {
   return {
-    revenueCents: 0, cogsCents: 0, purchasesCents: 0, wasteCents: 0,
+    revenueCents: 0, cogsCents: 0, purchasesCents: 0, capitalCents: 0, wasteCents: 0,
     sales: 0, unitsSold: 0, ordersCooked: 0, failedSales: 0, lostSales: 0,
   };
 }
@@ -244,12 +244,9 @@ export function recordLostSale(ledger) {
   ledger.lifetime.lostSales++;
 }
 
-export function closeFoodDay(ledger, expensesCents) {
-  const t = ledger.today;
-  const grossCents = t.revenueCents - t.cogsCents;
-  ledger.yesterday = { ...t, expensesCents, grossCents, netCents: grossCents - expensesCents };
-  ledger.today = emptyFoodDay();
-  return ledger.yesterday;
+// costs and opts as for the shop ledger (inventory.js closeDay).
+export function closeFoodDay(ledger, costs, opts) {
+  return closeLedgerDay(ledger, costs, opts, emptyFoodDay);
 }
 
 // ─── Stock figures ─────────────────────────────────────────

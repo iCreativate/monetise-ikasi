@@ -17,7 +17,8 @@ import { SAVE_CONFIG, OFFLINE } from './save-config.js';
 import { encodeSave, decodeSave, normaliseBusiness, normaliseEmpire, normaliseFoodLedger } from './save-format.js';
 import { awayWindow, awayCustomersPerDay, runAway, shopTrader, foodTrader, kitchenOrdersPerDay } from './offline.js';
 import { onSaveRequest } from './save-events.js';
-import { BUSINESSES } from './business-config.js';
+import { BUSINESSES, FINANCE } from './business-config.js';
+import { allCostLines } from './finance.js';
 import { staffSnapshot } from './business.js';
 import { resolveBusinessDef, isOperational, ownedFittings, premisesLevelOf } from './empire.js';
 import { getPurchasedExpansionIds } from './floorplan.js';
@@ -25,7 +26,7 @@ import { restoreExpansions } from './expansion.js';
 import { calculateDailyCosts } from './economy.js';
 import { isFoodBusiness, closeFoodDays, foodBusinessIds, foodDef, foodLedger, foodStaff, menuAvailability } from './food.js';
 import { getCatalogEntry } from './business-registry.js';
-import { toCents, fromCents, closeDay } from './inventory.js';
+import { toCents, fromCents, closeDay, emptyCosts } from './inventory.js';
 import { earnedXp } from './progress.js';
 import { GAME_UI } from './ui-config.js';
 import { showToast } from './ui/toast.js';
@@ -271,22 +272,20 @@ export function settleTimeAway(now = Date.now()) {
     dayTicks: ECONOMY.day_ticks,
     endDay() {
       // Same order as the live day cycle: new day, its costs, then the week.
-      // Food businesses close their days with their own costs; the shop's
-      // ledger books the rest.
+      // Every business books its own cost lines (finance.js).
       G.day++;
+      const lines = allCostLines();
       const costs = calculateDailyCosts();
-      const food = closeFoodDays();
+      closeFoodDays(lines, G.day - 1);
       if (G.day % ECONOMY.week_days === 0) {
         G.week++;
         interest += G.applyWeeklyInterest();
       }
-      const ledgerCents = toCents(Math.max(0, costs - food.expenses));
+      const ledgerCosts = (G.business && lines[G.business.businessId]) || emptyCosts();
+      const book = { day: G.day - 1, keep: FINANCE.historyDays };
       // A shop that is not trading (closed or still being set up) still closes its day, as in live play.
-      if (G.business && !shopTrading) {
-        closeDay(G.business, ledgerCents);
-        if (G.business.stats) G.business.stats.expensesCents = (G.business.stats.expensesCents || 0) + ledgerCents;
-      }
-      return { chargeCents: toCents(costs), ledgerCents };
+      if (G.business && !shopTrading) closeDay(G.business, ledgerCosts, book);
+      return { chargeCents: toCents(costs), ledgerCosts, ...book };
     },
     cfg: OFFLINE,
   });

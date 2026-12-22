@@ -19,16 +19,92 @@ export function fromCents(cents) {
   return cents / 100;
 }
 
+// capitalCents: premises, equipment and upgrades paid for that day. It is
+// investment, not an operating cost, so it never reaches net profit.
 function emptyDay() {
   return {
     revenueCents: 0,
     cogsCents: 0,
     purchasesCents: 0,
+    capitalCents: 0,
     sales: 0,
     unitsSold: 0,
     failedSales: 0,
     lostSales: 0,
   };
+}
+
+// Operating costs, charged once at day close. Every ledger (shop or kitchen)
+// books the same lines.
+export const COST_LINES = ['wagesCents', 'rentCents', 'utilitiesCents', 'upkeepCents'];
+
+export function emptyCosts() {
+  const out = {};
+  for (const k of COST_LINES) out[k] = 0;
+  return out;
+}
+
+export function costTotalCents(costs) {
+  let total = 0;
+  for (const k of COST_LINES) total += costs?.[k] || 0;
+  return total;
+}
+
+// A bare amount (older callers and tests) is booked as upkeep.
+function toCostLines(costs) {
+  if (typeof costs === 'number') return { ...emptyCosts(), upkeepCents: Math.max(0, Math.round(costs)) };
+  const out = emptyCosts();
+  for (const k of COST_LINES) out[k] = Math.max(0, Math.round(costs?.[k] || 0));
+  return out;
+}
+
+export function recordCapital(ledger, cents) {
+  const c = Math.max(0, Math.round(cents));
+  ledger.today.capitalCents = (ledger.today.capitalCents || 0) + c;
+  ledger.lifetime.capitalCents = (ledger.lifetime.capitalCents || 0) + c;
+}
+
+// One closed day as kept in ledger.history (newest last).
+function historyRow(day, closed) {
+  return {
+    day,
+    revenueCents: closed.revenueCents,
+    cogsCents: closed.cogsCents,
+    grossCents: closed.grossCents,
+    ...closed.costs,
+    expensesCents: closed.expensesCents,
+    netCents: closed.netCents,
+    purchasesCents: closed.purchasesCents,
+    capitalCents: closed.capitalCents || 0,
+    wasteCents: closed.wasteCents || 0,
+    sales: closed.sales,
+    lostSales: closed.lostSales,
+  };
+}
+
+// Closes any ledger's day: books its operating costs line by line, adds
+// them to the lifetime totals (ledger.stats), keeps the last `keep` days in
+// ledger.history and starts a fresh day from `fresh()`.
+// opts: { day, keep }
+export function closeLedgerDay(ledger, costs, opts, fresh) {
+  const t = ledger.today;
+  const lines = toCostLines(costs);
+  const expensesCents = costTotalCents(lines);
+  const grossCents = t.revenueCents - t.cogsCents;
+  ledger.yesterday = { ...t, costs: lines, expensesCents, grossCents, netCents: grossCents - expensesCents };
+  if (ledger.stats) {
+    ledger.stats.expensesCents = (ledger.stats.expensesCents || 0) + expensesCents;
+    const life = ledger.stats.costs || (ledger.stats.costs = emptyCosts());
+    for (const k of COST_LINES) life[k] = (life[k] || 0) + lines[k];
+  }
+  const keep = opts?.keep || 0;
+  if (keep > 0) {
+    if (!Array.isArray(ledger.history)) ledger.history = [];
+    ledger.history.push(historyRow(opts.day ?? null, ledger.yesterday));
+    if (ledger.history.length > keep) ledger.history.splice(0, ledger.history.length - keep);
+  }
+  ledger.today = fresh();
+  return ledger.yesterday;
 }
 
 export function createLedger(def) {
@@ -193,15 +269,11 @@ export function recordLostSale(ledger) {
   ledger.lifetime.lostSales++;
 }
 
-// Closes the trading day; `expensesCents` are the day's operating costs
-// (wages, rent, ...). Stock purchases are not expenses: they become
-// inventory and reach profit through COGS when sold.
-export function closeDay(ledger, expensesCents) {
-  const t = ledger.today;
-  const grossCents = t.revenueCents - t.cogsCents;
-  ledger.yesterday = { ...t, expensesCents, grossCents, netCents: grossCents - expensesCents };
-  ledger.today = emptyDay();
-  return ledger.yesterday;
+// Closes the trading day; `costs` are the day's operating costs by line
+// (COST_LINES) or one amount in cents. Stock purchases are not expenses:
+// they become inventory and reach profit through COGS when sold.
+export function closeDay(ledger, costs, opts) {
+  return closeLedgerDay(ledger, costs, opts, emptyDay);
 }
 
 export function inventoryValueCents(def, ledger) {

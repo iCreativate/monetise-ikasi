@@ -52,6 +52,18 @@ Changes: a Kota customer walks to the hatch without reserving it and takes a fre
 
 Trials on the way: the code changes alone left the Kota at −R67 and the spaza at −R7 a day; more Kota customers without the hatch fixes stopped at about 8 sales a day however short the pauses. Together the spaza earns less than alone because the Kota uses some of its customer characters.
 
+### Business books, step A (22 Dec 2026)
+
+Running costs are now charged per owned business, the same lines its ledger books (`docs/FINANCE.md`). Each business's own costs are unchanged (spaza R120 a day at level 1: assistant R100, rent R20; Kota R195: cook R130, rent R30, gas and power R35), so its net profit is unchanged. What changed is the wallet: office costs that were charged on top in a township run (and the spaza room's R20 rent in a game that owns only the Kota) are gone, so "cash off the books" is R0 in every run. Re-measured over 20 days, level 1, one employee each:
+
+| Run | Customers a day | Revenue a day | Net a day |
+|-----|-----------------|---------------|-----------|
+| Spaza only | 10.4 paid of 11.3 | R572 | **+R69** |
+| Kota only | 11.2 sales | R427 | **+R70** |
+| Both together | Spaza 8.3 paid of 8.5; Kota 11.7 sales | Spaza R505; Kota R429 | Spaza **+R45**; Kota **+R67** |
+
+Within the day-to-day spread of the phase 3 runs (10-day runs of the same build gave spaza +R62 and Kota +R39). `tools/finance-check.mjs` confirms each day that the cash moved equals the books.
+
 ## Office game simulator
 
 ### Quick Start

@@ -24,7 +24,7 @@ import {
   setupSteps, businessStatus, equipmentCost, applyPremises, premisesLevel, premisesUpkeepPerDay,
   premisesUpgradeCheck,
 } from './business-registry.js';
-import { inventoryValueCents } from './inventory.js';
+import { inventoryValueCents, recordCapital } from './inventory.js';
 import { ingredientValueCents } from './kitchen.js';
 import { levelForXp, earnedXp } from './progress.js';
 import { requestSave } from './save-events.js';
@@ -76,9 +76,15 @@ export function newBusinessRecord(plotId, purchaseCents) {
 
 // Every purchase the empire makes (business, equipment, upgrade, land,
 // hire) is written here; stock and sales are in the business ledger.
+// Money spent on premises, equipment and upgrades: investment, kept apart
+// from operating costs in the business's books.
+const CAPITAL_KINDS = ['purchase', 'equipment', 'upgrade', 'premises'];
+
 export function logTransaction(businessId, kind, amountCents, label = '') {
   if (!G.empire.log) G.empire.log = [];
   G.empire.log.push({ day: G.day, businessId, kind, amountCents: Math.round(amountCents), label });
+  const ledger = businessId && ledgerFor(businessId);
+  if (ledger && CAPITAL_KINDS.includes(kind) && amountCents < 0) recordCapital(ledger, -amountCents);
   if (G.empire.log.length > LOG_MAX) G.empire.log.splice(0, G.empire.log.length - LOG_MAX);
 }
 
@@ -300,6 +306,11 @@ export function getPortfolio() {
       premises: premisesLevel(entry, rec.level || 1),
       stockCents,
       revenueCents,
+      cogsCents,
+      opexCents: expensesCents,
+      costs: ledger?.stats?.costs || null,
+      stockBoughtCents: L?.purchasesCents || 0,
+      capital: { ...c, premisesCents: c.premisesCents || 0 },
       expensesCents: cogsCents + expensesCents,
       netCents: revenueCents - cogsCents - expensesCents,
       employees: staffOf(id).length,

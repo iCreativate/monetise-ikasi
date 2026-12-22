@@ -87,10 +87,10 @@ Each business requires the one before it, which enforces the approved order.
 | Business marketplace | **Works.** All five businesses with price, equipment, minimum stock, cost to open, rent, wages, utilities, estimated customers and takings, unlock requirements and availability |
 | Purchase | **Works** for the spaza: confirm, funds check, payment, ownership, transaction log, save. Shortfall explained; no duplicates; never negative |
 | Setup and opening | **Works.** Equipment, opening stock and hiring the assistant; Open, Close temporarily, Reopen |
-| Portfolio | **Works.** Status, purchase cost, amount invested, value, takings, expenses, net profit, employees and upgrades per owned business |
+| Portfolio | **Works.** Status, purchase cost, amount invested, value, takings, cost of goods, running costs (by line), stock bought, net profit, employees and upgrades per owned business |
 | Business ownership | **Works.** `G.empire.businesses` records status, purchase day, opening day, premises level, equipment, upgrades and costs; saved and migrated |
 | Location | **Works.** Every business has its own plot; "View site" moves the camera there |
-| Operating expenses | **Works** for the spaza (rooms, wages, upgrade upkeep in `calculateDailyCosts`). Shown for future businesses |
+| Operating expenses | **Works** for the spaza and the Kota: wages, rent, utilities and upkeep charged once a day per owned business and booked to its own ledger line by line, with a 30-day history and dashboard (`src/finance.js`, `docs/FINANCE.md`). Shown for future businesses |
 | Revenue, inventory, customer demand, performance | **Work** for the spaza through the shared ledger and dashboard. Future businesses carry prices, stock and customer types only |
 | Employees | Hiring the spaza assistant **works** (setup checklist or Employees panel). A second person needs new character art (see below) |
 | Upgrades | **Work** for the spaza: storeroom racks (R1,500, storeroom +50%) and second drinks fridge (R2,200 after the racks: cold drink and water shelves ×2, their demand ×1.2, electricity R8 a day). Future upgrades are configuration only |

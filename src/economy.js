@@ -11,6 +11,7 @@ import {
 import { getRoomInstances, countRoomsByType } from './map.js';
 import { G } from './game.js';
 import { empireUpkeepPerDay, ownsAnyBusiness } from './empire.js';
+import { townshipDailyCosts } from './finance.js';
 import {
   getCompetitorAcvPenalty, getCompetitorRetentionPenalty,
   getMarketBoomPayBonus, getViralOrganicMultiplier,
@@ -246,6 +247,13 @@ export function getWorkspaceCost() {
 
 // Daily costs calculation
 export function calculateDailyCosts() {
+  // A township run pays only what its owned businesses cost to run; the
+  // office's perks, marketing and room rents do not apply.
+  if (G.businessRun) {
+    const total = townshipDailyCosts();
+    G.metrics.dailyCosts = total;
+    return total;
+  }
   let roomCost = 0;
   // Grace period: first room is free for 7 days. In a township run the
   // shop's rooms are only rented once a business has been bought.

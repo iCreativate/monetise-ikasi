@@ -10,19 +10,19 @@
 // docs/KOTA_BUSINESS.md
 
 import { G } from './game.js';
-import { ECONOMY, ROOM_COSTS, AGENT_SALARY } from './config.js';
-import { BUSINESSES } from './business-config.js';
+import { ECONOMY } from './config.js';
+import { BUSINESSES, FINANCE } from './business-config.js';
 import { toCents, fromCents } from './inventory.js';
+import { businessCostLines, allCostLines, costTotalCents } from './finance.js';
 import {
   createFoodLedger, buyIngredients, affordableIngredientQty, ingredientSpace, reservedUnits, portionsLeft,
   startCooking, newTxId, sellOrder, wasteOrder, recordLostSale, closeFoodDay, ingredientValueCents,
   ingredientStatus, lowIngredients, orderTotalCents, menuItem,
 } from './kitchen.js';
 import { getCatalogEntry } from './business-registry.js';
-import { resolveBusinessDef, isOperational, ownedBusinessIds, businessUpkeepPerDay, getBusinessRecord, ownedFittings } from './empire.js';
+import { resolveBusinessDef, isOperational, ownedBusinessIds, getBusinessRecord, ownedFittings } from './empire.js';
 import { emptyBusinessExtras, spawnStaff } from './business.js';
 import { getPremisesRoom } from './world.js';
-import { getRoomInstances } from './map.js';
 import { toScreen } from './engine.js';
 import { createParticle } from './simulation.js';
 import { showToast } from './ui/toast.js';
@@ -374,34 +374,20 @@ export function tickFood(dt) {
 
 // ─── Day close ─────────────────────────────────────────────
 
-// Rands: rent of its premises, wages of its staff, upgrades and utilities.
-export function foodDailyCosts(id) {
-  let total = businessUpkeepPerDay(id);
-  for (const r of getRoomInstances()) if (r.premisesOf === id) total += ROOM_COSTS[r.typeKey] || 0;
-  for (const a of foodStaff(id)) total += a.salary ?? AGENT_SALARY[a.roleKey] ?? 0;
-  return total;
-}
-
-export function allFoodDailyCosts() {
-  return foodBusinessIds().reduce((t, id) => t + foodDailyCosts(id), 0);
-}
-
-// Closes every food business's day with its own costs. Returns rands.
-export function closeFoodDays() {
+// Closes every food business's day with its own costs (finance.js lines,
+// worked out once by the caller so the charge and the books match).
+// Returns rands.
+export function closeFoodDays(costLines = allCostLines(), day = G.day - 1) {
   let cogsCents = 0, expensesCents = 0;
   for (const id of foodBusinessIds()) {
     const L = foodLedger(id);
-    const exp = toCents(foodDailyCosts(id));
-    const day = closeFoodDay(L, exp);
-    if (L.stats) {
-      L.stats.expensesCents = (L.stats.expensesCents || 0) + exp;
-      if (isOperational(id)) {
-        L.stats.daysClosed++;
-        if (day.netCents > 0) L.stats.profitableDays++;
-      }
+    const closed = closeFoodDay(L, costLines[id] || businessCostLines(id), { day, keep: FINANCE.historyDays });
+    if (L.stats && isOperational(id)) {
+      L.stats.daysClosed++;
+      if (closed.netCents > 0) L.stats.profitableDays++;
     }
-    cogsCents += day.cogsCents;
-    expensesCents += exp;
+    cogsCents += closed.cogsCents;
+    expensesCents += closed.expensesCents;
   }
   return { cogs: fromCents(cogsCents), expenses: fromCents(expensesCents) };
 }
@@ -414,7 +400,8 @@ export function getFoodDashboard(id) {
   if (!def || !L) return null;
   const t = L.today;
   const grossCents = t.revenueCents - t.cogsCents;
-  const expensesCents = toCents(foodDailyCosts(id));
+  const costs = businessCostLines(id);
+  const expensesCents = costTotalCents(costs);
   const queue = { queued: 0, cooking: 0, ready: 0 };
   for (const o of ordersFor(id)) if (o.state in queue) queue[o.state]++;
   return {
@@ -422,7 +409,7 @@ export function getFoodDashboard(id) {
     ledger: L,
     cashCents: toCents(G.money),
     stockCents: ingredientValueCents(def, L),
-    today: { ...t, grossCents, expensesCents, netCents: grossCents - expensesCents },
+    today: { ...t, grossCents, costs, expensesCents, netCents: grossCents - expensesCents },
     yesterday: L.yesterday,
     low: lowIngredients(def, L),
     ingredients: def.ingredients.map(g => ({

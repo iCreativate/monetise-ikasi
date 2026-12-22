@@ -426,3 +426,10 @@ export const BUSINESSES = {
   spaza_shop: SPAZA_BUSINESS,
   kota_takeaway: KOTA_BUSINESS,
 };
+
+// Every business's books (finance.js).
+export const FINANCE = {
+  historyDays: 30,         // closed days kept per business (saved)
+  trendDays: 7,            // the dashboard compares the last week with the week before
+  flatTrendShare: 0.1,     // average daily net within 10% (at least R1) counts as level
+};

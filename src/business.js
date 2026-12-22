@@ -8,9 +8,9 @@
 
 import { G } from './game.js';
 import { ECONOMY, CURRENCY_SYMBOL } from './config.js';
-import { SPAZA_BUSINESS } from './business-config.js';
+import { SPAZA_BUSINESS, FINANCE } from './business-config.js';
 import {
-  toCents, fromCents, createLedger, purchaseStock, affordableQty, restockAll,
+  toCents, fromCents, createLedger, emptyCosts, purchaseStock, affordableQty, restockAll,
   restockShelf, neediestShelf, newTxId, sellBasket, recordLostSale, closeDay,
   inventoryValueCents, stockStatus, lowStockProducts, storeroomSpace,
 } from './inventory.js';
@@ -18,7 +18,8 @@ import { Agent } from './agent.js';
 import { toScreen } from './engine.js';
 import { showToast } from './ui/toast.js';
 import { formatMoney } from './format.js';
-import { createParticle, shopDailyCosts } from './simulation.js';
+import { createParticle } from './simulation.js';
+import { businessCostLines, costTotalCents } from './finance.js';
 import { characterLibrary } from './character-anim.js';
 import { requestSave } from './save-events.js';
 import { TOWNSHIP_WORLD } from './world-config.js';
@@ -83,11 +84,13 @@ export function createBusinessLedger(def) {
 
 // Day stats feed achievements; demand counts live play only, so idle
 // income is based on what the shop attracted while the player was there.
-// expensesCents is every day-close expense (wages, rent) since purchase.
+// expensesCents is every day-close expense since purchase and costs the
+// same by line (finance.js); history holds the last closed days.
 export function emptyBusinessExtras() {
   return {
-    stats: { daysClosed: 0, profitableDays: 0, expensesCents: 0 },
+    stats: { daysClosed: 0, profitableDays: 0, expensesCents: 0, costs: emptyCosts() },
     demand: { ticks: 0, arrivals: 0 },
+    history: [],
   };
 }
 
@@ -417,18 +420,16 @@ export function tickBusiness(dt) {
   }
 }
 
-// Returns the day's COGS in rands so the day cycle can report net profit.
-export function closeBusinessDay(expensesRands) {
+// costs: the shop's operating costs by line (finance.js). Returns the day's
+// COGS in rands so the day cycle can report net profit.
+export function closeBusinessDay(costs, dayNumber = G.day - 1) {
   if (!G.business) return 0;
-  const day = closeDay(G.business, toCents(expensesRands));
+  const day = closeDay(G.business, costs, { day: dayNumber, keep: FINANCE.historyDays });
   const stats = G.business.stats;
-  if (stats) {
-    stats.expensesCents = (stats.expensesCents || 0) + day.expensesCents;
-    // Trading-day achievements count only days the business was open.
-    if (isBusinessOperational()) {
-      stats.daysClosed++;
-      if (day.netCents > 0) stats.profitableDays++;
-    }
+  // Trading-day achievements count only days the business was open.
+  if (stats && isBusinessOperational()) {
+    stats.daysClosed++;
+    if (day.netCents > 0) stats.profitableDays++;
   }
   requestSave('day_close');
   return fromCents(day.cogsCents);
@@ -441,13 +442,14 @@ export function getDashboard() {
   if (!def) return null;
   const t = G.business.today;
   const grossCents = t.revenueCents - t.cogsCents;
-  // Wages and rent are charged in one amount when the day closes.
-  const expensesCents = toCents(shopDailyCosts());
+  // Running costs are charged when the day closes.
+  const costs = businessCostLines(G.business.businessId);
+  const expensesCents = costTotalCents(costs);
   return {
     def,
     cashCents: toCents(G.money),
     inventoryCents: inventoryValueCents(def, G.business),
-    today: { ...t, grossCents, expensesCents, netCents: grossCents - expensesCents },
+    today: { ...t, grossCents, costs, expensesCents, netCents: grossCents - expensesCents },
     yesterday: G.business.yesterday,
     lowStock: lowStockProducts(def, G.business),
     products: def.products.map(p => ({

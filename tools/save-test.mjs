@@ -205,7 +205,7 @@ test('v3 spaza owner keeps the shop open, equipped and paid for', () => {
   assert.equal(data.world.plots.lot_spaza, 'owned', 'the premises stay theirs');
   assert.equal(data.world.plots.kota_site, 'available');
   assert.equal(data.money, v3.money, 'cash is not touched');
-  assert.deepEqual(data.business, JSON.parse(JSON.stringify(v3.business)), 'ledger and stock carry over');
+  assert.deepEqual(data.business, { ...JSON.parse(JSON.stringify(v3.business)), history: [] }, 'ledger and stock carry over');
   assert.equal(data.staff.length, 1, 'staff carry over');
 });
 
@@ -462,8 +462,9 @@ function kotaLedger() {
   const L = createFoodLedger(KOTA, 'kota_takeaway');
   buyIngredients(KOTA, L, { cents: toCents(5000) }, 'bread_quarter', 20);
   L.customerStats = { arrived: 4, served: 3, lost: { out_of_stock: 1, budget: 0, not_on_menu: 0, impatient: 0, closed: 0 } };
-  L.stats = { daysClosed: 2, profitableDays: 1, expensesCents: 30000 };
+  L.stats = { daysClosed: 2, profitableDays: 1, expensesCents: 30000, costs: { wagesCents: 20000, rentCents: 5000, utilitiesCents: 5000, upkeepCents: 0 } };
   L.demand = { ticks: 1200, arrivals: 30 };
+  L.history = [];
   return L;
 }
 

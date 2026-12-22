@@ -37,7 +37,9 @@ import {
   isBusinessActive, isBusinessOperational, getBusinessDef, tickBusiness, closeBusinessDay,
   customerArrivalChance, finishCustomerVisit, prepareCustomer,
 } from './business.js';
-import { tickFood, closeFoodDays, allFoodDailyCosts } from './food.js';
+import { tickFood, closeFoodDays } from './food.js';
+import { allCostLines } from './finance.js';
+import { emptyCosts } from './inventory.js';
 import { formatMoney } from './format.js';
 
 // ─── Task Assignment ───────────────────────────────────────
@@ -308,7 +310,9 @@ function processDayCycle(dt) {
       trackEvent(`game-day-${G.day}`, { company: G.companyType, money: Math.round(G.money), agents: G.agents.length, revenue: Math.round(G.totalRevenue) });
     }
 
-    // Daily costs
+    // Daily costs. A township run charges each owned business's own lines,
+    // worked out once here so the charge and the books cannot differ.
+    const costLines = G.businessRun ? allCostLines() : null;
     const costs = calculateDailyCosts();
     G.money -= costs;
     G.metrics.dailyCosts = costs;
@@ -324,11 +328,13 @@ function processDayCycle(dt) {
       if (G.mrrHistory.length > 30) G.mrrHistory.shift();
     }
 
-    // Revenue/profit metrics. Each food business books its own costs; the
-    // spaza's ledger carries the rest.
+    // Revenue/profit metrics. Every business books its own costs.
     const dayRevenue = G.dayRevenueAcc;
-    const food = closeFoodDays();
-    const dayCogs = closeBusinessDay(Math.max(0, costs - food.expenses)) + food.cogs;
+    let dayCogs = 0;
+    if (costLines) {
+      dayCogs = closeFoodDays(costLines, G.day - 1).cogs
+        + closeBusinessDay(G.business ? costLines[G.business.businessId] || emptyCosts() : 0, G.day - 1);
+    }
     const dayProfit = dayRevenue - dayCogs - costs;
     G.metrics.dailyRevenue = dayRevenue;
     G.dailyProfitHistory.push(dayProfit);
@@ -926,12 +932,6 @@ function updateParticles(dt) {
     p.x += p.vx; p.y += p.vy; p.vy += 0.04; p.life -= dt * 0.015;
     if (p.life <= 0) G.particles.splice(i, 1);
   }
-}
-
-// Rands a day booked to the shop's ledger at day close: every daily cost
-// except what the food businesses book themselves.
-export function shopDailyCosts() {
-  return Math.max(0, calculateDailyCosts() - allFoodDailyCosts());
 }
 
 // Staff of another business (a Kota cook) stay at their own premises. In a

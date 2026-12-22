@@ -87,13 +87,13 @@ export function shopTrader({ def, ledger, customersPerDay, dayTicks, rng = Math.
       if (live && reason in live.lost) live.lost[reason]++;
       return false;
     },
-    // end: the day's costs in cents, or { chargeCents, ledgerCents } when
-    // part of them belongs to other businesses' ledgers.
+    // end: the day's costs in cents, or { chargeCents, ledgerCosts, day, keep }
+    // when part of them belongs to other businesses' ledgers (ledgerCosts:
+    // this shop's lines, or ledgerCents as one amount; day, keep: its history).
     closeDay(end) {
-      const booked = typeof end === 'number' ? Math.max(0, Math.round(end)) : Math.max(0, Math.round(end.ledgerCents));
-      const closed = closeDay(ledger, booked);
+      const own = typeof end === 'number' ? end : end.ledgerCosts ?? end.ledgerCents ?? 0;
+      const closed = closeDay(ledger, own, typeof end === 'number' ? undefined : { day: end.day, keep: end.keep });
       if (ledger.stats) {
-        ledger.stats.expensesCents = (ledger.stats.expensesCents || 0) + booked;
         ledger.stats.daysClosed++;
         if (closed.netCents > 0) ledger.stats.profitableDays++;
       }

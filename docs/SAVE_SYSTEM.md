@@ -29,15 +29,15 @@ One `localStorage` entry, `monetise-ikasi.save`, holds a JSON envelope:
 - `sessionId` identifies the browser tab that wrote the save.
 - `checksum` is FNV-1a over the `data` JSON. It detects damage, not cheating: the save is on the player's own device.
 
-`data` (version 6):
+`data` (version 7):
 
 | Field | Contents |
 |-------|----------|
 | `companyType` | Business type picked at start |
 | `money`, `totalRevenue`, `reputation`, `debt`, `loanCount`, `gameWon` | Economy |
 | `day`, `dayTicks`, `week` | Calendar, including progress through the current day |
-| `business` | Ledger of the owned playable business, `null` until one is bought: per product `shelf`, `store`, `avgCostCents`, `soldTotal`; `today`, `yesterday`, `lifetime` accounts; `recentTx`, `nextTxId` (duplicate-sale protection keeps working after a load); `openingStockCents`; `customerStats`; `stats { daysClosed, profitableDays, expensesCents }` (trading days, profitable days, every day-close expense since purchase); `demand { ticks, arrivals }` (live play only) |
-| `ledgers` | Ledgers of owned food businesses by id (`kind: 'food'`): per ingredient `store` and `avgCostCents`; `today`, `yesterday`, `lifetime` accounts (revenue, cost of goods, purchases, waste, sales, orders cooked, lost sales); `recentTx`, `nextTxId`; `customerStats`; `stats` (`docs/KOTA_BUSINESS.md`) |
+| `business` | Ledger of the owned playable business, `null` until one is bought: per product `shelf`, `store`, `avgCostCents`, `soldTotal`; `today`, `yesterday`, `lifetime` accounts; `recentTx`, `nextTxId` (duplicate-sale protection keeps working after a load); `openingStockCents`; `customerStats`; `stats { daysClosed, profitableDays, expensesCents, costs }` (trading days, profitable days, every day-close running cost since purchase, and the same split into `wagesCents`, `rentCents`, `utilitiesCents`, `upkeepCents`; `costs` is `null` for a save made before version 7 until its next day close); `history[]` (the last 30 closed days, `docs/FINANCE.md`); `yesterday.costs` (that day's cost lines); `demand { ticks, arrivals }` (live play only) |
+| `ledgers` | Ledgers of owned food businesses by id (`kind: 'food'`): per ingredient `store` and `avgCostCents`; `today`, `yesterday`, `lifetime` accounts (revenue, cost of goods, purchases, waste, sales, orders cooked, lost sales); `recentTx`, `nextTxId`; `customerStats`; `stats` (as for the shop, with `costs`); `history[]` (`docs/KOTA_BUSINESS.md`, `docs/FINANCE.md`) |
 | `staff` | Every employee except the owner: `roleKey`, `name`, `characterId`, `stationRoom`, `businessId` (the business they work for), `salary`, `mood`, `energy`, `skill` |
 | `world` | `plots` (plot statuses) and `expansions` (land bought, in purchase order) |
 | `progress` | `level`, `bonusXp`, `completed[]`, `claimed[]` (missions), `achievements { id: day earned }` |
@@ -57,7 +57,7 @@ Then the ledger is fitted to the current catalogue, using the definition with th
 
 ## Versions and migrations
 
-`SAVE_VERSION` is 6. `MIGRATIONS[n]` turns version *n* data into *n + 1*, and loading applies every step in order. A save from a **newer** version is never loaded or overwritten; this tab then runs without saving and tells the player.
+`SAVE_VERSION` is 7. `MIGRATIONS[n]` turns version *n* data into *n + 1*, and loading applies every step in order. A save from a **newer** version is never loaded or overwritten; this tab then runs without saving and tells the player.
 
 | Version | Change |
 |---------|--------|
@@ -67,6 +67,7 @@ Then the ledger is fitted to the current catalogue, using the definition with th
 | 4 | Business lifecycle. An existing owner keeps the business **open**, with every item of equipment, its plot marked owned, cash, stock and staff unchanged, and zero recorded purchase costs (the game gave it to them). Adds `empire.log`. Only new games start with R5,000 and no business |
 | 5 | Premises levels. Every owned business starts at `level: 1` with `costs.premisesCents: 0`; nothing else changes |
 | 6 | More than one business. Adds `ledgers: {}` and gives every staff member `businessId` (the business in `business`, or `null` with no business). On load each owned food ledger is fitted to its definition (`normaliseFoodLedger`), and staff of a business no longer owned are dropped |
+| 7 | Business books. Adds `history: []` to the shop ledger and every food ledger. Money already booked is unchanged: lifetime running costs keep their total, and the split by cost line starts at the next day close. Day accounts gain `capitalCents` (0 for old days). On load a history longer than 30 days is trimmed and damaged rows are cleaned |
 
 To change the format:
 1. bump `SAVE_VERSION`;
@@ -239,7 +240,7 @@ Business Owner (level 7, 1,900 XP) follows around day 22 at that rate. Mogul and
 
 ## Tests
 
-`node tools/save-test.mjs` runs 30 tests:
+`node tools/save-test.mjs` runs 40 tests (the version 7 migration and the round trip of business history are in `tools/finance-test.mjs`, `docs/FINANCE.md`):
 - **Format:**
   - round trip of every field;
   - missing save;

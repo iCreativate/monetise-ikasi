@@ -8,13 +8,14 @@
 // is detected and the backup is used instead. Field list: docs/SAVE_SYSTEM.md.
 
 import { BUSINESS_CATALOG } from './business-catalog.js';
+import { FINANCE } from './business-config.js';
 
 const isObj = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
 const isNum = (x) => typeof x === 'number' && Number.isFinite(x);
 const isStrArray = (x) => Array.isArray(x) && x.every(s => typeof s === 'string');
 
 export const SAVE_FORMAT = 'monetise-ikasi-save';
-export const SAVE_VERSION = 6;
+export const SAVE_VERSION = 7;
 
 // FNV-1a 32-bit. Detects damage, not tampering.
 export function checksum(text) {
@@ -97,6 +98,14 @@ export const MIGRATIONS = {
     const staff = (Array.isArray(d.staff) ? d.staff : []).map(s => (isObj(s) ? { ...s, businessId: s.businessId || employer } : s));
     return { ...d, staff, ledgers: {} };
   },
+  // v6 booked each day's running costs as one amount and kept no history.
+  // Days already closed stay as they were; the record starts now.
+  6(d) {
+    const withHistory = (L) => (isObj(L) ? { ...L, history: [] } : L);
+    const ledgers = {};
+    for (const [id, L] of Object.entries(isObj(d.ledgers) ? d.ledgers : {})) ledgers[id] = withHistory(L);
+    return { ...d, business: withHistory(d.business), ledgers };
+  },
 };
 
 export function migrate(data, fromVersion) {
@@ -157,7 +166,7 @@ export function validateData(d) {
 
 const BUSINESS_STATUSES = ['setup', 'operational', 'closed'];
 const LOG_MAX = 100;
-const DAY_FIELDS = ['revenueCents', 'cogsCents', 'purchasesCents', 'sales', 'unitsSold', 'failedSales', 'lostSales'];
+const DAY_FIELDS = ['revenueCents', 'cogsCents', 'purchasesCents', 'capitalCents', 'sales', 'unitsSold', 'failedSales', 'lostSales'];
 const LOST_REASONS = ['nothing', 'too_dear', 'just_looking', 'walk_out', 'impatient'];
 const count = (x) => (Number.isFinite(x) && x > 0 ? Math.floor(x) : 0);
 const cents = (x) => (Number.isFinite(x) ? Math.round(x) : 0);
@@ -166,6 +175,36 @@ function cleanDay(d) {
   const out = {};
   for (const k of DAY_FIELDS) out[k] = k.endsWith('Cents') ? cents(d?.[k]) : count(d?.[k]);
   return out;
+}
+
+// Operating cost lines (inventory.js COST_LINES); null when the day was
+// closed before costs were itemised.
+const COST_LINES = ['wagesCents', 'rentCents', 'utilitiesCents', 'upkeepCents'];
+function cleanCosts(c) {
+  if (!isObj(c)) return null;
+  const out = {};
+  for (const k of COST_LINES) out[k] = Math.max(0, cents(c[k]));
+  return out;
+}
+
+const HISTORY_CENTS = ['revenueCents', 'cogsCents', 'grossCents', ...COST_LINES, 'expensesCents', 'netCents',
+  'purchasesCents', 'capitalCents', 'wasteCents'];
+function cleanHistory(h) {
+  return (Array.isArray(h) ? h : []).filter(isObj).slice(-FINANCE.historyDays).map(x => {
+    const out = { day: isNum(x.day) ? x.day : null };
+    for (const k of HISTORY_CENTS) out[k] = cents(x[k]);
+    out.sales = count(x.sales);
+    out.lostSales = count(x.lostSales);
+    return out;
+  });
+}
+
+function cleanClosedDay(y, clean) {
+  if (!isObj(y)) return null;
+  return {
+    ...clean(y), costs: cleanCosts(y.costs),
+    expensesCents: cents(y.expensesCents), grossCents: cents(y.grossCents), netCents: cents(y.netCents),
+  };
 }
 
 // Fits a saved ownership record to the current catalogue: unknown
@@ -227,9 +266,7 @@ export function normaliseBusiness(def, b) {
       warned: typeof s?.warned === 'string' ? s.warned : '',
     };
   }
-  const yesterday = isObj(b.yesterday)
-    ? { ...cleanDay(b.yesterday), expensesCents: cents(b.yesterday.expensesCents), grossCents: cents(b.yesterday.grossCents), netCents: cents(b.yesterday.netCents) }
-    : null;
+  const yesterday = cleanClosedDay(b.yesterday, cleanDay);
   const lost = {};
   for (const k of LOST_REASONS) lost[k] = count(b.customerStats?.lost?.[k]);
   return {
@@ -238,6 +275,7 @@ export function normaliseBusiness(def, b) {
     today: cleanDay(b.today),
     yesterday,
     lifetime: cleanDay(b.lifetime),
+    history: cleanHistory(b.history),
     recentTx: Array.isArray(b.recentTx) ? b.recentTx.filter(t => typeof t === 'string').slice(-200) : [],
     nextTxId: Math.max(1, count(b.nextTxId)),
     openingStockCents: cents(b.openingStockCents),
@@ -246,12 +284,13 @@ export function normaliseBusiness(def, b) {
       daysClosed: count(b.stats?.daysClosed),
       profitableDays: count(b.stats?.profitableDays),
       expensesCents: cents(b.stats?.expensesCents),
+      costs: cleanCosts(b.stats?.costs),
     },
     demand: { ticks: Math.max(0, Number(b.demand?.ticks) || 0), arrivals: count(b.demand?.arrivals) },
   };
 }
 
-const FOOD_DAY_FIELDS = ['revenueCents', 'cogsCents', 'purchasesCents', 'wasteCents', 'sales', 'unitsSold',
+const FOOD_DAY_FIELDS = ['revenueCents', 'cogsCents', 'purchasesCents', 'capitalCents', 'wasteCents', 'sales', 'unitsSold',
   'ordersCooked', 'failedSales', 'lostSales'];
 const FOOD_LOST_REASONS = ['out_of_stock', 'budget', 'not_on_menu', 'impatient', 'closed'];
 
@@ -286,10 +325,9 @@ export function normaliseFoodLedger(def, id, L) {
     ingredients,
     menu,
     today: cleanFoodDay(L.today),
-    yesterday: isObj(y)
-      ? { ...cleanFoodDay(y), expensesCents: cents(y.expensesCents), grossCents: cents(y.grossCents), netCents: cents(y.netCents) }
-      : null,
+    yesterday: cleanClosedDay(y, cleanFoodDay),
     lifetime: cleanFoodDay(L.lifetime),
+    history: cleanHistory(L.history),
     recentTx: Array.isArray(L.recentTx) ? L.recentTx.filter(t => typeof t === 'string').slice(-200) : [],
     nextTxId: Math.max(1, count(L.nextTxId)),
     customerStats: { arrived: count(L.customerStats?.arrived), served: count(L.customerStats?.served), lost },
@@ -297,6 +335,7 @@ export function normaliseFoodLedger(def, id, L) {
       daysClosed: count(L.stats?.daysClosed),
       profitableDays: count(L.stats?.profitableDays),
       expensesCents: cents(L.stats?.expensesCents),
+      costs: cleanCosts(L.stats?.costs),
     },
     demand: { ticks: Math.max(0, Number(L.demand?.ticks) || 0), arrivals: count(L.demand?.arrivals) },
   };
