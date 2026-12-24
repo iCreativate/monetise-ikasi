@@ -192,8 +192,8 @@ export function equipmentCost(entry) {
 }
 
 // Daily wages for the planned staff plus utilities and rent.
-export function plannedRunningCost(entry, def) {
-  const wages = staffRoles(entry, def).reduce((sum, r) => sum + r.wagePerDay * r.slots, 0);
+export function plannedRunningCost(entry) {
+  const wages = staffRoles(entry).reduce((sum, r) => sum + r.wagePerDay * (r.planned || 0), 0);
   return wages + (entry.operating?.utilitiesPerDay || 0) + (entry.operating?.rentPerDay || 0);
 }
 
@@ -225,7 +225,7 @@ export function businessPurchaseCheck(entry, { owned, plot, plotStatus, requirem
 
 // What a bought business needs before it can open, in order: each item of
 // equipment, a minimum stock value (rands at cost) and one person in each
-// staff role. facts: { equipment: [ids], stockValue, staff: [{ roleKey }] }
+// staff role that is not optional. facts: { equipment: [ids], stockValue, staff: [{ roleKey }] }
 export function setupSteps(entry, def, facts) {
   const steps = [];
   for (const e of entry.equipment || []) {
@@ -234,7 +234,7 @@ export function setupSteps(entry, def, facts) {
   const need = entry.setup?.minStockValue || 0;
   if (need > 0) steps.push({ type: 'stock', need, have: facts.stockValue, done: facts.stockValue >= need });
   // Roles of later premises levels are hired after opening, not set up.
-  for (const role of staffRoles(entry, def).filter(r => (r.minLevel || 1) <= 1)) {
+  for (const role of staffRoles(entry).filter(r => (r.minLevel || 1) <= 1 && !r.optional)) {
     steps.push({
       type: 'staff', role: role.role, title: role.title, wagePerDay: role.wagePerDay,
       done: facts.staff.some(s => s.roleKey === role.role),
@@ -284,39 +284,100 @@ export function businessForPlot(plotId) {
 
 // ─── Staff ─────────────────────────────────────────────────
 
-// Roles for a business: the catalogue's employees, or the playable
-// definition's assistant for the spaza.
-export function staffRoles(entry, def) {
-  if (entry.employees) return entry.employees;
-  if (!def?.assistant) return [];
-  const a = def.assistant;
-  return [{ role: a.roleKey, title: a.title || a.name, characterId: a.characterId, wagePerDay: a.dailyWage, slots: 1 }];
+// Roles for a business: the catalogue's employees.
+export function staffRoles(entry) {
+  return entry?.employees || [];
 }
 
-// The character a new hire in this role would be, or null when every one
-// the role can use is already working. A role with a cast (business-config
-// staff[role].cast) takes the first cast member not in use.
-export function nextCharacterFor(role, def, usedCharacters) {
-  const cast = def?.staff?.[role.role]?.cast;
-  if (cast) return cast.find(c => !usedCharacters.has(c.characterId))?.characterId || null;
-  return role.characterId && usedCharacters.has(role.characterId) ? null : (role.characterId || null);
+export function getRole(entry, roleKey) {
+  return staffRoles(entry).find(r => r.role === roleKey) || null;
 }
 
-// staff: [{ roleKey, characterId }]. Every hire needs their own
-// character; one character never plays two people.
+// ─── Workstations ──────────────────────────────────────────
+
+// Places at one workstation: the owned fittings' places plus the highest
+// byLevel entry at or below the premises level.
+export function workstationCapacity(entry, key, { level = 1, owned = [] } = {}) {
+  const w = entry?.workstations?.[key];
+  if (!w) return 0;
+  let places = 0;
+  for (const [id, n] of Object.entries(w.from || {})) if (owned.includes(id)) places += n;
+  let byLevel = 0;
+  for (const [lv, n] of Object.entries(w.byLevel || {})) if (Number(lv) <= level) byLevel = Math.max(byLevel, n);
+  return places + byLevel;
+}
+
+// Every workstation with its places and how many are taken.
+// staff: [{ roleKey }]. Each person takes a place at each of their role's stations.
+export function workstationUse(entry, staff, facts = {}) {
+  const used = {};
+  for (const s of staff) {
+    for (const key of getRole(entry, s.roleKey)?.stations || []) used[key] = (used[key] || 0) + 1;
+  }
+  return Object.entries(entry?.workstations || {}).map(([key, w]) => ({
+    key, name: w.name, capacity: workstationCapacity(entry, key, facts), used: used[key] || 0,
+  }));
+}
+
+// How many more people a role can take now: the fewest free places among
+// its stations (0 when a station is full).
+function freePlaces(role, stations) {
+  if (!role.stations?.length) return 0;
+  return Math.min(...role.stations.map(k => {
+    const st = stations.find(x => x.key === k);
+    return st ? Math.max(0, st.capacity - st.used) : 0;
+  }));
+}
+
+// ─── Hiring ────────────────────────────────────────────────
+
+// Who a new hire in this role would be. A character may play several
+// people (the cast member fewest staff are playing; otherwise the role's
+// own character); each person gets a name not in takenNames: the cast
+// member's, then the role's names, then fallbackNames.
+// staff: [{ characterId, name }] at the business. Null when the role has no art.
+export function nextHire(role, def, staff, { fallbackNames = [], takenNames = [] } = {}) {
+  const s = def?.staff?.[role.role] || {};
+  const names = new Set([...staff.map(x => x.name), ...takenNames]);
+  let characterId = role.characterId || s.characterId || null;
+  let castName = null;
+  if (s.cast?.length) {
+    const uses = (c) => staff.filter(x => x.characterId === c.characterId).length;
+    const member = s.cast.reduce((best, c) => (uses(c) < uses(best) ? c : best), s.cast[0]);
+    characterId = member.characterId;
+    castName = member.name;
+  }
+  if (!characterId) return null;
+  const pool = [castName, s.name, ...(s.names || []), ...fallbackNames].filter(Boolean);
+  let name = pool.find(n => !names.has(n));
+  for (let i = 2; !name; i++) if (!names.has(`${pool[0]} ${i}`)) name = `${pool[0]} ${i}`;
+  return { characterId, name };
+}
+
+// One row per role. staff: [{ roleKey }] at the business.
 // facts: level (premises level), owned (equipment and upgrade ids).
-// reason: open | full | character_in_use | not_playable | premises_level | needs_equipment
+//   filled   people in the role
+//   slots    the most the role could have now (filled + free places)
+//   reason   open | no_workstation | not_playable | premises_level | needs_equipment
+//   blockedBy  the full workstation's key (no_workstation)
 export function hiringSlots(entry, def, staff, { level = 1, owned = [] } = {}) {
-  const usedCharacters = new Set(staff.map(s => s.characterId).filter(Boolean));
-  return staffRoles(entry, def).map(role => {
+  const stations = workstationUse(entry, staff, { level, owned });
+  return staffRoles(entry).map(role => {
     const filled = staff.filter(s => s.roleKey === role.role).length;
     const missing = (role.needs || []).filter(id => !owned.includes(id));
+    const free = freePlaces(role, stations);
     let reason = 'open';
-    if (!isPlayable(entry)) reason = 'not_playable';
-    else if (filled >= role.slots) reason = 'full';
+    let blockedBy = null;
+    if (!isPlayable(entry) || !def?.staff?.[role.role]) reason = 'not_playable';
     else if ((role.minLevel || 1) > level) reason = 'premises_level';
     else if (missing.length) reason = 'needs_equipment';
-    else if ((role.characterId || def?.staff?.[role.role]?.cast) && !nextCharacterFor(role, def, usedCharacters)) reason = 'character_in_use';
-    return { role, filled, slots: role.slots, canHire: reason === 'open', reason, missing };
+    else if (free <= 0) {
+      reason = 'no_workstation';
+      blockedBy = (role.stations || []).find(k => {
+        const st = stations.find(x => x.key === k);
+        return !st || st.used >= st.capacity;
+      }) || null;
+    }
+    return { role, filled, slots: filled + (reason === 'open' ? free : 0), free, canHire: reason === 'open', reason, missing, blockedBy };
   });
 }

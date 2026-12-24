@@ -24,7 +24,7 @@ import { slowFor } from './equipment.js';
 import { formatMoney } from './format.js';
 import { fromCents } from './inventory.js';
 import {
-  fill, pick, foodLedger, orderTaker, menuAvailability, ordersFor, takeOrder, collectOrder,
+  fill, pick, foodLedger, orderTaker, orderTakers, menuAvailability, ordersFor, takeOrder, collectOrder,
   cancelOrder, loseSale,
 } from './food.js';
 
@@ -183,6 +183,7 @@ export class FoodCustomer extends Visitor {
     this.order = takeOrder(this.businessId, this.id, choice.items);
     this.say(fill(pick(def.strings.customerOrder), { items: describe(def, choice.items) }), 90);
     this.replied = false;
+    this.taker = taker;
     this._setState('ordering');
   }
 
@@ -229,12 +230,15 @@ export class FoodCustomer extends Visitor {
       }
       case 'at_hatch': {
         if (this._wait(dt)) break;
-        const taker = orderTaker(this.businessId, this.targetRoom);
+        // Each person taking orders serves one customer at a time.
+        const takers = orderTakers(this.businessId, this.targetRoom);
+        const busy = new Set(G.visitors.filter(o => o !== this && o.businessId === this.businessId && o.state === 'ordering').map(o => o.taker));
+        const taker = takers.find(a => !busy.has(a));
         if (taker) this._placeOrder(taker);
         break;
       }
       case 'ordering': {
-        const taker = orderTaker(this.businessId, this.targetRoom);
+        const taker = this.taker && G.agents.includes(this.taker) ? this.taker : orderTaker(this.businessId, this.targetRoom);
         const m = pauseMult(def, taker, 'orderPauseMult');
         const [orderPause, replyPause] = def.customers.orderPauses.map(t => t * m);
         if (this._wait(dt)) break;

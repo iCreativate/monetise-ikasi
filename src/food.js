@@ -25,7 +25,7 @@ import {
 } from './kitchen.js';
 import { getCatalogEntry } from './business-registry.js';
 import { resolveBusinessDef, isOperational, ownedBusinessIds, getBusinessRecord } from './empire.js';
-import { emptyBusinessExtras, spawnStaff } from './business.js';
+import { emptyBusinessExtras, hireRoleStaff } from './business.js';
 import { getPremisesRoom } from './world.js';
 import { toScreen } from './engine.js';
 import { createParticle } from './simulation.js';
@@ -98,15 +98,12 @@ export function foodStaff(id) {
 }
 
 // Hires one person in a staff role: they walk to their station, or are at
-// their fixed post when the premises has one. characterId: one of the
-// role's cast (ownership.js checkHire picks who is free).
-export function hireFoodStaff(id, def, roleKey, spawn, characterId = null) {
+// their fixed post when the premises has one. who: { characterId, name }
+// (ownership.js checkHire picks them); the role's first cast member by default.
+export function hireFoodStaff(id, def, roleKey, spawn, who = null) {
   const s = def.staff[roleKey];
-  const who = s.cast?.find(c => c.characterId === characterId) || s.cast?.[0];
-  return spawnStaff({
-    roleKey, name: who?.name || s.name, salary: s.dailyWage, characterId: who?.characterId || s.characterId,
-    stationRoom: s.stationRoom, station: s.station, businessId: id,
-  }, spawn);
+  const first = s.cast?.[0];
+  return hireRoleStaff(id, def, roleKey, spawn, who || { characterId: first?.characterId || s.characterId, name: first?.name || s.name });
 }
 
 function inRoom(p, r) {
@@ -131,11 +128,16 @@ export function cooksOnShift(id, room = getPremisesRoom(id)) {
   return staffOnShift(id, room).filter(a => def.staff[a.roleKey].cooks);
 }
 
-// Who takes the order and the money: a cashier on shift, else a cook.
-export function orderTaker(id, room = getPremisesRoom(id)) {
+// Who takes orders and money: the cashiers and hosts on shift, else the cooks.
+export function orderTakers(id, room = getPremisesRoom(id)) {
   const def = foodDef(id);
   const on = staffOnShift(id, room);
-  return on.find(a => def.staff[a.roleKey].takesOrders) || on.find(a => def.staff[a.roleKey].cooks) || null;
+  const takers = on.filter(a => def.staff[a.roleKey].takesOrders);
+  return takers.length ? takers : on.filter(a => def.staff[a.roleKey].cooks);
+}
+
+export function orderTaker(id, room = getPremisesRoom(id)) {
+  return orderTakers(id, room)[0] || null;
 }
 
 // ─── Ingredients ───────────────────────────────────────────

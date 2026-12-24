@@ -35,7 +35,7 @@ import { tryFireEvent, tickEventBuffs, tickDailyEventBuffs, isOfficeFlooded } fr
 import { Visitor, isRoomOccupiedByVisitor } from './visitor.js';
 import {
   isBusinessActive, isBusinessOperational, getBusinessDef, tickBusiness, closeBusinessDay,
-  customerArrivalChance, finishCustomerVisit, prepareCustomer,
+  customerArrivalChance, finishCustomerVisit, prepareCustomer, spazaRole, removeStaff,
 } from './business.js';
 import { tickFood, closeFoodDays } from './food.js';
 import { wearAllEquipment } from './equipment.js';
@@ -337,9 +337,8 @@ function processDayCycle(dt) {
         showToast(P.unpaidToast.replace('{business}', name), { kind: 'warning' });
       }
       if (payroll.quitStaff.length > 0) {
-        const quitIds = new Set(payroll.quitStaff.map(q => q.staff));
-        G.agents = G.agents.filter(a => !quitIds.has(a));
         for (const q of payroll.quitStaff) {
+          removeStaff(q.staff);
           showToast(P.quitToast.replace('{name}', q.staff.name).replace('{days}', q.unpaidDays), { kind: 'error' });
         }
       }
@@ -977,9 +976,17 @@ function updateParticles(dt) {
 
 // Staff of another business (a Kota cook) stay at their own premises. In a
 // business run the owner is not shop staff: serving is what wages pay for.
+// Staff whose role does not serve (a stock assistant) stay off the counter.
 function servesSpaza(a) {
   if (G.businessRun && a.isCEO) return false;
-  return !a.businessId || a.businessId === G.business?.businessId;
+  if (a.businessId && a.businessId !== G.business?.businessId) return false;
+  const role = spazaRole(a);
+  return !role || !!role.serves;
+}
+
+// A free cashier serves first: they are quicker at the till.
+function pickServer(candidates) {
+  return candidates.find(a => spazaRole(a)?.linePauseMult) || candidates[0] || null;
 }
 
 // ─── Weekly Standup Meeting ──────────────────────────────
@@ -1309,15 +1316,15 @@ function tickVisitors(dt) {
 
     if (role) {
       // Find idle agent of the right role anywhere in the office
-      matchingAgent = G.agents.find(a =>
-        a.role.office === role && a.state === 'idle' && !a.task && !a.inMeeting && !a._servingVisitor && servesSpaza(a)
-      );
+      matchingAgent = pickServer(G.agents.filter(a =>
+        a.role?.office === role && a.state === 'idle' && !a.task && !a.inMeeting && !a._servingVisitor && servesSpaza(a)
+      ));
     }
     if (!matchingAgent) {
       // Fallback: any idle agent, or CEO
-      matchingAgent = G.agents.find(a =>
+      matchingAgent = pickServer(G.agents.filter(a =>
         a.state === 'idle' && !a.task && !a.inMeeting && !a._servingVisitor && servesSpaza(a)
-      );
+      ));
     }
 
     if (matchingAgent) {

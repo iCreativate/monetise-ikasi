@@ -233,7 +233,7 @@ export const INTERIOR_THEMES = {
       { type: 'spaza_shopping_baskets', lx: 2, ly: 5 },
       { type: 'spaza_soda_crates',     lx: 5, ly: 5 },
     ],
-    workTiles: [[6, 2], [6, 4], [6, 1]],
+    workTiles: [[6, 2], [6, 4], [6, 1], [6, 5]],
     customerTiles: [[4, 2], [4, 4], [4, 3]],
     browseTiles: [[1, 1], [3, 1], [1, 2], [1, 4], [2, 3], [3, 3], [1, 5], [3, 5]],
   },

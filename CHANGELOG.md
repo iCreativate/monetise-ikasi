@@ -239,6 +239,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - `tools/service-ledger-test.mjs` (5 tests covering all three planned service businesses).
 - Service worker cache bumped to v0.31 (precaches `src/service-ledger.js`).
 
+### Multi-employee recruitment and workforce management (Phase 1)
+- **Workstation capacity (`src/business-catalog.js`, `src/business-registry.js`):** per-business `workstations` (`from` equipment/upgrades + `byLevel` premises) and role `stations` replace single-slot role caps; any number of employees can share a role while stations are free.
+- **Spaza roles (`src/business-config.js`, `src/config.js`, `src/business.js`, `src/simulation.js`):** added Cashier (`spaza_cashier`, faster service, limited by tills), Stock assistant (`spaza_stock_assistant`, larger restocks, does not serve), and Supervisor (`spaza_supervisor`, counter speed bonus).
+- **Kota and service businesses:** multiple cooks, cashiers, prep assistants and servers share Kota workstations; multiple concurrent order takers (`src/food-customer.js`) and post offsets (`src/agent.js`); planned service businesses (`barber_shop`, `car_wash`, `hair_salon`) configured with multi-role workstations.
+- **Recruitment, dismissal and reassignment (`src/ownership.js`, `src/ui/game-panels/employees.js`):** added `dismissStaff`, `checkReassign` and `reassignStaff`; updated Employees panel with total headcount, payroll, per-business workstations, headcount by role, Move and Dismiss controls.
+- **Saves & verification:** save version 12 (`hiredDay` on staff, v11 migration), `docs/WORKFORCE.md`, `tools/workforce-test.mjs` (17 tests) and `tools/workforce-check.mjs` (headless Chrome live check). Service worker cache bumped to v0.32.
+
 ### Fixed
 - Spaza runs no longer fire the office game's random events (angel and VC offers, grants, floods, sweat-equity hires). They paused the game with an office dialog around day 13 and moved cash and staff outside the shop ledger. Set by `officeEvents: false` on the spaza; office runs keep them.
 - Spaza runs no longer show "Tech Tree: … unlocked!" toasts for office rooms that cannot be built there. The unlock bookkeeping itself still runs.

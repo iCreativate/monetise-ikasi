@@ -75,7 +75,7 @@ test('staff quit after 3 consecutive unpaid days', () => {
 });
 
 test('save v10 migrates to v11', () => {
-  assert.equal(SAVE_VERSION, 11);
+  assert.ok(SAVE_VERSION >= 11);
   assert.ok(migrate({ version: 10 }, 10));
 });
 

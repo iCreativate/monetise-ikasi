@@ -17,7 +17,7 @@ const isNum = (x) => typeof x === 'number' && Number.isFinite(x);
 const isStrArray = (x) => Array.isArray(x) && x.every(s => typeof s === 'string');
 
 export const SAVE_FORMAT = 'monetise-ikasi-save';
-export const SAVE_VERSION = 11;
+export const SAVE_VERSION = 12;
 
 // FNV-1a 32-bit. Detects damage, not tampering.
 export function checksum(text) {
@@ -130,6 +130,13 @@ export const MIGRATIONS = {
   // v10 had no unpaidDays on staff: defaults to 0 on load.
   10(d) {
     return d;
+  },
+  // v11 kept no hire day; staff hired before keep working with an unknown
+  // start day. Roles are unchanged: the spaza's shop assistant is still a
+  // shop assistant under the workforce roles.
+  11(d) {
+    const staff = Array.isArray(d.staff) ? d.staff.map(s => (isObj(s) ? { ...s, hiredDay: null } : s)) : d.staff;
+    return { ...d, staff };
   },
 };
 

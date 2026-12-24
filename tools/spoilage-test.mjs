@@ -125,7 +125,7 @@ test('kota: perishable ingredients spoil after shelfLifeDays and reconcile stock
 });
 
 test('save v9 migrates to v10 and syncBatches seeds fresh batches for held perishable stock', () => {
-  assert.equal(SAVE_VERSION, 11);
+  assert.ok(SAVE_VERSION >= 11);
   const v9 = { version: 9, business: null, ledgers: {} };
   assert.ok(migrate(v9, 9));
 

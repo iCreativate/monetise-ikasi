@@ -130,7 +130,11 @@ test('upgrade paths are well formed; playable upgrades use only supported effect
 test('staff and customer characters exist with the states they need', () => {
   for (const b of BUSINESS_CATALOG) {
     const def = BUSINESSES[b.playableDef];
-    for (const r of staffRoles(b, def)) {
+    for (const r of staffRoles(b)) {
+      // Every role takes places at workstations the business defines.
+      assert.ok(r.stations?.length, `${b.id}/${r.role}: has stations`);
+      for (const k of r.stations) assert.ok(b.workstations?.[k], `${b.id}/${r.role}: workstation ${k}`);
+      assert.ok(r.does, `${b.id}/${r.role}: says what they do`);
       const cast = def?.staff?.[r.role]?.cast;
       if (cast) {
         // Posted at a station, so a static pose is enough.
@@ -138,11 +142,18 @@ test('staff and customer characters exist with the states they need', () => {
         for (const m of cast) assert.ok(CHARACTERS[m.characterId]?.states?.static, `${b.id}: ${m.characterId} has static`);
         continue;
       }
+      // Roles reuse the business's walking employee art (no new art is invented).
       const c = CHARACTERS[r.characterId];
       assert.ok(c, `${b.id}: ${r.characterId} exists`);
       for (const s of ['walk', 'idle']) assert.ok(c.states?.[s], `${r.characterId} has ${s}`);
-      assert.equal(r.slots, 1, `${b.id}/${r.role}: one slot per character`);
       if (b.id !== 'spaza_shop') assert.equal(BUSINESS_CAST[b.id].employee, r.characterId, `${b.id}: matches the cast`);
+      if (def) assert.ok(def.staff?.[r.role], `${b.id}/${r.role}: playable role has staff settings`);
+    }
+    for (const [k, w] of Object.entries(b.workstations || {})) {
+      assert.ok(w.name, `${b.id}/${k}: named`);
+      const fittings = [...(b.equipment || []), ...(b.upgrades || [])].map(x => x.id);
+      for (const id of Object.keys(w.from || {})) assert.ok(fittings.includes(id), `${b.id}/${k}: ${id} is a fitting`);
+      for (const lv of Object.keys(w.byLevel || {})) assert.ok((b.premises || []).some(p => p.level === Number(lv)), `${b.id}/${k}: level ${lv}`);
     }
     const types = b.customers?.types || def.customers.roster;
     for (const t of types) {
@@ -243,19 +254,22 @@ test('no plot can be bought while its business is configuration only', () => {
   assert.equal(plotPurchaseCheck(kota, { plotStatus: 'available', plannedFor: SPAZA, money: 1e6 }).ok, true);
 });
 
-test('hiring: one person per character, future businesses cannot hire', () => {
-  const thandi = { roleKey: 'shop_assistant', characterId: 'emp_shop_assistant' };
-  const [full] = hiringSlots(SPAZA, SPAZA_BUSINESS, [thandi]);
-  assert.equal(full.reason, 'full');
-  assert.equal(full.role.title, 'Shop assistant');
-  assert.equal(hiringSlots(SPAZA, SPAZA_BUSINESS, []).at(0).canHire, true);
-  const [cook] = hiringSlots(byId('kota_takeaway'), BUSINESSES.kota_takeaway, [thandi]);
+test('hiring: workstations set capacity, future businesses cannot hire', () => {
+  const thandi = { roleKey: 'shop_assistant', characterId: 'emp_shop_assistant', name: 'Thandi' };
+  const kiosk = { level: 1, owned: ['shelving', 'counter_till', 'drinks_fridge'] };
+  const [one] = hiringSlots(SPAZA, SPAZA_BUSINESS, [thandi], kiosk);
+  assert.equal(one.reason, 'open', 'a second assistant fits the kiosk');
+  assert.equal(one.role.title, 'Shop assistant');
+  const [full] = hiringSlots(SPAZA, SPAZA_BUSINESS, [thandi, thandi], kiosk);
+  assert.equal(full.reason, 'no_workstation');
+  assert.equal(full.blockedBy, 'staff_post');
+  const KOTA = byId('kota_takeaway');
+  const [noFryer] = hiringSlots(KOTA, BUSINESSES.kota_takeaway, [], { level: 1, owned: [] });
+  assert.equal(noFryer.reason, 'no_workstation', 'a cook needs a fryer or griddle');
+  const [cook] = hiringSlots(KOTA, BUSINESSES.kota_takeaway, [thandi], { level: 1, owned: ['deep_fryer'] });
   assert.equal(cook.reason, 'open');
-  assert.equal(hiringSlots(byId('kota_takeaway'), BUSINESSES.kota_takeaway, [{ roleKey: 'kota_cook', characterId: 'emp_kota_cook' }]).at(0).reason, 'full');
   const [barber] = hiringSlots(byId('barber_shop'), null, []);
   assert.equal(barber.reason, 'not_playable');
-  const twoSlots = { ...SPAZA, employees: [{ role: 'shop_assistant', characterId: 'emp_shop_assistant', wagePerDay: 100, slots: 2 }] };
-  assert.equal(hiringSlots(twoSlots, SPAZA_BUSINESS, [thandi]).at(0).reason, 'character_in_use');
 });
 
 console.log(results.join('\n'));

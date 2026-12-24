@@ -3,16 +3,19 @@
 // ═══════════════════════════════════════════════════════════════
 // Live cards for everyone in G.agents. Characters with sprite art get
 // a portrait cut from their idle frame; others use the staff icon.
+// Below the team: each owned business's workstations, headcount by role
+// and the roles that can be hired (docs/WORKFORCE.md).
 
 import { G } from '../../game.js';
 import { GAME_UI } from '../../ui-config.js';
 import { formatMoney } from '../../format.js';
 import { characterLibrary, CharacterAnimator } from '../../character-anim.js';
-import { el, icon, button, chip, progressBar, setText, setClass, fill, card, section } from '../ui-kit.js';
-import { getHiringStatus, ownedBusinessIds } from '../../empire.js';
-import { isFoodBusiness } from '../../food.js';
-import { getCatalogEntry } from '../../business-registry.js';
-import { hireStaff } from '../../ownership.js';
+import {
+  el, icon, button, chip, progressBar, setText, setClass, fill, card, section, confirmDialog, closeDialog,
+} from '../ui-kit.js';
+import { getHiringStatus, getWorkstations, ownedBusinessIds, staffOf } from '../../empire.js';
+import { getCatalogEntry, getRole } from '../../business-registry.js';
+import { hireStaff, dismissStaff, checkReassign, reassignStaff } from '../../ownership.js';
 import { showToast } from '../toast.js';
 import { focusPoint } from './focus.js';
 
@@ -42,9 +45,61 @@ function agentStatus(a) {
   return [a.stationRoom ? 'counter' : 'idle', 'neutral'];
 }
 
+function employerOf(a) {
+  return a.businessId || G.business?.businessId || null;
+}
+
+function businessName(id) {
+  return getCatalogEntry(id)?.name || id || '';
+}
+
+// The catalogue title for their job at their business, else the agent role's.
 function roleTitle(a) {
   if (a.roleKey === 'ceo') return S.owner;
-  return a.role?.title || a.roleKey;
+  return getRole(getCatalogEntry(employerOf(a)), a.roleKey)?.title || a.role?.title || a.roleKey;
+}
+
+async function confirmDismiss(a) {
+  const vars = { name: a.name, title: roleTitle(a).toLowerCase(), amount: formatMoney(a.salary || 0) };
+  const ok = await confirmDialog({
+    title: fill(S.dismissTitle, vars), body: fill(S.dismissBody, vars),
+    confirmLabel: S.dismiss, tone: 'red', art: A.staff,
+  });
+  if (ok !== true) return;
+  const res = dismissStaff(a.id);
+  if (res.ok) showToast(fill(S.dismissed, { name: a.name }));
+}
+
+// Every job at an owned business this person could move to now.
+function moveOptions(a) {
+  const options = [];
+  for (const id of ownedBusinessIds()) {
+    for (const role of getCatalogEntry(id)?.employees || []) {
+      if (checkReassign(a.id, id, role.role).ok) options.push({ businessId: id, role });
+    }
+  }
+  return options;
+}
+
+async function chooseMove(a) {
+  const options = moveOptions(a);
+  const body = el('div', 'mi-move-list');
+  body.append(el('div', 'mi-note', options.length ? S.moveBody : S.noMoves));
+  for (const o of options) {
+    body.append(button(fill(S.moveOption, {
+      title: o.role.title, business: businessName(o.businessId), wage: formatMoney(o.role.wagePerDay),
+    }), { variant: 'cream', small: true, onClick: () => closeDialog(o) }));
+  }
+  const pick = await confirmDialog({
+    title: fill(S.moveTitle, { name: a.name }), body, confirmLabel: S.moveCancel, cancelLabel: null, tone: 'cream', art: A.staff,
+  });
+  if (!pick || pick === true) return;
+  const res = reassignStaff(a.id, pick.businessId, pick.role.role);
+  if (res.ok) {
+    showToast(fill(S.moved, { name: a.name, title: pick.role.title.toLowerCase(), business: businessName(pick.businessId) }));
+  } else {
+    showToast(`❌ ${fill(S.hireReasons[res.reason] || res.reason, { station: res.blockedBy || '', level: '', items: '' })}`);
+  }
 }
 
 function buildCard(a) {
@@ -60,15 +115,22 @@ function buildCard(a) {
   const status = chip('', 'neutral');
   top.append(status);
   const sub = el('div', 'mi-card-sub');
+  const meta = el('div', 'mi-card-sub');
   const bars = el('div', 'mi-emp-bars');
   const energy = progressBar('green', 'mi-bar-sm');
   const mood = progressBar('gold', 'mi-bar-sm');
   bars.append(energy.root, mood.root);
-  body.append(top, sub, bars);
+  body.append(top, sub, meta, bars);
   const tail = el('div', 'mi-card-tail');
   tail.append(button(S.find, { variant: 'cream', small: true, onClick: () => focusPoint(a.x, a.y) }));
+  if (a.roleKey !== 'ceo') {
+    tail.append(
+      button(S.move, { variant: 'blue', small: true, onClick: () => chooseMove(a) }),
+      button(S.dismiss, { variant: 'red', small: true, onClick: () => confirmDismiss(a) }),
+    );
+  }
   root.append(art, body, tail);
-  return { a, root, canvas, fallback, status, sub, energy, mood, portrait: false };
+  return { a, root, canvas, fallback, status, sub, meta, energy, mood, portrait: false };
 }
 
 function mount(view) {
@@ -77,7 +139,7 @@ function mount(view) {
   r.summaryText = el('span', 'mi-alert-text');
   r.summary.append(icon(A.cashStack, 'mi-stat-ico'), r.summaryText);
   r.list = el('div', 'mi-employees');
-  view.append(r.summary, r.list, section(S.hireTitle));
+  view.append(r.summary, section(S.team), r.list, section(S.hireTitle));
   r.hire = el('div');
   r.noBusiness = el('div', 'mi-note', S.noBusiness);
   view.append(r.hire, r.noBusiness, el('div', 'mi-note', S.hireNote));
@@ -91,31 +153,61 @@ function fittingNames(businessId, ids = []) {
   return ids.map(id => names.get(id) || id).join(', ');
 }
 
-// One card per staff role of every owned business, with a Hire button for
-// an open position or the reason no one can be hired.
-function refreshHiring() {
-  const owned = ownedBusinessIds();
-  const slots = owned.flatMap(id => getHiringStatus(id).map(x => ({ ...x, businessId: id })));
-  const sig = slots.map(x => `${x.businessId}:${x.role.role}:${x.filled}:${x.reason}`).join('|');
-  if (sig === r.hireSig) return;
-  r.hireSig = sig;
-  r.hire.replaceChildren(...slots.map(x => {
-    const c = card({
-      art: A.staff,
-      title: fill(S.hireRole, { title: x.role.title, filled: x.filled, slots: x.slots }),
-      sub: fill(S.hireReasons[x.reason] || x.reason, { level: x.role.minLevel || 1, items: fittingNames(x.businessId, x.missing) }),
-    });
+// One block per owned business: its workstations (used of capacity), the
+// headcount by role, and a card per role with a Hire button or the reason
+// no one can be hired.
+function businessBlock(id) {
+  const entry = getCatalogEntry(id);
+  const block = el('div', 'mi-workforce');
+  block.append(el('div', 'mi-card-title', entry?.name || id));
+  const stations = getWorkstations(id);
+  const names = new Map(stations.map(st => [st.key, st.name.toLowerCase()]));
+  if (stations.length) {
+    const row = el('div', 'mi-chip-row');
+    row.append(el('span', 'mi-card-sub', `${S.workstations}: `));
+    for (const st of stations) {
+      if (st.capacity === 0 && st.used === 0) continue;
+      row.append(chip(fill(S.workstation, st), st.used >= st.capacity ? 'warn' : 'good'));
+    }
+    block.append(row);
+  }
+  const staff = staffOf(id);
+  const counts = new Map();
+  for (const a of staff) counts.set(roleTitle(a), (counts.get(roleTitle(a)) || 0) + 1);
+  block.append(el('div', 'mi-card-sub', staff.length
+    ? [...counts].map(([title, n]) => fill(S.byRole, { title, n })).join(' · ')
+    : S.noStaff));
+  for (const x of getHiringStatus(id)) {
+    if (x.reason === 'not_playable') continue;
+    const sub = x.canHire
+      ? fill(S.hireOpen, { free: x.free, wage: formatMoney(x.role.wagePerDay), name: x.next?.name || '' })
+      : fill(S.hireReasons[x.reason] || x.reason, {
+        level: x.role.minLevel || 1, items: fittingNames(id, x.missing), station: names.get(x.blockedBy) || x.blockedBy || '',
+      });
+    const c = card({ art: A.staff, title: fill(S.hireRole, { title: x.role.title, filled: x.filled }), sub });
+    if (x.role.does) c.body.append(el('div', 'mi-card-sub', x.role.does));
     if (x.canHire) {
       c.tail.append(button(S.hire, {
         variant: 'green', small: true,
         onClick: () => {
-          const res = hireStaff(x.businessId, isFoodBusiness(x.businessId) ? x.role.role : null);
+          const res = hireStaff(id, x.role.role);
           if (res.ok) showToast(fill(S.hired, { name: res.agent.name, title: x.role.title.toLowerCase() }));
         },
       }));
     }
-    return c.root;
-  }));
+    block.append(c.root);
+  }
+  return block;
+}
+
+function refreshHiring() {
+  const owned = ownedBusinessIds();
+  const slots = owned.map(id => [id, getHiringStatus(id), getWorkstations(id)]);
+  const sig = JSON.stringify(slots.map(([id, s, w]) => [id, s.map(x => [x.role.role, x.filled, x.reason, x.free]), w.map(st => [st.used, st.capacity])]))
+    + G.agents.map(a => `${a.id}:${a.roleKey}:${a.businessId}`).join(',');
+  if (sig === r.hireSig) return;
+  r.hireSig = sig;
+  r.hire.replaceChildren(...owned.map(businessBlock));
   r.noBusiness.hidden = owned.length > 0;
 }
 
@@ -132,10 +224,12 @@ function refresh() {
   rebuildIfNeeded();
   refreshHiring();
   let wages = 0;
+  let count = 0;
   for (const c of r.cards) {
     const a = c.a;
-    if (!c.portrait) {
+    if (!c.portrait || c.portraitId !== a.characterId) {
       c.portrait = drawPortrait(c.canvas, a.characterId);
+      c.portraitId = a.characterId;
       c.canvas.hidden = !c.portrait;
       c.fallback.hidden = c.portrait;
     }
@@ -143,14 +237,18 @@ function refresh() {
     c.status.setTone(tone);
     setText(c.status, S.states[key]);
     const wage = a.roleKey === 'ceo' ? 0 : (a.salary || 0);
+    if (a.roleKey !== 'ceo') count++;
     wages += wage;
-    setText(c.sub, wage ? `${roleTitle(a)} · ${fill(S.wage, { amount: formatMoney(wage) })}` : roleTitle(a));
+    const where = a.roleKey === 'ceo' ? '' : ` · ${businessName(employerOf(a))}`;
+    setText(c.sub, wage ? `${roleTitle(a)}${where} · ${fill(S.wage, { amount: formatMoney(wage) })}` : `${roleTitle(a)}${where}`);
+    const since = Number.isInteger(a.hiredDay) ? fill(S.employedSince, { day: a.hiredDay }) : S.employed;
+    setText(c.meta, a.roleKey === 'ceo' ? '' : (a.unpaidDays > 0 ? `${since} · ${fill(S.unpaid, { days: a.unpaidDays })}` : since));
     c.energy.set(a.energy, `${S.energy} ${Math.round(a.energy * 100)}%`);
     c.energy.tone(a.energy < 0.3 ? 'red' : a.energy < 0.55 ? 'orange' : 'green');
     c.mood.set(a.mood, `${S.mood} ${Math.round(a.mood * 100)}%`);
     setClass(c.root, 'is-highlight', a.id === highlightId);
   }
-  setText(r.summaryText, `${S.wagesToday}: ${formatMoney(wages)}`);
+  setText(r.summaryText, fill(S.summary, { count, amount: formatMoney(wages) }));
 }
 
 function show(agentId) {

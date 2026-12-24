@@ -64,6 +64,9 @@ export const AGENT_SALARY = {
   researcher:     95,
   warehouse_mgr:  55,
   shop_assistant: 65,
+  spaza_cashier: 110,
+  spaza_stock_assistant: 90,
+  spaza_supervisor: 150,
   kota_cook:     130,
   kota_line_cook: 130,
   kota_prep:      95,
@@ -569,6 +572,9 @@ export const AGENT_ROLES = {
   researcher:     { title: 'Researcher',       office: 'rd',          color: '#a060c0', emoji: '🔬', accessory: 'glasses' },
   warehouse_mgr:  { title: 'Warehouse Mgr',   office: 'warehouse',   color: '#8a7a60', emoji: '📦', accessory: 'cap' },
   shop_assistant: { title: 'Shop Assistant',  office: 'shopfront',   color: '#e068a0', emoji: '👗', accessory: 'pen' },
+  spaza_cashier:  { title: 'Cashier',         office: 'shopfront',   color: '#e0c040', emoji: '💳', accessory: 'pen' },
+  spaza_stock_assistant: { title: 'Stock Assistant', office: 'shopfront', color: '#8a7a60', emoji: '📦', accessory: 'cap' },
+  spaza_supervisor: { title: 'Supervisor',    office: 'shopfront',   color: '#2f3e46', emoji: '📋', accessory: 'glasses' },
   kota_cook:      { title: 'Kota Cook',       office: 'kota_kitchen', color: '#e0a040', emoji: '🍟', accessory: 'cap' },
   kota_line_cook: { title: 'Cook',            office: 'kota_kitchen', color: '#e0a040', emoji: '🍳', accessory: 'cap' },
   kota_prep:      { title: 'Prep Assistant',  office: 'kota_kitchen', color: '#c89050', emoji: '🔪', accessory: 'pen' },
@@ -1032,6 +1038,9 @@ export const ENERGY_DRAIN = {
   researcher:     0.00014,
   warehouse_mgr:  0.00009,
   shop_assistant: 0.00009,
+  spaza_cashier:  0.00009,
+  spaza_stock_assistant: 0.00011,
+  spaza_supervisor: 0.00007,
 };
 
 // Energy recovery rate per ms during break (in break room)

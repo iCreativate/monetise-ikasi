@@ -16,11 +16,11 @@
 // }
 
 import { G } from './game.js';
-import { BUSINESSES } from './business-config.js';
+import { BUSINESSES, WORKFORCE } from './business-config.js';
 import { TOWNSHIP_WORLD } from './world-config.js';
 import {
   getCatalog, getCatalogEntry, applyUpgrades, upgradeUpkeepPerDay, upgradeCheck,
-  opportunityState, plotPurchaseCheck, businessForPlot, hiringSlots,
+  opportunityState, plotPurchaseCheck, businessForPlot, hiringSlots, workstationUse, nextHire,
   setupSteps, businessStatus, equipmentCost, applyPremises, premisesLevel, premisesUpkeepPerDay,
   premisesUpgradeCheck,
 } from './business-registry.js';
@@ -267,13 +267,32 @@ export function buyPlot(plotId) {
 
 // ─── Staff ─────────────────────────────────────────────────
 
+function staffFacts(businessId) {
+  return staffOf(businessId).map(a => ({ roleKey: a.roleKey, characterId: a.characterId || null, name: a.name }));
+}
+
+function capacityFacts(businessId) {
+  return { level: premisesLevelOf(businessId), owned: ownedFittings(businessId) };
+}
+
+// Each role's hiring row (business-registry.js hiringSlots); an open role
+// also names who would be hired next.
 export function getHiringStatus(businessId) {
   const entry = getCatalogEntry(businessId);
   if (!entry) return [];
-  const staff = staffOf(businessId).map(a => ({ roleKey: a.roleKey, characterId: a.characterId || null }));
-  return hiringSlots(entry, BUSINESSES[entry.playableDef], staff, {
-    level: premisesLevelOf(businessId), owned: ownedFittings(businessId),
-  });
+  const def = BUSINESSES[entry.playableDef];
+  const staff = staffFacts(businessId);
+  const takenNames = G.agents.filter(a => a.roleKey !== 'ceo').map(a => a.name);
+  return hiringSlots(entry, def, staff, capacityFacts(businessId)).map(x => (x.canHire
+    ? { ...x, next: nextHire(x.role, def, staff, { fallbackNames: WORKFORCE.staffNames, takenNames }) }
+    : x));
+}
+
+// Each workstation of the business: { key, name, capacity, used }.
+export function getWorkstations(businessId) {
+  const entry = getCatalogEntry(businessId);
+  if (!entry) return [];
+  return workstationUse(entry, staffFacts(businessId), capacityFacts(businessId));
 }
 
 // ─── Portfolio ─────────────────────────────────────────────

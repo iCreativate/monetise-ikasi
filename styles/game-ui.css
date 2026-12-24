@@ -520,6 +520,10 @@ body.mi-sheet-open .mi-nav {
 .mi-portrait canvas { width: 100%; height: 100%; }
 .mi-emp-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3em; }
 .mi-employee.is-highlight { border-color: var(--mi-orange); box-shadow: 0 0.15em 0 #d06a14, 0 0 0.8em rgba(240, 138, 36, 0.45); }
+.mi-employee .mi-card-tail { display: flex; flex-direction: column; gap: 0.25em; }
+.mi-workforce { display: flex; flex-direction: column; gap: 0.35em; margin-bottom: 0.8em; }
+.mi-chip-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3em; }
+.mi-move-list { display: flex; flex-direction: column; gap: 0.35em; max-height: 50vh; overflow-y: auto; }
 
 /* ── Settings / menu / notifications ── */
 .mi-settings { display: flex; flex-direction: column; gap: 0.4em; }

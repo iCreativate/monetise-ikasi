@@ -12,15 +12,17 @@
 
 import { G } from './game.js';
 import {
-  getCatalogEntry, businessPurchaseCheck, equipmentCheck, checkRequirements, nextCharacterFor,
+  getCatalogEntry, businessPurchaseCheck, equipmentCheck, checkRequirements, nextHire, hiringSlots,
 } from './business-registry.js';
 import {
   empireFacts, ownsBusiness, getBusinessRecord, plotStatus, plotDef, newBusinessRecord,
   emptyEmpire, logTransaction, getSetup, getBusinessStatus, resolveBusinessDef, checkPremisesUpgrade,
-  getHiringStatus, ledgerFor,
+  getHiringStatus, ledgerFor, staffOf, premisesLevelOf, ownedFittings,
 } from './empire.js';
-import { createBusinessLedger, hireAssistant, hasStaffRole } from './business.js';
-import { createFoodBusiness, hireFoodStaff } from './food.js';
+import { createBusinessLedger, hireRoleStaff, removeStaff } from './business.js';
+import { createFoodBusiness } from './food.js';
+import { WORKFORCE } from './business-config.js';
+import { AGENT_ROLES } from './config.js';
 import { getActivePlan } from './floorplan.js';
 import { syncPremisesLayout, ensurePremises, getPremisesRoom, staffArrivalPoint } from './world.js';
 import { requestSave } from './save-events.js';
@@ -99,41 +101,122 @@ export function buyEquipment(id, equipmentId) {
   return { ok: true, equipment: check.equipment };
 }
 
-// roleKey: a role in the business's staff (food businesses); by default the
-// first role that can be filled. characterId: who would be hired.
-// reason: not_owned_business | not_playable | hired | premises_level | needs_equipment | character_in_use
+// roleKey: a role in the business's staff; by default the first role that
+// can be filled. who: { characterId, name } of the person who would be hired.
+// reason: not_owned_business | not_playable | full | premises_level | needs_equipment | no_workstation
 export function checkHire(id, roleKey = null) {
   if (!ownsBusiness(id)) return { ok: false, reason: 'not_owned_business' };
   const def = resolveBusinessDef(getCatalogEntry(id)?.playableDef);
-  if (def?.staff) {
-    const slots = getHiringStatus(id);
-    const slot = roleKey ? slots.find(x => x.role.role === roleKey) : slots.find(x => x.canHire);
-    if (!slot) return { ok: false, reason: roleKey ? 'not_playable' : 'hired' };
-    if (!def.staff[slot.role.role]) return { ok: false, reason: 'not_playable' };
-    if (!slot.canHire) return { ok: false, reason: slot.reason === 'full' ? 'hired' : slot.reason, missing: slot.missing };
-    const used = new Set(G.agents.filter(a => a.businessId === id).map(a => a.characterId).filter(Boolean));
-    return { ok: true, def, roleKey: slot.role.role, characterId: nextCharacterFor(slot.role, def, used) };
-  }
-  if (!def?.assistant) return { ok: false, reason: 'not_playable' };
-  if (hasStaffRole(def.assistant.roleKey)) return { ok: false, reason: 'hired' };
-  return { ok: true, def };
+  if (!def?.staff) return { ok: false, reason: 'not_playable' };
+  const slots = getHiringStatus(id);
+  const slot = roleKey ? slots.find(x => x.role.role === roleKey) : slots.find(x => x.canHire);
+  if (!slot) return { ok: false, reason: roleKey ? 'not_playable' : 'full' };
+  if (!slot.canHire) return { ok: false, reason: slot.reason, missing: slot.missing, blockedBy: slot.blockedBy };
+  const who = nextHire(slot.role, def, staffOf(id), {
+    fallbackNames: WORKFORCE.staffNames, takenNames: allStaff().map(a => a.name),
+  });
+  if (!who) return { ok: false, reason: 'not_playable' };
+  return { ok: true, def, role: slot.role, roleKey: slot.role.role, who };
+}
+
+function allStaff() {
+  return G.agents.filter(a => a.roleKey !== 'ceo');
+}
+
+// Where a new or moved employee appears: food staff on the pavement outside
+// their own premises (they walk in), shop staff at the lobby.
+function arrivalFor(id, def) {
+  const lp = getActivePlan()?.lobbyPos || { x: 10, y: 18 };
+  const spawn = { x: lp.x + 3, y: lp.y + 1 };
+  return (def.model === 'food' && staffArrivalPoint(id, def.staffArrivalSteps || 0)) || spawn;
 }
 
 // Wages are paid at the end of each day from the day they are hired.
 export function hireStaff(id, roleKey = null) {
   const check = checkHire(id, roleKey);
   if (!check.ok) return check;
-  const lp = getActivePlan()?.lobbyPos || { x: 10, y: 18 };
-  const spawn = { x: lp.x + 3, y: lp.y + 1 };
-  // Food staff arrive on the pavement outside their own premises and walk in.
-  const arrival = check.roleKey && staffArrivalPoint(id, check.def.staffArrivalSteps || 0);
-  const agent = check.roleKey
-    ? hireFoodStaff(id, check.def, check.roleKey, arrival || spawn, check.characterId)
-    : hireAssistant(check.def, spawn);
-  logTransaction(id, 'hire', 0, agent.name);
+  const agent = hireRoleStaff(id, check.def, check.roleKey, arrivalFor(id, check.def), check.who);
+  logTransaction(id, 'hire', 0, `${agent.name} (${check.role.title})`);
   G.uiDirty = true;
   requestSave('hire');
+  return { ok: true, agent, role: check.role };
+}
+
+function findStaff(agentId) {
+  return allStaff().find(a => a.id === agentId) || null;
+}
+
+// Lets someone go: they leave at once and are not paid for the day.
+// reason: not_found
+export function dismissStaff(agentId) {
+  const agent = findStaff(agentId);
+  if (!agent) return { ok: false, reason: 'not_found' };
+  const businessId = agent.businessId || G.business?.businessId || null;
+  removeStaff(agent);
+  logTransaction(businessId, 'dismiss', 0, agent.name);
+  requestSave('dismiss');
   return { ok: true, agent };
+}
+
+// Whether an employee can move to a role at a business (their own or
+// another). Their own place does not count against the new role's
+// workstations. reason: not_found | not_owned_business | same_role, or a
+// hiring reason (not_playable | premises_level | needs_equipment | no_workstation)
+export function checkReassign(agentId, toBusinessId, roleKey) {
+  const agent = findStaff(agentId);
+  if (!agent) return { ok: false, reason: 'not_found' };
+  if (!ownsBusiness(toBusinessId)) return { ok: false, reason: 'not_owned_business' };
+  const fromId = agent.businessId || G.business?.businessId;
+  if (fromId === toBusinessId && agent.roleKey === roleKey) return { ok: false, reason: 'same_role' };
+  const entry = getCatalogEntry(toBusinessId);
+  const def = resolveBusinessDef(entry?.playableDef);
+  if (!def?.staff?.[roleKey]) return { ok: false, reason: 'not_playable' };
+  const others = staffOf(toBusinessId).filter(a => a !== agent);
+  const slot = hiringSlots(entry, def, others.map(a => ({ roleKey: a.roleKey })), {
+    level: premisesLevelOf(toBusinessId), owned: ownedFittings(toBusinessId),
+  }).find(x => x.role.role === roleKey);
+  if (!slot) return { ok: false, reason: 'not_playable' };
+  if (!slot.canHire) return { ok: false, reason: slot.reason, missing: slot.missing, blockedBy: slot.blockedBy };
+  // They keep their face where the new role can use it; otherwise they
+  // take the new role's art (the role's own character or its cast).
+  const s = def.staff[roleKey];
+  const art = s.cast ? s.cast.map(c => c.characterId) : [slot.role.characterId || s.characterId];
+  const characterId = art.includes(agent.characterId)
+    ? agent.characterId
+    : nextHire(slot.role, def, others, { fallbackNames: [agent.name] })?.characterId;
+  if (!characterId) return { ok: false, reason: 'not_playable' };
+  return { ok: true, agent, def, role: slot.role, characterId, fromId };
+}
+
+// Moves an employee to another role, here or at another owned business.
+// They walk over from where the business's new staff arrive and are paid
+// the new role's wage from today's close.
+export function reassignStaff(agentId, toBusinessId, roleKey) {
+  const check = checkReassign(agentId, toBusinessId, roleKey);
+  if (!check.ok) return check;
+  const { agent, def } = check;
+  const s = def.staff[roleKey];
+  agent._servingVisitor = null;
+  agent.roleKey = roleKey;
+  agent.role = AGENT_ROLES[roleKey];
+  agent.characterId = check.characterId;
+  agent.salary = s.dailyWage;
+  agent.businessId = toBusinessId;
+  agent.stationRoom = s.stationRoom || null;
+  agent.station = s.station || null;
+  agent.posted = false;
+  agent.toPost = false;
+  agent.path = [];
+  agent.pathIdx = 0;
+  agent.state = 'idle';
+  const at = arrivalFor(toBusinessId, def);
+  agent.x = at.x;
+  agent.y = at.y;
+  if (agent.stationRoom) agent.returnToStation();
+  logTransaction(toBusinessId, 'reassign', 0, `${agent.name} (${check.role.title})`);
+  G.uiDirty = true;
+  requestSave('reassign');
+  return { ok: true, agent, role: check.role };
 }
 
 // reason: not_owned_business | not_ready | open

@@ -41,6 +41,25 @@ export const SPAZA_BUSINESS = {
     stationRoom: 'shopfront',  // waits behind the counter between customers
   },
 
+  // Staff roles (capacity, equipment and premises level are in the
+  // catalogue's employees and workstations). Everyone waits behind the counter.
+  //   names          first names given to hires, in order (STAFF_NAMES after)
+  //   serves         serves customers at the counter
+  //   restocks       moves stock from the storeroom to the shelves
+  //   restockUnits   units per top-up (restock.unitsPerAction otherwise)
+  //   linePauseMult  shortens each counter line for the customers they serve
+  //   staffSpeedMult every counter line while they are on shift (one supervisor counts)
+  staff: {
+    shop_assistant: { names: ['Thandi', 'Zodwa', 'Lindiwe'], characterId: 'emp_shop_assistant', dailyWage: 100,
+      stationRoom: 'shopfront', serves: true, restocks: true },
+    spaza_cashier: { names: ['Refilwe', 'Nandi', 'Khanyi'], characterId: 'emp_shop_assistant', dailyWage: 110,
+      stationRoom: 'shopfront', serves: true, linePauseMult: 0.75 },
+    spaza_stock_assistant: { names: ['Busi', 'Nokuthula'], characterId: 'emp_shop_assistant', dailyWage: 90,
+      stationRoom: 'shopfront', restocks: true, restockUnits: 12 },
+    spaza_supervisor: { names: ['Mam\' Grace', 'Mam\' Joyce'], characterId: 'emp_shop_assistant', dailyWage: 150,
+      stationRoom: 'shopfront', serves: true, staffSpeedMult: 0.9 },
+  },
+
   customers: {
     perDay: 20,              // arrival target at reputation 50; actual sales are capped by service speed
     reputationRef: 50,
@@ -452,6 +471,18 @@ export const PAYROLL = {
   moodDropPerDay: 0.25,    // mood drop per unpaid day (floor 0.2)
   speedPenaltyPerDay: 0.2, // +20% slower per unpaid day
   warnDaysCover: 2,        // warn when cash covers fewer than 2 days of running costs
+};
+
+// Workforce (workforce.js, docs/WORKFORCE.md). When a role's own names are
+// taken, a new hire gets the first of these no one at the business has.
+export const WORKFORCE = {
+  staffNames: [
+    'Sipho', 'Thabo', 'Lerato', 'Nomsa', 'Kabelo', 'Palesa', 'Mandla', 'Zanele', 'Tumelo', 'Ayanda',
+    'Bongani', 'Lindiwe', 'Themba', 'Naledi', 'Lwazi', 'Dineo', 'Sibusiso', 'Karabo', 'Nkosi', 'Mpho',
+    'Andile', 'Thuli', 'Vusi', 'Lebo', 'Siyabonga', 'Nokwanda', 'Kagiso', 'Precious', 'Musa', 'Boitumelo',
+  ],
+  // A hire stands this far (tiles) from a colleague who already has the same fixed post.
+  postSpread: [[0, 0], [0.45, 0.15], [-0.45, 0.15], [0.2, 0.45], [-0.2, 0.45], [0.45, -0.2]],
 };
 
 // Prices the player sets (pricing.js). The catalogue price of each product

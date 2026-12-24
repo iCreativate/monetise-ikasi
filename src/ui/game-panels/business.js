@@ -99,7 +99,7 @@ function build(view, entry) {
       const btn = button(S.hire, {
         variant: 'green', small: true,
         onClick: () => {
-          const res = hireStaff(r.id, r.food ? step.role : null);
+          const res = hireStaff(r.id, step.role);
           if (res.ok) showToast(fill(S.staffHired, { name: res.agent.name, title: step.title.toLowerCase() }));
         },
       });
@@ -358,7 +358,7 @@ function refreshSetup(p) {
       s.c.root.classList.toggle('mi-done', step.done);
     } else if (step.type === 'staff') {
       const s = r.steps[`staff:${step.role}`];
-      s.btn.disabled = step.done || !checkHire(r.id, r.food ? step.role : null).ok;
+      s.btn.disabled = step.done || !checkHire(r.id, step.role).ok;
       s.btn.setLabel(step.done ? `✓ ${S.hired}` : S.hire);
     }
   }

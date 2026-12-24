@@ -97,15 +97,15 @@ function build(view, entry) {
   view.append(r.availability, buy.root, r.buyBtn, r.manageBtn);
 
   // ── Estimates ──
-  const roles = staffRoles(entry, def);
-  const wages = roles.reduce((sum, x) => sum + x.wagePerDay * x.slots, 0);
+  const roles = staffRoles(entry);
+  const wages = roles.reduce((sum, x) => sum + x.wagePerDay * (x.planned || 0), 0);
   const est = entry.estimates;
   const range = (pair, fmt) => (pair ? fill(S.demandValue, { min: fmt(pair[0]), max: fmt(pair[1]) }) : '—');
   view.append(section(S.estimates), pairs([
     [S.rent, formatMoney(entry.operating?.rentPerDay || 0)],
     [S.wages, formatMoney(wages)],
     [S.utilities, formatMoney(entry.operating?.utilitiesPerDay || 0)],
-    [S.runningTotal, formatMoney(plannedRunningCost(entry, def))],
+    [S.runningTotal, formatMoney(plannedRunningCost(entry))],
     [S.demand, range(est?.customersPerDay, n => n)],
     [S.revenueRange, range(est?.revenuePerDay, n => formatMoney(n))],
   ]).root, el('div', 'mi-note', S.estimatesNote));
@@ -152,7 +152,7 @@ function build(view, entry) {
   }
 
   view.append(section(S.staff), pairs(roles.map(x => [
-    x.slots > 1 ? `${x.title} × ${x.slots}` : x.title, fill(S.wagePerDay, { amount: formatMoney(x.wagePerDay) }),
+    x.title, fill(S.wagePerDay, { amount: formatMoney(x.wagePerDay) }),
   ])).root);
 
   const types = entry.customers?.types || def?.customers.roster || [];

@@ -17,6 +17,7 @@ import { G } from './game.js';
 import { getTechEfficiencyBonus } from './events.js';
 import { showToast } from './ui/toast.js';
 import { characterLibrary } from './character-anim.js';
+import { WORKFORCE } from './business-config.js';
 
 function insideRoom(r, p) {
   const x = Math.round(p.x), y = Math.round(p.y);
@@ -35,6 +36,9 @@ function getOccupiedTiles(excludeAgent) {
   for (const a of G.agents) {
     if (a === excludeAgent) continue;
     occupied.add(`${Math.round(a.x)},${Math.round(a.y)}`);
+    // Reserve where a walking colleague is headed so two hires do not claim the same work tile.
+    const dest = a.state === 'walking' && a.path?.length ? a.path[a.path.length - 1] : null;
+    if (dest) occupied.add(`${Math.round(dest.x)},${Math.round(dest.y)}`);
   }
   if (G.ceo && G.ceo !== excludeAgent) {
     occupied.add(`${Math.round(G.ceo.x)},${Math.round(G.ceo.y)}`);
@@ -191,8 +195,12 @@ export class Agent {
     this.toPost = false;
     this.posted = !!post;
     if (post) {
-      this.x = post.x;
-      this.y = post.y;
+      // Colleagues sharing the post stand beside each other, not on top.
+      const i = G.agents.filter(a => a.businessId === this.businessId && a.station === this.station).indexOf(this);
+      const spread = WORKFORCE.postSpread;
+      const [dx, dy] = spread[Math.max(0, i) % spread.length];
+      this.x = post.x + dx;
+      this.y = post.y + dy;
       this.path = [];
       this.pathIdx = 0;
       this.state = 'idle';
@@ -453,8 +461,8 @@ export class Agent {
         this.idleTimer += dt;
         this.bobY = 0;
 
-        // Nudge away if sharing a tile with another agent
-        if (this.idleTimer > 10) {
+        // Nudge away if sharing a tile with another agent (not while serving a customer).
+        if (!this._servingVisitor && this.idleTimer > 10) {
           const myTile = `${Math.round(this.x)},${Math.round(this.y)}`;
           const occupied = getOccupiedTiles(this);
           if (occupied.has(myTile)) {

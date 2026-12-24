@@ -70,14 +70,29 @@ export function tradingDef() {
   return sellable.out;
 }
 
-// How much slower the counter works with worn shelving/till or unpaid staff.
-export function shopServiceSlow() {
+// The shop's staff role settings for an agent (business-config staff).
+export function spazaRole(a) {
+  return getBusinessDef()?.staff?.[a.roleKey] || null;
+}
+
+// On shift: at work, not in a meeting or on a break, and not exhausted.
+function onShift(a) {
+  return !a.inMeeting && a.state !== 'break' && a.energy > 0.1;
+}
+
+// How much slower the counter works with worn shelving/till or unpaid
+// staff; a supervisor on shift speeds every line up.
+// server: the agent serving this customer (a cashier is quicker).
+export function shopServiceSlow(server = null) {
   if (!G.business) return 1;
   let slow = slowFor(G.business.businessId, 'service');
+  let boost = 1;
   for (const a of staffOf(G.business.businessId)) {
     if (a.unpaidDays > 0) slow = Math.max(slow, unpaidSlowFactor(a.unpaidDays));
+    const m = spazaRole(a)?.staffSpeedMult;
+    if (m && onShift(a)) boost = Math.min(boost, m);
   }
-  return slow;
+  return slow * boost * (server ? spazaRole(server)?.linePauseMult || 1 : 1);
 }
 
 function fill(template, vars) {
@@ -132,12 +147,14 @@ export function hasStaffRole(roleKey) {
   return G.agents.some(a => a.roleKey === roleKey);
 }
 
-// Hires the business's assistant; they walk in from the spawn tile.
-export function hireAssistant(def, spawn) {
-  const a = def.assistant;
+// Hires one person in a staff role (def.staff[roleKey]) for business id;
+// they walk in from the spawn tile, or take their fixed post.
+// who: { characterId, name } from business-registry.js nextHire.
+export function hireRoleStaff(id, def, roleKey, spawn, who) {
+  const s = def.staff[roleKey];
   return spawnStaff({
-    roleKey: a.roleKey, name: a.name, salary: a.dailyWage,
-    characterId: a.characterId, stationRoom: a.stationRoom, businessId: def.id,
+    roleKey, name: who.name, salary: s.dailyWage, characterId: who.characterId,
+    stationRoom: s.stationRoom, station: s.station, businessId: id, hiredDay: G.day,
   }, spawn);
 }
 
@@ -150,9 +167,20 @@ export function spawnStaff(s, spawn) {
   if (s.stationRoom) agent.stationRoom = s.stationRoom;
   if (s.station) agent.station = s.station;
   if (s.businessId) agent.businessId = s.businessId;
+  agent.hiredDay = Number.isInteger(s.hiredDay) ? s.hiredDay : null;
+  if (s.unpaidDays) agent.unpaidDays = s.unpaidDays;
   G.agents.push(agent);
   if (agent.stationRoom) agent.returnToStation();
   return agent;
+}
+
+// Takes someone off the staff (dismissed, or quit). A customer they were
+// on their way to waits for someone else; their wages stop with them.
+export function removeStaff(agent) {
+  agent._servingVisitor = null;
+  G.agents = G.agents.filter(a => a !== agent);
+  if (G.selectedAgent === agent) G.selectedAgent = null;
+  G.uiDirty = true;
 }
 
 // Continues a saved game's businesses: the spaza ledger, if bought (the
@@ -179,6 +207,7 @@ export function staffSnapshot() {
     energy: a.energy,
     skill: a.skill,
     unpaidDays: a.unpaidDays || 0,
+    hiredDay: Number.isInteger(a.hiredDay) ? a.hiredDay : null,
   }));
 }
 
@@ -343,7 +372,7 @@ export function customerDialogue(v) {
   const def = getBusinessDef();
   if (!def) return null;
   const s = def.strings;
-  const slow = shopServiceSlow();
+  const slow = shopServiceSlow(v.assignedAgent);
   const pause = def.customers.linePauses.map(t => t * slow);
   // Customers who could not reach a shelf decide at the counter, within budget.
   if (!v.basket) v.basket = fillBasket(tradingDef(), G.business, v.wants, v.budgetCents).basket;
@@ -439,11 +468,15 @@ export function tickBusiness(dt) {
   if (restockTimer >= def.restock.intervalTicks) {
     restockTimer = 0;
     // Restocking is abstracted as small top-ups between customers, so a busy
-    // counter still gets its shelves filled.
-    const onShift = G.agents.some(a =>
-      a.roleKey === def.assistant.roleKey && !a.inMeeting && a.state !== 'break' && a.energy > 0.1);
-    const id = onShift ? neediestShelf(def, G.business) : null;
-    if (id && restockShelf(def, G.business, id, def.restock.unitsPerAction) > 0) G.uiDirty = true;
+    // counter still gets its shelves filled. Each restocker on shift tops up
+    // one shelf.
+    for (const a of staffOf(G.business.businessId)) {
+      const role = def.staff?.[a.roleKey];
+      if (!role?.restocks || !onShift(a)) continue;
+      const id = neediestShelf(def, G.business);
+      if (!id) break;
+      if (restockShelf(def, G.business, id, role.restockUnits || def.restock.unitsPerAction) > 0) G.uiDirty = true;
+    }
   }
 
   // Empty shelves are expected while setting up; warn only once trading.

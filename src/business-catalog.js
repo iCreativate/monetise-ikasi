@@ -16,8 +16,21 @@
 // Buying a business pays for its premises (the plot's `price` in
 // world-config.js). `setup` lists what must be done before it can open:
 // its `equipment`, at least `minStockValue` rands of stock at cost, and
-// one person in each staff role. `estimates` are planning ranges shown in
-// the marketplace, not promises.
+// one person in each staff role that is not `optional`. `estimates` are
+// planning ranges shown in the marketplace, not promises.
+//
+// Workforce (docs/WORKFORCE.md):
+//   workstations  key -> { name, from: { equipmentOrUpgradeId: places },
+//                 byLevel: { premisesLevel: places } }. Places add up: the
+//                 owned fittings' places plus the highest byLevel at or below
+//                 the business's premises level.
+//   employees[]   role, title, characterId, wagePerDay, does (what they do),
+//                 stations (workstation keys: each hire takes one place in
+//                 every one), needs (fittings the role works with), minLevel,
+//                 optional (not needed to open), planned (headcount the
+//                 marketplace cost estimates assume). Any number of people
+//                 can share a role while there are free places; a character
+//                 may play several of them, each with their own name.
 // `status` records what the library audit found: ready (in the game
 // files), blocked (exists but carries a third-party mark, see
 // docs/TRADEMARK_REPLACEMENTS.md) or missing (not supplied yet).
@@ -58,6 +71,26 @@ export const BUSINESS_CATALOG = [
     ],
     setup: { minStockValue: 500 },
     estimates: { customersPerDay: [14, 22], revenuePerDay: [250, 450] },
+    // Places staff work (see WORKSTATIONS below the catalogue). Every role
+    // here takes a place behind the counter; the window kiosk has room for
+    // two people, the walk-in shop three and the supermarket four.
+    workstations: {
+      staff_post: { name: 'Place behind the counter', byLevel: { 1: 2, 3: 3, 5: 4 } },
+      till: { name: 'Till', from: { counter_till: 1 }, byLevel: { 5: 1 } },
+      stockroom: { name: 'Storeroom racks', from: { storeroom_racks: 1 }, byLevel: { 3: 1 } },
+      supervisor: { name: 'Supervisor post', byLevel: { 2: 1 } },
+    },
+    // One walking character plays every spaza role; each hire has their own name.
+    employees: [
+      { role: 'shop_assistant', title: 'Shop assistant', characterId: 'emp_shop_assistant', wagePerDay: 100, planned: 1,
+        stations: ['staff_post'], does: 'Serves customers at the counter and restocks the shelves.' },
+      { role: 'spaza_cashier', title: 'Cashier', characterId: 'emp_shop_assistant', wagePerDay: 110, optional: true,
+        stations: ['staff_post', 'till'], needs: ['counter_till'], does: 'Serves customers at the till, faster than an assistant. Does not restock.' },
+      { role: 'spaza_stock_assistant', title: 'Stock assistant', characterId: 'emp_shop_assistant', wagePerDay: 90, optional: true,
+        stations: ['staff_post', 'stockroom'], needs: ['storeroom_racks'], does: 'Moves stock from the storeroom to the shelves in bigger loads. Does not serve.' },
+      { role: 'spaza_supervisor', title: 'Supervisor', characterId: 'emp_shop_assistant', wagePerDay: 150, optional: true, minLevel: 2,
+        stations: ['staff_post', 'supervisor'], does: 'Keeps the counter moving: everyone serves faster while they are on shift.' },
+    ],
     upgrades: [
       {
         id: 'storeroom_racks', title: 'Storeroom racks', cost: 1500,
@@ -161,32 +194,46 @@ export const BUSINESS_CATALOG = [
       { id: 'drinks_fridge', name: 'Drinks fridge', cost: 2500,
         wear: { perDay: 1.5, perSale: 0, callOut: 80, perPoint: 2 } },
     ],
+    // Places staff work: one cook per fryer, griddle or extra fryer, a
+    // cashier per till, and more of each as the premises grow (the mini
+    // restaurant has two tills, the full restaurant three).
+    workstations: {
+      cook_line: { name: 'Cooking station', from: { deep_fryer: 1, griddle: 1, second_fryer: 1 }, byLevel: { 3: 1, 4: 2, 5: 3 } },
+      prep: { name: 'Prep counter', from: { prep_counter: 1 }, byLevel: { 3: 1 } },
+      till: { name: 'Till', from: { till_point: 1 }, byLevel: { 3: 1, 4: 2 } },
+      pass: { name: 'Chip warmer and pass', from: { chip_warmer: 1 }, byLevel: { 3: 1 } },
+      floor: { name: 'Dining floor', from: { dining_area: 2, host_stand: 1 } },
+      host: { name: 'Host stand', from: { host_stand: 1 } },
+      office: { name: 'Manager\'s office', from: { host_stand: 1, delivery_fleet: 1 } },
+      dispatch: { name: 'Delivery dispatch', from: { delivery_fleet: 2 } },
+    },
     // minLevel: hired from that premises level on (not a setup step before
     // opening). needs: equipment or upgrades the role works with; it cannot
     // be filled without them. Who is hired: the role's characterId, or the
-    // first of its cast (business-config.js) not already working.
+    // least-used member of its cast (business-config.js).
     employees: [
-      { role: 'kota_cook', title: 'Kota cook', characterId: 'emp_kota_cook', wagePerDay: 130, slots: 1,
-        note: 'emp_kota_cook_2 and emp_static_kota_cook are static poses only; a second cook needs walk art.' },
-      { role: 'kota_line_cook', title: 'Cook', wagePerDay: 130, slots: 1, minLevel: 2,
+      { role: 'kota_cook', title: 'Kota cook', characterId: 'emp_kota_cook', wagePerDay: 130, planned: 1, stations: ['cook_line'],
+        does: 'Takes orders and cooks everything on the menu.',
+        note: 'emp_kota_cook_2 and emp_static_kota_cook are static poses only; extra cooks reuse emp_kota_cook.' },
+      { role: 'kota_line_cook', title: 'Cook', wagePerDay: 130, minLevel: 2, stations: ['cook_line'], does: 'Cooks every order at the stove.',
         note: 'Food joint cast (docs/KOTA_CAST.md): static poses, works at the stove.' },
-      { role: 'kota_prep', title: 'Prep assistant', wagePerDay: 95, slots: 1, minLevel: 2, needs: ['prep_counter'] },
-      { role: 'kota_cashier', title: 'Cashier', wagePerDay: 100, slots: 1, minLevel: 2, needs: ['till_point'] },
-      { role: 'kota_kitchen_hand', title: 'Kitchen assistant', wagePerDay: 90, slots: 1, minLevel: 2, needs: ['chip_warmer'] },
+      { role: 'kota_prep', title: 'Prep assistant', wagePerDay: 95, minLevel: 2, needs: ['prep_counter'], stations: ['prep'], does: 'Preps ingredients: every cook works faster.' },
+      { role: 'kota_cashier', title: 'Cashier', wagePerDay: 100, minLevel: 2, needs: ['till_point'], stations: ['till'], does: 'Takes orders and payments so the cooks keep cooking.' },
+      { role: 'kota_kitchen_hand', title: 'Kitchen assistant', wagePerDay: 90, minLevel: 2, needs: ['chip_warmer'], stations: ['pass'], does: 'Serves slap chips and cold drinks from the window.' },
       // Mini restaurant cast (stage 3, docs/KOTA_CAST.md).
-      { role: 'kota_head_cook', title: 'Head cook', wagePerDay: 160, slots: 1, minLevel: 3, needs: ['second_fryer'] },
-      { role: 'kota_server', title: 'Server', wagePerDay: 105, slots: 1, minLevel: 3, needs: ['dining_area'] },
-      { role: 'kota_dining_cashier', title: 'Counter cashier', wagePerDay: 100, slots: 1, minLevel: 3, needs: ['till_point'] },
-      { role: 'kota_fry_cook', title: 'Pass assistant', wagePerDay: 90, slots: 1, minLevel: 3, needs: ['chip_warmer'] },
+      { role: 'kota_head_cook', title: 'Head cook', wagePerDay: 160, minLevel: 3, needs: ['second_fryer'], stations: ['cook_line'], does: 'Runs the kitchen: cooks and speeds up every cook.' },
+      { role: 'kota_server', title: 'Server', wagePerDay: 105, minLevel: 3, needs: ['dining_area'], stations: ['floor'], does: 'Brings food to tables: faster collection and tips.' },
+      { role: 'kota_dining_cashier', title: 'Counter cashier', wagePerDay: 100, minLevel: 3, needs: ['till_point'], stations: ['till'], does: 'Takes orders and payments at the counter.' },
+      { role: 'kota_fry_cook', title: 'Pass assistant', wagePerDay: 90, minLevel: 3, needs: ['chip_warmer'], stations: ['pass'], does: 'Serves slap chips and cold drinks at the pass.' },
       // Full restaurant cast (stage 4, docs/KOTA_CAST.md).
-      { role: 'kota_manager', title: 'Restaurant manager', wagePerDay: 200, slots: 1, minLevel: 4, needs: ['host_stand'] },
-      { role: 'kota_senior_chef', title: 'Senior chef', wagePerDay: 185, slots: 1, minLevel: 4, needs: ['second_fryer'] },
-      { role: 'kota_host', title: 'Host', wagePerDay: 120, slots: 1, minLevel: 4, needs: ['host_stand'] },
-      { role: 'kota_senior_server', title: 'Senior server', wagePerDay: 125, slots: 1, minLevel: 4, needs: ['host_stand'] },
+      { role: 'kota_manager', title: 'Restaurant manager', wagePerDay: 200, minLevel: 4, needs: ['host_stand'], stations: ['office'], does: 'Supervises the kitchen and floor: faster cooking and tips.' },
+      { role: 'kota_senior_chef', title: 'Senior chef', wagePerDay: 185, minLevel: 4, needs: ['second_fryer'], stations: ['cook_line'], does: 'Cooks and speeds up every cook.' },
+      { role: 'kota_host', title: 'Host', wagePerDay: 120, minLevel: 4, needs: ['host_stand'], stations: ['host'], does: 'Greets customers and takes orders quickly.' },
+      { role: 'kota_senior_server', title: 'Senior server', wagePerDay: 125, minLevel: 4, needs: ['host_stand'], stations: ['floor'], does: 'Brings food to tables: faster collection and tips.' },
       // Franchise cast (stage 5, docs/KOTA_CAST.md).
-      { role: 'kota_branch_manager', title: 'Branch manager', wagePerDay: 240, slots: 1, minLevel: 5, needs: ['delivery_fleet'] },
-      { role: 'kota_franchise_chef', title: 'Franchise chef', wagePerDay: 210, slots: 1, minLevel: 5, needs: ['second_fryer'] },
-      { role: 'kota_delivery', title: 'Delivery rider', wagePerDay: 140, slots: 1, minLevel: 5, needs: ['delivery_fleet'] },
+      { role: 'kota_branch_manager', title: 'Branch manager', wagePerDay: 240, minLevel: 5, needs: ['delivery_fleet'], stations: ['office'], does: 'Runs the branch: faster cooking and tips.' },
+      { role: 'kota_franchise_chef', title: 'Franchise chef', wagePerDay: 210, minLevel: 5, needs: ['second_fryer'], stations: ['cook_line'], does: 'Cooks and speeds up every cook.' },
+      { role: 'kota_delivery', title: 'Delivery rider', wagePerDay: 140, minLevel: 5, needs: ['delivery_fleet'], stations: ['dispatch'], does: 'Delivers orders: faster collection and tips.' },
     ],
     customers: {
       cast: 'kota_takeaway',
@@ -283,9 +330,20 @@ export const BUSINESS_CATALOG = [
       { id: 'mirror_station', name: 'Mirror station', cost: 1500 },
       { id: 'sterilizer', name: 'Steriliser', cost: 900 },
     ],
+    // One barber per chair; the Second chair upgrade makes room for another.
+    workstations: {
+      chair: { name: 'Barber chair', from: { barber_chair: 1, second_chair: 1 } },
+      assist: { name: 'Steriliser and towels', from: { sterilizer: 1 } },
+      reception: { name: 'Waiting area', from: { waiting_bench: 1 } },
+    },
     employees: [
-      { role: 'barber', title: 'Barber', characterId: 'emp_barber', wagePerDay: 140, slots: 1,
+      { role: 'barber', title: 'Barber', characterId: 'emp_barber', wagePerDay: 140, planned: 1,
+        stations: ['chair'], needs: ['clippers'], does: 'Cuts hair in a chair.',
         note: 'emp_static_barber is a static pose only.' },
+      { role: 'barber_assistant', title: 'Barber assistant', characterId: 'emp_barber', wagePerDay: 80, optional: true,
+        stations: ['assist'], does: 'Cleans tools and sweeps between cuts.' },
+      { role: 'barber_receptionist', title: 'Receptionist', characterId: 'emp_barber', wagePerDay: 90, optional: true,
+        stations: ['reception'], does: 'Books customers in and takes payments.' },
     ],
     customers: {
       cast: 'barber_shop',
@@ -339,9 +397,20 @@ export const BUSINESS_CATALOG = [
       { id: 'water_tank', name: 'Water tank and pump', cost: 4000 },
       { id: 'wash_bay', name: 'Wash bay and drainage', cost: 5000 },
     ],
+    // Two attendants wash each bay; the Second wash bay makes room for two more.
+    workstations: {
+      bay: { name: 'Wash bay', from: { wash_bay: 2, second_bay: 2 } },
+      finishing: { name: 'Vacuum and drying point', from: { vacuum: 1, second_bay: 1 } },
+      supervisor: { name: 'Supervisor', from: { second_bay: 1 } },
+    },
     employees: [
-      { role: 'car_wash_attendant', title: 'Car wash attendant', characterId: 'emp_car_wash_attendant', wagePerDay: 110, slots: 1,
+      { role: 'car_wash_attendant', title: 'Wash attendant', characterId: 'emp_car_wash_attendant', wagePerDay: 110, planned: 1,
+        stations: ['bay'], needs: ['pressure_washer', 'water_tank'], does: 'Washes vehicles in a bay.',
         note: 'emp_static_car_wash_attendant is a static pose only.' },
+      { role: 'car_wash_finisher', title: 'Drying and finishing attendant', characterId: 'emp_car_wash_attendant', wagePerDay: 95, optional: true,
+        stations: ['finishing'], does: 'Vacuums, dries and finishes washed vehicles.' },
+      { role: 'car_wash_supervisor', title: 'Supervisor', characterId: 'emp_car_wash_attendant', wagePerDay: 150, optional: true,
+        stations: ['supervisor'], does: 'Runs both bays and checks every vehicle before it leaves.' },
     ],
     customers: {
       cast: 'car_wash',
@@ -397,9 +466,20 @@ export const BUSINESS_CATALOG = [
       { id: 'hood_dryer', name: 'Hood dryer', cost: 3000 },
       { id: 'mirror_station', name: 'Mirror station', cost: 1500 },
     ],
+    // One stylist per styling station; the Second styling station adds one.
+    workstations: {
+      station: { name: 'Styling station', from: { styling_chair: 1, second_station: 1 } },
+      basin: { name: 'Wash basin', from: { wash_basin: 1 } },
+      reception: { name: 'Reception and product shelf', from: { product_shelf: 1 } },
+    },
     employees: [
-      { role: 'hair_stylist', title: 'Hair stylist', characterId: 'emp_hair_stylist', wagePerDay: 150, slots: 1,
+      { role: 'hair_stylist', title: 'Hair stylist', characterId: 'emp_hair_stylist', wagePerDay: 150, planned: 1,
+        stations: ['station'], needs: ['mirror_station'], does: 'Styles, braids and relaxes hair at a station.',
         note: 'emp_static_hair_stylist is a static pose only.' },
+      { role: 'salon_assistant', title: 'Salon assistant', characterId: 'emp_hair_stylist', wagePerDay: 90, optional: true,
+        stations: ['basin'], does: 'Washes and treats hair at the basin.' },
+      { role: 'salon_receptionist', title: 'Receptionist', characterId: 'emp_hair_stylist', wagePerDay: 90, optional: true,
+        stations: ['reception'], does: 'Books clients in and sells products from the shelf.' },
     ],
     customers: {
       cast: 'hair_salon',
