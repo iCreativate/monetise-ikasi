@@ -29,6 +29,7 @@ import {
 import { businessArt, STATUS_TONE } from './opportunity.js';
 import { openPanel } from '../sheet.js';
 import { focusTiles } from './focus.js';
+import { arrearsLine, confirmPayArrears, payLabel } from './distress-ui.js';
 
 const S = GAME_UI.strings.business;
 const B = GAME_UI.strings.businesses;
@@ -67,6 +68,13 @@ function build(view, entry) {
   r.chip = chip('', 'neutral');
   hero.tail.append(r.chip);
   view.append(hero.root);
+
+  r.arrearsRow = el('div', 'mi-alert-row warn');
+  r.arrearsText = el('span', 'mi-alert-text');
+  r.arrearsPay = button('', { variant: 'orange', small: true, onClick: () => confirmPayArrears(r.id) });
+  r.arrearsRow.append(r.arrearsText, r.arrearsPay);
+  r.arrearsRow.hidden = true;
+  view.append(r.arrearsRow);
 
   // ── Setup ──
   r.setupRoot = el('div');
@@ -475,22 +483,31 @@ function refresh() {
   if (!r?.id || !p) return;
   refreshPremises(p);
   r.chip.setTone(STATUS_TONE[p.status]);
-  setText(r.chip, B.status[p.status]);
+  const byLandlord = p.record.closedFor === 'arrears';
+  setText(r.chip, B.status[byLandlord ? 'closed_arrears' : p.status]);
+  const owedLine = arrearsLine(r.id, p.record);
+  r.arrearsRow.hidden = !owedLine;
+  if (owedLine) {
+    r.arrearsRow.classList.toggle('bad', byLandlord);
+    setText(r.arrearsText, owedLine);
+    r.arrearsPay.setLabel(payLabel(r.id));
+    r.arrearsPay.disabled = G.money <= 0;
+  }
 
   const opened = p.record.openedDay != null;
   r.setupRoot.hidden = opened;
   if (!opened) refreshSetup(p);
   r.tradeRoot.hidden = !opened;
   if (opened) refreshTrading(p);
-  r.closedNote.hidden = p.status !== 'closed';
+  r.closedNote.hidden = p.status !== 'closed' || byLandlord;
   r.closeBtn.hidden = p.status !== 'operational';
 
-  const canOpen = p.status === 'ready_to_open' || p.status === 'closed';
+  const canOpen = p.status === 'ready_to_open' || (p.status === 'closed' && !byLandlord);
   r.openBtn.hidden = p.status === 'operational';
   r.openBtn.disabled = !canOpen;
   r.openBtn.setLabel(p.status === 'closed' ? S.reopenButton : S.openButton);
   r.openReason.hidden = canOpen || p.status === 'operational';
-  setText(r.openReason, S.notReady);
+  setText(r.openReason, byLandlord ? GAME_UI.strings.distress.reopenAfterPaying : S.notReady);
 
   setText(r.cap.purchase, formatCents(p.capital.purchaseCents));
   setText(r.cap.setup, formatCents(p.capital.setupCents));

@@ -118,7 +118,7 @@ test('vacancies from quits expire and are capped', () => {
 });
 
 test('save v13: older saves gain default automation', () => {
-  assert.equal(SAVE_VERSION, 13);
+  assert.ok(SAVE_VERSION >= 13);
   const d = migrate({ empire: { businesses: {}, log: [] }, staff: [] }, 12);
   assert.deepEqual(d.empire.automation, emptyAutomation());
   const from11 = migrate({ empire: { businesses: {}, log: [] }, staff: [{ roleKey: 'shop_assistant' }] }, 11);

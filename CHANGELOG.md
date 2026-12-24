@@ -288,6 +288,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - **Fixed a gridlock in busy barber shops:** finished customers walked back to the counter to pay and held their chair until a counter spot freed, while booked customers held the counter until a chair freed. Customers now pay in the chair.
 - **Barbers no longer wait for the walk:** a customer takes a free chair as soon as they have booked, and a free barber starts on whoever is already seated. One barber now serves about 8–9 customers a day instead of 5.
 - **Level 2 pays when it is staffed sensibly:** customers ×2.2 (was 1.6) with up to 24 on the map; level 3 ×3.2 with 30; up to five of each customer character on the map (the old limit capped every level at 12 people). Measured over 10 days at the starting reputation: level 2 with one barber +R251 a day and two +R210, but three barbers and a receptionist lose R112 a day. Level 3 is not yet tuned.
+
+### Fair money trouble
+- **Cash no longer goes negative for running costs.** At each day close, bills are paid as far as cash goes. Unpaid rent, utilities and upkeep become **arrears** owed by that business, and are paid first at the next close. Wages are paid after the bills (unpaid staff still lose mood and quit after 3 days).
+- **The landlord warns, then closes.** Every day with arrears shows the amount owed and how long is left. After 3 days the landlord closes that business until it is paid. **Pay** buttons in Businesses and in the business's Manage panel pay what cash covers; once cleared, the business can reopen.
+- **Bankruptcy is no longer instant.** A township run ends only after 7 days owing money with no business trading, with a red countdown banner and daily warnings. Going below R0 no longer ends the run, and there is no automatic loan.
+- **Optional fixed-fee loan:** borrow R1,000–R20,000 (up to half of what you have invested), repay it plus 15% in 4 instalments, one every 5 days. All terms are shown before you agree. A missed instalment stays due with a late fee, and early repayment costs nothing extra.
+- **Books stay honest:** each business books only what it paid that day, including arrears it cleared. Loans are not takings, and repayments are not running costs. The away summary lists loan repayments and what happened (arrears, closures, quits).
+- **Save version 14:** adds arrears, landlord closure, loan and bankruptcy countdown; office debt in an old save becomes a no-fee loan. `docs/FINANCE.md`, `docs/SAVE_SYSTEM.md`.
+- **Tests:** `tools/distress-test.mjs` (13) and `tools/distress-check.mjs` (headless Chrome); save and automation tests updated for v14; `tools/growth-check.mjs` trades for 5 days instead of 3 (new spaza lines can sell none in 3 days). Service worker cache bumped to v0.37.
 - `tools/township-measure.mjs --business barber` takes `--level`, `--staff` and `--verbose` (visitor states and room tiles). Service worker cache bumped to v0.36.
 
 ### Fixed

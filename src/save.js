@@ -18,14 +18,13 @@ import { encodeSave, decodeSave, normaliseBusiness, normaliseEmpire, normaliseFo
 import { awayWindow, awayCustomersPerDay, runAway, shopTrader, foodTrader, kitchenOrdersPerDay } from './offline.js';
 import { onSaveRequest } from './save-events.js';
 import { BUSINESSES, FINANCE } from './business-config.js';
-import { allCostLines } from './finance.js';
+import { closeTownshipDay } from './distress.js';
 import { staffSnapshot, tradingDef } from './business.js';
 import { workingFittings, wearAllEquipment } from './equipment.js';
 import { spoilLedger } from './spoilage.js';
 import { resolveBusinessDef, isOperational, premisesLevelOf } from './empire.js';
 import { getPurchasedExpansionIds } from './floorplan.js';
 import { restoreExpansions } from './expansion.js';
-import { calculateDailyCosts } from './economy.js';
 import { isFoodBusiness, closeFoodDays, foodBusinessIds, foodDef, foodLedger, foodStaff, menuAvailability } from './food.js';
 import { getCatalogEntry } from './business-registry.js';
 import { toCents, fromCents, closeDay, emptyCosts } from './inventory.js';
@@ -267,18 +266,23 @@ export function settleTimeAway(now = Date.now()) {
   const dayBefore = G.day;
   const shopTrading = traders.some(t => t.id === G.business?.businessId);
   let interest = 0;
+  const awayNotices = [];
+  let loanPaidCents = 0;
   const result = runAway({
     traders,
     walletCents: toCents(G.money),
     countedMs: win.countedMs,
     startDayTicks: G.dayTicks,
     dayTicks: ECONOMY.day_ticks,
-    endDay() {
+    endDay(walletCents) {
       // Same order as the live day cycle: new day, its costs, then the week.
-      // Every business books its own cost lines (finance.js).
+      // Every business settles and books its own cost lines (distress.js).
       G.day++;
-      const lines = allCostLines();
-      const costs = calculateDailyCosts();
+      const close = closeTownshipDay(walletCents, G.day);
+      const lines = close.bookedLines;
+      awayNotices.push(...close.notices);
+      loanPaidCents += close.loanPaidCents;
+      if (close.bankrupt) G.townshipBankrupt = true;
       wearAllEquipment();
       if (G.business) {
         const def = resolveBusinessDef(G.business.businessId);
@@ -293,7 +297,7 @@ export function settleTimeAway(now = Date.now()) {
       const book = { day: G.day - 1, keep: FINANCE.historyDays };
       // A shop that is not trading (closed or still being set up) still closes its day, as in live play.
       if (G.business && !shopTrading) closeDay(G.business, ledgerCosts, book);
-      return { chargeCents: toCents(costs), ledgerCosts, ...book };
+      return { chargeCents: close.chargeCents, ledgerCosts, ...book };
     },
     cfg: OFFLINE,
   });
@@ -312,7 +316,9 @@ export function settleTimeAway(now = Date.now()) {
 
   return {
     ...sum,
-    expensesCents: result.expensesCents,
+    expensesCents: result.expensesCents - loanPaidCents,
+    loanPaidCents,
+    notices: [...new Set(awayNotices.map(n => n.text))].slice(-6),
     daysClosed: result.daysClosed,
     tradedTicks: result.tradedTicks,
     tradedHours: result.tradedHours,

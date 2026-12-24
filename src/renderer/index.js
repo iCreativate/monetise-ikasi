@@ -12,6 +12,8 @@ import { calculateValuation, calculateMRR } from '../economy.js';
 import { getCeoNetWorth } from '../events.js';
 import { isBusinessActive, getBusinessDef } from '../business.js';
 import { GAME_UI } from '../ui-config.js';
+import { totalArrearsCents, getLoan } from '../distress.js';
+import { formatMoney } from '../format.js';
 import { drawFloor, drawBuildGrid, drawExpansionZones } from './floor.js';
 import { drawBackWalls, drawFrontWalls, drawWallShadows } from './walls.js';
 import { drawFurniture } from './furniture.js';
@@ -501,7 +503,8 @@ function getSpazaBankruptView() {
   const life = G.business?.lifetime || {};
   const lost = (life.failedSales || 0) + (life.lostSales || 0);
   const tips = [S.lessonIntro];
-  if (G.debt > 0) tips.push(S.lessonDebt);
+  if (totalArrearsCents() > 0) tips.push(S.lessonArrears.replace('{amount}', formatMoney(totalArrearsCents() / 100)));
+  if (getLoan()) tips.push(S.lessonLoan);
   if (lost > (life.sales || 0)) tips.push(S.lessonEmpty.replace('{lost}', lost));
   else tips.push(S.lessonCosts);
   return {

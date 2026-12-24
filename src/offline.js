@@ -205,7 +205,7 @@ export function runAway(opts) {
     }
 
     if (ticks >= dayTicks - 1e-9) {
-      const end = opts.endDay();
+      const end = opts.endDay(wallet.cents);
       const expenses = Math.max(0, Math.round(typeof end === 'number' ? end : end.chargeCents));
       wallet.cents -= expenses;
       expensesCents += expenses;

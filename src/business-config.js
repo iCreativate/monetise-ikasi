@@ -624,6 +624,26 @@ export const PAYROLL = {
   warnDaysCover: 2,        // warn when cash covers fewer than 2 days of running costs
 };
 
+// Running out of cash in a township run (distress-rules.js, docs/FINANCE.md).
+// Rent, utilities and upkeep that cash cannot cover become arrears owed by
+// that business instead of pushing cash below zero; they are collected first
+// at every day close while there is cash.
+export const DISTRESS = {
+  closeAfterDays: 3,       // closes in a row with arrears before the landlord closes the business
+  bankruptAfterDays: 7,    // closes in a row with arrears and no business trading before bankruptcy
+  // A fixed-fee loan, taken only when the player chooses. The fee is known up
+  // front; repayments are collected at the day close every `everyDays` days.
+  loan: {
+    amountsCents: [100000, 200000, 500000, 1000000, 2000000],
+    maxShareOfInvested: 0.5, // at most half of what the player has invested in businesses
+    feeShare: 0.15,          // R2,000 borrowed: R2,300 repaid
+    instalments: 4,
+    everyDays: 5,            // one game week
+    lateFeeShare: 0.05,      // of the instalment, when it cannot be collected in full
+    minLateFeeCents: 2000,
+  },
+};
+
 // Workforce (workforce.js, docs/WORKFORCE.md). When a role's own names are
 // taken, a new hire gets the first of these no one at the business has.
 export const WORKFORCE = {

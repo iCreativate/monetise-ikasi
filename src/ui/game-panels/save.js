@@ -41,6 +41,7 @@ export function showAwaySummary(s) {
     ['takings', W.takings],
     ['expenses', W.expenses],
     ...(s.interest > 0 ? [['interest', W.interest]] : []),
+    ...(s.loanPaidCents > 0 ? [['loan', W.loanPaid]] : []),
     ['cash', W.cashChange],
     ['profit', W.profit],
     ['xp', W.xp],
@@ -53,6 +54,7 @@ export function showAwaySummary(s) {
   setText(r.takings, formatMoney(s.revenueCents / 100, { cents: true }));
   setText(r.expenses, formatMoney(-s.expensesCents / 100, { cents: true }));
   if (r.interest) setText(r.interest, formatMoney(s.interest));
+  if (r.loan) setText(r.loan, formatMoney(-s.loanPaidCents / 100, { cents: true }));
   setText(r.cash, `${s.cashChange >= 0 ? '+' : ''}${formatMoney(s.cashChange, { cents: true })}`);
   setClass(r.cash, 'pos', s.cashChange > 0);
   setClass(r.cash, 'neg', s.cashChange < 0);
@@ -75,6 +77,7 @@ export function showAwaySummary(s) {
   const NOTES = { sold_out: W.soldOut, no_sales: W.noSales, no_cash: W.noCash };
   const note = NOTES[s.stopped] || (s.customers === 0 ? W.quiet : '');
   if (note) body.append(el('div', 'mi-note mi-away-note', note));
+  for (const text of s.notices || []) body.append(el('div', 'mi-note mi-away-note', text));
   return infoDialog({ title: W.title, body, okLabel: W.ok, art: A.cashStack });
 }
 

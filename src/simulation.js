@@ -35,16 +35,14 @@ import { tryFireEvent, tickEventBuffs, tickDailyEventBuffs, isOfficeFlooded } fr
 import { Visitor, isRoomOccupiedByVisitor } from './visitor.js';
 import {
   isBusinessActive, isBusinessOperational, getBusinessDef, tickBusiness, closeBusinessDay,
-  customerArrivalChance, finishCustomerVisit, prepareCustomer, spazaRole, removeStaff,
+  customerArrivalChance, finishCustomerVisit, prepareCustomer, spazaRole,
 } from './business.js';
 import { tickFood, closeFoodDays } from './food.js';
 import { wearAllEquipment } from './equipment.js';
-import { allCostLines } from './finance.js';
 import { emptyCosts, toCents, fromCents } from './inventory.js';
-import { settlePayroll, lowCashWarning } from './payroll.js';
-import { runAutomation, recordVacancy } from './automation.js';
-import { ownedBusinessIds, staffOf } from './empire.js';
-import { getCatalogEntry } from './business-registry.js';
+import { lowCashWarning } from './payroll.js';
+import { runAutomation } from './automation.js';
+import { closeTownshipDay } from './distress.js';
 import { GAME_UI } from './ui-config.js';
 import { formatMoney } from './format.js';
 
@@ -316,36 +314,21 @@ function processDayCycle(dt) {
       trackEvent(`game-day-${G.day}`, { company: G.companyType, money: Math.round(G.money), agents: G.agents.length, revenue: Math.round(G.totalRevenue) });
     }
 
-    // Daily costs. A township run charges each owned business's own lines,
-    // worked out once here so the charge and the books cannot differ.
-    const costLines = G.businessRun ? allCostLines() : null;
+    // Daily costs. A township run settles each owned business's own lines
+    // (distress.js: arrears first, then today's bills, then wages, as far as
+    // cash allows) and books exactly what was paid.
     let costs = calculateDailyCosts();
-    let bookedLines = costLines;
-    if (costLines) {
-      const staffByBiz = {};
-      for (const id of ownedBusinessIds()) staffByBiz[id] = staffOf(id);
-      const payroll = settlePayroll(toCents(G.money), costLines, staffByBiz);
-      bookedLines = payroll.paidLines;
-      costs = fromCents(payroll.chargedCents);
-      for (const p of payroll.paidStaff) p.staff.unpaidDays = 0;
-      for (const u of payroll.unpaidStaff) {
-        u.staff.unpaidDays = u.unpaidDays;
-        u.staff.mood = u.mood;
-      }
-      const P = GAME_UI.strings.payroll;
-      for (const id of payroll.unpaidBusinesses) {
-        const name = getCatalogEntry(id)?.name || id;
-        showToast(P.unpaidToast.replace('{business}', name), { kind: 'warning' });
-      }
-      if (payroll.quitStaff.length > 0) {
-        for (const q of payroll.quitStaff) {
-          removeStaff(q.staff);
-          recordVacancy(q.businessId, q.staff.roleKey, q.staff.name);
-          showToast(P.quitToast.replace('{name}', q.staff.name).replace('{days}', q.unpaidDays), { kind: 'error' });
-        }
-      }
+    let bookedLines = null;
+    let charge = costs;
+    if (G.businessRun) {
+      const close = closeTownshipDay(toCents(G.money), G.day);
+      bookedLines = close.bookedLines;
+      costs = fromCents(close.costsCents);
+      charge = fromCents(close.chargeCents);
+      for (const n of close.notices) showToast(n.text, { kind: n.kind });
+      if (close.bankrupt) G.townshipBankrupt = true;
     }
-    G.money -= costs;
+    G.money -= charge;
     G.metrics.dailyCosts = costs;
 
     // MRR income (SaaS/AI Lab) — passive revenue from product level

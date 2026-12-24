@@ -331,6 +331,10 @@ body.mi-sheet-open .mi-nav {
   background: #eaf7ec; border: 0.14em solid #bfe5c6;
 }
 .mi-alert-row.warn { background: #fff3da; border-color: #f5cf86; }
+.mi-alert-row.bad { background: #fde4e1; border-color: #f2a69c; }
+.mi-loan-options { display: flex; flex-direction: column; gap: 0.4em; margin-top: 0.6em; }
+.mi-loan-options .mi-btn { justify-content: flex-start; text-align: left; white-space: normal; }
+.mi-loan-options .mi-btn.mi-selected { outline: 0.2em solid #e8890c; outline-offset: 0.1em; }
 .mi-alert-text { flex: 1 1 8em; font-size: 0.82em; font-weight: 800; }
 .mi-actions { display: flex; flex-wrap: wrap; gap: 0.45em; }
 .mi-actions .mi-btn { flex: 1 1 auto; justify-content: center; }

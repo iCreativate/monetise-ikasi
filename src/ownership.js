@@ -225,6 +225,7 @@ export function checkOpen(id) {
   const status = getBusinessStatus(id);
   if (status === 'available') return { ok: false, reason: 'not_owned_business' };
   if (status === 'operational') return { ok: false, reason: 'open' };
+  if (status === 'closed' && getBusinessRecord(id)?.closedFor === 'arrears') return { ok: false, reason: 'arrears' };
   if (status === 'closed') return { ok: true };
   if (status !== 'ready_to_open') return { ok: false, reason: 'not_ready', setup: getSetup(id) };
   return { ok: true };

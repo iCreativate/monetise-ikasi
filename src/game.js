@@ -133,6 +133,7 @@ export const G = {
   // Win/loss
   gameOver: false,
   gameWon: false,
+  townshipBankrupt: false,     // set by the day close when the bankruptcy countdown ends
 
   // Loans
   debt: 0,
@@ -221,6 +222,15 @@ export const G = {
       trackEvent('game-win', { day: this.day, company: this.companyType, revenue: this.totalRevenue, ceo_stake: this.capTable.ceo });
       return 'win';
     }
+    // A township run never borrows by dialog or goes bankrupt on a cash
+    // figure: unpaid bills become arrears (distress.js), and bankruptcy
+    // comes only after the countdown with nothing trading.
+    if (this.businessRun) {
+      if (!this.townshipBankrupt || this.gameOver) return null;
+      this.gameOver = true;
+      trackEvent('game-bankrupt', { day: this.day, company: this.companyType, revenue: this.totalRevenue, agents: this.agents.length });
+      return 'bankrupt';
+    }
     if (this.money <= 0 && !this.gameOver && !this.loanModalOpen) {
       this.loanModalOpen = true;
       return 'need_loan';
@@ -301,6 +311,7 @@ export const G = {
     this.teamBuildingTimer = 0;
     this.gameOver = false;
     this.gameWon = false;
+    this.townshipBankrupt = false;
     this.debt = 0;
     this.loanCount = 0;
     this.loanModalOpen = false;

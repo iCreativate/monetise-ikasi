@@ -29,7 +29,7 @@ One `localStorage` entry, `monetise-ikasi.save`, holds a JSON envelope:
 - `sessionId` identifies the browser tab that wrote the save.
 - `checksum` is FNV-1a over the `data` JSON. It detects damage, not cheating: the save is on the player's own device.
 
-`data` (version 11):
+`data` (version 14):
 
 | Field | Contents |
 |-------|----------|
@@ -41,7 +41,7 @@ One `localStorage` entry, `monetise-ikasi.save`, holds a JSON envelope:
 | `staff` | Every employee except the owner: `roleKey`, `name`, `characterId`, `stationRoom`, `businessId` (the business they work for), `salary`, `mood`, `energy`, `skill`, `unpaidDays`, `hiredDay` |
 | `world` | `plots` (plot statuses) and `expansions` (land bought, in purchase order) |
 | `progress` | `level`, `bonusXp`, `completed[]`, `claimed[]` (missions), `achievements { id: day earned }` |
-| `empire` | Owned businesses: `businesses { id: { plotId, status ('setup' / 'operational' / 'closed'), purchasedDay, openedDay (null until opened), level (premises level, 1 if unknown), upgrades[], equipment[], costs { purchaseCents, setupCents, upgradesCents, premisesCents } } }` and `log[]` (last 100 purchases, hires, openings and closings) (`src/empire.js`, `docs/BUSINESS_FRAMEWORK.md`); `automation { tier, on, budgetCents, reserveCents, branch, vacancies[], last }` (`docs/AUTOMATION.md`) |
+| `empire` | Owned businesses: `businesses { id: { plotId, status ('setup' / 'operational' / 'closed'), purchasedDay, openedDay (null until opened), level (premises level, 1 if unknown), upgrades[], equipment[], costs { purchaseCents, setupCents, upgradesCents, premisesCents } } }` and `log[]` (last 100 purchases, hires, openings and closings) (`src/empire.js`, `docs/BUSINESS_FRAMEWORK.md`); `automation { tier, on, budgetCents, reserveCents, branch, vacancies[], last }` (`docs/AUTOMATION.md`); per business `arrears { rentCents, utilitiesCents, upkeepCents }`, `arrearsDays`, `closedFor` (`'arrears'` when the landlord closed it); `loan` (`null` or `{ principalCents, feeCents, lateFeesCents, paidCents, instalmentCents, dueCents, nextDueDay, takenDay, missed }`) and `distress { bankruptDays }` (`docs/FINANCE.md`) |
 | `notices` | Notification log (last 60) |
 | `firedEventIds` | One-off random events already seen |
 
@@ -57,7 +57,7 @@ Then the ledger is fitted to the current catalogue, using the definition with th
 
 ## Versions and migrations
 
-`SAVE_VERSION` is 13. `MIGRATIONS[n]` turns version *n* data into *n + 1*, and loading applies every step in order. A save from a **newer** version is never loaded or overwritten; this tab then runs without saving and tells the player.
+`SAVE_VERSION` is 14. `MIGRATIONS[n]` turns version *n* data into *n + 1*, and loading applies every step in order. A save from a **newer** version is never loaded or overwritten; this tab then runs without saving and tells the player.
 
 | Version | Change |
 |---------|--------|
@@ -74,6 +74,7 @@ Then the ledger is fitted to the current catalogue, using the definition with th
 | 11 | Unpaid wages. Staff gain `unpaidDays` (0 on load) |
 | 12 | Hire day. Staff gain `hiredDay` (`null` for people hired before) (`docs/WORKFORCE.md`) |
 | 13 | Automation. Adds `empire.automation` with no tier bought and the default limits (`docs/AUTOMATION.md`) |
+| 14 | Running out of cash. Every owned business gains `arrears` (nothing owed), `arrearsDays: 0`, `closedFor: null`; the empire gains `loan` and `distress { bankruptDays: 0 }`. Office-game `debt` becomes a loan with no fee repaid in 4 instalments, and `debt` is set to 0 (`docs/FINANCE.md`) |
 
 To change the format:
 1. bump `SAVE_VERSION`;

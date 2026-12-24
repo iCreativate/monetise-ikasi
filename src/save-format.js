@@ -8,7 +8,8 @@
 // is detected and the backup is used instead. Field list: docs/SAVE_SYSTEM.md.
 
 import { BUSINESS_CATALOG } from './business-catalog.js';
-import { FINANCE, AUTOMATION } from './business-config.js';
+import { FINANCE, AUTOMATION, DISTRESS } from './business-config.js';
+import { ARREARS_LINES, emptyArrears, newLoan, loanOwedCents } from './distress-rules.js';
 import { cleanPrices } from './pricing.js';
 import { syncBatches } from './spoilage.js';
 import { emptyAutomation } from './automation-rules.js';
@@ -18,7 +19,7 @@ const isNum = (x) => typeof x === 'number' && Number.isFinite(x);
 const isStrArray = (x) => Array.isArray(x) && x.every(s => typeof s === 'string');
 
 export const SAVE_FORMAT = 'monetise-ikasi-save';
-export const SAVE_VERSION = 13;
+export const SAVE_VERSION = 14;
 
 // FNV-1a 32-bit. Detects damage, not tampering.
 export function checksum(text) {
@@ -143,6 +144,16 @@ export const MIGRATIONS = {
   12(d) {
     const empire = isObj(d.empire) ? { ...d.empire, automation: emptyAutomation() } : d.empire;
     return { ...d, empire };
+  },
+  // v13 had no arrears or township loan: nothing owed. Debt from the office
+  // loan dialog becomes a township loan for the same amount with no fee,
+  // repaid over the usual instalments.
+  13(d) {
+    if (!isObj(d.empire)) return d;
+    const debtCents = isNum(d.debt) && d.debt > 0 ? Math.round(d.debt * 100) : 0;
+    const loan = debtCents > 0 ? { ...newLoan(debtCents, isNum(d.day) ? d.day : 1), feeCents: 0 } : null;
+    if (loan) loan.instalmentCents = Math.ceil(debtCents / DISTRESS.loan.instalments);
+    return { ...d, debt: debtCents > 0 ? 0 : d.debt, empire: { ...d.empire, loan, distress: { bankruptDays: 0 } } };
   },
 };
 
@@ -283,6 +294,10 @@ export function normaliseEmpire(e) {
         purchaseCents: cents(c.purchaseCents), setupCents: cents(c.setupCents),
         upgradesCents: cents(c.upgradesCents), premisesCents: cents(c.premisesCents),
       },
+      arrears: cleanArrears(r.arrears),
+      arrearsDays: count(r.arrearsDays),
+      closedFor: r.closedFor === 'arrears' && r.status === 'closed' ? 'arrears' : null,
+      arrearsPaidToday: cleanArrears(r.arrearsPaidToday),
     };
   }
   const log = (Array.isArray(e?.log) ? e.log : [])
@@ -295,7 +310,29 @@ export function normaliseEmpire(e) {
       amountCents: cents(t.amountCents),
       label: typeof t.label === 'string' ? t.label : '',
     }));
-  return { businesses, log, automation: normaliseAutomation(e?.automation, businesses) };
+  return {
+    businesses, log, automation: normaliseAutomation(e?.automation, businesses),
+    loan: cleanLoan(e?.loan),
+    distress: { bankruptDays: count(e?.distress?.bankruptDays) },
+  };
+}
+
+function cleanArrears(a) {
+  const out = emptyArrears();
+  for (const k of ARREARS_LINES) out[k] = Math.max(0, cents(a?.[k]));
+  return out;
+}
+
+// A loan with nothing left to pay is dropped.
+function cleanLoan(l) {
+  if (!isObj(l) || !isNum(l.principalCents) || l.principalCents <= 0) return null;
+  const pos = (x) => Math.max(0, cents(x));
+  const loan = {
+    principalCents: pos(l.principalCents), feeCents: pos(l.feeCents), lateFeesCents: pos(l.lateFeesCents),
+    paidCents: pos(l.paidCents), instalmentCents: Math.max(1, pos(l.instalmentCents)), dueCents: pos(l.dueCents),
+    nextDueDay: isNum(l.nextDueDay) ? l.nextDueDay : 1, takenDay: isNum(l.takenDay) ? l.takenDay : 1, missed: count(l.missed),
+  };
+  return loanOwedCents(loan) > 0 ? loan : null;
 }
 
 // Tier within the catalogue, limits not negative, the branch an owned

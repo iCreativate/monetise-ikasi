@@ -54,9 +54,14 @@ const ZERO_COSTS = { purchaseCents: 0, setupCents: 0, upgradesCents: 0, premises
 function spazaRecord(overrides = {}) {
   return {
     plotId: 'lot_spaza', status: 'operational', purchasedDay: 1, openedDay: 1, level: 1,
-    upgrades: [], equipment: [...SPAZA_EQUIPMENT], condition: {}, costs: { ...ZERO_COSTS }, ...overrides,
+    upgrades: [], equipment: [...SPAZA_EQUIPMENT], condition: {}, costs: { ...ZERO_COSTS }, ...NOTHING_OWED, ...overrides,
   };
 }
+
+// The arrears fields every loaded ownership record has (save v14).
+const NO_ARREARS = { rentCents: 0, utilitiesCents: 0, upkeepCents: 0 };
+const NOTHING_OWED = { arrears: { ...NO_ARREARS }, arrearsDays: 0, closedFor: null, arrearsPaidToday: { ...NO_ARREARS } };
+const EMPIRE_EXTRAS = { loan: null, distress: { bankruptDays: 0 } };
 
 function gameData(overrides = {}) {
   return {
@@ -183,12 +188,12 @@ test('v2 save gains an ownership record for its business', () => {
   const d = decodeSave(JSON.stringify(env));
   assert.ok(d.ok, d.reason);
   assert.equal(d.migratedFrom, 2);
-  assert.deepEqual(d.save.data.empire, { businesses: { spaza_shop: spazaRecord() }, log: [], automation: emptyAutomation() });
+  assert.deepEqual(normaliseEmpire(d.save.data.empire), { businesses: { spaza_shop: spazaRecord() }, log: [], automation: emptyAutomation(), ...EMPIRE_EXTRAS });
   const none = { ...gameData({ business: null }) };
   delete none.empire;
   const b2 = JSON.stringify(none);
   const d2 = decodeSave(JSON.stringify({ format: SAVE_FORMAT, version: 2, savedAt: T0, checksum: checksum(b2), data: none }));
-  assert.deepEqual(d2.save.data.empire, { businesses: {}, log: [], automation: emptyAutomation() });
+  assert.deepEqual(d2.save.data.empire, { businesses: {}, log: [], automation: emptyAutomation(), ...EMPIRE_EXTRAS });
 });
 
 test('v3 spaza owner keeps the shop open, equipped and paid for', () => {
@@ -201,7 +206,7 @@ test('v3 spaza owner keeps the shop open, equipped and paid for', () => {
   assert.ok(d.ok, d.reason);
   assert.equal(d.migratedFrom, 3);
   const data = d.save.data;
-  assert.deepEqual(data.empire.businesses.spaza_shop, spazaRecord({ upgrades: ['storeroom_racks'] }));
+  assert.deepEqual(normaliseEmpire(data.empire).businesses.spaza_shop, spazaRecord({ upgrades: ['storeroom_racks'] }));
   assert.deepEqual(data.empire.log, []);
   assert.equal(data.world.plots.lot_spaza, 'owned', 'the premises stay theirs');
   assert.equal(data.world.plots.kota_site, 'available');
@@ -281,7 +286,7 @@ test('ownership is fitted to the catalogue on load', () => {
   const ok = normaliseEmpire({ businesses: { spaza_shop: { upgrades: ['second_fridge', 'storeroom_racks'] } } });
   assert.deepEqual(ok.businesses.spaza_shop, {
     plotId: 'lot_spaza', status: 'setup', purchasedDay: 1, openedDay: null, level: 1,
-    upgrades: ['storeroom_racks', 'second_fridge'], equipment: [], condition: {}, costs: { ...ZERO_COSTS },
+    upgrades: ['storeroom_racks', 'second_fridge'], equipment: [], condition: {}, costs: { ...ZERO_COSTS }, ...NOTHING_OWED,
   });
   assert.deepEqual(ok.log, []);
 });

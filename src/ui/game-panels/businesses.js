@@ -17,8 +17,11 @@ import {
 } from '../ui-kit.js';
 import { businessArt, requirementLabel, STATE_TONE, STATUS_TONE } from './opportunity.js';
 import { openPanel } from '../sheet.js';
+import { distressState } from '../../distress.js';
+import { arrearsLine, loanLine, confirmPayArrears, confirmRepayLoan, openLoanDialog, money, payLabel } from './distress-ui.js';
 
 const S = GAME_UI.strings.businesses;
+const D = GAME_UI.strings.distress;
 const O = GAME_UI.strings.onboarding;
 const A = GAME_UI.art;
 const GUIDE_STEPS = ['buy', 'equip', 'stock', 'hire', 'open', 'sale'];
@@ -72,10 +75,17 @@ function mount(view) {
   r.stats = stats.refs;
   view.append(stats.root);
 
-  r.debtRow = el('div', 'mi-alert-row warn');
-  r.debtText = el('span', 'mi-alert-text');
-  r.debtRow.append(r.debtText);
-  view.append(r.debtRow);
+  r.bankruptRow = el('div', 'mi-alert-row bad');
+  r.bankruptText = el('span', 'mi-alert-text');
+  r.bankruptRow.append(r.bankruptText);
+  r.arrearsRoot = el('div');
+  r.arrearsRows = new Map();
+  r.loanRow = el('div', 'mi-alert-row');
+  r.loanText = el('span', 'mi-alert-text');
+  r.repayBtn = button(D.repay, { variant: 'orange', small: true, onClick: confirmRepayLoan });
+  r.borrowBtn = button(D.borrow, { variant: 'cream', small: true, onClick: openLoanDialog });
+  r.loanRow.append(r.loanText, r.repayBtn, r.borrowBtn);
+  view.append(r.bankruptRow, r.arrearsRoot, r.loanRow);
 
   view.append(section(S.portfolio));
   r.none = el('div', 'mi-note', S.noBusinesses);
@@ -119,6 +129,37 @@ function refreshGuide() {
   r.guideBtn.hidden = !g.first || g.done.open;
 }
 
+// What is owed, the bankruptcy countdown and the loan.
+function refreshDistress(rows) {
+  const ds = distressState();
+  r.bankruptRow.hidden = !ds.atRisk;
+  if (ds.atRisk) setText(r.bankruptText, fill(D.bankruptBanner, { amount: money(ds.owedCents), days: ds.daysLeft }));
+  for (const row of rows) {
+    const line = arrearsLine(row.id, row.record);
+    let a = r.arrearsRows.get(row.id);
+    if (!a) {
+      const root = el('div', 'mi-alert-row warn');
+      const text = el('span', 'mi-alert-text');
+      const pay = button('', { variant: 'orange', small: true, onClick: () => confirmPayArrears(row.id) });
+      root.append(text, pay);
+      r.arrearsRoot.append(root);
+      a = { root, text, pay };
+      r.arrearsRows.set(row.id, a);
+    }
+    a.root.hidden = !line;
+    if (!line) continue;
+    a.root.classList.toggle('bad', row.record.closedFor === 'arrears');
+    setText(a.text, `${row.entry.name}: ${line}`);
+    a.pay.setLabel(payLabel(row.id));
+    a.pay.disabled = G.money <= 0;
+  }
+  const loan = loanLine();
+  r.loanRow.hidden = rows.length === 0;
+  setText(r.loanText, loan || D.loanHeading);
+  r.repayBtn.hidden = !loan;
+  r.borrowBtn.hidden = !!loan;
+}
+
 function refresh() {
   if (!r) return;
   refreshGuide();
@@ -128,10 +169,7 @@ function refresh() {
   setText(r.stats.open, rows.filter(x => x.status === 'operational').length);
   setText(r.stats.staff, G.agents.filter(a => a.roleKey !== 'ceo').length);
 
-  r.debtRow.hidden = !(G.debt > 0);
-  if (G.debt > 0) {
-    setText(r.debtText, fill(S.debtLine, { debt: formatMoney(G.debt), rate: Math.round(G.loanInterestRate * 100) }));
-  }
+  refreshDistress(rows);
 
   r.none.hidden = rows.length > 0;
   const sig = rows.map(x => x.id).join('|');
@@ -148,7 +186,7 @@ function refresh() {
   for (const row of rows) {
     const o = r.owned.get(row.id);
     o.tag.setTone(STATUS_TONE[row.status]);
-    setText(o.tag, S.status[row.status]);
+    setText(o.tag, S.status[row.record.closedFor === 'arrears' ? 'closed_arrears' : row.status]);
     const trading = row.status === 'operational' || row.status === 'closed';
     setText(o.c.sub, trading
       ? fill(S.portfolioLine, { revenue: formatCents(row.revenueCents), net: formatCents(row.netCents) })

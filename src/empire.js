@@ -11,8 +11,13 @@
 //   businesses: { [id]: { plotId, status: 'setup' | 'operational' | 'closed',
 //     purchasedDay, openedDay (null until first opened), level (premises
 //     level, 1 = as bought), upgrades: [ids], equipment: [ids],
-//     costs: { purchaseCents, setupCents, upgradesCents, premisesCents } } },
-//   log: [{ day, businessId, kind, amountCents, label }]   // newest last
+//     costs: { purchaseCents, setupCents, upgradesCents, premisesCents },
+//     arrears: { rentCents, utilitiesCents, upkeepCents }  // owed, unpaid
+//     arrearsDays (closes in a row with arrears), closedFor: null | 'arrears',
+//     arrearsPaidToday: arrears lines paid since the last close } },
+//   log: [{ day, businessId, kind, amountCents, label }],  // newest last
+//   loan: null | distress-rules.js newLoan(),
+//   distress: { bankruptDays }   // closes in a row at risk of bankruptcy
 // }
 
 import { G } from './game.js';
@@ -29,6 +34,7 @@ import { ingredientValueCents } from './kitchen.js';
 import { levelForXp, earnedXp } from './progress.js';
 import { requestSave } from './save-events.js';
 import { emptyAutomation } from './automation-rules.js';
+import { emptyArrears } from './distress-rules.js';
 
 const LOG_MAX = 100;
 
@@ -59,7 +65,7 @@ export function ownedUpgrades(id) {
 }
 
 export function emptyEmpire() {
-  return { businesses: {}, log: [], automation: emptyAutomation() };
+  return { businesses: {}, log: [], automation: emptyAutomation(), loan: null, distress: { bankruptDays: 0 } };
 }
 
 export function newBusinessRecord(plotId, purchaseCents) {
@@ -72,6 +78,10 @@ export function newBusinessRecord(plotId, purchaseCents) {
     upgrades: [],
     equipment: [],
     costs: { purchaseCents, setupCents: 0, upgradesCents: 0, premisesCents: 0 },
+    arrears: emptyArrears(),
+    arrearsDays: 0,
+    closedFor: null,
+    arrearsPaidToday: emptyArrears(),
   };
 }
 

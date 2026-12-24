@@ -225,7 +225,8 @@ const trade = await run(async (stepDt) => {
   const sold0 = Object.fromEntries(newItems.map(p => [p, G.business.products[p].soldTotal]));
   const dishes = ['double_russian', 'wings_chips'];
   const dish0 = Object.fromEntries(dishes.map(m => [m, F.foodLedger('kota_takeaway').menu[m].soldTotal]));
-  for (let d = 0; d < 3; d++) {
+  // New lines sell a few units a day, so three days can show none by chance.
+  for (let d = 0; d < 5; d++) {
     const def = B.getBusinessDef();
     for (const p of lowStockProducts(def, G.business)) B.orderProduct(p.id, B.suggestedOrder(p.id), { quiet: true });
     F.restockLowIngredients('kota_takeaway');
@@ -240,9 +241,12 @@ const trade = await run(async (stepDt) => {
   const books = {};
   for (const id of E.ownedBusinessIds()) {
     const L = E.ledgerFor(id);
-    books[id] = { revenue: L.lifetime.revenueCents, history: L.history.length, staff: E.staffOf(id).map(a => a.businessId) };
+    const rec = E.getBusinessRecord(id);
+    books[id] = { revenue: L.lifetime.revenueCents, history: L.history.length, staff: E.staffOf(id).map(a => a.businessId),
+      status: rec.status, arrears: rec.arrears };
   }
   out.books = books;
+  out.stock = Object.fromEntries(newItems.map(p => { const s = G.business.products[p]; return [p, `${s.shelf}/${s.store}`]; }));
   out.separate = E.ledgerFor('spaza_shop') !== E.ledgerFor('kota_takeaway');
   return out;
 }, STEP_DT);
