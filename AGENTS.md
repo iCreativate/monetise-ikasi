@@ -78,7 +78,7 @@ index.html → src/main.js → all modules
 | UI | `index.html` (CSS + DOM), `src/ui/*`, `styles/game-ui.css` | Canvas + DOM overlays; panels are HTML positioned over canvas. Township runs use the game UI (`src/ui/game-ui.js`, `docs/GAME_UI.md`); copy and art paths in `src/ui-config.js`. |
 | Audio | `src/audio.js` (MP3 BGM), `src/sfx.js` (Web Audio procedural SFX) | |
 | PWA | `sw.js`, `manifest.json` | SW is **disabled on localhost**; production is cache-first. |
-| Tooling | `tools/balance-sim.js`, `tools/township-measure.mjs` | `balance-sim.js`: office game only, inline copy of config numbers. `township-measure.mjs`: plays the township in headless Chrome and prints each business's daily books (`docs/balance.md`). |
+| Tooling | `tools/balance-sim.js`, `tools/township-measure.mjs`, `tools/scenario-check.mjs` | `balance-sim.js`: office game only, inline copy of config numbers. `township-measure.mjs`: plays the township in headless Chrome and prints each business's daily books (`docs/balance.md`). `scenario-check.mjs` (helpers in `tools/scenario-lib.js`, loaded by the page): ten player decisions from fresh games, checking outcomes and feedback (`docs/SCENARIOS.md`). |
 | Optional | `src/ai-ceo.js` | External AI API; needs network; candidate for disabling. |
 
 ### Coordinates

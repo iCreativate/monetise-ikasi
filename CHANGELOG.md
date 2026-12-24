@@ -324,6 +324,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - **Equipment forecast:** each equipment card estimates, at your average sales, how many trading days until the item slows work and until it is likely to break; once worn, how long until it breaks (in warning colour at 3 days or fewer).
 - Saves keep the day's staff time (optional field, no version change). `docs/WORKFORCE.md`, `docs/DECISIONS.md`.
 - **Tests:** `tools/day-report-test.mjs` (10), `tools/forecast-test.mjs` (11) and `tools/workload-check.mjs` (headless Chrome). Service worker cache bumped to v0.41.
+
+### Decision scenarios
+- `tools/scenario-check.mjs` (helpers in `tools/scenario-lib.js`) plays ten decisions from fresh games in headless Chrome: overstaffing, understaffing, excessive pricing, underpricing, stock shortage, overstocking, premature expansion, poor investment, maintenance neglect and a successful recovery. Each checks the outcome and what the player is told before (estimates) and after (day report, toasts). Days use a seeded random stream, so a baseline and a decision see the same customers.
+- Findings in `docs/SCENARIOS.md`: dear prices pay only while reputation is ignored (over a week they lose reputation, customers and half the gross profit); stock estimates are too pessimistic after a stock-out.
 - `tools/township-measure.mjs --business barber` takes `--level`, `--staff` and `--verbose` (visitor states and room tiles). Service worker cache bumped to v0.36.
 
 ### Fixed

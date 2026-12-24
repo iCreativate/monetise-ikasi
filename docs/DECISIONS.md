@@ -25,6 +25,7 @@ Before the player hires, buys, prices or orders stock, the game shows what the d
 - Estimates use averages since opening; a premises upgrade, new prices or empty shelves change real sales.
 - The hire estimate shows cost, not extra sales: whether more staff pay depends on demand. How busy staff actually were is shown on employee cards and in the day report (`docs/WORKFORCE.md`, "How busy staff are").
 - Wear days count trading days only: a closed business does not wear its equipment.
+- Days an item was sold out pull its average down, so after a stock-out the stock and spoilage estimates can be too pessimistic (`docs/SCENARIOS.md`, findings).
 
 ## Tests
 
