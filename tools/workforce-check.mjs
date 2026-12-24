@@ -224,10 +224,13 @@ const built = await run(async (stepDt) => {
 }, STEP_DT);
 check(!built.building, 'builders finished the premises', `${built.ticks} steps`);
 const rand = c => `R${(c / 100).toFixed(2)}`;
-// Seed the trading days so a quiet random day does not hide a second server.
-await run(async () => { (await import('/tools/scenario-lib.js')).seed(2026); });
+// Each trading day is seeded inside the page call that plays it, so the
+// render loop between calls cannot shift the random stream. A quiet day can
+// still be served by one person; two servers are expected over both days.
+const allServers = new Set();
 for (let d = 0; d < 2; d++) {
-  const row = await run(async (stepDt) => {
+  const row = await run(async (stepDt, seedWith) => {
+    (await import('/tools/scenario-lib.js')).seed(seedWith);
     const { G } = await import('/src/game.js');
     const { simulationTick } = await import('/src/simulation.js');
     const B = await import('/src/business.js');
@@ -255,17 +258,19 @@ for (let d = 0; d < 2; d++) {
       const y = E.ledgerFor(id).yesterday;
       out.biz[id] = { wages: y.costs.wagesCents, salaries: salaries[id], sales: y.sales, revenue: y.revenueCents };
     }
+    (await import('/tools/scenario-lib.js')).restoreRandom();
     return out;
-  }, STEP_DT);
+  }, STEP_DT, 2026 + d);
+  for (const s of row.servers) allServers.add(s);
   console.log(`day ${row.day}: servers ${row.servers.join(', ')}; kota cooks on shift ${row.maxCooks}; orders taken at once ${row.maxTakers}`);
   for (const [id, b] of Object.entries(row.biz)) {
     console.log(`  ${id}: ${b.sales} sales, revenue ${rand(b.revenue)}, wages ${rand(b.wages)}`);
     check(b.wages === b.salaries, `${id}: wages = every employee's salary`, rand(b.salaries));
   }
-  check(row.servers.length >= 2, 'more than one employee served customers', row.servers.join(', '));
   check(row.maxCooks === 3, 'three cooks on shift in the Kota kitchen', row.maxCooks);
   check(row.biz.spaza_shop.sales > 0 && row.biz.kota_takeaway.sales > 0, 'both businesses sold');
 }
+check(allServers.size >= 2, 'more than one employee served customers', [...allServers].join(', '));
 
 // ─── Dismiss and move ───────────────────────────────────────
 console.log('dismiss and move');

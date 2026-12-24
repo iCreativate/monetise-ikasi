@@ -67,6 +67,7 @@ Merge only after review; the game is being heavily transformed and blind merges 
 4. New/changed precached files → bump `CACHE_VERSION` in `sw.js`; remember the service worker is **inactive on localhost**.
 5. Mobile-facing changes → test on Android Chrome, landscape.
 6. Update `CHANGELOG.md` and affected docs in the same commit.
+7. Before a merge to `main`, run every `node tools/*-test.mjs` and `node tools/*-check.mjs` (headless Chrome; each starts and stops its own server), including the whole-game checks: `node tools/e2e-check.mjs` (a full playthrough with the books checked after every step, and save and reload) and `node tools/ui-audit.mjs`, also with `--width 915 --height 412` (every panel opened, every enabled button clicked; fails on a button that does nothing, a panel that scrolls sideways, a console error or a missing asset). Shared Chrome harness: `tools/cdp.mjs`.
 
 ## 6. Commits
 

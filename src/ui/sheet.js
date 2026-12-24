@@ -52,6 +52,10 @@ export function currentPanelId() {
   return stack.length ? stack[stack.length - 1].id : null;
 }
 
+export function currentPanelArg() {
+  return stack.length ? stack[stack.length - 1].arg : null;
+}
+
 export function currentNavId() {
   const id = currentPanelId();
   if (!id) return null;

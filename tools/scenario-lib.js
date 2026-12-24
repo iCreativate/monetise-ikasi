@@ -57,21 +57,31 @@ export function openSpaza({ assistants = 1, emptyShare = 0, cash = 20000 } = {})
   return open;
 }
 
-// The Kota takeaway bought (unlock skipped) and, with `setup`, equipped,
-// stocked, staffed and open.
-export function buyKota({ setup = true } = {}) {
-  const entry = getCatalogEntry('kota_takeaway');
+// A food or service business (Kota takeaway, barber shop) bought with its
+// unlock skipped and, with `setup`, equipped, stocked, staffed and open.
+export function buyOrderBusiness(id, { setup = true } = {}) {
+  const entry = getCatalogEntry(id);
   G.world.plots[entry.location.plotId] = 'available';
   const unlock = entry.unlock;
   entry.unlock = {};
-  const bought = O.buyBusiness('kota_takeaway');
+  const bought = O.buyBusiness(id);
   entry.unlock = unlock;
   if (!bought.ok || !setup) return bought;
-  for (const e of entry.equipment) O.buyEquipment('kota_takeaway', e.id);
-  F.restockLowIngredients('kota_takeaway');
-  while (O.checkHire('kota_takeaway').ok && E.getSetup('kota_takeaway').steps.some(s => s.type === 'staff' && !s.done)) O.hireStaff('kota_takeaway');
+  for (const e of entry.equipment) O.buyEquipment(id, e.id);
+  F.restockLowIngredients(id);
+  while (O.checkHire(id).ok && E.getSetup(id).steps.some(s => s.type === 'staff' && !s.done)) O.hireStaff(id);
+  finishBuilders();
+  return O.openBusiness(id);
+}
+
+export function buyKota(opts) {
+  return buyOrderBusiness('kota_takeaway', opts);
+}
+
+// Builders on premises (a purchase or a level upgrade) work to the end.
+export function finishBuilders() {
   for (let n = 0; n < 30000 && getRoomInstances().some(r => r.premisesOf && r.constructionProgress < 1); n++) simulationTick(4);
-  return O.openBusiness('kota_takeaway');
+  return !getRoomInstances().some(r => r.premisesOf && r.constructionProgress < 1);
 }
 
 // Trades to the end of the current day, then n - 1 more whole days. Pins
