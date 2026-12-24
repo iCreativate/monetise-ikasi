@@ -366,6 +366,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - `opportunity.js` and `ui-config.js` now label actual costs vs estimates, display estimated 3-day working capital alongside cash left after purchase, and show a non-blocking working-capital warning on the card and confirmation dialog when remaining cash will not cover setup or early operating costs.
 - Updated `tools/ownership-test.mjs` and `tools/business-catalog-test.mjs`. Service worker cache bumped to v0.50.
 
+### Employee card action buttons aligned
+- Aligned the **Find on map**, **Move** and **Dismiss** buttons on employee cards (`styles/game-ui.css`: `.mi-employee .mi-card-tail` now stretches buttons to equal width with centred labels instead of centring each at its own width). Service worker cache bumped to v0.52.
+
 ### Checks open a part-stocked spaza at the new minimum stock
 - `tools/day-report-check.mjs` and the `stock_shortage` scenario (`tools/scenario-lib.js` `openSpaza`) open a spaza with half its products empty. Since the R20,000 economy raised the minimum opening stock to R1,000, a single unit of each empty item no longer reached it and the spaza never opened. They now fill the stocked products' storerooms first.
 
