@@ -10,6 +10,7 @@
 // wallet nor the stock.
 
 import { priceCents as priceOf } from './pricing.js';
+import { addBatch, consumeBatches } from './spoilage.js';
 
 const DUPLICATE_WINDOW = 200;
 
@@ -32,6 +33,7 @@ function emptyDay() {
     purchasesCents: 0,
     capitalCents: 0,
     maintenanceCents: 0,
+    wasteCents: 0,
     sales: 0,
     unitsSold: 0,
     failedSales: 0,
@@ -118,7 +120,7 @@ export function closeLedgerDay(ledger, costs, opts, fresh) {
 export function createLedger(def) {
   const products = {};
   for (const p of def.products) {
-    products[p.id] = { shelf: 0, store: 0, avgCostCents: toCents(p.wholesale), soldTotal: 0, warned: '' };
+    products[p.id] = { shelf: 0, store: 0, avgCostCents: toCents(p.wholesale), soldTotal: 0, warned: '', batches: [] };
   }
   return {
     businessId: def.id,
@@ -174,6 +176,11 @@ export function purchaseStock(def, ledger, wallet, id, qty) {
     ? Math.round((s.avgCostCents * held + q.costCents) / (held + qty))
     : q.unitCents;
   s.store += qty;
+  const p = productDef(def, id);
+  if (p?.shelfLifeDays) {
+    if (!Array.isArray(s.batches)) s.batches = [];
+    addBatch(s.batches, qty, p.shelfLifeDays, q.unitCents);
+  }
   s.warned = '';
   wallet.cents -= q.costCents;
   ledger.today.purchasesCents += q.costCents;
@@ -259,6 +266,7 @@ export function sellBasket(def, ledger, wallet, txId, items) {
     const s = ledger.products[id];
     s.shelf -= qty;
     s.soldTotal += qty;
+    if (Array.isArray(s.batches) && s.batches.length > 0) consumeBatches(s.batches, qty, s.avgCostCents);
   }
   wallet.cents += revenueCents;
   ledger.recentTx.push(txId);

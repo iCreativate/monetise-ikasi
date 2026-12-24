@@ -158,7 +158,7 @@ function build(view, entry) {
     ['wages', S.wages], ['rent', S.rent], ['utilities', S.utilities], ['upkeep', S.upkeep],
     ['maintenance', S.maintenance],
     ['net', S.netToday], ['sales', B.sales], ['lost', B.walkouts],
-    ...(r.food ? [['wasted', S.wasted]] : []),
+    ['wasted', S.wasted],
   ]);
   r.today = today.refs;
   r.tradeRoot.append(today.root, el('div', 'mi-note', S.profitNote));

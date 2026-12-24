@@ -327,7 +327,8 @@ export const GAME_UI = {
       ingredientStep: 'Opening ingredients (at least {need})',
       ingredientButton: 'Buy ingredients',
       kitchenButton: 'Kitchen',
-      wasted: 'Food wasted',
+      wasted: 'Spoiled / wasted',
+      spoiledToast: '{units} perishable units spoiled at {business} ({amount} lost).',
     },
 
     kitchen: {

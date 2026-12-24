@@ -220,6 +220,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - `tools/maintenance-test.mjs` (12 tests) and updated `tools/finance-check.mjs` (services the drinks fridge on day 5, reconciles cash/books/reload).
 - Service worker cache bumped to v0.28 (precaches `src/maintenance.js` and `src/equipment.js`).
 
+### Stock spoilage by batch (economy step B3)
+- **Perishable stock spoils by delivery batch (FIFO).** Spaza bread (4 days), milk (6) and eggs (10), and Kota quarter loaves (4), polony (6), Russian sausage (7), cheese (7) and eggs (10) declare `shelfLifeDays` in `src/business-config.js` and track deliveries in `batches: [{ qty, daysLeft, costCents }]`. Oldest stock is sold or cooked first (`src/spoilage.js`).
+- **Day-close expiry & books:** at day close (live and while away), batches age by 1 day; expired units are removed from stock and booked to `wasteCents` and `cogsCents` so gross profit pays for spoilage and stock reconciliation (`held = bought − cogs`) stays exact. Business dashboard shows `Spoiled / wasted` for both spaza and Kota, and a warning toast fires when spaza stock spoils.
+- Save version 10 adds `batches` and spaza `wasteCents`; older saves seed fresh batches for held perishable stock (`docs/SAVE_SYSTEM.md`).
+- `tools/spoilage-test.mjs` (8 tests); `tools/finance-check.mjs` and `tools/township-measure.mjs` verified with spoilage active.
+- Service worker cache bumped to v0.29 (precaches `src/spoilage.js`).
+
 ### Fixed
 - Spaza runs no longer fire the office game's random events (angel and VC offers, grants, floods, sweat-equity hires). They paused the game with an office dialog around day 13 and moved cash and staff outside the shop ledger. Set by `officeEvents: false` on the spaza; office runs keep them.
 - Spaza runs no longer show "Tech Tree: … unlocked!" toasts for office rooms that cannot be built there. The unlock bookkeeping itself still runs.

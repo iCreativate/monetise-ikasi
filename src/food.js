@@ -15,6 +15,7 @@ import { BUSINESSES, FINANCE } from './business-config.js';
 import { toCents, fromCents } from './inventory.js';
 import { businessCostLines, todayCostLines, allCostLines, costTotalCents } from './finance.js';
 import { workingFittings, brokenEquipment, cookingSlow } from './equipment.js';
+import { spoilFoodLedger } from './spoilage.js';
 import { trafficFactor, saleReputationFactor } from './pricing.js';
 import {
   createFoodLedger, buyIngredients, affordableIngredientQty, ingredientSpace, reservedUnits, portionsLeft,
@@ -389,6 +390,8 @@ export function closeFoodDays(costLines = allCostLines(), day = G.day - 1) {
   let cogsCents = 0, expensesCents = 0;
   for (const id of foodBusinessIds()) {
     const L = foodLedger(id);
+    const def = foodDef(id);
+    if (def) spoilFoodLedger(def, L);
     const closed = closeFoodDay(L, costLines[id] || businessCostLines(id), { day, keep: FINANCE.historyDays });
     if (L.stats && isOperational(id)) {
       L.stats.daysClosed++;

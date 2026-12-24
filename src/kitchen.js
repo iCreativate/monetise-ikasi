@@ -9,6 +9,7 @@
 
 import { toCents, closeLedgerDay } from './inventory.js';
 import { priceCents, acceptChance } from './pricing.js';
+import { addBatch, consumeBatches } from './spoilage.js';
 
 const DUPLICATE_WINDOW = 200;
 
@@ -23,7 +24,7 @@ export function emptyFoodDay() {
 
 export function createFoodLedger(def, businessId = def.id) {
   const ingredients = {};
-  for (const g of def.ingredients) ingredients[g.id] = { store: 0, avgCostCents: toCents(g.unitCost), usedTotal: 0, warned: '' };
+  for (const g of def.ingredients) ingredients[g.id] = { store: 0, avgCostCents: toCents(g.unitCost), usedTotal: 0, warned: '', batches: [] };
   const menu = {};
   for (const m of def.menu) menu[m.id] = { soldTotal: 0 };
   return {
@@ -76,6 +77,11 @@ export function buyIngredients(def, ledger, wallet, id, qty) {
   const s = ledger.ingredients[id];
   s.avgCostCents = s.store > 0 ? Math.round((s.avgCostCents * s.store + q.costCents) / (s.store + qty)) : q.unitCents;
   s.store += qty;
+  const g = ingredientDef(def, id);
+  if (g?.shelfLifeDays) {
+    if (!Array.isArray(s.batches)) s.batches = [];
+    addBatch(s.batches, qty, g.shelfLifeDays, q.unitCents);
+  }
   s.warned = '';
   wallet.cents -= q.costCents;
   ledger.today.purchasesCents += q.costCents;
@@ -195,6 +201,7 @@ export function startCooking(def, ledger, order) {
       const n = units * it.qty;
       s.store -= n;
       s.usedTotal += n;
+      if (Array.isArray(s.batches) && s.batches.length > 0) consumeBatches(s.batches, n, s.avgCostCents);
       cogsCents += s.avgCostCents * n;
     }
   }

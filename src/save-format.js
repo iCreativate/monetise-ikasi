@@ -10,13 +10,14 @@
 import { BUSINESS_CATALOG } from './business-catalog.js';
 import { FINANCE } from './business-config.js';
 import { cleanPrices } from './pricing.js';
+import { syncBatches } from './spoilage.js';
 
 const isObj = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
 const isNum = (x) => typeof x === 'number' && Number.isFinite(x);
 const isStrArray = (x) => Array.isArray(x) && x.every(s => typeof s === 'string');
 
 export const SAVE_FORMAT = 'monetise-ikasi-save';
-export const SAVE_VERSION = 9;
+export const SAVE_VERSION = 10;
 
 // FNV-1a 32-bit. Detects damage, not tampering.
 export function checksum(text) {
@@ -122,6 +123,10 @@ export const MIGRATIONS = {
     }
     return isObj(d.empire) ? { ...d, empire: { ...d.empire, businesses } } : d;
   },
+  // v9 had no stock spoilage batches: normalisers seed fresh batches for held stock.
+  9(d) {
+    return d;
+  },
 };
 
 export function migrate(data, fromVersion) {
@@ -182,7 +187,7 @@ export function validateData(d) {
 
 const BUSINESS_STATUSES = ['setup', 'operational', 'closed'];
 const LOG_MAX = 100;
-const DAY_FIELDS = ['revenueCents', 'cogsCents', 'purchasesCents', 'capitalCents', 'maintenanceCents', 'sales', 'unitsSold', 'failedSales', 'lostSales'];
+const DAY_FIELDS = ['revenueCents', 'cogsCents', 'purchasesCents', 'capitalCents', 'maintenanceCents', 'wasteCents', 'sales', 'unitsSold', 'failedSales', 'lostSales'];
 const LOST_REASONS = ['nothing', 'too_dear', 'just_looking', 'walk_out', 'impatient'];
 const count = (x) => (Number.isFinite(x) && x > 0 ? Math.floor(x) : 0);
 const cents = (x) => (Number.isFinite(x) ? Math.round(x) : 0);
@@ -285,12 +290,15 @@ export function normaliseBusiness(def, b) {
     const s = b.products?.[p.id];
     const shelf = count(s?.shelf);
     const onShelf = Math.min(shelf, p.shelfCap);
+    const store = count(s?.store) + (shelf - onShelf);
+    const avgCostCents = s?.avgCostCents > 0 ? Math.round(s.avgCostCents) : Math.round(p.wholesale * 100);
     products[p.id] = {
       shelf: onShelf,
-      store: count(s?.store) + (shelf - onShelf),
-      avgCostCents: s?.avgCostCents > 0 ? Math.round(s.avgCostCents) : Math.round(p.wholesale * 100),
+      store,
+      avgCostCents,
       soldTotal: count(s?.soldTotal),
       warned: typeof s?.warned === 'string' ? s.warned : '',
+      batches: syncBatches(s?.batches, onShelf + store, p.shelfLifeDays, avgCostCents),
     };
   }
   const yesterday = cleanClosedDay(b.yesterday, cleanDay);
@@ -335,11 +343,14 @@ export function normaliseFoodLedger(def, id, L) {
   const ingredients = {};
   for (const g of def.ingredients) {
     const s = L.ingredients?.[g.id];
+    const store = count(s?.store);
+    const avgCostCents = s?.avgCostCents > 0 ? Math.round(s.avgCostCents) : Math.round(g.unitCost * 100);
     ingredients[g.id] = {
-      store: count(s?.store),
-      avgCostCents: s?.avgCostCents > 0 ? Math.round(s.avgCostCents) : Math.round(g.unitCost * 100),
+      store,
+      avgCostCents,
       usedTotal: count(s?.usedTotal),
       warned: typeof s?.warned === 'string' ? s.warned : '',
+      batches: syncBatches(s?.batches, store, g.shelfLifeDays, avgCostCents),
     };
   }
   const menu = {};

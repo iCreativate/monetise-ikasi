@@ -21,6 +21,7 @@ import { BUSINESSES, FINANCE } from './business-config.js';
 import { allCostLines } from './finance.js';
 import { staffSnapshot, tradingDef } from './business.js';
 import { workingFittings, wearAllEquipment } from './equipment.js';
+import { spoilLedger } from './spoilage.js';
 import { resolveBusinessDef, isOperational, premisesLevelOf } from './empire.js';
 import { getPurchasedExpansionIds } from './floorplan.js';
 import { restoreExpansions } from './expansion.js';
@@ -279,6 +280,10 @@ export function settleTimeAway(now = Date.now()) {
       const lines = allCostLines();
       const costs = calculateDailyCosts();
       wearAllEquipment();
+      if (G.business) {
+        const def = resolveBusinessDef(G.business.businessId);
+        if (def) spoilLedger(def, G.business);
+      }
       closeFoodDays(lines, G.day - 1);
       if (G.day % ECONOMY.week_days === 0) {
         G.week++;

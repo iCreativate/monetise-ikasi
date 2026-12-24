@@ -125,8 +125,8 @@ test('spaza cold drinks and Kota menu items declare equipment needs', () => {
   assert.ok(kotaDef.menu.some(m => (m.needs || []).includes('griddle')));
 });
 
-test('save v8 migrates to v9 with condition maps and clamps invalid values', () => {
-  assert.equal(SAVE_VERSION, 9);
+test('save v8 migrates to v10 with condition maps and clamps invalid values', () => {
+  assert.equal(SAVE_VERSION, 10);
   const v8 = {
     version: 8,
     empire: {

@@ -17,10 +17,12 @@ import {
 import { Agent } from './agent.js';
 import { toScreen } from './engine.js';
 import { showToast } from './ui/toast.js';
+import { GAME_UI } from './ui-config.js';
 import { formatMoney } from './format.js';
 import { createParticle } from './simulation.js';
 import { todayCostLines, costTotalCents } from './finance.js';
 import { brokenEquipment, slowFor } from './equipment.js';
+import { spoilLedger } from './spoilage.js';
 import { trafficFactor, saleReputationFactor } from './pricing.js';
 import { characterLibrary } from './character-anim.js';
 import { requestSave } from './save-events.js';
@@ -453,6 +455,15 @@ export function tickBusiness(dt) {
 // COGS in rands so the day cycle can report net profit.
 export function closeBusinessDay(costs, dayNumber = G.day - 1) {
   if (!G.business) return 0;
+  const def = getBusinessDef();
+  if (def) {
+    const spoiled = spoilLedger(def, G.business);
+    if (spoiled.units > 0) {
+      showToast(fill(GAME_UI.strings.business.spoiledToast, {
+        units: spoiled.units, amount: formatCents(spoiled.costCents), business: def.name,
+      }), { kind: 'warning' });
+    }
+  }
   const day = closeDay(G.business, costs, { day: dayNumber, keep: FINANCE.historyDays });
   const stats = G.business.stats;
   // Trading-day achievements count only days the business was open.
