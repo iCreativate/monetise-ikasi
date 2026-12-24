@@ -289,6 +289,17 @@ export function countLostReason(ledger, reason) {
   by[reason] = (by[reason] || 0) + 1;
 }
 
+// Staff time while open, by role (today.work { roleKey: { staffTicks,
+// busyTicks } }): `busy` is the share of this tick the person was working,
+// 0 to 1.
+export function countWork(ledger, roleKey, dt, busy) {
+  if (!ledger?.today || !roleKey || !(dt > 0)) return;
+  const work = ledger.today.work || (ledger.today.work = {});
+  const w = work[roleKey] || (work[roleKey] = { staffTicks: 0, busyTicks: 0 });
+  w.staffTicks += dt;
+  w.busyTicks += dt * Math.max(0, Math.min(1, busy || 0));
+}
+
 export function recordLostSale(ledger) {
   ledger.today.lostSales++;
   ledger.lifetime.lostSales++;

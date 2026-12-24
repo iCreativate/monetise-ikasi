@@ -16,7 +16,8 @@ import {
   el, icon, button, chip, progressBar, setText, setClass, fill, card, section, confirmDialog, closeDialog,
   toggleRow, segmented,
 } from '../ui-kit.js';
-import { getHiringStatus, getWorkstations, ownedBusinessIds, staffOf } from '../../empire.js';
+import { getHiringStatus, getWorkstations, ownedBusinessIds, staffOf, ledgerFor } from '../../empire.js';
+import { workload } from '../../day-report-rules.js';
 import { getCatalogEntry, getRole } from '../../business-registry.js';
 import { dismissStaff, checkReassign, reassignStaff } from '../../ownership.js';
 import { confirmHire } from './decision-ui.js';
@@ -25,6 +26,7 @@ import { showToast } from '../toast.js';
 import { focusPoint } from './focus.js';
 
 const S = GAME_UI.strings.employees;
+const DR = GAME_UI.strings.dayReport;
 const SA = GAME_UI.strings.automation;
 const A = GAME_UI.art;
 const PORTRAIT_PX = 96;
@@ -122,11 +124,12 @@ function buildCard(a) {
   top.append(status);
   const sub = el('div', 'mi-card-sub');
   const meta = el('div', 'mi-card-sub');
+  const work = el('div', 'mi-card-sub');
   const bars = el('div', 'mi-emp-bars');
   const energy = progressBar('green', 'mi-bar-sm');
   const mood = progressBar('gold', 'mi-bar-sm');
   bars.append(energy.root, mood.root);
-  body.append(top, sub, meta, bars);
+  body.append(top, sub, meta, work, bars);
   const tail = el('div', 'mi-card-tail');
   tail.append(button(S.find, { variant: 'cream', small: true, onClick: () => focusPoint(a.x, a.y) }));
   if (a.roleKey !== 'ceo') {
@@ -136,7 +139,7 @@ function buildCard(a) {
     );
   }
   root.append(art, body, tail);
-  return { a, root, canvas, fallback, status, sub, meta, energy, mood, portrait: false };
+  return { a, root, canvas, fallback, status, sub, meta, work, energy, mood, portrait: false };
 }
 
 function mount(view) {
@@ -349,6 +352,10 @@ function refresh() {
     setText(c.sub, wage ? `${roleTitle(a)}${where} · ${fill(S.wage, { amount: formatMoney(wage) })}` : `${roleTitle(a)}${where}`);
     const since = Number.isInteger(a.hiredDay) ? fill(S.employedSince, { day: a.hiredDay }) : S.employed;
     setText(c.meta, a.roleKey === 'ceo' ? '' : (a.unpaidDays > 0 ? `${since} · ${fill(S.unpaid, { days: a.unpaidDays })}` : since));
+    const w = a.roleKey === 'ceo' ? null : workload(ledgerFor(employerOf(a))?.today?.work).find(x => x.roleKey === a.roleKey);
+    c.work.hidden = !w;
+    if (w) setText(c.work, fill(DR.busyToday, { pct: Math.round(w.share * 100), level: DR.levels[w.level] }));
+    setClass(c.work, 'mi-note-warn', !!w && w.level !== 'steady');
     c.energy.set(a.energy, `${S.energy} ${Math.round(a.energy * 100)}%`);
     c.energy.tone(a.energy < 0.3 ? 'red' : a.energy < 0.55 ? 'orange' : 'green');
     c.mood.set(a.mood, `${S.mood} ${Math.round(a.mood * 100)}%`);

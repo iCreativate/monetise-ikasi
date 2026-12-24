@@ -3,7 +3,7 @@
 
 import assert from 'node:assert/strict';
 import {
-  coverDays, averagePerDay, stockOutlook, orderOutlook, priceOutlook, hireOutlook,
+  coverDays, averagePerDay, stockOutlook, orderOutlook, priceOutlook, hireOutlook, wearOutlook,
 } from '../src/forecast.js';
 import { SPAZA_BUSINESS, KOTA_BUSINESS, PRICING } from '../src/business-config.js';
 
@@ -98,6 +98,20 @@ test('hire outlook: wages and running costs rise by the wage; cover falls', () =
   assert.equal(o.dailyCostAfterCents, 42000);
   assert.equal(o.coverNow, 5);
   assert.equal(o.coverAfter, 3);
+});
+
+test('equipment: trading days until it slows work and breaks', () => {
+  const wear = { perDay: 1, perSale: 0.05 };
+  const o = wearOutlook(100, wear, 20, 50);
+  assert.equal(o.ratePerDay, 2);
+  assert.equal(o.daysToWorn, 26, 'below 50 after the 26th close (48)');
+  assert.equal(o.daysToBroken, 50, 'exactly 0 after the 50th close');
+  const worn = wearOutlook(10, wear, 30, 50);
+  assert.equal(worn.daysToWorn, 0);
+  assert.equal(worn.daysToBroken, 4, '10 at 2.5 a day');
+  assert.equal(wearOutlook(0, wear, 10, 50).daysToBroken, 0);
+  assert.equal(wearOutlook(80, { perDay: 0, perSale: 0 }, 10, 50), null);
+  assert.equal(wearOutlook(80, wear, 0, 50).daysToBroken, 80, 'no sales: daily wear only');
 });
 
 console.log(`\n${passed} tests passed`);

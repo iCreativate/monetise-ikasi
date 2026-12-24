@@ -14,7 +14,7 @@
 import { G } from './game.js';
 import { ECONOMY } from './config.js';
 import { BUSINESSES, FINANCE } from './business-config.js';
-import { toCents, fromCents, countLostReason } from './inventory.js';
+import { toCents, fromCents, countLostReason, countWork } from './inventory.js';
 import { businessCostLines, todayCostLines, allCostLines, costTotalCents } from './finance.js';
 import { workingFittings, brokenEquipment, cookingSlow } from './equipment.js';
 import { spoilFoodLedger } from './spoilage.js';
@@ -338,6 +338,35 @@ function tickKitchen(id, def, L, room, dt) {
   for (const a of foodStaff(id)) {
     const r = roleOf(a) || {};
     a.busy = on.includes(a) && ((r.cooks || r.prepSpeed > 0) ? kitchenBusy : r.makes ? handBusy : r.takesOrders ? serving : false);
+  }
+  if (isOperational(id)) countKitchenWork(id, def, L, on, orders, dt);
+}
+
+// Staff time while open: the share of cooking slots, hand slots or order
+// windows in use, so two cooks sharing one order are each half busy.
+function countKitchenWork(id, def, L, on, orders, dt) {
+  const roleOf = (a) => def.staff[a.roleKey] || {};
+  const share = (n, of) => (of > 0 ? Math.min(1, n / of) : 0);
+  const cookSlots = on.filter(a => roleOf(a).cooks).length * (def.kitchen.slotsPerCook || 1);
+  const handSlots = on.filter(a => roleOf(a).makes).length;
+  const takers = on.filter(a => roleOf(a).takesOrders).length;
+  let cooking = 0, handCooking = 0;
+  for (const o of orders) {
+    if (o.state !== 'cooking') continue;
+    if (o.by === 'hand') handCooking++;
+    else cooking++;
+  }
+  const serving = G.visitors.filter(v => v.businessId === id && (v.state === 'ordering' || v.state === 'collecting')).length;
+  for (const a of foodStaff(id)) {
+    const r = roleOf(a);
+    let busy = 0;
+    if (on.includes(a)) {
+      if (r.cooks) busy = share(cooking, cookSlots);
+      else if (r.makes) busy = share(handCooking, handSlots);
+      else if (r.prepSpeed > 0) busy = share(cooking + handCooking, cookSlots + handSlots);
+      else if (r.takesOrders) busy = share(serving, takers);
+    }
+    countWork(L, a.roleKey, dt, busy);
   }
 }
 

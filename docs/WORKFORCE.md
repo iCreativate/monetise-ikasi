@@ -46,6 +46,16 @@ No placeholder art is invented. A character may play several employees: cast rol
 - An employee belongs to one business at a time (`agent.businessId`).
 - Automation tiers can fill jobs, reorder stock, service equipment and add hires automatically through these same checks (`docs/AUTOMATION.md`).
 
+## How busy staff are
+
+While a business is open, every tick adds each employee's time to `ledger.today.work[roleKey] = { staffTicks, busyTicks }` (`countWork` in `src/inventory.js`); the day close carries it to `yesterday` like the rest of the day.
+
+- **Spaza:** busy while serving a customer, or moving stock to the shelf (`WORKFORCE.utilisation.restockTicksPerUnit` ticks a unit, `src/business.js`).
+- **Kitchens and the barber:** the share of slots in use (`src/food.js`): cooks (and barbers) by orders cooking ÷ cooking slots, kitchen hands by their own orders, prep assistants by all cooking, order-window staff by customers ordering or collecting ÷ staff at the window. Two cooks sharing one order are each half busy. Staff off shift (on a break, out of the room) count as not busy.
+- **Judged** by `workload()` in `src/day-report-rules.js`: under `idleBelow` (30%) of the open day is *idle most of the day (wages paid for waiting)*, over `stretchedAbove` (85%) *barely a pause (customers may wait; another hire may help)*, otherwise *steadily busy*. Roles with under `minTicks` of staff time are not judged.
+- **Shown** on each employee card (today so far, for their role) and in the day report (yesterday, every role).
+- Saved as optional plain data on the day (`docs/SAVE_SYSTEM.md`); no version change.
+
 ## Saves
 
 Save version 12 (`src/save-format.js`) stores `hiredDay` on each saved staff entry. Version 11 saves migrate with `hiredDay: null`; existing spaza assistants keep `roleKey: 'shop_assistant'`.
@@ -53,4 +63,6 @@ Save version 12 (`src/save-format.js`) stores `hiredDay` on each saved staff ent
 ## Verification
 
 - `node tools/workforce-test.mjs` — pure rules for spaza, Kota, barber, car wash, salon, payroll and v11→v12 migration.
+- `node tools/day-report-test.mjs` — staff time counting, `workload()` levels and save cleaning.
+- `node tools/workload-check.mjs` — live check: every hired role gets staff time, shares stay within 0–100%, a slow day with two assistants shows them idle most of the day on the employee cards and in the day report, Kota roles get a share, staff time survives a save and reload, and the equipment wear estimates.
 - `node tools/workforce-check.mjs` — live browser check in headless Chrome covering multiple hires per role, mixed roles, capacity limits, upgrades unlocking capacity, trading, wages, dismissal, reassignment and save/reload.

@@ -228,11 +228,26 @@ function cleanLostBy(raw, reasons) {
   return out;
 }
 
+// Staff time while open by role (today.work); busy never above staff time.
+function cleanWork(raw) {
+  if (!isObj(raw)) return null;
+  const out = {};
+  const ticks = (x) => (Number.isFinite(x) && x > 0 ? Math.round(x * 10) / 10 : 0);
+  for (const [role, w] of Object.entries(raw)) {
+    if (!/^[a-z0-9_]{1,40}$/.test(role) || !isObj(w)) continue;
+    const staffTicks = ticks(w.staffTicks);
+    if (staffTicks > 0) out[role] = { staffTicks, busyTicks: Math.min(staffTicks, ticks(w.busyTicks)) };
+  }
+  return out;
+}
+
 function cleanDay(d) {
   const out = {};
   for (const k of DAY_FIELDS) out[k] = k.endsWith('Cents') ? cents(d?.[k]) : count(d?.[k]);
   const lostBy = cleanLostBy(d?.lostBy, LOST_REASONS);
   if (lostBy) out.lostBy = lostBy;
+  const work = cleanWork(d?.work);
+  if (work) out.work = work;
   return out;
 }
 
@@ -436,6 +451,8 @@ function cleanFoodDay(d) {
   for (const k of FOOD_DAY_FIELDS) out[k] = k.endsWith('Cents') ? cents(d?.[k]) : count(d?.[k]);
   const lostBy = cleanLostBy(d?.lostBy, FOOD_LOST_REASONS);
   if (lostBy) out.lostBy = lostBy;
+  const work = cleanWork(d?.work);
+  if (work) out.work = work;
   return out;
 }
 

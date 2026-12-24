@@ -7,6 +7,7 @@
 
 import { GAME_UI } from '../../ui-config.js';
 import { dayReport } from '../../day-report.js';
+import { getCatalogEntry, getRole } from '../../business-registry.js';
 import { el, section, infoDialog, fill } from '../ui-kit.js';
 import { money } from './distress-ui.js';
 
@@ -16,6 +17,15 @@ const A = GAME_UI.art;
 
 function note(box, text, warn = false) {
   box.append(el('div', warn ? 'mi-note mi-note-warn' : 'mi-note', text));
+}
+
+export function roleName(id, roleKey) {
+  return getRole(getCatalogEntry(id), roleKey)?.title || roleKey;
+}
+
+// How busy a role was: '{role}: busy 23% of the open day, idle most of the day'.
+export function staffText(id, w) {
+  return fill(R.staffLine, { role: roleName(id, w.roleKey), pct: Math.round(w.share * 100), level: R.levels[w.level] });
 }
 
 function lostText(l) {
@@ -36,6 +46,7 @@ export function businessLines(row) {
   out.push({ text: fill(R.net, { net: money(b.netCents) }), warn: b.netCents < 0 });
   out.push({ text: fill(R.customers, { sales: b.sales, lost: b.lostSales }) });
   for (const l of b.lost) out.push({ text: lostText(l), warn: !!R.reasons[l.reason]?.hint });
+  for (const w of b.staff) out.push({ text: staffText(row.id, w), warn: w.level !== 'steady' });
   if (b.wasteCents > 0) out.push({ text: fill(R.waste, { amount: money(b.wasteCents) }), warn: true });
   if (b.maintenanceCents > 0) out.push({ text: fill(R.maintenance, { amount: money(b.maintenanceCents) }) });
   if (b.unpaid) {

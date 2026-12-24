@@ -8,10 +8,10 @@
 
 import { G } from './game.js';
 import { ECONOMY, CURRENCY_SYMBOL } from './config.js';
-import { SPAZA_BUSINESS, FINANCE } from './business-config.js';
+import { SPAZA_BUSINESS, FINANCE, WORKFORCE } from './business-config.js';
 import {
   toCents, fromCents, createLedger, emptyCosts, purchaseStock, affordableQty, restockAll,
-  restockShelf, neediestShelf, newTxId, sellBasket, recordLostSale, countLostReason, closeDay,
+  restockShelf, neediestShelf, newTxId, sellBasket, recordLostSale, countLostReason, countWork, closeDay,
   inventoryValueCents, stockStatus, lowStockProducts, storeroomSpace,
 } from './inventory.js';
 import { Agent } from './agent.js';
@@ -476,7 +476,20 @@ export function tickBusiness(dt) {
       if (!role?.restocks || !onShift(a)) continue;
       const id = neediestShelf(def, G.business);
       if (!id) break;
-      if (restockShelf(def, G.business, id, role.restockUnits || def.restock.unitsPerAction) > 0) G.uiDirty = true;
+      const moved = restockShelf(def, G.business, id, role.restockUnits || def.restock.unitsPerAction);
+      if (moved > 0) {
+        G.uiDirty = true;
+        a.workLeft = (a.workLeft || 0) + moved * WORKFORCE.utilisation.restockTicksPerUnit;
+      }
+    }
+  }
+
+  // Staff time while open: busy serving a customer or moving stock.
+  if (open) {
+    for (const a of staffOf(G.business.businessId)) {
+      const stocking = a.workLeft > 0;
+      if (stocking) a.workLeft = Math.max(0, a.workLeft - dt);
+      countWork(G.business, a.roleKey, dt, a._servingVisitor || stocking ? 1 : 0);
     }
   }
 

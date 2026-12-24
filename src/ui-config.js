@@ -582,6 +582,8 @@ export const GAME_UI = {
       orderNoSpoil: 'Estimate: none should spoil at your average sales',
       priceGross: 'Estimate per 10 customers who want it: {buyers} buy, earning {gross} gross ({list} at the market price).',
       priceTraffic: 'Estimate: with all your prices, about {pct}% of the usual customers come.',
+      wearSoon: 'Estimate: slows work in about {worn} and likely to break in about {broken} trading day(s) at your average sales ({sales} a day).',
+      wearWorn: 'Estimate: likely to break in about {broken} trading day(s) at your average sales ({sales} a day). A service restores it.',
     },
 
     resale: {
@@ -633,6 +635,13 @@ export const GAME_UI = {
       unpaidBills: 'Unpaid: {amount} of today\'s bills could not be paid, so they are not in net profit. {business} owes {owed} in total.',
       owed: 'Still owed from earlier days: {owed}.',
       unpaidWages: 'Wages went unpaid at this business, so staff mood drops and they may quit.',
+      staffLine: '{role}: busy {pct}% of the open day, {level}',
+      busyToday: 'Busy {pct}% of open time today: {level}',
+      levels: {
+        idle: 'idle most of the day (wages paid for waiting)',
+        steady: 'steadily busy',
+        stretched: 'barely a pause (customers may wait; another hire may help)',
+      },
       totals: 'Takings {revenue} · running costs {expenses} · net {net}',
       cash: 'Cash now {cash}',
       close: 'OK',

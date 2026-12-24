@@ -659,6 +659,12 @@ export const WORKFORCE = {
   ],
   // A hire stands this far (tiles) from a colleague who already has the same fixed post.
   postSpread: [[0, 0], [0.45, 0.15], [-0.45, 0.15], [0.2, 0.45], [-0.2, 0.45], [0.45, -0.2]],
+  // How busy staff were while the business was open (day-report-rules.js).
+  // A role busy less than idleBelow of the open day was idle most of it;
+  // above stretchedAbove there was barely a pause. Roles with less than
+  // minTicks of staff time that day are not judged. Moving stock to the
+  // shelf keeps a spaza assistant busy restockTicksPerUnit ticks a unit.
+  utilisation: { idleBelow: 0.3, stretchedAbove: 0.85, minTicks: 60, restockTicksPerUnit: 3 },
 };
 
 // Automation tiers (automation.js, docs/AUTOMATION.md): bought once with

@@ -11,7 +11,10 @@ import { getCatalogEntry, getRole } from './business-registry.js';
 import { getBusinessRecord, ledgerFor, staffOf, resolveBusinessDef } from './empire.js';
 import { calculateDailyCosts } from './economy.js';
 import { toCents } from './inventory.js';
-import { averagePerDay, stockOutlook, orderOutlook, hireOutlook, coverDays } from './forecast.js';
+import { averagePerDay, stockOutlook, orderOutlook, hireOutlook, coverDays, wearOutlook } from './forecast.js';
+import { equipmentDef, conditionOf } from './equipment.js';
+import { wearOf } from './maintenance.js';
+import { MAINTENANCE } from './business-config.js';
 
 function todayDone() {
   return Math.min(1, Math.max(0, (G.dayTicks || 0) / ECONOMY.day_ticks));
@@ -74,4 +77,12 @@ export function purchaseEstimate(costRands, upkeepPerDay = 0) {
   const daily = toCents(calculateDailyCosts());
   const dailyAfter = daily + toCents(upkeepPerDay);
   return { afterCents, dailyCents: daily, dailyAfterCents: dailyAfter, coverAfter: coverDays(afterCents, dailyAfter) };
+}
+
+// When an item of equipment is likely to slow work and break, in trading
+// days at the business's average sales.
+export function wearEstimate(id, equipmentId) {
+  const salesPerDay = averagePerDay(ledgerFor(id)?.lifetime?.sales || 0, daysTraded(id));
+  const out = wearOutlook(conditionOf(id, equipmentId), wearOf(equipmentDef(id, equipmentId)), salesPerDay, MAINTENANCE.wornBelow);
+  return out && { ...out, salesPerDay };
 }

@@ -78,6 +78,16 @@ export function spoilLine(o) {
   return fill(D.stockSpoil, { n: o.spoilUnits, days: o.spoilInDays });
 }
 
+// When equipment is likely to slow work and break (wearEstimate), or ''
+// once broken or not wearing.
+export function wearLine(o) {
+  if (!o || o.daysToBroken <= 0) return '';
+  const sales = o.salesPerDay >= 10 ? Math.round(o.salesPerDay) : Math.round(o.salesPerDay * 10) / 10;
+  return o.daysToWorn > 0
+    ? fill(D.wearSoon, { worn: o.daysToWorn, broken: o.daysToBroken, sales })
+    : fill(D.wearWorn, { broken: o.daysToBroken, sales });
+}
+
 export async function confirmPurchase({ title, intro, costRands, upkeepPerDay = 0, confirmLabel, art = A.cashStack }) {
   const ok = await confirmDialog({
     title, body: lines([intro, ...purchaseLines(costRands, upkeepPerDay)]), confirmLabel, tone: 'green', art,

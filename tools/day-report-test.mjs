@@ -3,9 +3,9 @@
 // Run: node tools/day-report-test.mjs
 
 import assert from 'node:assert/strict';
-import { businessDayReport, dayReportTotals } from '../src/day-report-rules.js';
+import { businessDayReport, dayReportTotals, workload } from '../src/day-report-rules.js';
 import { SPAZA_BUSINESS as SPAZA, KOTA_BUSINESS as KOTA } from '../src/business-config.js';
-import { createLedger, countLostReason, closeDay, emptyCosts, toCents } from '../src/inventory.js';
+import { createLedger, countLostReason, countWork, closeDay, emptyCosts, toCents } from '../src/inventory.js';
 import { createFoodLedger, closeFoodDay } from '../src/kitchen.js';
 import { normaliseBusiness, normaliseFoodLedger } from '../src/save-format.js';
 
@@ -88,6 +88,44 @@ test('a save keeps known reasons and the unpaid note, drops junk', () => {
   L.today.lostBy = { budget: 1, nothing: 2 };
   const m = normaliseFoodLedger(KOTA, 'kota_takeaway', JSON.parse(JSON.stringify(L)));
   assert.deepEqual(m.today.lostBy, { budget: 1 });
+});
+
+test('staff time by role: busy share clamped, carried to yesterday', () => {
+  const b = createLedger(SPAZA);
+  countWork(b, 'shop_assistant', 10, 1);
+  countWork(b, 'shop_assistant', 30, 0);
+  countWork(b, 'spaza_cashier', 10, 0.5);
+  countWork(b, 'spaza_cashier', 10, 7);
+  countWork(b, 'x', 0, 1);
+  assert.deepEqual(b.today.work, { shop_assistant: { staffTicks: 40, busyTicks: 10 }, spaza_cashier: { staffTicks: 20, busyTicks: 15 } });
+  closeDay(b, costs(), { day: 1, keep: 30 });
+  assert.equal(b.yesterday.work.shop_assistant.busyTicks, 10);
+  assert.equal(b.today.work, undefined);
+});
+
+test('workload: idle, steady and stretched, least busy first, too little time left out', () => {
+  const cfg = { idleBelow: 0.3, stretchedAbove: 0.85, minTicks: 60 };
+  const w = workload({
+    a: { staffTicks: 600, busyTicks: 540 },
+    b: { staffTicks: 600, busyTicks: 120 },
+    c: { staffTicks: 600, busyTicks: 300 },
+    d: { staffTicks: 30, busyTicks: 0 },
+  }, cfg);
+  assert.deepEqual(w.map(x => [x.roleKey, x.level]), [['b', 'idle'], ['c', 'steady'], ['a', 'stretched']]);
+  assert.equal(w[0].share, 0.2);
+  assert.deepEqual(workload(null, cfg), []);
+  const r = businessDayReport({ costs: costs(), work: { b: { staffTicks: 600, busyTicks: 60 } } });
+  assert.equal(r.staff[0].level, 'idle');
+});
+
+test('a save keeps staff time, busy never above staff time, bad roles dropped', () => {
+  const b = createLedger(SPAZA);
+  b.today.work = { shop_assistant: { staffTicks: 100.04, busyTicks: 250 }, 'Bad Key': { staffTicks: 5, busyTicks: 1 }, cashier: { staffTicks: 0, busyTicks: 0 } };
+  const n = normaliseBusiness(SPAZA, JSON.parse(JSON.stringify(b)));
+  assert.deepEqual(n.today.work, { shop_assistant: { staffTicks: 100, busyTicks: 100 } });
+  const L = createFoodLedger(KOTA);
+  L.today.work = { kota_cook: { staffTicks: 50, busyTicks: 20 } };
+  assert.deepEqual(normaliseFoodLedger(KOTA, 'kota_takeaway', JSON.parse(JSON.stringify(L))).today.work, { kota_cook: { staffTicks: 50, busyTicks: 20 } });
 });
 
 console.log(`\n${passed} passed`);

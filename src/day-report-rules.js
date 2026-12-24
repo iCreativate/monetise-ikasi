@@ -6,8 +6,24 @@
 // only; estimates live in forecast.js.
 
 import { COST_LINES } from './inventory.js';
+import { WORKFORCE } from './business-config.js';
 
 const n = (x) => (Number.isFinite(x) ? x : 0);
+
+// How busy each staff role was while open (ledger.today.work or
+// yesterday.work), least busy first: share 0-1 and level 'idle' (idle most
+// of the day), 'steady' or 'stretched'. Roles with too little staff time
+// to judge are left out.
+export function workload(work, cfg = WORKFORCE.utilisation) {
+  return Object.entries(work || {})
+    .filter(([, w]) => n(w?.staffTicks) >= cfg.minTicks)
+    .map(([roleKey, w]) => {
+      const share = Math.max(0, Math.min(1, n(w.busyTicks) / w.staffTicks));
+      const level = share < cfg.idleBelow ? 'idle' : share > cfg.stretchedAbove ? 'stretched' : 'steady';
+      return { roleKey, share, level };
+    })
+    .sort((a, b) => a.share - b.share || a.roleKey.localeCompare(b.roleKey));
+}
 
 // One business's closed day. `y` is ledger.yesterday (null before its
 // first close).
@@ -34,6 +50,7 @@ export function businessDayReport(y) {
     lost,
     wasteCents: n(y.wasteCents),
     maintenanceCents: n(costs.maintenanceCents),
+    staff: workload(y.work),
     unpaid: u && (u.billsCents > 0 || u.owedCents > 0 || u.wagesUnpaid)
       ? { billsCents: n(u.billsCents), owedCents: n(u.owedCents), wagesUnpaid: u.wagesUnpaid === true }
       : null,

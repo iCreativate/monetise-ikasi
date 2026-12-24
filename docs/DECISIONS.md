@@ -4,9 +4,9 @@ Before the player hires, buys, prices or orders stock, the game shows what the d
 
 | File | Role |
 |------|------|
-| `src/forecast.js` | Pure maths (no `G`, no DOM): cash cover, average sales, stock outlook with FIFO spoilage, price outlook, hire outlook. |
-| `src/decisions.js` | Runtime: feeds a business's own figures into `forecast.js` (`stockEstimate`, `hireEstimate`, `purchaseEstimate`, `daysTraded`). |
-| `src/ui/game-panels/decision-ui.js` | `confirmHire`, `confirmPurchase`, `stockLine`, `spoilLine`. |
+| `src/forecast.js` | Pure maths (no `G`, no DOM): cash cover, average sales, stock outlook with FIFO spoilage, price outlook, hire outlook, equipment wear outlook. |
+| `src/decisions.js` | Runtime: feeds a business's own figures into `forecast.js` (`stockEstimate`, `hireEstimate`, `purchaseEstimate`, `wearEstimate`, `daysTraded`). |
+| `src/ui/game-panels/decision-ui.js` | `confirmHire`, `confirmPurchase`, `stockLine`, `spoilLine`, `wearLine`. |
 | `GAME_UI.strings.decide` (`src/ui-config.js`) | All copy. |
 
 ## What is shown
@@ -18,13 +18,16 @@ Before the player hires, buys, prices or orders stock, the game shows what the d
   - *Lasts about N days at your average sales*: units held ÷ average units sold (or used) a day since the business opened, counting today's part day. Before any sale: "No sales yet to estimate how long it lasts". Shown in warning colour below one day.
   - *N may spoil before they sell (first in D days)*: for perishables, batches are taken oldest first at the average rate; whatever cannot sell before its batch expires is counted. Spoiling stock does not count towards days left.
   - In the order view, the same after the order (the order arrives as one fresh batch), so an order too big for a perishable shows the spoilage before buying.
+- **Equipment** (Manage → Equipment & maintenance, each card): *slows work in about N and likely to break in about M trading day(s) at your average sales*; once worn, *likely to break in about M trading day(s)*. Each close at an open business wears `perDay + perSale × sales` (`maintenance.js`), so N is the first close that takes it below `MAINTENANCE.wornBelow` and M the first that takes it to 0, at the business's average sales a day since opening. Shown in warning colour at 3 days or fewer; nothing once broken.
 
 ## Limits
 
 - Estimates use averages since opening; a premises upgrade, new prices or empty shelves change real sales.
-- The hire estimate shows cost, not extra sales: whether more staff pay depends on demand (staff utilisation comes with step 5).
+- The hire estimate shows cost, not extra sales: whether more staff pay depends on demand. How busy staff actually were is shown on employee cards and in the day report (`docs/WORKFORCE.md`, "How busy staff are").
+- Wear days count trading days only: a closed business does not wear its equipment.
 
 ## Tests
 
-- `node tools/forecast-test.mjs` (10 tests): cash cover, average a day, days left, FIFO spoilage (and the part of today left), order outlook, price outlook for products and menu items (dearer: fewer buyers and less footfall; cheaper: less gross each), hire outlook.
+- `node tools/forecast-test.mjs` (11 tests): cash cover, average a day, days left, FIFO spoilage (and the part of today left), order outlook, price outlook for products and menu items (dearer: fewer buyers and less footfall; cheaper: less gross each), hire outlook, equipment wear outlook (days to worn and broken, already worn, not wearing, no sales).
+- `node tools/workload-check.mjs` also checks the equipment card lines and that the days to break follow the wear rules.
 - `node tools/decisions-check.mjs [--shot out.png]` (headless Chrome, spaza after a day's trading): days-left estimate from the product's own sales; inventory list and order view lines; spoil warning for bread expiring tonight; price estimate and footfall line; the hire dialog's lines, cancel and confirm; an equipment purchase dialog with cash left and cover; a purchase with upkeep; no console errors.

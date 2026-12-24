@@ -318,6 +318,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - **What went unpaid:** bills that could not be paid that day, what the business owes in total, and unpaid wages, with a note that unpaid bills are not in net profit.
 - Saves keep the day's lost reasons and the unpaid note (optional fields, no version change). `docs/FINANCE.md`.
 - **Tests:** `tools/day-report-test.mjs` (7) and `tools/day-report-check.mjs` (headless Chrome). Service worker cache bumped to v0.40.
+
+### How busy staff are, and when equipment will break
+- **Staff workload:** while a business is open, the game counts how much of the time each role is actually working (serving, moving stock, cooking, taking orders). Employee cards show today's share, and the day report shows every role's, e.g. *Shop assistant: busy 23% of the open day, idle most of the day (wages paid for waiting)*, or *barely a pause* when customers may be waiting.
+- **Equipment forecast:** each equipment card estimates, at your average sales, how many trading days until the item slows work and until it is likely to break; once worn, how long until it breaks (in warning colour at 3 days or fewer).
+- Saves keep the day's staff time (optional field, no version change). `docs/WORKFORCE.md`, `docs/DECISIONS.md`.
+- **Tests:** `tools/day-report-test.mjs` (10), `tools/forecast-test.mjs` (11) and `tools/workload-check.mjs` (headless Chrome). Service worker cache bumped to v0.41.
 - `tools/township-measure.mjs --business barber` takes `--level`, `--staff` and `--verbose` (visitor states and room tiles). Service worker cache bumped to v0.36.
 
 ### Fixed

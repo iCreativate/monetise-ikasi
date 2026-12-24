@@ -74,3 +74,16 @@ export function hireOutlook({ wageCents, payrollCents, dailyCostCents, cashCents
     coverAfter: coverDays(cashCents, dailyCostCents + wageCents),
   };
 }
+
+// Trading days until equipment slows work (below wornBelow) and breaks (0),
+// wearing perDay + perSale × salesPerDay at each close as maintenance.js
+// does. 0: already there. null: it is not wearing.
+export function wearOutlook(condition, wear, salesPerDay, wornBelow) {
+  const rate = (wear?.perDay || 0) + (wear?.perSale || 0) * Math.max(0, salesPerDay || 0);
+  if (!(rate > 0)) return null;
+  return {
+    ratePerDay: rate,
+    daysToWorn: condition < wornBelow ? 0 : Math.floor((condition - wornBelow) / rate) + 1,
+    daysToBroken: condition <= 0 ? 0 : Math.ceil(condition / rate - 1e-9),
+  };
+}

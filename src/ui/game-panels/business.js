@@ -31,7 +31,8 @@ import { openPanel } from '../sheet.js';
 import { focusTiles } from './focus.js';
 import { arrearsLine, confirmPayArrears, payLabel } from './distress-ui.js';
 import { confirmSellEquipment, openSellStockDialog } from './resale-ui.js';
-import { confirmHire, confirmPurchase } from './decision-ui.js';
+import { confirmHire, confirmPurchase, wearLine } from './decision-ui.js';
+import { wearEstimate } from '../../decisions.js';
 import { checkSellEquipment } from '../../resale.js';
 
 const S = GAME_UI.strings.business;
@@ -234,7 +235,8 @@ function build(view, entry) {
     for (const eq of entry.equipment) {
       const c = card({ art: A.upgrade, title: eq.name, cls: 'mi-site' });
       const bar = progressBar('green');
-      c.body.append(bar.root);
+      const est = el('div', 'mi-note');
+      c.body.append(bar.root, est);
       const tag = chip('', 'good');
       const btn = button('', {
         variant: 'orange', small: true,
@@ -262,7 +264,7 @@ function build(view, entry) {
       const sell = button('', { variant: 'cream', small: true, onClick: () => confirmSellEquipment(r.id, eq.id) });
       c.tail.append(tag, btn, sell);
       r.equipRoot.append(c.root);
-      r.equipRows[eq.id] = { c, bar, tag, btn, sell };
+      r.equipRows[eq.id] = { c, bar, est, tag, btn, sell };
     }
   }
   r.tradeRoot.append(r.equipRoot);
@@ -464,6 +466,11 @@ function refreshEquipment() {
     const item = byId.get(id);
     row.bar.root.hidden = !item;
     row.sell.hidden = !item;
+    const est = item ? wearEstimate(r.id, id) : null;
+    const line = wearLine(est);
+    row.est.hidden = !line;
+    setText(row.est, line);
+    row.est.classList.toggle('mi-note-warn', !!est && est.daysToBroken <= 3);
     if (!item) {
       // Sold back: the card stays so it can be bought again.
       const eq = getCatalogEntry(r.id)?.equipment?.find(e => e.id === id);
