@@ -274,6 +274,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - Spaza level 2 is renamed "Improved spaza".
 - **Docs and tests:** `docs/GROWTH.md`, `tools/growth-test.mjs` and `tools/growth-check.mjs`. Service worker cache bumped to v0.34.
 
+### Barber shop (growth phase 2: the service-business engine)
+- **The Barber Shop is playable** on the barber plot (R75,000 total revenue, level 7, owns the Kota). Buy it, buy the chair, clippers, mirror station and steriliser, stock supplies, hire a barber and open.
+- **Service businesses run on the order engine:** a service is a menu item (chair time, the fittings it needs, the supplies it uses); barbers are its cooks; a receptionist takes the money. `isOrderModel` replaces the food-only checks. Services can need an upgrade as well as equipment.
+- **Served in a chair:** customers book in at the counter, sit in a free chair once their barber starts, are worked on only while seated, then pay and leave (`kitchen.seated`, interior `seatTiles`).
+- **Growth:** three premises levels (barber shop, with reception, barber lounge), one more chair per level (two at the lounge), a receptionist and senior barber, and new services with their own fittings and supplies (hot towel shave, fade with design, colour and fade). Upgrades: second chair, waiting bench (customers wait 40% longer), reception desk, hot towel cabinet, professional clippers (services 20% quicker), colour station. New supported upgrade effects: `patienceMult`, `serviceSpeedMult`.
+- **Premises** are drawn procedurally until barber interior art is supplied (themes `barber_1`–`barber_3`); the barber building art gives way to the room once it is bought.
+- **Panels:** the Kitchen panel shows services, barbers at work and supplies for a service business; the Business panel says "Buy supplies" and "Services and supplies".
+- **Balance:** measured with `tools/township-measure.mjs --business barber` (about 5 customers and +R70 a day with one barber at the starting reputation; `docs/balance.md`). Marketplace estimates updated to match.
+- **Docs and tests:** `docs/BARBER_BUSINESS.md`, `tools/barber-test.mjs` (9 tests) and `tools/barber-check.mjs` (headless Chrome); catalogue, ownership and workforce tests updated now the barber is playable. Service worker cache bumped to v0.35.
+
 ### Fixed
 - Spaza runs no longer fire the office game's random events (angel and VC offers, grants, floods, sweat-equity hires). They paused the game with an office dialog around day 13 and moved cash and staff outside the shop ledger. Set by `officeEvents: false` on the spaza; office runs keep them.
 - Spaza runs no longer show "Tech Tree: … unlocked!" toasts for office rooms that cannot be built there. The unlock bookkeeping itself still runs.

@@ -12,7 +12,7 @@
 
 import { G } from './game.js';
 import {
-  getCatalogEntry, businessPurchaseCheck, equipmentCheck, checkRequirements, nextHire, hiringSlots,
+  getCatalogEntry, businessPurchaseCheck, equipmentCheck, checkRequirements, nextHire, hiringSlots, isOrderModel,
 } from './business-registry.js';
 import {
   empireFacts, ownsBusiness, getBusinessRecord, plotStatus, plotDef, newBusinessRecord,
@@ -50,8 +50,8 @@ export function buyBusiness(id) {
   if (!check.ok) return check;
   const entry = getCatalogEntry(id);
   const def = resolveBusinessDef(entry.playableDef);
-  // Shops share the one shop ledger (G.business); food businesses have their own.
-  const food = def?.model === 'food';
+  // Shops share the one shop ledger (G.business); food and service businesses have their own.
+  const food = isOrderModel(def?.model);
   if (!def || (!food && G.business && G.business.businessId !== def.id)) return { ok: false, reason: 'not_playable' };
 
   if (!G.empire) G.empire = emptyEmpire();
@@ -129,7 +129,7 @@ function allStaff() {
 function arrivalFor(id, def) {
   const lp = getActivePlan()?.lobbyPos || { x: 10, y: 18 };
   const spawn = { x: lp.x + 3, y: lp.y + 1 };
-  return (def.model === 'food' && staffArrivalPoint(id, def.staffArrivalSteps || 0)) || spawn;
+  return (isOrderModel(def.model) && staffArrivalPoint(id, def.staffArrivalSteps || 0)) || spawn;
 }
 
 // Wages are paid at the end of each day from the day they are hired.

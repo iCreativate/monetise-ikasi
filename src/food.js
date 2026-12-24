@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-//  MONETISE iKASI — Food businesses at runtime (the kota shop)
+//  MONETISE iKASI — Food and service businesses at runtime
 // ═══════════════════════════════════════════════════════════════
 // Connects the kitchen ledger (kitchen.js, cents) to the game. Each food
 // business's ledger is G.ledgers[id]; the orders being taken, cooked and
@@ -7,7 +7,9 @@
 // Ingredients are paid from G.money; customers (food-customer.js) order at
 // the hatch and pay when they collect; cooks on shift work off the kitchen
 // queue; each business's day close books its own running costs.
-// docs/KOTA_BUSINESS.md
+// A service business (the barber) runs on the same engine: its services
+// are menu items, its consumables ingredients and its barbers cooks.
+// docs/KOTA_BUSINESS.md, docs/BARBER_BUSINESS.md
 
 import { G } from './game.js';
 import { ECONOMY } from './config.js';
@@ -23,8 +25,8 @@ import {
   startCooking, newTxId, sellOrder, wasteOrder, recordLostSale, closeFoodDay, ingredientValueCents,
   ingredientStatus, lowIngredients, orderTotalCents, menuItem,
 } from './kitchen.js';
-import { getCatalogEntry } from './business-registry.js';
-import { resolveBusinessDef, isOperational, ownedBusinessIds, getBusinessRecord } from './empire.js';
+import { getCatalogEntry, isOrderModel } from './business-registry.js';
+import { resolveBusinessDef, isOperational, ownedBusinessIds, ownedFittings } from './empire.js';
 import { emptyBusinessExtras, hireRoleStaff } from './business.js';
 import { getPremisesRoom } from './world.js';
 import { toScreen } from './engine.js';
@@ -58,7 +60,7 @@ function withWallet(fn) {
 // ─── Lookup ────────────────────────────────────────────────
 
 export function isFoodBusiness(id) {
-  return BUSINESSES[getCatalogEntry(id)?.playableDef]?.model === 'food';
+  return isOrderModel(BUSINESSES[getCatalogEntry(id)?.playableDef]?.model);
 }
 
 // The live definition, with the owned upgrades and premises level.
@@ -201,7 +203,7 @@ export function menuAvailability(id) {
   const def = foodDef(id);
   const L = foodLedger(id);
   if (!def || !L) return [];
-  const owned = getBusinessRecord(id)?.equipment || [];
+  const owned = ownedFittings(id);
   const broken = brokenEquipment(id);
   const reserved = reservedUnits(def, ordersFor(id));
   return def.menu.map(m => {
@@ -281,6 +283,12 @@ export function loseSale(id, reason) {
 
 // ─── Per tick ──────────────────────────────────────────────
 
+// A seated service is worked on only once its customer is in the chair
+// (food-customer.js sets order.seated); premises without chairs do not wait.
+function seatedFor(def, room, o) {
+  return !def.kitchen.seated || !room?.seatPositions?.length || !!o.seated;
+}
+
 // Each cook on shift works slotsPerCook orders at a time, oldest first; a
 // kitchen assistant works one order made only of what they make (chips,
 // drinks). A prep assistant on shift speeds every cook up.
@@ -304,6 +312,7 @@ function tickKitchen(id, def, L, room, dt) {
     const by = o.by === 'hand' ? 'hand' : 'cook';
     if (slots[by] <= 0) continue;
     slots[by]--;
+    if (!seatedFor(def, room, o)) continue;
     const worker = (by === 'hand' ? hands : cooks)[0];
     const cookSlow = worker?.unpaidDays > 0 ? unpaidSlowFactor(worker.unpaidDays) : 1;
     o.prepLeft -= dt * speed / (cookingSlow(id, def, o.items) * cookSlow);

@@ -5,7 +5,7 @@ Two tools. `tools/township-measure.mjs` measures the township businesses by play
 ## Township measurement
 
 ```bash
-node tools/township-measure.mjs --days 12 --business both   # spaza | kota | both
+node tools/township-measure.mjs --days 12 --business both   # spaza | kota | both | barber
 ```
 
 Starts a static server and headless Chrome (needs Google Chrome and python3; set `CHROME` for another binary), starts a fresh township game and plays it the way an attentive player would: buy, buy all equipment, stock, hire one person, open, and restock every morning. The Kota's unlock and price are covered by injected cash so its trading can be measured on its own. The simulation is stepped directly at in-game speed 4 (`simulationTick(4)`, 150 steps a day). Per day it prints reputation and each business's customers, revenue, cost of sales, running costs and net profit, plus any cash that moved outside every business's books. Customer arrivals are random: compare averages over several days.
@@ -63,6 +63,10 @@ Running costs are now charged per owned business, the same lines its ledger book
 | Both together | Spaza 8.3 paid of 8.5; Kota 11.7 sales | Spaza R505; Kota R429 | Spaza **+R45**; Kota **+R67** |
 
 Within the day-to-day spread of the phase 3 runs (10-day runs of the same build gave spaza +R62 and Kota +R39). `tools/finance-check.mjs` confirms each day that the cash moved equals the books.
+
+### Barber shop (24 Dec 2026)
+
+`--business barber`: the barber alone, level 1, one barber, starting reputation. First tuning (arrival target 14 a day, 8 customers on the map, street entries as far as x 16) gave 3.5 customers and R166 a day, net **−R28**: most of a visit was the walk along School Street, so the visitor cap bound. With 20 a day, 12 on the map, nearer street entries and slightly higher student and courier budgets, 8 days gave **5.4 customers, R271 revenue, net +R71 a day**. One barber is busy for about a third of the day, so a second chair and barber (R5,000 and R140 a day) only pay once reputation or the premises level brings more customers.
 
 ### Player-set prices, step B1 (22 Dec 2026)
 

@@ -40,11 +40,12 @@ const ICONS = 'assets/ui/icons/';
 
 // Upgrade effect keys the engine applies today (business-registry.js).
 // Any other key is a design note for a future system.
-export const SUPPORTED_UPGRADE_EFFECTS = ['storeCapMult', 'shelfCapMult', 'demandMult', 'upkeepPerDay', 'prepSlots'];
+export const SUPPORTED_UPGRADE_EFFECTS = ['storeCapMult', 'shelfCapMult', 'demandMult', 'upkeepPerDay', 'prepSlots', 'patienceMult', 'serviceSpeedMult'];
 
 // model: retail = buys stock and resells it (supported)
 //        food   = cooks orders from ingredient stock (kitchen.js, food.js)
-//        service = sells time in a chair or bay, uses consumables (not built yet)
+//        service = sells time in a chair or bay, uses consumables; runs on the
+//                  food engine with services as menu items (docs/BARBER_BUSINESS.md)
 export const BUSINESS_CATALOG = [
   {
     id: 'spaza_shop',
@@ -303,15 +304,19 @@ export const BUSINESS_CATALOG = [
     order: 3,
     name: 'Barber Shop',
     tagline: 'Cuts, fades and line-ups',
-    status: 'planned',
+    status: 'playable',
     model: 'service',
-    playableDef: null,
+    playableDef: 'barber_shop',
     location: { plotId: 'plot_barber' },
     unlock: { totalRevenue: 75000, level: 7, owns: ['kota_takeaway'] },
     operating: { utilitiesPerDay: 20, rentPerDay: 25 },
     setup: { minStockValue: 200 },
-    estimates: { customersPerDay: [8, 16], revenuePerDay: [350, 800] },
-    // minutes: chair time. consumables: id -> units per service.
+    // Measured with one barber (tools/township-measure.mjs --business barber):
+    // about 5 customers a day at the starting reputation, more as it grows.
+    estimates: { customersPerDay: [5, 12], revenuePerDay: [250, 650] },
+    // minutes: chair time. consumables: id -> units per service. The live
+    // services (with their premises level) are in business-config.js
+    // (BARBER_BUSINESS.menu); these are the opening services.
     services: [
       { id: 'haircut', name: 'Haircut', price: 50, minutes: 25, consumables: { blade: 1, neck_strip: 1 } },
       { id: 'fade', name: 'Fade', price: 70, minutes: 35, consumables: { blade: 1, neck_strip: 1, clipper_spray: 1 } },
@@ -324,47 +329,80 @@ export const BUSINESS_CATALOG = [
       { id: 'neck_strip', name: 'Neck strip', unitCost: 0.50, storeCap: 300 },
       { id: 'clipper_spray', name: 'Clipper spray (per use)', unitCost: 1.50, storeCap: 150 },
     ],
+    // slows: 'cooking' is the engine's word for the work itself (a haircut).
     equipment: [
-      { id: 'barber_chair', name: 'Barber chair', cost: 4500 },
-      { id: 'clippers', name: 'Clippers and trimmers', cost: 1800 },
-      { id: 'mirror_station', name: 'Mirror station', cost: 1500 },
-      { id: 'sterilizer', name: 'Steriliser', cost: 900 },
+      { id: 'barber_chair', name: 'Barber chair', cost: 4500,
+        wear: { perDay: 0.5, perSale: 0.03, callOut: 80, perPoint: 2, slows: 'cooking' } },
+      { id: 'clippers', name: 'Clippers and trimmers', cost: 1800,
+        wear: { perDay: 1, perSale: 0.08, callOut: 60, perPoint: 1.5, slows: 'cooking' } },
+      { id: 'mirror_station', name: 'Mirror station', cost: 1500,
+        wear: { perDay: 0.3, perSale: 0.01, callOut: 40, perPoint: 1 } },
+      { id: 'sterilizer', name: 'Steriliser', cost: 900,
+        wear: { perDay: 0.8, perSale: 0.04, callOut: 50, perPoint: 1, slows: 'service' } },
     ],
-    // One barber per chair; the Second chair upgrade makes room for another.
+    // One barber per chair: the first chair comes with the equipment, the
+    // Second chair upgrade adds one, and the bigger premises add more.
     workstations: {
-      chair: { name: 'Barber chair', from: { barber_chair: 1, second_chair: 1 } },
+      chair: { name: 'Barber chair', from: { barber_chair: 1, second_chair: 1 }, byLevel: { 2: 1, 3: 2 } },
       assist: { name: 'Steriliser and towels', from: { sterilizer: 1 } },
-      reception: { name: 'Waiting area', from: { waiting_bench: 1 } },
+      reception: { name: 'Reception desk', from: { reception_desk: 1 } },
     },
     employees: [
       { role: 'barber', title: 'Barber', characterId: 'emp_barber', wagePerDay: 140, planned: 1,
-        stations: ['chair'], needs: ['clippers'], does: 'Cuts hair in a chair.',
-        note: 'emp_static_barber is a static pose only.' },
-      { role: 'barber_assistant', title: 'Barber assistant', characterId: 'emp_barber', wagePerDay: 80, optional: true,
-        stations: ['assist'], does: 'Cleans tools and sweeps between cuts.' },
-      { role: 'barber_receptionist', title: 'Receptionist', characterId: 'emp_barber', wagePerDay: 90, optional: true,
-        stations: ['reception'], does: 'Books customers in and takes payments.' },
+        stations: ['chair'], needs: ['clippers'], does: 'Takes customers and cuts hair in a chair.',
+        note: 'emp_static_barber is a static pose only; every barber role reuses emp_barber.' },
+      { role: 'barber_assistant', title: 'Barber assistant', characterId: 'emp_barber', wagePerDay: 80, optional: true, needs: ['sterilizer'],
+        stations: ['assist'], does: 'Cleans tools and sweeps between cuts: every barber works faster.' },
+      { role: 'barber_receptionist', title: 'Receptionist', characterId: 'emp_barber', wagePerDay: 90, optional: true, minLevel: 2, needs: ['reception_desk'],
+        stations: ['reception'], does: 'Books customers in and takes payments, so the barbers keep cutting.' },
+      { role: 'senior_barber', title: 'Senior barber', characterId: 'emp_barber', wagePerDay: 190, optional: true, minLevel: 3, needs: ['clippers', 'premium_clippers'],
+        stations: ['chair'], does: 'Cuts hair in a chair and speeds up every barber.' },
     ],
     customers: {
       cast: 'barber_shop',
       types: [
-        { characterId: 'cus_khaki_hat_floral', profile: 'adult man', weight: 3, budget: [50, 120], likes: { haircut: 2, beard_trim: 2 } },
-        { characterId: 'cus_construction_worker', profile: 'adult man', weight: 2, budget: [40, 90], likes: { haircut: 3, line_up: 1 } },
-        { characterId: 'cus_courier', profile: 'young man', weight: 2, budget: [50, 100], likes: { fade: 3, line_up: 2 } },
-        { characterId: 'cus_varsity_bucket_hat', profile: 'teen boy', weight: 3, budget: [30, 80], likes: { fade: 3, kids_cut: 1 } },
+        { characterId: 'cus_khaki_hat_floral', profile: 'adult man', weight: 3, budget: [50, 120], likes: { haircut: 3, beard_trim: 2 } },
+        { characterId: 'cus_construction_worker', profile: 'adult man', weight: 2.5, budget: [40, 90], likes: { haircut: 3, line_up: 1.5 } },
+        { characterId: 'cus_courier', profile: 'young man', weight: 2, budget: [40, 110], likes: { fade: 3, line_up: 2 } },
+        { characterId: 'cus_varsity_bucket_hat', profile: 'student', weight: 3, budget: [40, 100], likes: { fade: 3 } },
+        { characterId: 'cus_mother_child', profile: 'son\'s haircut', weight: 2, budget: [40, 80], likes: { kids_cut: 4 } },
+        { characterId: 'cus_bucket_hat_rainbow', profile: 'weekend fresh cut', weight: 1.5, budget: [60, 160], likes: { fade: 2, beard_trim: 1 } },
       ],
     },
     upgrades: [
-      { id: 'second_chair', title: 'Second chair', cost: 5000, text: 'Two customers at a time (needs a second barber).', effects: { serviceSlots: 1 } },
-      { id: 'waiting_bench', title: 'Waiting bench', cost: 1200, text: 'Customers wait longer before giving up.', effects: { patienceMult: 1.4 } },
+      { id: 'second_chair', title: 'Second chair', cost: 5000,
+        text: 'A second chair and mirror: room for a second barber, so two customers are served at once.', effects: { upkeepPerDay: 3 } },
+      { id: 'waiting_bench', title: 'Waiting bench', cost: 1200, text: 'Customers wait 40% longer before giving up.', effects: { patienceMult: 1.4 } },
+      { id: 'reception_desk', title: 'Reception desk and card machine', cost: 2500, minLevel: 2,
+        text: 'Lets a receptionist book customers in and take payments, so the barbers keep cutting.', effects: { upkeepPerDay: 4 } },
+      { id: 'hot_towel_cabinet', title: 'Hot towel cabinet', cost: 2200, minLevel: 2,
+        text: 'Adds the hot towel shave (R65) to the services. Electricity R5 a day.', effects: { upkeepPerDay: 5 } },
+      { id: 'premium_clippers', title: 'Professional clipper set', cost: 3500, minLevel: 2,
+        text: 'Every service is 20% quicker, and a senior barber can work here.', effects: { serviceSpeedMult: 1.2, upkeepPerDay: 3 } },
+      { id: 'colour_station', title: 'Colour station', cost: 4000, minLevel: 3,
+        text: 'Adds the colour and fade (R130) to the services.', effects: { upkeepPerDay: 6, demandMult: { dye_fade: 1.2 } } },
     ],
     assets: {
       building: { sprite: 'barber_shop', status: 'ready' },
       icon: ICONS + 'market_stall.png',
-      interior: { status: 'missing', note: 'No barber chair, mirror or interior props.' },
+      interior: { status: 'missing', note: 'No barber chair, mirror or interior props: the premises are drawn procedurally (interior-config.js barber_*).' },
       serviceArt: { status: 'missing', note: 'No service icons.' },
     },
-    missingSystems: ['service_queue', 'multi_business', 'barber_interior_art', 'seated_animation'],
+    // Premises stages (docs/BARBER_BUSINESS.md). The shop grows on its own
+    // plot; every stage is the same barber shop with more chairs and room.
+    premises: [
+      { level: 1, stage: 'barber_shop', title: 'Barber shop', access: 'walk_in', layout: 'barber_1', cost: 0,
+        text: 'A small barber shop: room for two chairs and a waiting bench.', effects: {} },
+      { level: 2, stage: 'barber_reception', title: 'Barber shop with reception', access: 'walk_in', layout: 'barber_2', cost: 15000,
+        requires: { totalRevenue: 160000 },
+        text: 'A bigger shop with a third chair and space for a reception desk; hot towel shaves can be added.',
+        effects: { trafficMult: 1.6, maxVisitors: 15, upkeepPerDay: 20 } },
+      { level: 3, stage: 'barber_lounge', title: 'Barber lounge', access: 'walk_in', layout: 'barber_3', cost: 40000,
+        requires: { totalRevenue: 400000 },
+        text: 'A full barber lounge: four chairs, a TV for the waiting customers, a senior barber and designer cuts and colour.',
+        effects: { trafficMult: 2.4, maxVisitors: 18, upkeepPerDay: 45 } },
+    ],
+    missingSystems: [],
   },
 
   {

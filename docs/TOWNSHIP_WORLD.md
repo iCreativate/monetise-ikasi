@@ -17,7 +17,7 @@ Switch: `TOWNSHIP_WORLD.enabled` in `src/world-config.js`. `false` restores the 
 | Homes (10) | north block and south-west block | 3 designs (brick, walled family home, corrugated iron), some mirrored; water tanks, fences, bins, planters, yard clutter. |
 | Vacant plots (available) | 15–20 / 27–32 and 40–48 / 25–32 | Future business space. |
 | Kota shop site (locked) | 25–32 / 4–11 | Pale preview of the kota shop art. Becomes *available* at 25,000 total revenue. |
-| Barber shop site (locked) | 34–41 / 4–11 | Pale preview of the barber art. Becomes *available* at 75,000 total revenue. |
+| Barber shop site (locked) | 34–41 / 4–11 | Pale preview of the barber art. Becomes *available* at 75,000 total revenue; once the Barber Shop is bought its procedural premises replace the art (`docs/BARBER_BUSINESS.md`). |
 | Repairs kiosk | 43–46 / 8–11 | A neighbour's business (decoration). |
 | Street furniture | 62 props | Streetlights, power poles, acacia and jacaranda trees, signs, braai spot, barriers, tyres, pallet. |
 

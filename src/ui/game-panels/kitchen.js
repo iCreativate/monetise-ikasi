@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-//  MONETISE iKASI — Kitchen of a food business (the kota shop)
+//  MONETISE iKASI — Kitchen of a food business, or a service business's services
 // ═══════════════════════════════════════════════════════════════
 // The menu (what can be made now, and what equipment or ingredients are
 // missing), the orders in the kitchen, and the ingredient storeroom with
@@ -22,7 +22,10 @@ import {
   el, button, chip, statGrid, keyValueList, progressBar, section, setText, setClass, fill, confirmDialog,
 } from '../ui-kit.js';
 
-const S = GAME_UI.strings.kitchen;
+// The kitchen's copy, or the service copy for a service business (the barber).
+const KITCHEN = GAME_UI.strings.kitchen;
+let S = KITCHEN;
+const copyFor = (id) => (getCatalogEntry(id)?.model === 'service' ? GAME_UI.strings.services : KITCHEN);
 const A = GAME_UI.art;
 const TONE = { ok: 'good', low: 'warn', out: 'bad', unknown: 'neutral' };
 
@@ -79,6 +82,7 @@ async function buyIngredient(g, qty) {
 
 function build() {
   const view = k.view;
+  S = copyFor(k.id);
   view.replaceChildren();
   k.items = {};
   k.ings = {};
@@ -181,7 +185,9 @@ function refresh() {
     const state = !m.onMenu ? 'needs' : m.portions > 0 ? 'on' : 'out';
     ref.status.setTone(state === 'on' ? 'good' : state === 'out' ? 'bad' : 'warn');
     setText(ref.status, S.itemStatus[state]);
-    const names = m.missingEquipment.map(id => getCatalogEntry(k.id)?.equipment.find(e => e.id === id)?.name || id).join(', ');
+    const entry = getCatalogEntry(k.id);
+    const names = m.missingEquipment.map(id => entry?.equipment.find(e => e.id === id)?.name
+      || entry?.upgrades?.find(u => u.id === id)?.title || id).join(', ');
     setText(ref.sub, m.onMenu
       ? fill(S.portions, { n: m.portions, price: money(priceCents(m.item, foodLedger(k.id))) })
       : fill(S.needs, { names }));
@@ -212,7 +218,7 @@ function refresh() {
 export const kitchenPanel = {
   id: 'kitchen',
   nav: 'businesses',
-  title: S.title,
+  title: (id) => copyFor(id).title,
   subtitle: () => getCatalogEntry(k?.id)?.name || '',
   icon: () => A.chest,
   mount,

@@ -38,6 +38,7 @@ export const ROOM_COSTS = {
   warehouse:  10,
   shopfront:  20,
   kota_kitchen: 30,   // township kota shop: premises rent (business-catalog.js operating.rentPerDay)
+  barber_room: 25,    // township barber shop: premises rent (business-catalog.js operating.rentPerDay)
   breakroom:  10,
   meeting:    15,
   lobby:       0,
@@ -83,6 +84,10 @@ export const AGENT_SALARY = {
   kota_branch_manager: 240,
   kota_franchise_chef: 210,
   kota_delivery: 140,
+  barber: 140,
+  barber_assistant: 80,
+  barber_receptionist: 90,
+  senior_barber: 190,
 };
 
 export const HIRE_COST = 800;
@@ -505,6 +510,18 @@ export const OFFICE_TYPES = {
     ],
     workTiles: [[3, 3], [4, 3]],
   },
+  // Township barber shop. Its layout per premises stage is an interior
+  // theme (interior-config.js barber_*); drawn procedurally until barber
+  // interior art is supplied.
+  barber_room: {
+    name: 'Barber Shop', icon: '💈', accent: '#3a6ea5',
+    accentRGB: [58,110,165], floorBase: [86,82,78], wallBase: [96,110,124], floorPattern: 'tile',
+    size: { w: 6, h: 5 }, cost: 0,
+    furniture: [
+      { type: 'chair', lx: 2, ly: 1 },
+    ],
+    workTiles: [[3, 1]],
+  },
 };
 
 export const COMMON_ROOMS = {
@@ -591,6 +608,10 @@ export const AGENT_ROLES = {
   kota_branch_manager: { title: 'Branch Manager', office: 'kota_kitchen', color: '#d96b27', emoji: '📱', accessory: 'none' },
   kota_franchise_chef: { title: 'Franchise Chef', office: 'kota_kitchen', color: '#b83b2a', emoji: '👨‍🍳', accessory: 'cap' },
   kota_delivery: { title: 'Delivery Rider', office: 'kota_kitchen', color: '#2b5876', emoji: '🛵', accessory: 'cap' },
+  barber: { title: 'Barber', office: 'barber_room', color: '#3a6ea5', emoji: '💈', accessory: 'none' },
+  barber_assistant: { title: 'Barber Assistant', office: 'barber_room', color: '#5f8fb8', emoji: '🧽', accessory: 'none' },
+  barber_receptionist: { title: 'Receptionist', office: 'barber_room', color: '#8a5a9e', emoji: '📋', accessory: 'pen' },
+  senior_barber: { title: 'Senior Barber', office: 'barber_room', color: '#1f4e79', emoji: '💈', accessory: 'none' },
 };
 
 // ─── Office guide (business identity, money drivers) ───────

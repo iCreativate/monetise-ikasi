@@ -61,6 +61,7 @@ function build(view, entry) {
   view.replaceChildren();
   r.steps = {};
   r.food = isFoodBusiness(entry.id);
+  r.service = entry.model === 'service';
 
   const hero = card({ art: businessArt(entry), title: entry.name, sub: entry.tagline, cls: 'mi-hero' });
   r.chip = chip('', 'neutral');
@@ -86,8 +87,8 @@ function build(view, entry) {
       r.setupRoot.append(c.root);
       r.steps[`equipment:${step.id}`] = { c, btn };
     } else if (step.type === 'stock') {
-      const c = card({ art: A.chest, title: fill(r.food ? S.ingredientStep : S.stockStep, { need: formatMoney(step.need) }), cls: 'mi-site' });
-      const btn = button(r.food ? S.ingredientButton : S.stockButton, { variant: 'orange', small: true, onClick: openStock });
+      const c = card({ art: A.chest, title: fill(r.service ? S.supplyStep : r.food ? S.ingredientStep : S.stockStep, { need: formatMoney(step.need) }), cls: 'mi-site' });
+      const btn = button(r.service ? S.supplyButton : r.food ? S.ingredientButton : S.stockButton, { variant: 'orange', small: true, onClick: openStock });
       c.tail.append(btn);
       r.setupRoot.append(c.root);
       r.steps.stock = { c, btn };
@@ -146,7 +147,7 @@ function build(view, entry) {
   const plot = TOWNSHIP_WORLD.plots.find(p => p.id === entry.location.plotId);
   alertRow.append(
     r.lowText,
-    button(r.food ? S.kitchenButton : B.manageStock, { variant: 'orange', small: true, onClick: openStock }),
+    button(r.service ? S.servicesButton : r.food ? S.kitchenButton : B.manageStock, { variant: 'orange', small: true, onClick: openStock }),
     button(B.viewShop, { variant: 'cream', small: true, onClick: () => focusTiles(plot) }),
   );
   r.alertRow = alertRow;

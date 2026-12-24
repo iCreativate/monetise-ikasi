@@ -115,6 +115,26 @@ export const TOWNSHIP_WORLD = {
           { id: 'school_street_east', x: 40, y: 13, weight: 2 },
           { id: 'taxi_route_kota',    x: 22, y: 19, weight: 1.5 },
         ] },
+      // Barber shop stages on the barber plot (x 34..41, y 4..11). Each
+      // keeps its door on School Street and grows back into the plot.
+      barber_1: { type: 'barber_room', theme: 'barber_1', x: 35, y: 6, w: 6, h: 6,
+        customerEntries: [
+          { id: 'school_street_west', x: 26, y: 13, weight: 2 },
+          { id: 'school_street_east', x: 47, y: 13, weight: 2 },
+          { id: 'taxi_route_barber',  x: 22, y: 16, weight: 1 },
+        ] },
+      barber_2: { type: 'barber_room', theme: 'barber_2', x: 34, y: 5, w: 8, h: 7,
+        customerEntries: [
+          { id: 'school_street_west', x: 26, y: 13, weight: 2 },
+          { id: 'school_street_east', x: 47, y: 13, weight: 2 },
+          { id: 'taxi_route_barber',  x: 22, y: 16, weight: 1 },
+        ] },
+      barber_3: { type: 'barber_room', theme: 'barber_3', x: 34, y: 4, w: 8, h: 8,
+        customerEntries: [
+          { id: 'school_street_west', x: 26, y: 13, weight: 2 },
+          { id: 'school_street_east', x: 47, y: 13, weight: 2 },
+          { id: 'taxi_route_barber',  x: 22, y: 16, weight: 1 },
+        ] },
     },
     startCamera: { x: 31, y: 29, zoom: 1.1, mobileZoom: 0.85 },
   },
@@ -161,7 +181,7 @@ export const TOWNSHIP_WORLD = {
     { id: 'house_10', sprite: 'house_walled', x: 15, y: 21, w: 5, h: 5, flip: true },
     // premisesOf: hidden once that business's premises room is on the map.
     { id: 'kota_site',   sprite: 'kota_shop',   x: 25, y: 6, w: 7, h: 6, plot: 'plot_kota', premisesOf: 'kota_takeaway' },
-    { id: 'barber_site', sprite: 'barber_shop', x: 35, y: 6, w: 6, h: 6, plot: 'plot_barber' },
+    { id: 'barber_site', sprite: 'barber_shop', x: 35, y: 6, w: 6, h: 6, plot: 'plot_barber', premisesOf: 'barber_shop' },
     { id: 'repairs_kiosk', sprite: 'repairs_kiosk', x: 43, y: 8, w: 4, h: 4 },
   ],
 
@@ -246,7 +266,7 @@ export const TOWNSHIP_WORLD = {
       spaza:         { title: 'Spaza shop premises', text: 'A corner shop with a storeroom. Buy it from the Businesses marketplace, set it up and open for trade; buy the back yard to grow it.' },
       vacant:        { title: 'Vacant plot', text: 'Space for a future business. Plots go on sale when the business planned for them can be opened; that is not in the game yet.' },
       future_kota:   { title: 'Kota shop site', text: 'A kota takeaway site. Unlocks when total revenue reaches {req}; buy the Kota Takeaway from the Businesses marketplace.' },
-      future_barber: { title: 'Barber shop site', text: 'A future barber shop. Unlocks when total revenue reaches {req}. Opening it is not in the game yet.' },
+      future_barber: { title: 'Barber shop site', text: 'A barber shop site. Unlocks when total revenue reaches {req}; buy the Barber Shop from the Businesses marketplace.' },
     },
     buildings: {
       house_brick:   { title: 'Brick house', text: 'A neighbour\'s home.' },

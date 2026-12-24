@@ -7,7 +7,7 @@ How owned businesses grow (phase 1 of the business growth and expansion work). E
 | Lever | Where it is set | What it changes in play |
 |---|---|---|
 | Premises level | `premises[]` in `src/business-catalog.js` | customer target (`trafficMult`), shoppers inside / on the map, shelf and storeroom space, layout (window → walk-in → market; Kota hatch → takeaway → dine-in), workstation places (`byLevel`), jobs (`minLevel` roles), running cost (`upkeepPerDay`) |
-| Items by level | `minLevel` on products (spaza), menu items and ingredients (Kota) | what is stocked, ordered, cooked and bought |
+| Items by level | `minLevel` on products (spaza), menu items and ingredients (Kota, barber services and supplies) | what is stocked, ordered, cooked or performed, and bought |
 | Fittings | `upgrades[]` and `equipment[]` | workstation places (`workstations[].from`), jobs that need them (`employees[].needs`), demand and capacity effects, running cost |
 | Staff | `employees[]`, `docs/WORKFORCE.md` | who serves, cooks and restocks; wages |
 | Automation | `docs/AUTOMATION.md` | keeps jobs filled and stock topped up within limits |
@@ -27,6 +27,10 @@ See `docs/SPAZA_PREMISES.md`.
 The five stages are Kota shop, food joint, mini restaurant, full restaurant and franchise flagship. Each one adds kitchen and serving workstations, new jobs (cashier, server, host, manager, delivery), customers, seating (dine-in from stage 3) and new dishes (`docs/KOTA_BUSINESS.md`).
 
 Franchise branches as separate businesses are a later phase. Stage 5 is still the one flagship building.
+
+## Barber shop
+
+Three stages: barber shop, barber shop with reception, barber lounge. Each adds a chair (two at the lounge), and the levels add the reception desk and receptionist, the senior barber, and new services (hot towel shave at level 2; fade with design and colour and fade at level 3), each needing its own fitting and supplies (`docs/BARBER_BUSINESS.md`).
 
 ## Growth panel
 
@@ -53,7 +57,7 @@ Business panel → **Growth plan** (`src/ui/game-panels/growth.js`, data from `g
 
 ## Not yet (later phases)
 
-- Barber, hair salon and car wash are playable only after the service-business engine is built (next phase).
+- Hair salon and car wash will run on the service engine the barber uses (later phase).
 - Shisanyama isn't in the catalogue yet.
 - Franchise branches (a second copy of a business on a new plot, with its own books) come in the franchising phase.
 

@@ -71,7 +71,7 @@ Prices are Rand balancing defaults, not real supplier prices. The spaza's produc
 |---|----------|--------|------|--------|------------------|-----------|------------|--------------|--------------------|-------------|
 | 1 | Spaza Shop | **Playable** | `lot_spaza` | — | R1,200 | R1,000 | R500 | R2,700 | R250–R450 | — |
 | 2 | Kota Takeaway | **Playable** (stage 1, counter takeaway) | `plot_kota` | R25,000 revenue, level 5, owns spaza | R6,000 | R9,800 | R600 | R16,400 | R500–R1,000 | stages 2–5 (`docs/KOTA_BUSINESS.md`) |
-| 3 | Barber Shop | Coming soon | `plot_barber` | R75,000, level 7, owns kota | R6,000 | R8,700 | R200 | R14,900 | R350–R800 | service queue, more than one business, barber interior art, seated animation |
+| 3 | Barber Shop | Playable (`docs/BARBER_BUSINESS.md`) | `plot_barber` | R75,000, level 7, owns kota | R6,000 | R8,700 | R200 | R14,900 | R250–R650 | — (procedural interior until barber interior art is supplied; customers stand at the chair, no seated animation) |
 | 4 | Car Wash | Coming soon | `plot_east` | R150,000, level 9, owns barber | R5,000 | R18,500 | R400 | R23,900 | R500–R1,300 | service queue, vehicles, more than one business, clean building art |
 | 5 | Hair Salon | Coming soon | `plot_corner` | R250,000, level 10, owns car wash | R3,000 | R12,500 | R400 | R15,900 | R500–R1,400 | service queue, more than one business, clean building art, seated animation |
 

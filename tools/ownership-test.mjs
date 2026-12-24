@@ -94,7 +94,8 @@ test('opportunity state: for sale, cannot afford, locked, coming soon, owned', (
   assert.equal(opportunityState(SPAZA, facts(100)).state, 'cant_afford');
   assert.equal(opportunityState(SPAZA, facts(5000, id => id === 'spaza_shop')).state, 'owned');
   assert.equal(opportunityState(getCatalogEntry('kota_takeaway'), facts(99999)).state, 'locked');
-  assert.equal(opportunityState(getCatalogEntry('barber_shop'), facts(99999)).state, 'coming_soon');
+  assert.equal(opportunityState(getCatalogEntry('barber_shop'), facts(99999)).state, 'locked');
+  assert.equal(opportunityState(getCatalogEntry('car_wash'), facts(99999)).state, 'coming_soon');
 });
 
 // ─── Buying ──────────────────────────────────────────────────
@@ -244,7 +245,11 @@ test('premises upgrade: one level at a time, only once open, earned and paid for
   assert.equal(premisesUpgradeCheck(kota, { record: { ...rec, level: 3 }, money: 1e9, facts: facts(1e9) }).next.stage, 'full_restaurant');
   assert.equal(premisesUpgradeCheck(kota, { record: { ...rec, level: 4 }, money: 1e9, facts: facts(1e9) }).next.stage, 'franchise');
   assert.equal(premisesUpgradeCheck(kota, { record: { ...rec, level: 5 }, money: 1e9, facts: facts(1e9) }).reason, 'max_level');
-  assert.equal(premisesUpgradeCheck(getCatalogEntry('barber_shop'), { record: rec, money: 1e9, facts: facts(1e9) }).reason, 'unknown');
+  const barber = getCatalogEntry('barber_shop');
+  assert.equal(premisesUpgradeCheck(barber, { record: rec, money: 1e9, facts: facts(1e9) }).next.stage, 'barber_reception');
+  assert.equal(premisesUpgradeCheck(barber, { record: { ...rec, level: 2 }, money: 1e9, facts: facts(1e9) }).next.stage, 'barber_lounge');
+  assert.equal(premisesUpgradeCheck(barber, { record: { ...rec, level: 3 }, money: 1e9, facts: facts(1e9) }).reason, 'max_level');
+  assert.equal(premisesUpgradeCheck(getCatalogEntry('car_wash'), { record: rec, money: 1e9, facts: facts(1e9) }).reason, 'unknown');
 });
 
 console.log(results.join('\n'));

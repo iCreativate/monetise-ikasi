@@ -9,6 +9,9 @@
 // A customer whose character has no walk cycle (`fixed`) appears at a free
 // counter or window spot instead, orders, waits there, pays and fades out.
 //
+// A service business (kitchen.seated) seats the customer in a free chair
+// while they are served; they then pay at the counter.
+//
 // States: arriving → [queuing] → at_hatch → ordering → waiting_food
 //         → [to_collect] → collecting → leaving → fading_out → gone
 // fixed:  at_hatch → ordering → waiting_food → collecting → fading_out → gone
@@ -98,7 +101,8 @@ export class FoodCustomer extends Visitor {
 
   _freeSpot(kind) {
     const room = this.targetRoom;
-    const list = kind === 'hatch' ? room.customerPositions : kind === 'static' ? room.staticPositions : room.waitPositions;
+    const list = kind === 'hatch' ? room.customerPositions : kind === 'static' ? room.staticPositions
+      : kind === 'seat' ? room.seatPositions : room.waitPositions;
     return (list || []).find(p => !this._spotTaken(p)) || null;
   }
 
@@ -111,7 +115,7 @@ export class FoodCustomer extends Visitor {
     this.spot = pos;
     this.spotKind = kind;
     const hatch = this.targetRoom.customerPositions[0];
-    this.faceTile = kind === 'hatch' ? { x: pos.x, y: pos.y - 1 } : hatch ? { x: hatch.x, y: hatch.y - 1 } : null;
+    this.faceTile = kind === 'hatch' || kind === 'seat' ? { x: pos.x, y: pos.y - 1 } : hatch ? { x: hatch.x, y: hatch.y - 1 } : null;
     return this._at(pos) || this.moveTo(pos.x, pos.y);
   }
 
@@ -267,6 +271,13 @@ export class FoodCustomer extends Visitor {
           this._giveUp('out_of_stock', null);
           break;
         }
+        // A service is done in a chair: the customer sits down once their
+        // barber starts, and the work begins when they are in the seat.
+        if (o.state === 'cooking' && def.kitchen.seated && !this.fixed && this.spotKind !== 'seat') {
+          const seat = this._freeSpot('seat');
+          if (seat) this._goTo(seat, 'seat');
+        }
+        if (this.fixed || (this.spotKind === 'seat' && !walking && this._at(this.spot))) o.seated = true;
         if (o.state !== 'ready' || walking) break;
         if (this.fixed || (this.spotKind === 'hatch' && this._at(this.spot))) { this._setState('collecting'); break; }
         const hatch = this._freeSpot('hatch');

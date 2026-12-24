@@ -460,9 +460,141 @@ export const KOTA_BUSINESS = {
   },
 };
 
+// ─── Barber shop (services in a chair) ─────────────────────
+// A service business runs on the food engine (food.js): each service is a
+// menu item whose prepTicks is its chair time, whose `needs` are the
+// fittings it is done with and whose `recipe` is the consumables it uses
+// up. Barbers are its cooks; one barber serves one customer at a time, in
+// a chair (kitchen.seated). Prices and consumable costs match the
+// catalogue entry (business-catalog.js); docs/BARBER_BUSINESS.md.
+// Chair time: 1.25 ticks a minute (a game day is 600 ticks), so a barber
+// who is never idle manages about 15-20 haircuts a day.
+export const BARBER_BUSINESS = {
+  id: 'barber_shop',
+  name: 'Barber Shop',
+  model: 'service',
+  premisesRoom: 'barber_room',
+  utilitiesPerDay: 20,       // electricity for clippers, lights and the steriliser
+  staffArrivalSteps: 5,
+
+  // Staff roles (fields as KOTA_BUSINESS.staff). Every role is played by
+  // the one walking barber character, each person with their own name
+  // (names: who is hired after `name`). Barbers stand at a work tile beside
+  // a chair; the assistant and receptionist have fixed posts.
+  staff: {
+    barber: {
+      name: 'Lucky', names: ['Tshepo', 'Sizwe', 'Kabelo'], characterId: 'emp_barber',
+      dailyWage: 140, stationRoom: 'barber_room', cooks: true,
+    },
+    barber_assistant: {
+      name: 'Junior', characterId: 'emp_barber',
+      dailyWage: 80, stationRoom: 'barber_room', station: 'assist', prepSpeed: 0.15,
+    },
+    barber_receptionist: {
+      name: 'Nandi', characterId: 'emp_barber',
+      dailyWage: 90, stationRoom: 'barber_room', station: 'reception', takesOrders: true, orderPauseMult: 0.6, collectPauseMult: 0.6,
+    },
+    senior_barber: {
+      name: 'Bra Joe', characterId: 'emp_barber',
+      dailyWage: 190, stationRoom: 'barber_room', cooks: true, prepSpeed: 0.1,
+    },
+  },
+
+  kitchen: {
+    cookSpeed: 1,            // chair-time ticks a barber works off per tick
+    slotsPerCook: 1,         // one customer in the chair at a time
+    seated: true,            // work starts once the customer is in the chair
+  },
+
+  // minLevel: premises level the service is offered from. appeal: order
+  // weight for customers whose likes do not name it.
+  menu: [
+    { id: 'haircut',    name: 'Haircut',    spoken: 'a haircut',  price: 50, prepTicks: 31, needs: ['barber_chair', 'clippers'],
+      recipe: { blade: 1, neck_strip: 1 } },
+    { id: 'fade',       name: 'Fade',       spoken: 'a fade',     price: 70, prepTicks: 44, needs: ['barber_chair', 'clippers'],
+      recipe: { blade: 1, neck_strip: 1, clipper_spray: 1 } },
+    { id: 'beard_trim', name: 'Beard trim', spoken: 'a beard trim', price: 30, prepTicks: 19, needs: ['barber_chair', 'clippers'],
+      recipe: { blade: 1 } },
+    { id: 'kids_cut',   name: 'Kids cut',   spoken: 'a kids cut', price: 40, prepTicks: 25, needs: ['barber_chair', 'clippers'],
+      recipe: { neck_strip: 1 } },
+    { id: 'line_up',    name: 'Line-up',    spoken: 'a line-up',  price: 25, prepTicks: 13, needs: ['barber_chair', 'clippers'],
+      recipe: { blade: 1 } },
+    { id: 'hot_towel_shave', name: 'Hot towel shave', spoken: 'a hot towel shave', price: 65, prepTicks: 40, needs: ['barber_chair', 'hot_towel_cabinet'],
+      minLevel: 2, appeal: 1.1, recipe: { blade: 1, shave_cream: 1 } },
+    { id: 'hair_design', name: 'Fade with design', spoken: 'a fade with a design', price: 90, prepTicks: 56, needs: ['barber_chair', 'clippers'],
+      minLevel: 3, appeal: 1.2, recipe: { blade: 1, neck_strip: 1, clipper_spray: 1 } },
+    { id: 'dye_fade',   name: 'Colour and fade', spoken: 'a colour and fade', price: 130, prepTicks: 75, needs: ['barber_chair', 'clippers', 'colour_station'],
+      minLevel: 3, appeal: 0.8, recipe: { blade: 1, neck_strip: 1, hair_dye: 1 } },
+  ],
+
+  // Consumables (the engine's ingredients), per use.
+  ingredients: [
+    { id: 'blade',         name: 'Razor blade',             unitCost: 2.00,  storeCap: 200, reorderQty: 50 },
+    { id: 'neck_strip',    name: 'Neck strip',              unitCost: 0.50,  storeCap: 300, reorderQty: 100 },
+    { id: 'clipper_spray', name: 'Clipper spray (per use)', unitCost: 1.50,  storeCap: 150, reorderQty: 50 },
+    { id: 'shave_cream',   name: 'Shaving cream (per use)', unitCost: 3.00,  storeCap: 100, reorderQty: 30, minLevel: 2 },
+    { id: 'hair_dye',      name: 'Hair colour (per use)',   unitCost: 18.00, storeCap: 40,  reorderQty: 10, minLevel: 3 },
+  ],
+  lowStockFraction: 0.2,
+
+  customers: {
+    perDay: 20,              // arrival target at reputation 50; the chairs cap actual sales
+    reputationRef: 50,
+    maxVisitors: 12,         // most of them are walking to or from the street
+    walkSpeedMult: 2.7,
+    fadeTicks: 18,
+    patienceTicks: 800,      // people wait longer for a cut than for food
+    orderPauses: [16, 12],   // ticks: asking for the cut, the barber's reply
+    collectPause: 14,        // ticks to pay
+    maxSameCharacter: 2,
+    saleReputation: 0.3,
+    lostSaleReputation: 0.4,
+    // Only characters with a walk cycle. likes: chance weight per service.
+    roster: [
+      { characterId: 'cus_khaki_hat_floral', profile: 'grown man, regular cut', weight: 3, budget: [50, 120], items: [1, 2], patience: 1.2, speed: 0.9,
+        likes: { haircut: 3, beard_trim: 2, hot_towel_shave: 1.5 } },
+      { characterId: 'cus_construction_worker', profile: 'after work', weight: 2.5, budget: [40, 90], items: [1, 1], patience: 1, speed: 1,
+        likes: { haircut: 3, line_up: 1.5 } },
+      { characterId: 'cus_courier', profile: 'quick line-up', weight: 2, budget: [40, 110], items: [1, 2], patience: 0.8, speed: 1.2,
+        likes: { fade: 3, line_up: 2, hair_design: 1.5 } },
+      { characterId: 'cus_varsity_bucket_hat', profile: 'student', weight: 3, budget: [40, 100], items: [1, 1], patience: 0.9, speed: 1.1,
+        likes: { fade: 3, hair_design: 2, dye_fade: 1 } },
+      { characterId: 'cus_mother_child', profile: 'son\'s haircut', weight: 2, budget: [40, 80], items: [1, 1], patience: 1, speed: 0.85,
+        likes: { kids_cut: 4 } },
+      { characterId: 'cus_bucket_hat_rainbow', profile: 'weekend fresh cut', weight: 1.5, budget: [60, 160], items: [1, 2], patience: 1, speed: 1,
+        likes: { fade: 2, dye_fade: 2, beard_trim: 1 } },
+    ],
+    staticRoster: [],
+  },
+
+  strings: {
+    lowStock: '⚠️ Barber shop running low: {name}',
+    outOfStock: '❌ Barber shop out of {name}',
+    orderOk: 'Bought {qty} × {name} for {amount}',
+    reasons: {
+      unknown_ingredient: 'Unknown item',
+      invalid_quantity: 'Invalid quantity',
+      insufficient_funds: 'Not enough cash',
+      storeroom_full: 'Storeroom is full',
+    },
+    customerOrder: ['Heita! {items}, please.', 'Sawubona! Can I get {items}?', 'Howzit! Just {items} today.'],
+    cookReply: ['Sharp, {total}. Take a seat.', 'No stress, {total}. Sit down.', '{total}. You\'re next!'],
+    cashierReply: ['{total}. Your barber is coming.', 'Sharp, {total}. Have a seat.', '{total}, take a seat.'],
+    cookReady: ['Done! Looking sharp. 💈', 'Check the mirror!', 'Fresh! 🔥'],
+    handReady: ['Done!'],
+    customerCollect: ['Ngiyabonga! 😎', 'Sharp sharp!', 'Lekker cut!'],
+    customerNothing: ['No {items} today?', 'Eish, you don\'t do {items}?'],
+    cookSoldOut: ['Sorry, we\'re out of supplies for that.', 'Eish, can\'t do that one today.'],
+    customerQueue: ['Busy today!', 'Long wait for a cut.', 'I\'ll wait.'],
+    customerImpatient: ['Eish, too slow. 😤', 'I\'ll come back tomorrow.', 'Hayi... 😒'],
+    closed: ['Eish, closed.', 'They\'re closed today.'],
+  },
+};
+
 export const BUSINESSES = {
   spaza_shop: SPAZA_BUSINESS,
   kota_takeaway: KOTA_BUSINESS,
+  barber_shop: BARBER_BUSINESS,
 };
 
 // Every business's books (finance.js).

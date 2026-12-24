@@ -2,7 +2,7 @@
 // side by side, upgrades and premises levels unlocking places, who is
 // hired next, wages for a whole team, and v11 saves (src/business-registry.js,
 // src/payroll.js, src/save-format.js). Every business category is covered:
-// the spaza and Kota are playable; barber, car wash and salon are checked
+// the spaza, Kota and barber are playable; car wash and salon are checked
 // at configuration level until they can be opened.
 // Run: node tools/workforce-test.mjs
 // The live game (hiring, dismissing, moving, saving) is checked in the
@@ -150,15 +150,25 @@ test('kota restaurant: several cooks, cashiers, prep assistants and servers at o
 
 // ─── Service businesses (configuration) ─────────────────────
 
-test('barber: one barber per chair; the second chair adds one; assistants and receptionists too', () => {
+test('barber: one barber per chair; the second chair and bigger premises add chairs', () => {
   const base = { level: 1, owned: allEquipment(BARBER) };
   assert.equal(hireUntilFull(BARBER, 'barber', base).hired, 1);
   const more = { level: 1, owned: [...base.owned, 'second_chair', 'waiting_bench'] };
   let r = hireUntilFull(BARBER, 'barber', more);
   assert.equal(r.hired, 2);
   r = hireUntilFull(BARBER, 'barber_assistant', more, r.team);
-  r = hireUntilFull(BARBER, 'barber_receptionist', more, r.team);
-  assert.equal(r.team.length, 4);
+  assert.equal(r.hired, 1);
+  assert.equal(hireUntilFull(BARBER, 'barber_receptionist', more, r.team).reason, 'premises_level', 'reception from level 2');
+  const reception = { level: 2, owned: [...more.owned, 'reception_desk'] };
+  r = hireUntilFull(BARBER, 'barber', reception);
+  assert.equal(r.hired, 3, 'level 2 adds a third chair');
+  r = hireUntilFull(BARBER, 'barber_receptionist', reception, r.team);
+  assert.equal(r.hired, 1);
+  const lounge = { level: 3, owned: [...reception.owned, 'premium_clippers'] };
+  r = hireUntilFull(BARBER, 'barber', lounge);
+  assert.equal(r.hired, 4, 'the lounge has four chairs');
+  assert.equal(hireUntilFull(BARBER, 'senior_barber', lounge, r.team).reason, 'no_workstation', 'a senior barber needs a free chair');
+  assert.equal(hireUntilFull(BARBER, 'senior_barber', lounge).hired, 4);
   assert.equal(rows(BARBER, [], { level: 1, owned: ['barber_chair'] }).find(x => x.role.role === 'barber').reason, 'needs_equipment', 'no clippers, no barber');
 });
 
@@ -187,7 +197,7 @@ test('salon: one stylist per station; the second station adds one', () => {
 });
 
 test('service businesses cannot hire in the game yet', () => {
-  for (const entry of [BARBER, WASH, SALON]) {
+  for (const entry of [WASH, SALON]) {
     for (const x of hiringSlots(entry, null, [], { level: 1, owned: allEquipment(entry) })) {
       assert.equal(x.reason, 'not_playable', `${entry.id}/${x.role.role}`);
     }

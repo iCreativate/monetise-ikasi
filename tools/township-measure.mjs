@@ -5,7 +5,8 @@
 //  morning) and steps the real simulation at in-game speed 4. Prints each
 //  business's daily books: customers, revenue, cost of sales, running
 //  costs and net profit.
-//    node tools/township-measure.mjs [--days 10] [--business spaza|kota|both]
+//    node tools/township-measure.mjs [--days 10] [--business spaza|kota|both|barber]
+//  barber: the barber shop on its own, with one barber (docs/BARBER_BUSINESS.md).
 //  Needs Google Chrome and python3 (for the static server). Set CHROME to
 //  use another Chrome binary. Customer arrivals are random, so compare
 //  averages over several days, not single days.
@@ -112,7 +113,7 @@ const setup = await run(async (which) => {
   const equipAll = (id) => {
     for (const e of getCatalogEntry(id).equipment) O.buyEquipment(id, e.id);
   };
-  if (which !== 'kota') {
+  if (which !== 'kota' && which !== 'barber') {
     out.spazaBuy = O.buyBusiness('spaza_shop').ok;
     equipAll('spaza_shop');
     for (const p of B.getBusinessDef().products) B.orderProduct(p.id, p.reorderQty, { quiet: true });
@@ -120,7 +121,21 @@ const setup = await run(async (which) => {
     out.spazaOpen = O.openBusiness('spaza_shop').ok;
     out.cashAfterSpaza = Math.round(G.money);
   }
-  if (which !== 'spaza') {
+  if (which === 'barber') {
+    G.money += 30000;
+    out.injected += 30000;
+    G.world.plots.plot_barber = 'available';
+    const entry = getCatalogEntry('barber_shop');
+    const unlock = entry.unlock;
+    entry.unlock = {};
+    out.barberBuy = O.buyBusiness('barber_shop');
+    entry.unlock = unlock;
+    equipAll('barber_shop');
+    F.restockLowIngredients('barber_shop');
+    out.barberHire = O.hireStaff('barber_shop', 'barber').ok;
+    out.barberOpen = O.openBusiness('barber_shop');
+  }
+  if (which !== 'spaza' && which !== 'barber') {
     // The Kota's unlock and price are skipped: this run measures trading, not progression.
     const needed = 30000;
     G.money += needed;
@@ -200,9 +215,11 @@ for (let d = 0; d < DAYS; d++) {
   days.push(row);
   const s = row.spaza;
   const k = row.food.kota_takeaway;
+  const b = row.food.barber_shop;
   console.log(`day ${row.day}  cash R${row.cash}  reputation ${row.reputation} (off the books R${row.offBooks})` +
     (s ? `  spaza: ${s.paid}/${s.arrived} paid, rev R${s.revenue}, cogs R${s.cogs}, costs R${s.expenses}, net R${s.net}` : '') +
-    (k ? `  kota: ${k.sales} sales, rev R${k.revenue}, cogs R${k.cogs}, costs R${k.expenses}, net R${k.net}` : ''));
+    (k ? `  kota: ${k.sales} sales, rev R${k.revenue}, cogs R${k.cogs}, costs R${k.expenses}, net R${k.net}` : '') +
+    (b ? `  barber: ${b.sales} sales, rev R${b.revenue}, supplies R${b.cogs}, costs R${b.expenses}, net R${b.net}` : ''));
   if (row.gameOver) break;
 }
 
@@ -220,6 +237,12 @@ if (days[0]?.food.kota_takeaway) {
   console.log(`  kota:  ${avg(r => r.food.kota_takeaway.sales)} sales, ` +
     `revenue R${avg(r => r.food.kota_takeaway.revenue)}, net R${avg(r => r.food.kota_takeaway.net)}` +
     ` (customers so far: ${JSON.stringify({ served: k.served, lost: k.lost })})`);
+}
+if (days[0]?.food.barber_shop) {
+  const b = days.at(-1).food.barber_shop;
+  console.log(`  barber: ${avg(r => r.food.barber_shop.sales)} sales, ` +
+    `revenue R${avg(r => r.food.barber_shop.revenue)}, net R${avg(r => r.food.barber_shop.net)}` +
+    ` (customers so far: ${JSON.stringify({ served: b.served, lost: b.lost })})`);
 }
 console.log(`  cash off the books: R${avg(r => r.offBooks)}`);
 console.log(errors.length ? `\nconsole errors (${errors.length}):\n  ${[...new Set(errors)].join('\n  ')}` : '\nno console errors');

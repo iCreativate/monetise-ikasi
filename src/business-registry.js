@@ -30,6 +30,14 @@ export function getUpgrade(entry, upgradeId) {
   return entry?.upgrades?.find(u => u.id === upgradeId) || null;
 }
 
+// Business models whose sales are orders made by staff (kitchen.js, food.js):
+// food cooks dishes from ingredients; service performs services with consumables.
+export const ORDER_MODELS = ['food', 'service'];
+
+export function isOrderModel(model) {
+  return ORDER_MODELS.includes(model);
+}
+
 export function isUpgradeSupported(upgrade) {
   return Object.keys(upgrade.effects || {}).every(k => SUPPORTED_UPGRADE_EFFECTS.includes(k));
 }
@@ -41,7 +49,7 @@ export function isUpgradeSupported(upgrade) {
 export function applyUpgrades(baseDef, entry, upgradeIds) {
   const owned = (entry?.upgrades || []).filter(u => upgradeIds.includes(u.id));
   if (!baseDef || !owned.length) return baseDef;
-  if (baseDef.model === 'food') return applyFoodUpgrades(baseDef, owned);
+  if (isOrderModel(baseDef.model)) return applyFoodUpgrades(baseDef, owned);
   if (!baseDef.products) return baseDef;
   const def = { ...baseDef, products: baseDef.products.map(p => ({ ...p })) };
   for (const u of owned) {
@@ -55,8 +63,10 @@ export function applyUpgrades(baseDef, entry, upgradeIds) {
   return def;
 }
 
-// A food business: prepSlots adds orders each cook works on at once;
-// demandMult makes those menu items more popular with every customer.
+// A food or service business: prepSlots adds orders each cook works on
+// at once; demandMult makes those menu items more popular with every
+// customer; patienceMult lets customers wait longer; serviceSpeedMult
+// makes every order quicker to make.
 function applyFoodUpgrades(baseDef, owned) {
   const copy = (list) => (list || []).map(c => ({ ...c, likes: { ...c.likes } }));
   const def = {
@@ -67,6 +77,8 @@ function applyFoodUpgrades(baseDef, owned) {
   for (const u of owned) {
     const e = u.effects || {};
     if (e.prepSlots) def.kitchen.slotsPerCook = (def.kitchen.slotsPerCook || 1) + e.prepSlots;
+    if (e.patienceMult) def.customers.patienceTicks = Math.round(def.customers.patienceTicks * e.patienceMult);
+    if (e.serviceSpeedMult) def.kitchen.cookSpeed = (def.kitchen.cookSpeed || 1) * e.serviceSpeedMult;
     for (const [id, m] of Object.entries(e.demandMult || {})) {
       for (const c of [...def.customers.roster, ...def.customers.staticRoster]) if (c.likes[id]) c.likes[id] *= m;
     }

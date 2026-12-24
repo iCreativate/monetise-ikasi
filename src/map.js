@@ -51,6 +51,7 @@ export function getRoomDef(typeKey, themeKey = ACTIVE_INTERIOR_THEMES[typeKey]) 
       customerTiles: theme.customerTiles,
       browseTiles: theme.browseTiles,
       waitTiles: theme.waitTiles || null,
+      seatTiles: theme.seatTiles || null,
       staticCustomerTiles: theme.staticCustomerTiles || null,
       stations: theme.stations || null,
       walkableTiles: theme.walkableTiles || null,
@@ -75,7 +76,7 @@ export function placeRoom(typeKey, tx, ty, w, h, rot = 0, opts = {}) {
 
   const room = {
     id: nextRoomId++, typeKey, type: typeDef, x: tx, y: ty, w, h,
-    rotation: rot, furnitureList: [], workPositions: [], customerPositions: [], browsePositions: [], waitPositions: [],
+    rotation: rot, furnitureList: [], workPositions: [], customerPositions: [], browsePositions: [], waitPositions: [], seatPositions: [],
     constructionProgress: instant ? 1 : 0,
     constructionTime: buildTicks,
     constructionTick: instant ? buildTicks : 0,
@@ -102,7 +103,7 @@ export function rebuildRoom(room, { x, y, w, h, rot = 0, theme, renovate = false
   const typeDef = getRoomDef(room.typeKey, theme);
   Object.assign(room, {
     type: typeDef, x, y, w, h, rotation: rot,
-    furnitureList: [], workPositions: [], customerPositions: [], browsePositions: [], waitPositions: [],
+    furnitureList: [], workPositions: [], customerPositions: [], browsePositions: [], waitPositions: [], seatPositions: [],
   });
   const buildTicks = Math.round(80 + w * h * 3);
   room.constructionTime = buildTicks;
@@ -170,9 +171,10 @@ function layoutRoom(room) {
     }
   }
 
-  // Work, customer, browse and wait positions (rotate local offsets → absolute coords)
+  // Work, customer, browse, wait and seat positions (rotate local offsets → absolute coords)
   for (const [tiles, out] of [[typeDef.workTiles, room.workPositions], [typeDef.customerTiles, room.customerPositions],
-    [typeDef.browseTiles, room.browsePositions], [typeDef.waitTiles, room.waitPositions]]) {
+    [typeDef.browseTiles, room.browsePositions], [typeDef.waitTiles, room.waitPositions],
+    [typeDef.seatTiles, room.seatPositions]]) {
     if (!tiles) continue;
     for (const [lx, ly] of tiles) {
       const r = rotateOffset(lx, ly, origW, origH, rot);

@@ -356,8 +356,11 @@ export function pushWorldRenderables(list) {
   const colW = HW * z;
 
   for (const b of T.buildings) {
-    // Once the business owns its premises, the room's scene is drawn instead.
-    if (b.premisesOf && isSceneRoom(getPremisesRoom(b.premisesOf))) { lastGeom.delete(b.id); continue; }
+    // Once the business owns its premises, the room is drawn instead: its
+    // scene, or a procedural room when the business has no scene art. A
+    // scene room keeps the building until its pictures have loaded.
+    const own = b.premisesOf && getPremisesRoom(b.premisesOf);
+    if (own && (!own.type?.scene || isSceneRoom(own))) { lastGeom.delete(b.id); continue; }
     const g = buildingGeom(b, z, cam);
     if (!g) continue;
     if (g.dx + g.dw < 0 || g.dx > W || g.dy + g.dh < 0 || g.dy > H) continue;

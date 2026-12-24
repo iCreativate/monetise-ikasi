@@ -140,7 +140,7 @@ function build(view, entry) {
   if (def?.products) {
     view.append(section(S.products), el('div', 'mi-note', fill(S.spazaProducts, { n: def.products.length })));
   } else if (menu) {
-    view.append(section(S.menu), pairs(menu.map(p => [p.name, formatMoney(p.price)])).root);
+    view.append(section(entry.model === 'service' ? S.services : S.menu), pairs(menu.map(p => [p.name, formatMoney(p.price)])).root);
   } else {
     view.append(section(S.services), pairs(entry.services.map(x => [
       `${x.name} · ${fill(S.serviceTime, { minutes: x.minutes })}`, formatMoney(x.price),

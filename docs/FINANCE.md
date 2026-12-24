@@ -92,7 +92,7 @@ Rules are in `src/payroll.js` and `PAYROLL` in `src/business-config.js`.
 
 ## Service business ledger (step C)
 
-Pure accounting and capacity rules for planned service businesses (`barber_shop`, `car_wash`, `hair_salon`) live in `src/service-ledger.js`. They follow the exact same ledger contract as `inventory.js` (retail) and `kitchen.js` (food) — consumables bought at weighted average cost, services priced via `src/pricing.js`, capacity computed from `minutes` per service and active staff (`serviceCapacityPerDay`), and days closed via `closeLedgerDay` (`COST_LINES`, `maintenanceCents`, 30-day `history`). These businesses remain `status: 'planned'` until their art and service-queue runtime are added.
+Pure accounting and capacity rules for planned service businesses (`barber_shop`, `car_wash`, `hair_salon`) live in `src/service-ledger.js`. They follow the exact same ledger contract as `inventory.js` (retail) and `kitchen.js` (food) — consumables bought at weighted average cost, services priced via `src/pricing.js`, capacity computed from `minutes` per service and active staff (`serviceCapacityPerDay`), and days closed via `closeLedgerDay` (`COST_LINES`, `maintenanceCents`, 30-day `history`). The barber is now playable on the order engine instead (`docs/BARBER_BUSINESS.md`): its services are menu items and its consumables ingredients, so it keeps a kitchen ledger (`kind: 'food'`). The car wash and hair salon remain `status: 'planned'`.
 
 ## Not done yet
 

@@ -13,7 +13,7 @@ import { getRoomInstances } from '../map.js';
 import { G } from '../game.js';
 import { SCENES, SCENE_BASE_URL, sceneScale } from '../scene-config.js';
 import { getBusinessRecord, getBusinessStatus } from '../empire.js';
-import { getCatalogEntry } from '../business-registry.js';
+import { getCatalogEntry, isOrderModel } from '../business-registry.js';
 import { getBusinessDef } from '../business.js';
 
 let manifest = null;           // scenes.json "scenes", once loaded
@@ -56,7 +56,7 @@ export function sceneState(room) {
   const rec = id ? getBusinessRecord(id) : null;
   if (!rec || getBusinessStatus(id) === 'closed') return 'exterior';
   const entry = getCatalogEntry(id);
-  if (BUSINESSES[entry?.playableDef]?.model === 'food') return 'open';
+  if (isOrderModel(BUSINESSES[entry?.playableDef]?.model)) return 'open';
   const equipped = (entry?.equipment || []).every(e => rec.equipment.includes(e.id));
   const def = getBusinessDef();
   const ledger = G.business;

@@ -59,6 +59,8 @@ export const BUSINESS_CAST = {
       cus_construction_worker: 'adult man',
       cus_courier: 'young man',
       cus_varsity_bucket_hat: 'teen boy',
+      cus_mother_child: 'mother bringing her son',
+      cus_bucket_hat_rainbow: 'young man',
       cus_static_b1_man_bucket_hat: 'adult man',
       cus_static_b1_young_man_cap_tablet: 'young man',
       cus_static_b1_construction_worker: 'adult man',

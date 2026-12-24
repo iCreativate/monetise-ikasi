@@ -32,7 +32,7 @@ import { aiCeoTick, toggleAiCeo, enableAiCeo } from './ai-ceo.js';
 import { TOWNSHIP_WORLD } from './world-config.js';
 import { isTownshipEnabled, getTownshipPlan, buildTownshipMap, startTownship, updateWorld, selectWorld, getStartCamera, syncAllPremisesLayouts, staffArrivalPoint } from './world.js';
 import { SPAZA_BUSINESS, restoreBusiness } from './business.js';
-import { KOTA_BUSINESS } from './business-config.js';
+import { KOTA_BUSINESS, BARBER_BUSINESS } from './business-config.js';
 import { foodDef } from './food.js';
 import { NEW_GAME } from './new-game-config.js';
 import { readSavedGame, applySavedState, startSaving, discardSave } from './save.js';
@@ -598,11 +598,12 @@ function gameLoop(time) {
 loadCharacterLibrary().then(ok => {
   if (!ok) return;
   const kotaStaff = Object.values(KOTA_BUSINESS.staff);
-  characterLibrary.preload([SPAZA_BUSINESS.assistant.characterId, ...kotaStaff.map(s => s.characterId).filter(Boolean)]);
+  const barberStaff = Object.values(BARBER_BUSINESS.staff);
+  characterLibrary.preload([SPAZA_BUSINESS.assistant.characterId, ...[...kotaStaff, ...barberStaff].map(s => s.characterId).filter(Boolean)]);
   // Cast members with a walk cycle walk in from the pavement before taking their post.
   characterLibrary.preload(kotaStaff.flatMap(s => (s.cast || []).map(c => c.characterId)), ['static', 'walk']);
   // Customers only ever walk or stand on their own neutral walk frame.
-  characterLibrary.preload([...SPAZA_BUSINESS.customers.roster, ...KOTA_BUSINESS.customers.roster].map(r => r.characterId), ['walk']);
+  characterLibrary.preload([...SPAZA_BUSINESS.customers.roster, ...KOTA_BUSINESS.customers.roster, ...BARBER_BUSINESS.customers.roster].map(r => r.characterId), ['walk']);
   characterLibrary.preload(KOTA_BUSINESS.customers.staticRoster.map(r => r.characterId), ['static']);
 });
 // A saved township game skips the welcome and picker: the save is applied

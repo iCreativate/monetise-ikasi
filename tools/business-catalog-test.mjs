@@ -39,9 +39,9 @@ test('businesses follow the approved order', () => {
   assert.deepEqual(getCatalog().map(b => b.order), [1, 2, 3, 4, 5]);
 });
 
-const PLAYABLE = ['spaza_shop', 'kota_takeaway'];
+const PLAYABLE = ['spaza_shop', 'kota_takeaway', 'barber_shop'];
 
-test('the spaza and the kota shop are playable; the rest are configuration only', () => {
+test('the spaza, kota shop and barber are playable; the rest are configuration only', () => {
   for (const b of BUSINESS_CATALOG) {
     if (PLAYABLE.includes(b.id)) {
       assert.ok(isPlayable(b), b.id);
@@ -214,7 +214,7 @@ test('upgrade checks: order, money, ownership, future businesses', () => {
   assert.equal(upgradeCheck(SPAZA, 'gold_till', facts([], 5000)).reason, 'unknown');
   assert.equal(upgradeCheck(SPAZA, 'storeroom_racks', facts([], 5000, false)).reason, 'not_owned_business');
   assert.equal(upgradeCheck(byId('kota_takeaway'), 'second_fryer', facts([], 1e6)).ok, true);
-  const future = byId('barber_shop');
+  const future = byId('car_wash');
   assert.equal(upgradeCheck(future, future.upgrades[0].id, facts([], 1e6)).reason, 'not_supported');
 });
 
@@ -229,9 +229,10 @@ test('requirements report progress for each condition', () => {
 
 test('future businesses stay coming soon even when every requirement is met', () => {
   const rich = { totalRevenue: 1e9, level: 99, owns: () => true, plotStatus: () => 'available' };
-  const barber = opportunityState(byId('barber_shop'), { ...rich, owns: (id) => id !== 'barber_shop' });
-  assert.equal(barber.state, 'coming_soon');
-  assert.equal(barber.requirements.met, true);
+  const wash = opportunityState(byId('car_wash'), { ...rich, owns: (id) => id !== 'car_wash' });
+  assert.equal(wash.state, 'coming_soon');
+  assert.equal(wash.requirements.met, true);
+  assert.equal(opportunityState(byId('barber_shop'), { ...rich, owns: (id) => id !== 'barber_shop' }).state, 'ready');
   assert.equal(opportunityState(byId('kota_takeaway'), { ...rich, owns: (id) => id === 'spaza_shop' }).state, 'ready');
   assert.equal(opportunityState(SPAZA, rich).state, 'owned');
   for (const id of APPROVED_ORDER.filter(x => !PLAYABLE.includes(x))) {
@@ -268,8 +269,8 @@ test('hiring: workstations set capacity, future businesses cannot hire', () => {
   assert.equal(noFryer.reason, 'no_workstation', 'a cook needs a fryer or griddle');
   const [cook] = hiringSlots(KOTA, BUSINESSES.kota_takeaway, [thandi], { level: 1, owned: ['deep_fryer'] });
   assert.equal(cook.reason, 'open');
-  const [barber] = hiringSlots(byId('barber_shop'), null, []);
-  assert.equal(barber.reason, 'not_playable');
+  const [wash] = hiringSlots(byId('car_wash'), null, []);
+  assert.equal(wash.reason, 'not_playable');
 });
 
 console.log(results.join('\n'));

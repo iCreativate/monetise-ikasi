@@ -237,6 +237,100 @@ export const INTERIOR_THEMES = {
     customerTiles: [[4, 2], [4, 4], [4, 3]],
     browseTiles: [[1, 1], [3, 1], [1, 2], [1, 4], [2, 3], [3, 3], [1, 5], [3, 5]],
   },
+
+  // Barber shop stages (docs/BARBER_BUSINESS.md). No barber interior art
+  // has been supplied, so these are drawn procedurally: a shelf stands in
+  // for each mirror station, a chair for each barber chair, a couch for the
+  // waiting bench and a till for the reception desk.
+  //   seatTiles:     the chairs a customer sits in while being served
+  //                  (food-customer.js); one per chair the stage has room for
+  //   customerTiles: where a customer stands to book in and pay
+  //   workTiles:     beside each chair, where the barbers stand
+  // Room-local 6 x 6, the door on the front (ly 5).
+  barber_1: {
+    room: 'barber_room',
+    floorPattern: 'tile',
+    floorBase: [92, 88, 84],
+    wallBase: [96, 110, 124],
+    furniture: [
+      { type: 'shelf', lx: 1, ly: 0, role: 'mirror_station' },
+      { type: 'shelf', lx: 3, ly: 0, role: 'mirror_station' },
+      { type: 'plant', lx: 4, ly: 0 },
+      { type: 'chair', lx: 1, ly: 1, role: 'barber_chair' },
+      { type: 'chair', lx: 3, ly: 1, role: 'barber_chair' },
+      { type: 'shelf', lx: 0, ly: 2, role: 'sterilizer' },
+      { type: 'couch', lx: 0, ly: 4, role: 'waiting_bench' },
+    ],
+    doors: [[4, 5, 'bottom']],
+    workTiles: [[2, 1], [4, 1]],
+    seatTiles: [[1, 1], [3, 1]],
+    customerTiles: [[3, 3], [2, 3]],
+    waitTiles: [[1, 4], [2, 4], [3, 4], [1, 3]],
+    browseTiles: [],
+    stations: { assist: [1, 2] },
+  },
+
+  // With a reception desk: three chairs, a till and a longer bench.
+  // Room-local 8 x 7, the door on the front (ly 6).
+  barber_2: {
+    room: 'barber_room',
+    floorPattern: 'tile',
+    floorBase: [96, 90, 84],
+    wallBase: [96, 110, 124],
+    furniture: [
+      { type: 'shelf', lx: 1, ly: 0, role: 'mirror_station' },
+      { type: 'shelf', lx: 3, ly: 0, role: 'mirror_station' },
+      { type: 'shelf', lx: 5, ly: 0, role: 'mirror_station' },
+      { type: 'plant', lx: 7, ly: 0 },
+      { type: 'chair', lx: 1, ly: 1, role: 'barber_chair' },
+      { type: 'chair', lx: 3, ly: 1, role: 'barber_chair' },
+      { type: 'chair', lx: 5, ly: 1, role: 'barber_chair' },
+      { type: 'shelf', lx: 0, ly: 2, role: 'sterilizer' },
+      { type: 'register', lx: 5, ly: 3, role: 'payment_point' },
+      { type: 'couch', lx: 0, ly: 4, role: 'waiting_bench' },
+      { type: 'couch', lx: 0, ly: 5, role: 'waiting_bench' },
+    ],
+    doors: [[4, 6, 'bottom']],
+    workTiles: [[2, 1], [4, 1], [6, 1]],
+    seatTiles: [[1, 1], [3, 1], [5, 1]],
+    customerTiles: [[5, 4], [6, 4]],
+    waitTiles: [[1, 4], [1, 5], [2, 5], [2, 4], [1, 3], [3, 5]],
+    browseTiles: [],
+    stations: { assist: [1, 2], reception: [6, 2] },
+  },
+
+  // Barber lounge: four chairs, a TV for the waiting customers and a
+  // bigger reception. Room-local 8 x 8, the door on the front (ly 7).
+  barber_3: {
+    room: 'barber_room',
+    floorPattern: 'wood',
+    floorBase: [92, 78, 64],
+    wallBase: [70, 84, 104],
+    furniture: [
+      { type: 'shelf', lx: 1, ly: 0, role: 'mirror_station' },
+      { type: 'bigtv', lx: 4, ly: 0 },
+      { type: 'shelf', lx: 3, ly: 0, role: 'mirror_station' },
+      { type: 'shelf', lx: 5, ly: 0, role: 'mirror_station' },
+      { type: 'plant', lx: 6, ly: 0 },
+      { type: 'chair', lx: 1, ly: 1, role: 'barber_chair' },
+      { type: 'chair', lx: 3, ly: 1, role: 'barber_chair' },
+      { type: 'chair', lx: 5, ly: 1, role: 'barber_chair' },
+      { type: 'shelf', lx: 0, ly: 1, role: 'sterilizer' },
+      { type: 'shelf', lx: 0, ly: 3, role: 'mirror_station' },
+      { type: 'chair', lx: 1, ly: 3, role: 'barber_chair' },
+      { type: 'register', lx: 5, ly: 4, role: 'payment_point' },
+      { type: 'couch', lx: 0, ly: 5, role: 'waiting_bench' },
+      { type: 'couch', lx: 0, ly: 6, role: 'waiting_bench' },
+      { type: 'table', lx: 2, ly: 6 },
+    ],
+    doors: [[4, 7, 'bottom']],
+    workTiles: [[2, 1], [4, 1], [6, 1], [2, 3]],
+    seatTiles: [[1, 1], [3, 1], [5, 1], [1, 3]],
+    customerTiles: [[5, 5], [6, 5]],
+    waitTiles: [[1, 5], [1, 6], [2, 5], [3, 5], [3, 6], [1, 4]],
+    browseTiles: [],
+    stations: { assist: [1, 2], reception: [6, 3] },
+  },
 };
 
 // Which theme each room type uses. Remove an entry to restore the original
