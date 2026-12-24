@@ -220,10 +220,26 @@ const LOST_REASONS = ['nothing', 'too_dear', 'just_looking', 'walk_out', 'impati
 const count = (x) => (Number.isFinite(x) && x > 0 ? Math.floor(x) : 0);
 const cents = (x) => (Number.isFinite(x) ? Math.round(x) : 0);
 
+// Lost sales by reason (today.lostBy); only known reasons, counts only.
+function cleanLostBy(raw, reasons) {
+  if (!isObj(raw)) return null;
+  const out = {};
+  for (const k of reasons) if (count(raw[k]) > 0) out[k] = count(raw[k]);
+  return out;
+}
+
 function cleanDay(d) {
   const out = {};
   for (const k of DAY_FIELDS) out[k] = k.endsWith('Cents') ? cents(d?.[k]) : count(d?.[k]);
+  const lostBy = cleanLostBy(d?.lostBy, LOST_REASONS);
+  if (lostBy) out.lostBy = lostBy;
   return out;
+}
+
+// What a business could not pay at its day close (distress.js noteUnpaid).
+function cleanUnpaid(u) {
+  if (!isObj(u)) return null;
+  return { billsCents: Math.max(0, cents(u.billsCents)), owedCents: Math.max(0, cents(u.owedCents)), wagesUnpaid: u.wagesUnpaid === true };
 }
 
 // Operating cost lines (inventory.js COST_LINES); null when the day was
@@ -250,10 +266,13 @@ function cleanHistory(h) {
 
 function cleanClosedDay(y, clean) {
   if (!isObj(y)) return null;
-  return {
+  const out = {
     ...clean(y), costs: cleanCosts(y.costs),
     expensesCents: cents(y.expensesCents), grossCents: cents(y.grossCents), netCents: cents(y.netCents),
   };
+  const unpaid = cleanUnpaid(y.unpaid);
+  if (unpaid) out.unpaid = unpaid;
+  return out;
 }
 
 // Condition (0-100) of owned equipment only; missing means 100.
@@ -415,6 +434,8 @@ const FOOD_LOST_REASONS = ['out_of_stock', 'budget', 'not_on_menu', 'impatient',
 function cleanFoodDay(d) {
   const out = {};
   for (const k of FOOD_DAY_FIELDS) out[k] = k.endsWith('Cents') ? cents(d?.[k]) : count(d?.[k]);
+  const lostBy = cleanLostBy(d?.lostBy, FOOD_LOST_REASONS);
+  if (lostBy) out.lostBy = lostBy;
   return out;
 }
 

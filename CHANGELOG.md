@@ -311,6 +311,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - **Stock warns early:** every product and ingredient shows how many days it lasts at your average sales, and perishables warn how many may spoil before they sell. The order view shows both after the order, so an order too big to sell in time shows before you pay.
 - Every number is labelled as an estimate; actual results come from the day close. `docs/DECISIONS.md`.
 - **Tests:** `tools/forecast-test.mjs` (10) and `tools/decisions-check.mjs` (headless Chrome). Service worker cache bumped to v0.39.
+
+### End-of-day report
+- **Day N report:** at each day close a toast gives the day's net across your businesses, and **Businesses → Day N report** shows each business's actual results: takings, cost of goods and gross, the running costs paid line by line, net profit, customers served and lost, waste, maintenance, then totals and cash.
+- **Why sales were lost:** lost sales are counted by reason for the day (out of stock, too dear, over budget, waited too long, not on the menu, just looking), each with what to do about it.
+- **What went unpaid:** bills that could not be paid that day, what the business owes in total, and unpaid wages, with a note that unpaid bills are not in net profit.
+- Saves keep the day's lost reasons and the unpaid note (optional fields, no version change). `docs/FINANCE.md`.
+- **Tests:** `tools/day-report-test.mjs` (7) and `tools/day-report-check.mjs` (headless Chrome). Service worker cache bumped to v0.40.
 - `tools/township-measure.mjs --business barber` takes `--level`, `--staff` and `--verbose` (visitor states and room tiles). Service worker cache bumped to v0.36.
 
 ### Fixed

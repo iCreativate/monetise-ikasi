@@ -281,6 +281,14 @@ export function sellBasket(def, ledger, wallet, txId, items) {
   return { ok: true, txId, revenueCents, cogsCents, units, lines };
 }
 
+// Today's lost sales by why the customer left (today.lostBy), for the day
+// report. Shared by shop and kitchen ledgers.
+export function countLostReason(ledger, reason) {
+  if (!ledger?.today || !reason) return;
+  const by = ledger.today.lostBy || (ledger.today.lostBy = {});
+  by[reason] = (by[reason] || 0) + 1;
+}
+
 export function recordLostSale(ledger) {
   ledger.today.lostSales++;
   ledger.lifetime.lostSales++;

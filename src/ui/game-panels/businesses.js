@@ -9,7 +9,7 @@
 import { G } from '../../game.js';
 import { GAME_UI } from '../../ui-config.js';
 import { formatCents } from '../../business.js';
-import { getOpportunities, getPortfolio, plotDef, plotStatus } from '../../empire.js';
+import { getOpportunities, getPortfolio, plotDef, plotStatus, ledgerFor } from '../../empire.js';
 import { purchasePrice, startupCost } from '../../business-registry.js';
 import { formatMoney } from '../../format.js';
 import {
@@ -19,6 +19,7 @@ import { businessArt, requirementLabel, STATE_TONE, STATUS_TONE } from './opport
 import { openPanel } from '../sheet.js';
 import { distressState } from '../../distress.js';
 import { arrearsLine, loanLine, confirmPayArrears, confirmRepayLoan, openLoanDialog, money, payLabel } from './distress-ui.js';
+import { openDayReport } from './day-report-ui.js';
 
 const S = GAME_UI.strings.businesses;
 const D = GAME_UI.strings.distress;
@@ -86,6 +87,11 @@ function mount(view) {
   r.borrowBtn = button(D.borrow, { variant: 'cream', small: true, onClick: openLoanDialog });
   r.loanRow.append(r.loanText, r.repayBtn, r.borrowBtn);
   view.append(r.bankruptRow, r.arrearsRoot, r.loanRow);
+
+  r.reportRow = el('div', 'mi-actions');
+  r.reportBtn = button('', { variant: 'cream', small: true, iconSrc: A.cashStack, onClick: openDayReport });
+  r.reportRow.append(r.reportBtn);
+  view.append(r.reportRow);
 
   view.append(section(S.portfolio));
   r.none = el('div', 'mi-note', S.noBusinesses);
@@ -170,6 +176,9 @@ function refresh() {
   setText(r.stats.staff, G.agents.filter(a => a.roleKey !== 'ceo').length);
 
   refreshDistress(rows);
+  const closed = rows.some(x => ledgerFor(x.id)?.yesterday);
+  r.reportRow.hidden = !closed;
+  if (closed) r.reportBtn.setLabel(fill(GAME_UI.strings.dayReport.button, { day: G.day - 1 }));
 
   r.none.hidden = rows.length > 0;
   const sig = rows.map(x => x.id).join('|');

@@ -74,6 +74,7 @@ index.html → src/main.js → all modules
 | Entities | `src/agent.js`, `src/visitor.js`, `src/project.js`, `src/recruitment.js` | Agent/visitor FSMs; projects are multi-phase work items. |
 | Rendering | `src/renderer/*` | Procedural Canvas 2D: floor → expansions → walls → depth-sorted (furniture/agents/visitors by `x+y`) → front walls → effects → ghost. A room whose theme names a `scene` is drawn from cut-away art instead (`renderer/scene.js`, `src/scene-config.js`), with the people inside drawn between the picture and its front. |
 | Decisions | `src/forecast.js`, `src/decisions.js`, `src/ui/game-panels/decision-ui.js` | Labelled estimates before hiring, buying, pricing and ordering stock: payroll and running costs, cash cover, days of stock left, spoilage, gross and footfall at a price. See `docs/DECISIONS.md`. |
+| Day report | `src/day-report-rules.js`, `src/day-report.js`, `src/ui/game-panels/day-report-ui.js` | Actual results of the last day close per business: books, lost sales by reason (`today.lostBy`), waste, maintenance and what went unpaid (`today.unpaid`, written by `closeTownshipDay`). See `docs/FINANCE.md`. |
 | UI | `index.html` (CSS + DOM), `src/ui/*`, `styles/game-ui.css` | Canvas + DOM overlays; panels are HTML positioned over canvas. Township runs use the game UI (`src/ui/game-ui.js`, `docs/GAME_UI.md`); copy and art paths in `src/ui-config.js`. |
 | Audio | `src/audio.js` (MP3 BGM), `src/sfx.js` (Web Audio procedural SFX) | |
 | PWA | `sw.js`, `manifest.json` | SW is **disabled on localhost**; production is cache-first. |

@@ -11,7 +11,7 @@ import { GAME_UI } from './ui-config.js';
 import { DISTRESS } from './business-config.js';
 import { allCostLines } from './finance.js';
 import { getCatalogEntry } from './business-registry.js';
-import { ownedBusinessIds, getBusinessRecord, staffOf, logTransaction, isOperational } from './empire.js';
+import { ownedBusinessIds, getBusinessRecord, staffOf, logTransaction, isOperational, ledgerFor } from './empire.js';
 import { removeStaff } from './business.js';
 import { recordVacancy } from './automation.js';
 import { toCents, fromCents } from './inventory.js';
@@ -133,6 +133,18 @@ export function closeTownshipDay(cashCents, day) {
   });
   G.empire.distress.bankruptDays = b.days;
   if (b.atRisk && !b.bankrupt) notices.push({ text: fill(D().bankruptWarnToast, { amount: money(owedAll), days: b.daysLeft }), kind: 'error' });
+
+  // Every ledger closes right after this (live and away), so what went
+  // unpaid rides on the open day into ledger.yesterday for the day report.
+  for (const id of ids) {
+    const t = ledgerFor(id)?.today;
+    if (!t) continue;
+    t.unpaid = {
+      billsCents: s.newArrearsCents[id] || 0,
+      owedCents: businessArrearsCents(id),
+      wagesUnpaid: s.unpaidBusinesses.includes(id),
+    };
+  }
 
   return {
     chargeCents: cashCents - cash,

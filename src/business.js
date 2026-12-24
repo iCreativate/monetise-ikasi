@@ -11,7 +11,7 @@ import { ECONOMY, CURRENCY_SYMBOL } from './config.js';
 import { SPAZA_BUSINESS, FINANCE } from './business-config.js';
 import {
   toCents, fromCents, createLedger, emptyCosts, purchaseStock, affordableQty, restockAll,
-  restockShelf, neediestShelf, newTxId, sellBasket, recordLostSale, closeDay,
+  restockShelf, neediestShelf, newTxId, sellBasket, recordLostSale, countLostReason, closeDay,
   inventoryValueCents, stockStatus, lowStockProducts, storeroomSpace,
 } from './inventory.js';
 import { Agent } from './agent.js';
@@ -440,6 +440,7 @@ export function finishCustomerVisit(v) {
   const reason = v.leftReason || 'impatient';
   const stats = G.business.customerStats;
   if (stats && reason in stats.lost) stats.lost[reason]++;
+  countLostReason(G.business, reason);
   // Only an empty shelf is the shop's fault in the customer's eyes.
   if (reason === 'nothing') {
     G.reputation = Math.max(0, G.reputation - def.customers.lostSaleReputation);

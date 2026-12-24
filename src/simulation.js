@@ -43,6 +43,7 @@ import { emptyCosts, toCents, fromCents } from './inventory.js';
 import { lowCashWarning } from './payroll.js';
 import { runAutomation } from './automation.js';
 import { closeTownshipDay } from './distress.js';
+import { announceDayReport } from './day-report.js';
 import { GAME_UI } from './ui-config.js';
 import { formatMoney } from './format.js';
 
@@ -350,6 +351,7 @@ function processDayCycle(dt) {
       wearAllEquipment();
       dayCogs = closeFoodDays(bookedLines, G.day - 1).cogs
         + closeBusinessDay(G.business ? bookedLines[G.business.businessId] || emptyCosts() : 0, G.day - 1);
+      announceDayReport();
       const nextDaily = calculateDailyCosts();
       const warn = lowCashWarning(toCents(G.money), toCents(nextDaily));
       if (warn.low) {

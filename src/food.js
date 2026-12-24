@@ -14,7 +14,7 @@
 import { G } from './game.js';
 import { ECONOMY } from './config.js';
 import { BUSINESSES, FINANCE } from './business-config.js';
-import { toCents, fromCents } from './inventory.js';
+import { toCents, fromCents, countLostReason } from './inventory.js';
 import { businessCostLines, todayCostLines, allCostLines, costTotalCents } from './finance.js';
 import { workingFittings, brokenEquipment, cookingSlow } from './equipment.js';
 import { spoilFoodLedger } from './spoilage.js';
@@ -278,6 +278,7 @@ export function loseSale(id, reason) {
   if (!def || !L) return;
   recordLostSale(L);
   if (L.customerStats?.lost && reason in L.customerStats.lost) L.customerStats.lost[reason]++;
+  countLostReason(L, reason);
   G.reputation = Math.max(0, G.reputation - def.customers.lostSaleReputation);
 }
 
