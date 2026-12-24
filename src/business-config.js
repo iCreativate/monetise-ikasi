@@ -642,6 +642,11 @@ export const DISTRESS = {
     lateFeeShare: 0.05,      // of the instalment, when it cannot be collected in full
     minLateFeeCents: 2000,
   },
+  // Selling back to raise cash, only by the player's choice.
+  resale: {
+    stockShare: 0.6,         // non-perishable stock back to the wholesaler: 60% of what it cost
+    equipmentShare: 0.4,     // equipment: 40% of its price, scaled by its condition
+  },
 };
 
 // Workforce (workforce.js, docs/WORKFORCE.md). When a role's own names are

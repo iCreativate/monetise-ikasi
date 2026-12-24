@@ -220,13 +220,16 @@ export function reassignStaff(agentId, toBusinessId, roleKey) {
   return { ok: true, agent, role: check.role };
 }
 
-// reason: not_owned_business | not_ready | open
+// reason: not_owned_business | not_ready | open | arrears | needs_equipment (sold back)
 export function checkOpen(id) {
   const status = getBusinessStatus(id);
   if (status === 'available') return { ok: false, reason: 'not_owned_business' };
   if (status === 'operational') return { ok: false, reason: 'open' };
   if (status === 'closed' && getBusinessRecord(id)?.closedFor === 'arrears') return { ok: false, reason: 'arrears' };
-  if (status === 'closed') return { ok: true };
+  if (status === 'closed') {
+    const missing = getSetup(id)?.steps.filter(s => s.type === 'equipment' && !s.done) || [];
+    return missing.length ? { ok: false, reason: 'needs_equipment', missing } : { ok: true };
+  }
   if (status !== 'ready_to_open') return { ok: false, reason: 'not_ready', setup: getSetup(id) };
   return { ok: true };
 }

@@ -556,6 +556,31 @@ export const GAME_UI = {
       },
     },
 
+    resale: {
+      sellButton: 'Sell {amount}',
+      sellTitle: 'Sell the {item}?',
+      sellBody: 'You get {amount}: {share}% of its {price} price at {pct}% condition.',
+      sellClosesBody: '{business} needs it to trade, so it closes until you buy a new one for {price}.',
+      sold: 'Sold the {item} for {amount}.',
+      missingTag: 'Sold',
+      buyButton: 'Buy {amount}',
+      stockButton: 'Sell stock back',
+      stockTitle: 'Sell stock back',
+      stockIntro: 'The wholesaler takes back unopened stock that does not spoil at {share}% of what you paid. Tap an item to leave it out.',
+      stockRow: '{name}: {units} × · {amount} (cost {cost})',
+      stockTotal: 'You get {amount} for stock that cost {cost}. The {loss} difference is a loss in cost of goods.',
+      stockNone: 'Nothing to sell back. Only unopened stock that does not spoil can go back to the wholesaler.',
+      stockConfirm: 'Sell',
+      stockSold: 'Sold {units} units back for {amount}.',
+      needsEquipment: 'Buy back the {items} to reopen.',
+      ok: 'OK',
+      reasons: {
+        not_owned: 'You do not own this business.',
+        not_owned_equipment: 'You do not own that equipment.',
+        nothing_to_sell: 'Nothing selected to sell.',
+      },
+    },
+
     inventory: {
       title: 'Inventory',
       subtitle: 'Shelves, storeroom and ordering',

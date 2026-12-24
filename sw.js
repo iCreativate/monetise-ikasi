@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v0.37';
+const CACHE_VERSION = 'v0.38';
 
 const PRECACHE_URLS = [
   './',
@@ -38,6 +38,8 @@ const PRECACHE_URLS = [
   './src/payroll.js',
   './src/distress-rules.js',
   './src/distress.js',
+  './src/resale-rules.js',
+  './src/resale.js',
   './src/service-ledger.js',
   './src/automation-rules.js',
   './src/automation.js',
@@ -99,6 +101,7 @@ const PRECACHE_URLS = [
   './src/ui/game-panels/businesses.js',
   './src/ui/game-panels/business.js',
   './src/ui/game-panels/distress-ui.js',
+  './src/ui/game-panels/resale-ui.js',
   './src/ui/game-panels/inventory.js',
   './src/ui/game-panels/kitchen.js',
   './src/ui/game-panels/price-control.js',

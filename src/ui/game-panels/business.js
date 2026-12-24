@@ -15,7 +15,7 @@ import { getPortfolio, checkPremisesUpgrade } from '../../empire.js';
 import { businessHistory, COST_LINES } from '../../finance.js';
 import { FINANCE } from '../../business-config.js';
 import {
-  buyEquipment, checkEquipmentPurchase, hireStaff, checkHire, openBusiness, closeBusiness, upgradePremises,
+  buyEquipment, checkEquipmentPurchase, hireStaff, checkHire, openBusiness, closeBusiness, upgradePremises, checkOpen,
 } from '../../ownership.js';
 import { equipmentList, checkService, serviceEquipment } from '../../equipment.js';
 import { lowCashWarning } from '../../payroll.js';
@@ -30,6 +30,8 @@ import { businessArt, STATUS_TONE } from './opportunity.js';
 import { openPanel } from '../sheet.js';
 import { focusTiles } from './focus.js';
 import { arrearsLine, confirmPayArrears, payLabel } from './distress-ui.js';
+import { confirmSellEquipment, openSellStockDialog } from './resale-ui.js';
+import { checkSellEquipment } from '../../resale.js';
 
 const S = GAME_UI.strings.business;
 const B = GAME_UI.strings.businesses;
@@ -157,6 +159,7 @@ function build(view, entry) {
     r.lowText,
     button(r.service ? S.servicesButton : r.food ? S.kitchenButton : B.manageStock, { variant: 'orange', small: true, onClick: openStock }),
     button(B.viewShop, { variant: 'cream', small: true, onClick: () => focusTiles(plot) }),
+    button(GAME_UI.strings.resale.stockButton, { variant: 'cream', small: true, onClick: () => openSellStockDialog(r.id) }),
   );
   r.alertRow = alertRow;
   r.tradeRoot.append(alertRow);
@@ -221,6 +224,13 @@ function build(view, entry) {
       const btn = button('', {
         variant: 'orange', small: true,
         onClick: async () => {
+          // A sold item is bought again from the same button.
+          if (!getPortfolio().find(x => x.id === r.id)?.record.equipment.includes(eq.id)) {
+            const res = buyEquipment(r.id, eq.id);
+            if (res.ok) showToast(fill(S.equipmentBought, { name: res.equipment.name, amount: formatMoney(res.equipment.cost) }));
+            else reportShortfall(res);
+            return;
+          }
           const check = checkService(r.id, eq.id);
           if (!check.ok) { reportShortfall(check); return; }
           const amount = formatCents(check.costCents);
@@ -236,9 +246,10 @@ function build(view, entry) {
           else reportShortfall(res);
         },
       });
-      c.tail.append(tag, btn);
+      const sell = button('', { variant: 'cream', small: true, onClick: () => confirmSellEquipment(r.id, eq.id) });
+      c.tail.append(tag, btn, sell);
       r.equipRoot.append(c.root);
-      r.equipRows[eq.id] = { c, bar, tag, btn };
+      r.equipRows[eq.id] = { c, bar, tag, btn, sell };
     }
   }
   r.tradeRoot.append(r.equipRoot);
@@ -434,12 +445,23 @@ const BAR_TONE = { good: 'green', worn: 'orange', broken: 'red' };
 
 function refreshEquipment() {
   const list = equipmentList(r.id);
-  r.equipRoot.hidden = list.length === 0;
   const byId = new Map(list.map(x => [x.id, x]));
+  const R = GAME_UI.strings.resale;
   for (const [id, row] of Object.entries(r.equipRows)) {
     const item = byId.get(id);
-    row.c.root.hidden = !item;
-    if (!item) continue;
+    row.bar.root.hidden = !item;
+    row.sell.hidden = !item;
+    if (!item) {
+      // Sold back: the card stays so it can be bought again.
+      const eq = getCatalogEntry(r.id)?.equipment?.find(e => e.id === id);
+      row.tag.setTone('bad');
+      setText(row.tag, R.missingTag);
+      row.btn.disabled = G.money < (eq?.cost || 0);
+      row.btn.setLabel(fill(R.buyButton, { amount: formatMoney(eq?.cost || 0) }));
+      continue;
+    }
+    const sale = checkSellEquipment(r.id, id);
+    row.sell.setLabel(fill(R.sellButton, { amount: formatCents(sale.valueCents || 0) }));
     const pct = Math.round(item.condition);
     row.bar.tone(BAR_TONE[item.status]);
     row.bar.set(item.condition / 100, fill(E.condition, { pct }));
@@ -502,12 +524,15 @@ function refresh() {
   r.closedNote.hidden = p.status !== 'closed' || byLandlord;
   r.closeBtn.hidden = p.status !== 'operational';
 
-  const canOpen = p.status === 'ready_to_open' || (p.status === 'closed' && !byLandlord);
+  const open = checkOpen(r.id);
+  const canOpen = open.ok;
   r.openBtn.hidden = p.status === 'operational';
   r.openBtn.disabled = !canOpen;
   r.openBtn.setLabel(p.status === 'closed' ? S.reopenButton : S.openButton);
   r.openReason.hidden = canOpen || p.status === 'operational';
-  setText(r.openReason, byLandlord ? GAME_UI.strings.distress.reopenAfterPaying : S.notReady);
+  setText(r.openReason, byLandlord ? GAME_UI.strings.distress.reopenAfterPaying
+    : open.reason === 'needs_equipment' ? fill(GAME_UI.strings.resale.needsEquipment, { items: open.missing.map(s => s.name.toLowerCase()).join(', ') })
+    : S.notReady);
 
   setText(r.cap.purchase, formatCents(p.capital.purchaseCents));
   setText(r.cap.setup, formatCents(p.capital.setupCents));

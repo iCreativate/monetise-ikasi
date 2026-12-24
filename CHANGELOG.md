@@ -297,6 +297,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - **Books stay honest:** each business books only what it paid that day, including arrears it cleared. Loans are not takings, and repayments are not running costs. The away summary lists loan repayments and what happened (arrears, closures, quits).
 - **Save version 14:** adds arrears, landlord closure, loan and bankruptcy countdown; office debt in an old save becomes a no-fee loan. `docs/FINANCE.md`, `docs/SAVE_SYSTEM.md`.
 - **Tests:** `tools/distress-test.mjs` (13) and `tools/distress-check.mjs` (headless Chrome); save and automation tests updated for v14; `tools/growth-check.mjs` trades for 5 days instead of 3 (new spaza lines can sell none in 3 days). Service worker cache bumped to v0.37.
+
+### Selling back to recover
+- **Sell stock back:** from a business's Manage panel, unopened stock that does not spoil goes back to the wholesaler at 60% of what it cost. The dialog lists each item with its refund and cost; tap an item to keep it. The total is shown before you agree.
+- **Sell equipment:** each equipment card has a **Sell** button paying 40% of the price × its condition. Equipment is needed to trade, so selling from an open business closes it (you are told first); the card then offers **Buy**, and the business reopens once the item is bought again.
+- **Books stay honest:** stock sold back is booked as a purchase return (the refund off stock bought, the loss in cost of goods), equipment as a capital return (never profit). Cash, profit and stock held still reconcile. `docs/FINANCE.md`.
+- **Tests:** `tools/resale-test.mjs` (6) and `tools/resale-check.mjs` (headless Chrome). Service worker cache bumped to v0.38.
 - `tools/township-measure.mjs --business barber` takes `--level`, `--staff` and `--verbose` (visitor states and room tiles). Service worker cache bumped to v0.36.
 
 ### Fixed
