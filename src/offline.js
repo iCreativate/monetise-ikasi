@@ -148,7 +148,7 @@ export function foodTrader({ def, ledger, customersPerDay, dayTicks, onMenu, lev
       if (live) live.arrived++;
       const choice = chooseFoodOrder(def, ledger, {
         likes: profile.likes || {},
-        budgetCents: rollBudgetCents(profile, rng),
+        budgetCents: rollBudgetCents(profile, rng, def.customers.budgetMult || 1),
         count: randInt(...(profile.items || [1, 1])),
         available: onMenu,
         rng,

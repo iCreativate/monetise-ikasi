@@ -39,10 +39,11 @@ export function pickCustomerProfile(roster, activeCounts, rng = Math.random, usa
   return null;
 }
 
-export function rollBudgetCents(profile, rng = Math.random) {
+// mult: a premises level whose customers have more to spend (budgetMult).
+export function rollBudgetCents(profile, rng = Math.random, mult = 1) {
   const [min, max] = profile.budget;
   // Whole rands: nobody carries R37.41 to the spaza.
-  return toCents(randInt(Math.round(min), Math.round(max), rng));
+  return toCents(Math.round(randInt(Math.round(min), Math.round(max), rng) * mult));
 }
 
 // Wish list, best-liked first. Weight = product demand x the profile's liking.

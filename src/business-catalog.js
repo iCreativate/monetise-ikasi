@@ -115,6 +115,7 @@ export const BUSINESS_CATALOG = [
     //   effects  replace the previous level's (they do not stack):
     //            storeCapMult / shelfCapMult on every product, trafficMult on
     //            customers per day, maxInside and maxVisitors overrides,
+    //            budgetMult on what each food or service customer can spend,
     //            upkeepPerDay (electricity, security) added to daily costs
     //   art      ready = this level's own clean building art is drawn;
     //            blocked = the art exists but carries third-party marks
@@ -400,7 +401,7 @@ export const BUSINESS_CATALOG = [
       { level: 3, stage: 'barber_lounge', title: 'Barber lounge', access: 'walk_in', layout: 'barber_3', cost: 40000,
         requires: { totalRevenue: 400000 },
         text: 'A full barber lounge: four chairs, a TV for the waiting customers, a senior barber and designer cuts and colour.',
-        effects: { trafficMult: 3.2, maxVisitors: 30, upkeepPerDay: 45 } },
+        effects: { trafficMult: 3.2, maxVisitors: 30, budgetMult: 1.3, upkeepPerDay: 45 } },
     ],
     missingSystems: [],
   },

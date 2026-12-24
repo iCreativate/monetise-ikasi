@@ -79,7 +79,7 @@ export class FoodCustomer extends Visitor {
     this.characterId = profile.characterId;
     this.likes = profile.likes || {};
     this.itemCount = randInt(...(profile.items || [1, 1]));
-    this.budgetCents = rollBudgetCents(profile);
+    this.budgetCents = rollBudgetCents(profile, Math.random, c.budgetMult || 1);
     this.speed *= c.walkSpeedMult * (profile.speed || 1);
     this.patienceMax = c.patienceTicks * (profile.patience || 1);
     this.patienceLeft = this.patienceMax;

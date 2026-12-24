@@ -13,6 +13,7 @@ import { TOWNSHIP_WORLD } from '../src/world-config.js';
 import { INTERIOR_THEMES } from '../src/interior-config.js';
 import { OFFICE_TYPES, ROOM_COSTS, AGENT_SALARY, AGENT_ROLES } from '../src/config.js';
 import { toCents } from '../src/inventory.js';
+import { rollBudgetCents } from '../src/customer.js';
 import {
   createFoodLedger, buyIngredients, startCooking, newTxId, sellOrder, chooseFoodOrder, portionsLeft,
 } from '../src/kitchen.js';
@@ -102,6 +103,20 @@ test('each premises level adds services, supplies, customers and chairs', () => 
     if (p.level > 1) assert.ok(p.cost > 0 && p.requires?.totalRevenue > 0 && p.effects.upkeepPerDay > 0, `level ${p.level}: costs and requirements`);
   }
   assert.deepEqual([1, 2, 3].map(lv => workstationCapacity(ENTRY, 'chair', { level: lv, owned: fittings })), [2, 3, 4]);
+});
+
+test('premium lounge services: asked for only by those who like them, and affordable to them', () => {
+  assert.equal(atLevel(2).customers.budgetMult, undefined);
+  const mult = atLevel(3).customers.budgetMult;
+  assert.ok(mult > 1, 'lounge customers have more to spend');
+  for (const id of ['hair_design', 'dye_fade']) {
+    const m = DEF.menu.find(x => x.id === id);
+    assert.equal(m.appeal, 0, `${id}: no appeal to customers who do not name it`);
+    const fans = DEF.customers.roster.filter(c => c.likes[id]);
+    assert.ok(fans.length > 0, `${id}: someone wants it`);
+    for (const c of fans) assert.ok(c.budget[1] * mult >= m.price, `${c.profile} can afford ${id} at level 3`);
+  }
+  assert.equal(rollBudgetCents({ budget: [77, 77] }, Math.random, mult), toCents(Math.round(77 * mult)), 'budgets scale in whole rands');
 });
 
 test('upgrades change how the shop works, not just a number', () => {

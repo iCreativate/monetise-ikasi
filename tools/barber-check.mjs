@@ -169,8 +169,9 @@ const trade = (days) => run(async (stepDt, n) => {
   const L = F.foodLedger(id);
   const room = getPremisesRoom(id);
   const seat = (v) => room.seatPositions.some(p => p.x === Math.round(v.x) && p.y === Math.round(v.y));
-  const out = { maxSeated: 0, unseatedWork: 0, receptionTook: 0, sold0: L.lifetime.sales, rev0: L.lifetime.revenueCents, blades0: L.ingredients.blade.usedTotal };
+  const out = { maxSeated: 0, unseatedWork: 0, unseatedStart: 0, receptionTook: 0, sold0: L.lifetime.sales, rev0: L.lifetime.revenueCents, blades0: L.ingredients.blade.usedTotal };
   const prev = new Map();
+  const prevState = new Map();
   for (let d = 0; d < n; d++) {
     F.restockLowIngredients(id);
     G.money += 3000;
@@ -183,7 +184,9 @@ const trade = (days) => run(async (stepDt, n) => {
         if (o.businessId && o.businessId !== id) continue;
         const was = prev.get(o);
         if (o.state === 'cooking' && was != null && o.prepLeft < was && !o.seated) out.unseatedWork++;
+        if (o.state === 'cooking' && prevState.get(o) === 'queued' && !o.seated) out.unseatedStart++;
         prev.set(o, o.prepLeft);
+        prevState.set(o, o.state);
       }
       for (const v of mine) if (v.state === 'ordering' && v.taker?.roleKey === 'barber_receptionist') v._countedTaker || (v._countedTaker = true, out.receptionTook++);
     }
@@ -203,6 +206,7 @@ console.log('  ', JSON.stringify(t1));
 check(t1.sold > 0 && t1.revenue > 0, 'customers were served and paid', `${t1.sold} served, R${t1.revenue / 100}`);
 check(t1.maxSeated >= 1, 'customers sat in a chair to be served', `up to ${t1.maxSeated} seated`);
 check(t1.unseatedWork === 0, 'no service was worked on before the customer sat down', `${t1.unseatedWork} ticks`);
+check(t1.unseatedStart === 0, 'a barber starts only on a customer already in a chair', `${t1.unseatedStart} started early`);
 check(t1.blades > 0, 'services used supplies', `${t1.blades} blades`);
 const c = t1.last?.costs || {};
 check(t1.last && c.wagesCents === 14000 && c.rentCents === 2500 && c.utilitiesCents === 2000, 'day close booked wages R140, rent R25, utilities R20', JSON.stringify(c));
@@ -255,6 +259,7 @@ console.log('  ', JSON.stringify(t2));
 check(t2.sold > 0, 'customers served at level 2', `${t2.sold} served`);
 check(t2.receptionTook > 0, 'the receptionist booked customers in', `${t2.receptionTook} bookings`);
 check(t2.unseatedWork === 0, 'still no service before the customer sat down');
+check(t2.unseatedStart === 0, 'with several barbers, still none starts on a customer without a chair', `${t2.unseatedStart} started early`);
 check(t2.maxSeated >= 2, 'several chairs in use at once', `up to ${t2.maxSeated} seated`);
 
 // ─── Services panel ─────────────────────────────────────────

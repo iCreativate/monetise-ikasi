@@ -319,8 +319,10 @@ function tickKitchen(id, def, L, room, dt) {
     o.prepLeft -= dt * speed / (cookingSlow(id, def, o.items) * cookSlow);
     if (o.prepLeft <= 0) ready(o);
   }
-  // In a seated kitchen the barber starts on whoever is already in a chair.
-  const queue = def.kitchen.seated ? orders.filter(o => o.seated).concat(orders.filter(o => !o.seated)) : orders;
+  // In a seated kitchen a barber starts only on someone already in a chair:
+  // one who took a customer still looking for a chair would stand idle while
+  // the chairs fill with customers no one is working on.
+  const queue = orders.filter(o => seatedFor(def, room, o));
   for (const o of queue) {
     if (o.state !== 'queued') continue;
     const by = slots.hand > 0 && handCan(o) ? 'hand' : slots.cook > 0 ? 'cook' : null;

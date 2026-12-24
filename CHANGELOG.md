@@ -335,6 +335,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - Saves keep each product's and ingredient's in-stock time (optional `inStock`, no version change). `docs/DECISIONS.md`.
 - **Tests:** `tools/forecast-test.mjs` (13) and a stock-out step in `tools/decisions-check.mjs`. Service worker cache bumped to v0.42.
 
+### Barber lounge (level 3) pays
+- Barbers start only on a customer already in a chair. Before, a barber could take on someone still looking for a chair and stand idle while the chairs filled with customers no one was working on, so extra barbers barely helped and the day report showed them as busy.
+- At level 3 the fade with design and the colour and fade are asked for only by customers who like them, and lounge customers have 30% more to spend (new premises effect `budgetMult`). Level 3 with three barbers went from about −R63 to +R133 a day, with two barbers +R290, with one +R309. Level 1 also earns more (about +R198 a day, was about +R104).
+- Known limit: the upgrades pay back slowly, because a chair is held while its customer walks over from the counter (`docs/balance.md`). `docs/BARBER_BUSINESS.md`.
+- **Tests:** `tools/barber-test.mjs` (10) and two checks in `tools/barber-check.mjs`. Service worker cache bumped to v0.43.
+
 ### Fixed
 - Spaza runs no longer fire the office game's random events (angel and VC offers, grants, floods, sweat-equity hires). They paused the game with an office dialog around day 13 and moved cash and staff outside the shop ledger. Set by `officeEvents: false` on the spaza; office runs keep them.
 - Spaza runs no longer show "Tech Tree: … unlocked!" toasts for office rooms that cannot be built there. The unlock bookkeeping itself still runs.

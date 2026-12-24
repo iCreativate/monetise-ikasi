@@ -25,7 +25,9 @@ With `kitchen.seated`, a customer:
 1. books in at the counter (`customerTiles`) with the receptionist, or with a barber when there is no receptionist;
 2. takes a free chair (`seatTiles` in the interior theme, `room.seatPositions`) as soon as they have booked, so a barber never waits for the walk; a free barber starts on whoever is already seated;
 3. is worked on only while seated: `seatedFor` in `src/food.js` holds the work until `order.seated` is set (premises with no chairs do not wait);
-4. pays in the chair, then leaves. (Walking back to the counter to pay deadlocked busy shops: finished customers held the chairs waiting for the counter while new bookings held the counter waiting for a chair.)
+4. pays in the chair, then leaves.
+
+A barber starts only on a customer already in a chair. (Taking on a booked customer who was still looking for a chair left that barber idle while the chairs filled with customers no one was working on, so a full team worked like one barber.) (Walking back to the counter to pay deadlocked busy shops: finished customers held the chairs waiting for the counter while new bookings held the counter waiting for a chair.)
 
 A customer who gives up mid-service has their supplies booked as waste, as an abandoned Kota order is.
 
@@ -44,7 +46,7 @@ Opening costs: R6,000 premises, R8,700 equipment (chair R4,500, clippers R1,800,
 |---|---|---|---|---|---|
 | 1 | Barber shop | included | — | 1 (2 with Second chair) | the five opening services, the waiting bench |
 | 2 | Barber shop with reception | R15,000 | R160,000 total revenue | +1 | reception desk and receptionist, hot towel shave (with the hot towel cabinet), professional clippers; customers ×2.2 (up to 24 on the map), R20 a day |
-| 3 | Barber lounge | R40,000 | R400,000 total revenue | +2 | senior barber, fade with design, colour and fade (with the colour station); customers ×3.2 (up to 30 on the map), R45 a day |
+| 3 | Barber lounge | R40,000 | R400,000 total revenue | +1 | senior barber, fade with design, colour and fade (with the colour station); customers ×3.2 (up to 30 on the map) with 30% more to spend (`budgetMult`), R45 a day |
 
 | Fitting | Cost | From level | What it does |
 |---|---|---|---|
@@ -69,19 +71,22 @@ The Kitchen panel shows the service copy for a service business (`GAME_UI.string
 
 ## Measured trading
 
-`node tools/township-measure.mjs --business barber --days 10 [--level 2] [--staff barber,barber,barber_receptionist] [--verbose]`, starting reputation (35), 10 days each:
+`node tools/township-measure.mjs --business barber --days 10 [--level 2] [--staff barber,barber,barber_receptionist] [--verbose]`, starting reputation (35), 10 days each, the mean of three runs:
 
 | Set-up | Customers a day | Net a day |
 |---|---|---|
-| Level 1, one barber | 5.6–6.5 | +R108 to +R136 |
-| Level 2, one barber | 8.4 | +R251 |
-| Level 2, two barbers | 11.1 | +R210 |
-| Level 2, three barbers and a receptionist | 9.2 | −R112 |
-| Level 3, three barbers | 9.5 | −R30 |
+| Level 1, one barber | 8.0 | +R198 |
+| Level 2, one barber | 9.0 | +R235 |
+| Level 2, two barbers | 9.4 | +R129 |
+| Level 3, one barber | 9.8 | +R309 |
+| Level 3, two barbers | 11.6 | +R290 |
+| Level 3, three barbers | 11.7 | +R133 |
 
-Level 2 pays back its R15,000 in about four months of game days at the starting reputation, faster as reputation grows. Staffing matters: one barber handles about 8–9 customers a day, so a second only pays once queues form, and a full team at level 2 loses money. Level 3 is not yet tuned: many lounge customers want the fade with design or colour and leave over budget. Results vary from day to day; see `docs/balance.md`.
+Every set-up makes money. Staffing matters: a shop of any size serves about 10–12 customers a day, because a chair is held while its customer walks over from the counter (about 100 ticks, longer than most services), so extra barbers mostly wait. The lounge earns more per customer: its customers have more to spend, and the fade with design and the colour are asked for only by customers who like them.
+
+Known limit: the upgrades pay back slowly (level 2 about R35 a day more than level 1, level 3 about R75 more than level 2) because of that walk; see `docs/balance.md`. Results vary from day to day.
 
 ## Verification
 
-- `node tools/barber-test.mjs` (9 tests): definition against the catalogue, services and supplies by level, staff, chairs by level, upgrade effects, premises layouts (plot, door, seats, free floor), a haircut through the ledger, no supplies means no service.
-- `node tools/barber-check.mjs [--shot out.png]`: headless Chrome. Buys and sets up the shop, trades for two days and checks customers sit down before they are served, supplies and running costs, the second chair, level 2 with a receptionist and the hot towel shave, the Services panel, save and reload, and no console errors.
+- `node tools/barber-test.mjs` (10 tests): definition against the catalogue, services and supplies by level, staff, chairs by level, premium lounge services (only customers who like them ask, and can afford them at level 3), upgrade effects, premises layouts (plot, door, seats, free floor), a haircut through the ledger, no supplies means no service.
+- `node tools/barber-check.mjs [--shot out.png]`: headless Chrome. Buys and sets up the shop, trades for two days and checks customers sit down before they are served (and no barber starts on a customer without a chair), supplies and running costs, the second chair, level 2 with a receptionist and the hot towel shave, the Services panel, save and reload, and no console errors.

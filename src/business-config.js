@@ -522,9 +522,9 @@ export const BARBER_BUSINESS = {
     { id: 'hot_towel_shave', name: 'Hot towel shave', spoken: 'a hot towel shave', price: 65, prepTicks: 40, needs: ['barber_chair', 'hot_towel_cabinet'],
       minLevel: 2, appeal: 1.1, recipe: { blade: 1, shave_cream: 1 } },
     { id: 'hair_design', name: 'Fade with design', spoken: 'a fade with a design', price: 90, prepTicks: 56, needs: ['barber_chair', 'clippers'],
-      minLevel: 3, appeal: 1.2, recipe: { blade: 1, neck_strip: 1, clipper_spray: 1 } },
+      minLevel: 3, appeal: 0, recipe: { blade: 1, neck_strip: 1, clipper_spray: 1 } },
     { id: 'dye_fade',   name: 'Colour and fade', spoken: 'a colour and fade', price: 130, prepTicks: 75, needs: ['barber_chair', 'clippers', 'colour_station'],
-      minLevel: 3, appeal: 0.8, recipe: { blade: 1, neck_strip: 1, hair_dye: 1 } },
+      minLevel: 3, appeal: 0, recipe: { blade: 1, neck_strip: 1, hair_dye: 1 } },
   ],
 
   // Consumables (the engine's ingredients), per use.
@@ -558,7 +558,7 @@ export const BARBER_BUSINESS = {
       { characterId: 'cus_courier', profile: 'quick line-up', weight: 2, budget: [40, 110], items: [1, 2], patience: 0.8, speed: 1.2,
         likes: { fade: 3, line_up: 2, hair_design: 1.5 } },
       { characterId: 'cus_varsity_bucket_hat', profile: 'student', weight: 3, budget: [40, 100], items: [1, 1], patience: 0.9, speed: 1.1,
-        likes: { fade: 3, hair_design: 2, dye_fade: 1 } },
+        likes: { fade: 3, hair_design: 2 } },
       { characterId: 'cus_mother_child', profile: 'son\'s haircut', weight: 2, budget: [40, 80], items: [1, 1], patience: 1, speed: 0.85,
         likes: { kids_cut: 4 } },
       { characterId: 'cus_bucket_hat_rainbow', profile: 'weekend fresh cut', weight: 1.5, budget: [60, 160], items: [1, 2], patience: 1, speed: 1,

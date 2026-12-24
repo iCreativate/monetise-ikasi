@@ -137,6 +137,7 @@ export function applyPremises(baseDef, p) {
   if (e.maxInside) customers.maxInside = e.maxInside;
   if (e.maxVisitors) customers.maxVisitors = e.maxVisitors;
   if (e.staticShare) customers.staticShare = e.staticShare;
+  if (e.budgetMult) customers.budgetMult = e.budgetMult;
   const open = x => unlockedAt(x, p.level);
   const def = { ...baseDef, customers, premises: { level: p.level, stage: p.stage, title: p.title, access: p.access, layout: p.layout } };
   if (baseDef.products) {
