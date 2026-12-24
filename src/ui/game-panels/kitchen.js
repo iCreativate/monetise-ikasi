@@ -15,6 +15,8 @@ import { toCents, fromCents } from '../../inventory.js';
 import { priceCents } from '../../pricing.js';
 import { foodLedger, foodDef } from '../../food.js';
 import { priceControl } from './price-control.js';
+import { stockEstimate } from '../../decisions.js';
+import { stockLine, spoilLine } from './decision-ui.js';
 import { formatMoney } from '../../format.js';
 import { showToast } from '../toast.js';
 import { sfxMoney, sfxError } from '../../sfx.js';
@@ -138,14 +140,16 @@ function build() {
     top.append(el('span', 'mi-product-name', g.name), status);
     const bar = progressBar('green', 'mi-bar-sm');
     const sub = el('div', 'mi-product-sub');
-    body.append(top, bar.root, sub);
+    const est = el('div', 'mi-product-sub');
+    const spoil = el('div', 'mi-product-sub mi-note-warn');
+    body.append(top, bar.root, sub, est, spoil);
     const buy = button('', {
       variant: 'green', small: true, cls: 'mi-product-buy',
       onClick: () => buyIngredient(g, getFoodDashboard(k.id)?.ingredients.find(x => x.def.id === g.id)?.suggested || 0),
     });
     row.append(body, buy);
     grid.append(row);
-    k.ings[g.id] = { row, status, bar, sub, buy };
+    k.ings[g.id] = { row, status, bar, sub, est, spoil, buy };
   }
   view.append(grid);
 
@@ -208,6 +212,12 @@ function refresh() {
     ref.buy.disabled = i.suggested < 1;
     ref.buy.setLabel(limits.space < 1 ? S.full : fill(S.buyQty, { qty: Math.max(1, i.suggested) }));
     setClass(ref.row, 'is-out', i.status === 'out');
+    const o = stockEstimate(k.id, g.id);
+    setText(ref.est, stockLine(o));
+    ref.est.classList.toggle('mi-note-warn', o?.ratePerDay > 0 && o.daysLeft < 1);
+    const spoilText = spoilLine(o);
+    ref.spoil.hidden = !spoilText;
+    setText(ref.spoil, spoilText);
   }
 
   setText(k.today.cooked, d.today.ordersCooked);

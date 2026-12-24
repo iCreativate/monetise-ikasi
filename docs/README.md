@@ -29,6 +29,7 @@
 | [BRAND_ASSETS.md](BRAND_ASSETS.md) | Monetise iKasi brand artwork audit, runtime and Android icon outputs, loading/splash use, brand tokens |
 | [BUSINESS_FRAMEWORK.md](BUSINESS_FRAMEWORK.md) | Business catalogue, ownership, unlocks, upgrades, plots, hiring; what is playable and what is configuration only |
 | [FINANCE.md](FINANCE.md) | Business books: running costs per business, capital, profit and loss, 30-day history, financial dashboard, cash reconciliation |
+| [DECISIONS.md](DECISIONS.md) | Labelled estimates before hiring, buying, pricing and ordering stock |
 | [SAVE_SYSTEM.md](SAVE_SYSTEM.md) | Save format, versions and migrations, autosave, damaged saves, idle income rules and numbers, XP, ranks, missions, achievements, tests |
 | [BUILDING_VARIANTS.md](BUILDING_VARIANTS.md) | Day / night / damaged / construction registration, scale factors and anchors; spaza dark-variant investigation |
 | [TRADEMARK_REPLACEMENTS.md](TRADEMARK_REPLACEMENTS.md) | Third-party marks found, blocked assets, fictional replacement references |

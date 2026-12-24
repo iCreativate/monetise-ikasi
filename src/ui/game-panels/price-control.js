@@ -10,11 +10,13 @@ import { GAME_UI } from '../../ui-config.js';
 import { PRICING } from '../../business-config.js';
 import { priceRange, priceCents, unitCostCents, acceptChance } from '../../pricing.js';
 import { setItemPrice } from '../../ownership.js';
+import { priceOutlook } from '../../forecast.js';
 import { ledgerFor } from '../../empire.js';
 import { formatMoney } from '../../format.js';
 import { el, button, stepper, setText, fill } from '../ui-kit.js';
 
 const S = GAME_UI.strings.pricing;
+const D = GAME_UI.strings.decide;
 const money = (cents) => formatMoney(cents / 100, { cents: true });
 
 // compact: one line of notes, for lists.
@@ -31,13 +33,13 @@ export function priceControl({ compact = false } = {}) {
   const warn = el('div', 'mi-price-note mi-price-warn');
   notes.append(line);
   if (!compact) {
-    const more = el('div', 'mi-price-note');
-    const margin = el('div', 'mi-price-note');
-    notes.append(more, margin);
-    st.more = more;
-    st.margin = margin;
+    st.more = el('div', 'mi-price-note');
+    st.margin = el('div', 'mi-price-note');
+    notes.append(st.more, st.margin);
   }
-  notes.append(warn);
+  st.est = el('div', 'mi-price-note');
+  st.traffic = el('div', 'mi-price-note');
+  notes.append(st.est, st.traffic, warn);
   root.append(head);
   if (!compact) root.append(reset);
   root.append(notes);
@@ -67,6 +69,11 @@ export function priceControl({ compact = false } = {}) {
       setText(st.more, fill(S.willPay, { share }));
       setText(st.margin, fill(S.margin, { margin: marginPct, profit: money(price - cost) }));
     }
+    const o = priceOutlook(def, item, ledger);
+    setText(st.est, fill(D.priceGross, { buyers: Math.round(o.buyers * 10) / 10, gross: money(o.grossCents), list: money(o.listGrossCents) }));
+    const pct = Math.round(o.traffic * 100);
+    st.traffic.hidden = pct === 100;
+    setText(st.traffic, fill(D.priceTraffic, { pct }));
     const index = price / range.list;
     let text = '', tone = '';
     if (price < cost) { text = fill(S.belowCost, { amount: money(cost - price) }); tone = 'bad'; }

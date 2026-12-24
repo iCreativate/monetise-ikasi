@@ -303,6 +303,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - **Sell equipment:** each equipment card has a **Sell** button paying 40% of the price × its condition. Equipment is needed to trade, so selling from an open business closes it (you are told first); the card then offers **Buy**, and the business reopens once the item is bought again.
 - **Books stay honest:** stock sold back is booked as a purchase return (the refund off stock bought, the loss in cost of goods), equipment as a capital return (never profit). Cash, profit and stock held still reconcile. `docs/FINANCE.md`.
 - **Tests:** `tools/resale-test.mjs` (6) and `tools/resale-check.mjs` (headless Chrome). Service worker cache bumped to v0.38.
+
+### Estimates before decisions
+- **Hiring asks first:** a confirmation shows the wage, the headcount in that role, the business's wages and all running costs before → after, and how many days cash covers before → after (with a warning when it will not cover one day).
+- **Buying shows the effect:** equipment, fittings and premises levels show the cost, any new running cost, the cash left and how long cash then lasts.
+- **Prices show the trade-off:** an estimate per 10 customers who want an item (how many buy and the gross, against the market price), and the share of usual customers who come with all your prices. Menus and services show it too.
+- **Stock warns early:** every product and ingredient shows how many days it lasts at your average sales, and perishables warn how many may spoil before they sell. The order view shows both after the order, so an order too big to sell in time shows before you pay.
+- Every number is labelled as an estimate; actual results come from the day close. `docs/DECISIONS.md`.
+- **Tests:** `tools/forecast-test.mjs` (10) and `tools/decisions-check.mjs` (headless Chrome). Service worker cache bumped to v0.39.
 - `tools/township-measure.mjs --business barber` takes `--level`, `--staff` and `--verbose` (visitor states and room tiles). Service worker cache bumped to v0.36.
 
 ### Fixed

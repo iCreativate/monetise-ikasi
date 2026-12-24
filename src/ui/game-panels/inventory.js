@@ -20,8 +20,11 @@ import {
   el, icon, button, chip, statGrid, keyValueList, progressBar, stepper, setText, setClass, fill, confirmDialog,
 } from '../ui-kit.js';
 import { openPanel } from '../sheet.js';
+import { stockEstimate } from '../../decisions.js';
+import { stockLine, spoilLine } from './decision-ui.js';
 
 const S = GAME_UI.strings.inventory;
+const D = GAME_UI.strings.decide;
 const A = GAME_UI.art;
 const STATUS_TONE = { ok: 'good', low: 'warn', shelf_empty: 'warn', out: 'bad', unknown: 'neutral' };
 
@@ -120,13 +123,15 @@ function buildList() {
     top.append(el('span', 'mi-product-name', p.name), status);
     const shelf = progressBar('green', 'mi-bar-sm');
     const sub = el('div', 'mi-product-sub');
-    body.append(top, shelf.root, sub);
+    const est = el('div', 'mi-product-sub');
+    const spoil = el('div', 'mi-product-sub mi-note-warn');
+    body.append(top, shelf.root, sub, est, spoil);
     const buy = button(S.buy, { variant: 'green', small: true, cls: 'mi-product-buy', onClick: (e) => { e.stopPropagation(); openPanel('order', p.id, { push: true }); } });
     row.append(art, body, buy);
     row.addEventListener('click', () => openPanel('order', p.id, { push: true }));
     row.addEventListener('keydown', (e) => { if (e.key === 'Enter') openPanel('order', p.id, { push: true }); });
     grid.append(row);
-    list.rows[p.id] = { row, status, shelf, sub, buy };
+    list.rows[p.id] = { row, status, shelf, sub, est, spoil, buy };
   }
   view.append(grid);
 }
@@ -150,6 +155,12 @@ function refreshList() {
     ref.shelf.tone(st.shelf === 0 ? 'red' : st.shelf / p.shelfCap < 0.34 ? 'orange' : 'green');
     setText(ref.sub, `${S.store} ${st.store}/${p.storeCap} · ${fill(S.price, { price: formatCents(priceCents(p, G.business)) })} · ${fill(S.margin, { margin: marginPercent(p, G.business).toFixed(0) })}`);
     setClass(ref.row, 'is-out', item.status === 'out');
+    const o = stockEstimate(G.business.businessId, p.id);
+    setText(ref.est, stockLine(o));
+    ref.est.classList.toggle('mi-note-warn', o?.ratePerDay > 0 && o.daysLeft < 1);
+    const spoil = spoilLine(o);
+    ref.spoil.hidden = !spoil;
+    setText(ref.spoil, spoil);
   }
 }
 
@@ -198,10 +209,12 @@ function mountOrder(view) {
   order.max = button('', { variant: 'cream', small: true, onClick: () => { order.step.setValue(order.limits.maxQty); } });
   quick.append(order.usual, order.max);
   const totals = keyValueList([['total', S.total], ['after', S.cashAfter]]);
+  order.lasts = el('div', 'mi-note');
+  order.spoil = el('div', 'mi-note');
   order.totals = totals.refs;
   order.reason = el('div', 'mi-note mi-note-warn');
   order.buy = button('', { variant: 'green', cls: 'mi-btn-wide', iconSrc: A.cashStack, onClick: buyNow });
-  qtyBox.append(qtyHead, quick, totals.root, order.reason, order.buy);
+  qtyBox.append(qtyHead, quick, totals.root, order.lasts, order.spoil, order.reason, order.buy);
 
   view.append(hero, order.price.root, qtyBox, facts.root);
 }
@@ -281,6 +294,11 @@ function refreshOrder() {
   const afterCents = toCents(G.money) - costCents;
   setText(order.totals.after, formatCents(afterCents));
   order.totals.after.classList.toggle('neg', afterCents < 0);
+  const o = stockEstimate(G.business.businessId, p.id, qty);
+  setText(order.lasts, o?.ratePerDay > 0 ? fill(D.orderLasts, { days: Math.round(o.daysLeft) }) : D.stockNoRate);
+  order.spoil.hidden = !(o?.perishable && o.ratePerDay > 0);
+  setText(order.spoil, o?.spoilUnits > 0 ? fill(D.orderSpoil, { n: o.spoilUnits }) : D.orderNoSpoil);
+  order.spoil.classList.toggle('mi-note-warn', o?.spoilUnits > 0);
 
   const blocked = limits.maxQty < 1 || qty > limits.maxQty;
   const reason = limits.space < 1 ? S.full : blocked ? S.cantAfford : '';

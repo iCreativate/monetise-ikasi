@@ -19,6 +19,7 @@ import { sfxBuild, sfxError } from '../../sfx.js';
 import { el, button, card, chip, section, setText, fill, confirmDialog } from '../ui-kit.js';
 import { openPanel } from '../sheet.js';
 import { focusTiles } from './focus.js';
+import { confirmPurchase } from './decision-ui.js';
 
 const S = GAME_UI.strings.build;
 const A = GAME_UI.art;
@@ -46,11 +47,13 @@ async function buy(exp) {
 }
 
 async function buyFacility(businessId, u) {
-  const ok = await confirmDialog({
-    title: S.upgradeConfirmTitle,
-    body: fill(S.upgradeConfirmBody, { name: u.title, amount: formatMoney(u.cost), after: formatMoney(G.money - u.cost) }),
+  const D = GAME_UI.strings.decide;
+  const upkeep = u.effects?.upkeepPerDay || 0;
+  const ok = await confirmPurchase({
+    title: fill(D.fitTitle, { item: u.title }),
+    intro: fill(D.fitBody, { amount: formatMoney(u.cost), upkeep: formatMoney(upkeep) }),
+    costRands: u.cost, upkeepPerDay: upkeep,
     confirmLabel: fill(S.buy, { amount: formatMoney(u.cost) }),
-    tone: 'orange',
     art: A.upgrade,
   });
   if (!ok) return;

@@ -18,7 +18,8 @@ import {
 } from '../ui-kit.js';
 import { getHiringStatus, getWorkstations, ownedBusinessIds, staffOf } from '../../empire.js';
 import { getCatalogEntry, getRole } from '../../business-registry.js';
-import { hireStaff, dismissStaff, checkReassign, reassignStaff } from '../../ownership.js';
+import { dismissStaff, checkReassign, reassignStaff } from '../../ownership.js';
+import { confirmHire } from './decision-ui.js';
 import { getAutomationStatus, buyAutomationTier, setAutomation } from '../../automation.js';
 import { showToast } from '../toast.js';
 import { focusPoint } from './focus.js';
@@ -197,9 +198,9 @@ function businessBlock(id) {
     if (x.canHire) {
       c.tail.append(button(S.hire, {
         variant: 'green', small: true,
-        onClick: () => {
-          const res = hireStaff(id, x.role.role);
-          if (res.ok) showToast(fill(S.hired, { name: res.agent.name, title: x.role.title.toLowerCase() }));
+        onClick: async () => {
+          const res = await confirmHire(id, x.role.role);
+          if (res?.ok) showToast(fill(S.hired, { name: res.agent.name, title: x.role.title.toLowerCase() }));
         },
       }));
     }

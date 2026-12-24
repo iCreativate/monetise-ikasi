@@ -556,6 +556,34 @@ export const GAME_UI = {
       },
     },
 
+    // Estimates shown before a decision (decisions.js). Always labelled as
+    // estimates; the day close gives the actual result.
+    decide: {
+      hireTitle: 'Hire a {title}?',
+      hireWage: 'Wage: {wage} a day, paid at every day close from today.',
+      hireCount: '{title} at {business}: {from} → {to}.',
+      hirePayroll: 'Estimate: wages at {business} {from} → {to} a day; all running costs {costFrom} → {costTo} a day.',
+      hireCover: 'Estimate: cash covers about {from} → {to} day(s) of running costs.',
+      hireCoverNone: 'Warning: after this hire, cash does not cover one day of running costs, so wages may go unpaid.',
+      hireNote: 'More staff only pays when there is work for them: watch sales and queues after hiring.',
+      hireButton: 'Hire · {wage} a day',
+      buyAfter: 'You will have {after} left.',
+      buyCover: 'Estimate: running costs {daily} a day, so cash then covers about {days} day(s).',
+      buyCoverNone: 'Warning: cash left does not cover one day of running costs ({daily}).',
+      equipTitle: 'Buy the {item}?',
+      equipBody: 'This costs {amount}.',
+      fitTitle: 'Buy {item}?',
+      fitBody: 'This costs {amount} and changes running costs by {upkeep} a day.',
+      stockLasts: 'Estimate: lasts about {days} day(s) at your average sales ({rate} a day)',
+      stockNoRate: 'No sales yet to estimate how long it lasts',
+      stockSpoil: 'Estimate: {n} may spoil before they sell (first in {days} day(s))',
+      orderLasts: 'Estimate: about {days} day(s) of stock after this order',
+      orderSpoil: 'Estimate: {n} may spoil before they sell',
+      orderNoSpoil: 'Estimate: none should spoil at your average sales',
+      priceGross: 'Estimate per 10 customers who want it: {buyers} buy, earning {gross} gross ({list} at the market price).',
+      priceTraffic: 'Estimate: with all your prices, about {pct}% of the usual customers come.',
+    },
+
     resale: {
       sellButton: 'Sell {amount}',
       sellTitle: 'Sell the {item}?',

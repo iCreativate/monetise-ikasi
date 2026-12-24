@@ -15,7 +15,7 @@ import { getPortfolio, checkPremisesUpgrade } from '../../empire.js';
 import { businessHistory, COST_LINES } from '../../finance.js';
 import { FINANCE } from '../../business-config.js';
 import {
-  buyEquipment, checkEquipmentPurchase, hireStaff, checkHire, openBusiness, closeBusiness, upgradePremises, checkOpen,
+  buyEquipment, checkEquipmentPurchase, checkHire, openBusiness, closeBusiness, upgradePremises, checkOpen,
 } from '../../ownership.js';
 import { equipmentList, checkService, serviceEquipment } from '../../equipment.js';
 import { lowCashWarning } from '../../payroll.js';
@@ -31,6 +31,7 @@ import { openPanel } from '../sheet.js';
 import { focusTiles } from './focus.js';
 import { arrearsLine, confirmPayArrears, payLabel } from './distress-ui.js';
 import { confirmSellEquipment, openSellStockDialog } from './resale-ui.js';
+import { confirmHire, confirmPurchase } from './decision-ui.js';
 import { checkSellEquipment } from '../../resale.js';
 
 const S = GAME_UI.strings.business;
@@ -52,6 +53,24 @@ function row() {
 
 function reportShortfall(check) {
   if (check.reason === 'cant_afford') showToast(fill(S.cantAfford, { short: formatMoney(check.shortfall) }), { kind: 'warning' });
+}
+
+async function buyEquipmentConfirmed(equipmentId) {
+  const check = checkEquipmentPurchase(r.id, equipmentId);
+  if (!check.ok) { reportShortfall(check); return; }
+  const eq = check.equipment;
+  const D = GAME_UI.strings.decide;
+  const ok = await confirmPurchase({
+    title: fill(D.equipTitle, { item: eq.name.toLowerCase() }),
+    intro: fill(D.equipBody, { amount: formatMoney(eq.cost) }),
+    costRands: eq.cost,
+    confirmLabel: fill(S.buy, { amount: formatMoney(eq.cost) }),
+    art: A.upgrade,
+  });
+  if (!ok) return;
+  const res = buyEquipment(r.id, equipmentId);
+  if (res.ok) showToast(fill(S.equipmentBought, { name: res.equipment.name, amount: formatMoney(res.equipment.cost) }));
+  else reportShortfall(res);
 }
 
 // Food businesses keep their stock in the kitchen; shops in the inventory.
@@ -87,11 +106,7 @@ function build(view, entry) {
       const c = card({ art: A.upgrade, title: step.name, sub: formatMoney(step.cost), cls: 'mi-site' });
       const btn = button(fill(S.buy, { amount: formatMoney(step.cost) }), {
         variant: 'green', small: true,
-        onClick: () => {
-          const res = buyEquipment(r.id, step.id);
-          if (res.ok) showToast(fill(S.equipmentBought, { name: res.equipment.name, amount: formatMoney(res.equipment.cost) }));
-          else reportShortfall(res);
-        },
+        onClick: () => buyEquipmentConfirmed(step.id),
       });
       c.tail.append(btn);
       r.setupRoot.append(c.root);
@@ -109,9 +124,9 @@ function build(view, entry) {
       });
       const btn = button(S.hire, {
         variant: 'green', small: true,
-        onClick: () => {
-          const res = hireStaff(r.id, step.role);
-          if (res.ok) showToast(fill(S.staffHired, { name: res.agent.name, title: step.title.toLowerCase() }));
+        onClick: async () => {
+          const res = await confirmHire(r.id, step.role);
+          if (res?.ok) showToast(fill(S.staffHired, { name: res.agent.name, title: step.title.toLowerCase() }));
         },
       });
       c.tail.append(btn);
@@ -226,9 +241,7 @@ function build(view, entry) {
         onClick: async () => {
           // A sold item is bought again from the same button.
           if (!getPortfolio().find(x => x.id === r.id)?.record.equipment.includes(eq.id)) {
-            const res = buyEquipment(r.id, eq.id);
-            if (res.ok) showToast(fill(S.equipmentBought, { name: res.equipment.name, amount: formatMoney(res.equipment.cost) }));
-            else reportShortfall(res);
+            buyEquipmentConfirmed(eq.id);
             return;
           }
           const check = checkService(r.id, eq.id);

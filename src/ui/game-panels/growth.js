@@ -13,7 +13,8 @@ import { getGrowth, buyUpgrade } from '../../empire.js';
 import { upgradePremises } from '../../ownership.js';
 import { formatMoney } from '../../format.js';
 import { showToast } from '../toast.js';
-import { el, button, card, chip, section, fill, confirmDialog } from '../ui-kit.js';
+import { el, button, card, chip, section, fill } from '../ui-kit.js';
+import { confirmPurchase } from './decision-ui.js';
 
 const S = GAME_UI.strings.growth;
 const A = GAME_UI.art;
@@ -59,12 +60,13 @@ function estimateLines(e) {
 }
 
 async function confirmLevel(l) {
-  const ok = await confirmDialog({
+  const ok = await confirmPurchase({
     title: fill(S.confirmTitle, { title: l.title }),
-    body: fill(S.confirmBody, { amount: formatMoney(l.cost), upkeep: formatMoney(l.change.upkeepPerDay) }),
+    intro: fill(S.confirmBody, { amount: formatMoney(l.cost), upkeep: formatMoney(l.change.upkeepPerDay) }),
+    costRands: l.cost, upkeepPerDay: l.change.upkeepPerDay || 0,
     confirmLabel: fill(S.upgradeFor, { amount: formatMoney(l.cost) }), art: A.upgrade,
   });
-  if (ok !== true) return;
+  if (!ok) return;
   const res = upgradePremises(g.id);
   if (res.ok) showToast(fill(S.upgraded, { title: res.premises.title }), { kind: 'success' });
   else showToast(`❌ ${S.reasons[res.reason] || res.reason}`);
@@ -112,7 +114,16 @@ function fittingCard(f) {
   } else if (f.check.ok) {
     c.tail.append(button(formatMoney(u.cost), {
       variant: 'green', small: true,
-      onClick: () => {
+      onClick: async () => {
+        const D = GAME_UI.strings.decide;
+        const upkeep = u.effects?.upkeepPerDay || 0;
+        const ok = await confirmPurchase({
+          title: fill(D.fitTitle, { item: u.title }),
+          intro: fill(D.fitBody, { amount: formatMoney(u.cost), upkeep: signed(upkeep, formatMoney) }),
+          costRands: u.cost, upkeepPerDay: upkeep,
+          confirmLabel: formatMoney(u.cost), art: A.upgrade,
+        });
+        if (!ok) return;
         const res = buyUpgrade(g.id, u.id);
         if (res.ok) showToast(fill(S.bought, { title: u.title }), { kind: 'success' });
       },
