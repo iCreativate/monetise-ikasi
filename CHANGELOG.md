@@ -246,6 +246,20 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - **Recruitment, dismissal and reassignment (`src/ownership.js`, `src/ui/game-panels/employees.js`):** added `dismissStaff`, `checkReassign` and `reassignStaff`; updated Employees panel with total headcount, payroll, per-business workstations, headcount by role, Move and Dismiss controls.
 - **Saves & verification:** save version 12 (`hiredDay` on staff, v11 migration), `docs/WORKFORCE.md`, `tools/workforce-test.mjs` (17 tests) and `tools/workforce-check.mjs` (headless Chrome live check). Service worker cache bumped to v0.32.
 
+### Automation tiers (workforce Phase 2)
+- **Four tiers bought once with in-game Rand** (`AUTOMATION` in `src/business-config.js`), in order. No real money and no subscriptions:
+  - Basic Staff Automation (R4,000) fills jobs left by a quit and required jobs with no one in them.
+  - Smart Operations Automation (R12,000, level 4) services worn equipment and reorders low stock and ingredients.
+  - Advanced Business Automation (R35,000, level 6) adds one hire into a free workstation when customers walked away and the business is profitable.
+  - Multi-Branch Automation (R90,000, 2 businesses) runs automation at every open business instead of one chosen business.
+- **Limits:** automation runs once after every live day close and only at open businesses. It never spends more than the player's daily limit or below their cash reserve. It uses the normal hire, order and service checks, so workstations, equipment, premises levels and storeroom space still apply.
+- **UI:** an Automation section in the Employees panel shows status, the last run and anything held back, the on/off switch, the limit and reserve choices, the branch choice, and the tiers to buy.
+- **Code:** `src/automation-rules.js` (pure) and `src/automation.js`. Payroll quits record a vacancy. `checkHire` and `hireStaff` accept `avoidNames`, so a replacement never takes the leaver's name.
+- **Saves & verification:**
+  - save version 13 (`empire.automation`, v12 migration, cleaned on load);
+  - `docs/AUTOMATION.md`, `tools/automation-test.mjs` (12 tests) and `tools/automation-check.mjs` (headless Chrome live check);
+  - service worker cache bumped to v0.33.
+
 ### Fixed
 - Spaza runs no longer fire the office game's random events (angel and VC offers, grants, floods, sweat-equity hires). They paused the game with an office dialog around day 13 and moved cash and staff outside the shop ledger. Set by `officeEvents: false` on the spaza; office runs keep them.
 - Spaza runs no longer show "Tech Tree: … unlocked!" toasts for office rooms that cannot be built there. The unlock bookkeeping itself still runs.

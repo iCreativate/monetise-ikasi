@@ -28,6 +28,7 @@ import { inventoryValueCents, recordCapital } from './inventory.js';
 import { ingredientValueCents } from './kitchen.js';
 import { levelForXp, earnedXp } from './progress.js';
 import { requestSave } from './save-events.js';
+import { emptyAutomation } from './automation-rules.js';
 
 const LOG_MAX = 100;
 
@@ -58,7 +59,7 @@ export function ownedUpgrades(id) {
 }
 
 export function emptyEmpire() {
-  return { businesses: {}, log: [] };
+  return { businesses: {}, log: [], automation: emptyAutomation() };
 }
 
 export function newBusinessRecord(plotId, purchaseCents) {

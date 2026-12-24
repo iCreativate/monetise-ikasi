@@ -104,7 +104,8 @@ export function buyEquipment(id, equipmentId) {
 // roleKey: a role in the business's staff; by default the first role that
 // can be filled. who: { characterId, name } of the person who would be hired.
 // reason: not_owned_business | not_playable | full | premises_level | needs_equipment | no_workstation
-export function checkHire(id, roleKey = null) {
+// avoidNames: names not to give the new hire (for example someone who just quit).
+export function checkHire(id, roleKey = null, { avoidNames = [] } = {}) {
   if (!ownsBusiness(id)) return { ok: false, reason: 'not_owned_business' };
   const def = resolveBusinessDef(getCatalogEntry(id)?.playableDef);
   if (!def?.staff) return { ok: false, reason: 'not_playable' };
@@ -113,7 +114,7 @@ export function checkHire(id, roleKey = null) {
   if (!slot) return { ok: false, reason: roleKey ? 'not_playable' : 'full' };
   if (!slot.canHire) return { ok: false, reason: slot.reason, missing: slot.missing, blockedBy: slot.blockedBy };
   const who = nextHire(slot.role, def, staffOf(id), {
-    fallbackNames: WORKFORCE.staffNames, takenNames: allStaff().map(a => a.name),
+    fallbackNames: WORKFORCE.staffNames, takenNames: [...allStaff().map(a => a.name), ...avoidNames],
   });
   if (!who) return { ok: false, reason: 'not_playable' };
   return { ok: true, def, role: slot.role, roleKey: slot.role.role, who };
@@ -132,8 +133,8 @@ function arrivalFor(id, def) {
 }
 
 // Wages are paid at the end of each day from the day they are hired.
-export function hireStaff(id, roleKey = null) {
-  const check = checkHire(id, roleKey);
+export function hireStaff(id, roleKey = null, opts = {}) {
+  const check = checkHire(id, roleKey, opts);
   if (!check.ok) return check;
   const agent = hireRoleStaff(id, check.def, check.roleKey, arrivalFor(id, check.def), check.who);
   logTransaction(id, 'hire', 0, `${agent.name} (${check.role.title})`);

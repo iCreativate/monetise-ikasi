@@ -44,6 +44,7 @@ No placeholder art is invented. A character may play several employees: cast rol
 - `dismissStaff(agentId)` removes the employee immediately; any customer they were walking to is returned to waiting, and their wage stops at once.
 - `reassignStaff(agentId, toBusinessId, roleKey)` moves an employee to another role at the same or another owned business (their own current place does not block the move). Their wage, employer and station update; they keep their name and take the new role's art when their old art does not belong to it.
 - An employee belongs to one business at a time (`agent.businessId`).
+- Automation tiers can fill jobs, reorder stock, service equipment and add hires automatically through these same checks (`docs/AUTOMATION.md`).
 
 ## Saves
 

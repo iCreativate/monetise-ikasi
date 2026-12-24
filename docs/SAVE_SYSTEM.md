@@ -38,10 +38,10 @@ One `localStorage` entry, `monetise-ikasi.save`, holds a JSON envelope:
 | `day`, `dayTicks`, `week` | Calendar, including progress through the current day |
 | `business` | Ledger of the owned playable business, `null` until one is bought: per product `shelf`, `store`, `avgCostCents`, `soldTotal`; `today`, `yesterday`, `lifetime` accounts; `recentTx`, `nextTxId` (duplicate-sale protection keeps working after a load); `openingStockCents`; `customerStats`; `stats { daysClosed, profitableDays, expensesCents, costs }` (trading days, profitable days, every day-close running cost since purchase, and the same split into `wagesCents`, `rentCents`, `utilitiesCents`, `upkeepCents`; `costs` is `null` for a save made before version 7 until its next day close); `history[]` (the last 30 closed days, `docs/FINANCE.md`); `prices { productId: cents }` (prices the player set; none = list price); `yesterday.costs` (that day's cost lines); `demand { ticks, arrivals }` (live play only) |
 | `ledgers` | Ledgers of owned food businesses by id (`kind: 'food'`): per ingredient `store` and `avgCostCents`; `today`, `yesterday`, `lifetime` accounts (revenue, cost of goods, purchases, waste, sales, orders cooked, lost sales); `recentTx`, `nextTxId`; `customerStats`; `stats` (as for the shop, with `costs`); `history[]`; `prices { menuItemId: cents }` (`docs/KOTA_BUSINESS.md`, `docs/FINANCE.md`) |
-| `staff` | Every employee except the owner: `roleKey`, `name`, `characterId`, `stationRoom`, `businessId` (the business they work for), `salary`, `mood`, `energy`, `skill` |
+| `staff` | Every employee except the owner: `roleKey`, `name`, `characterId`, `stationRoom`, `businessId` (the business they work for), `salary`, `mood`, `energy`, `skill`, `unpaidDays`, `hiredDay` |
 | `world` | `plots` (plot statuses) and `expansions` (land bought, in purchase order) |
 | `progress` | `level`, `bonusXp`, `completed[]`, `claimed[]` (missions), `achievements { id: day earned }` |
-| `empire` | Owned businesses: `businesses { id: { plotId, status ('setup' / 'operational' / 'closed'), purchasedDay, openedDay (null until opened), level (premises level, 1 if unknown), upgrades[], equipment[], costs { purchaseCents, setupCents, upgradesCents, premisesCents } } }` and `log[]` (last 100 purchases, hires, openings and closings) (`src/empire.js`, `docs/BUSINESS_FRAMEWORK.md`) |
+| `empire` | Owned businesses: `businesses { id: { plotId, status ('setup' / 'operational' / 'closed'), purchasedDay, openedDay (null until opened), level (premises level, 1 if unknown), upgrades[], equipment[], costs { purchaseCents, setupCents, upgradesCents, premisesCents } } }` and `log[]` (last 100 purchases, hires, openings and closings) (`src/empire.js`, `docs/BUSINESS_FRAMEWORK.md`); `automation { tier, on, budgetCents, reserveCents, branch, vacancies[], last }` (`docs/AUTOMATION.md`) |
 | `notices` | Notification log (last 60) |
 | `firedEventIds` | One-off random events already seen |
 
@@ -57,7 +57,7 @@ Then the ledger is fitted to the current catalogue, using the definition with th
 
 ## Versions and migrations
 
-`SAVE_VERSION` is 11. `MIGRATIONS[n]` turns version *n* data into *n + 1*, and loading applies every step in order. A save from a **newer** version is never loaded or overwritten; this tab then runs without saving and tells the player.
+`SAVE_VERSION` is 13. `MIGRATIONS[n]` turns version *n* data into *n + 1*, and loading applies every step in order. A save from a **newer** version is never loaded or overwritten; this tab then runs without saving and tells the player.
 
 | Version | Change |
 |---------|--------|
@@ -69,6 +69,11 @@ Then the ledger is fitted to the current catalogue, using the definition with th
 | 6 | More than one business. Adds `ledgers: {}` and gives every staff member `businessId` (the business in `business`, or `null` with no business). On load each owned food ledger is fitted to its definition (`normaliseFoodLedger`), and staff of a business no longer owned are dropped |
 | 7 | Business books. Adds `history: []` to the shop ledger and every food ledger. Money already booked is unchanged: lifetime running costs keep their total, and the split by cost line starts at the next day close. Day accounts gain `capitalCents` (0 for old days). On load a history longer than 30 days is trimmed and damaged rows are cleaned |
 | 8 | Player-set prices. Adds `prices: {}` (everything at list price) to the shop ledger and every food ledger. On load, prices of items no longer sold are dropped and the rest are clamped to the allowed range |
+| 9 | Equipment wear. Every owned business gets `condition: {}` (everything in good order) |
+| 10 | Stock spoilage batches. Nothing changes in the data; held stock gets fresh batches on load |
+| 11 | Unpaid wages. Staff gain `unpaidDays` (0 on load) |
+| 12 | Hire day. Staff gain `hiredDay` (`null` for people hired before) (`docs/WORKFORCE.md`) |
+| 13 | Automation. Adds `empire.automation` with no tier bought and the default limits (`docs/AUTOMATION.md`) |
 
 To change the format:
 1. bump `SAVE_VERSION`;

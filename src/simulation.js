@@ -42,6 +42,7 @@ import { wearAllEquipment } from './equipment.js';
 import { allCostLines } from './finance.js';
 import { emptyCosts, toCents, fromCents } from './inventory.js';
 import { settlePayroll, lowCashWarning } from './payroll.js';
+import { runAutomation, recordVacancy } from './automation.js';
 import { ownedBusinessIds, staffOf } from './empire.js';
 import { getCatalogEntry } from './business-registry.js';
 import { GAME_UI } from './ui-config.js';
@@ -339,6 +340,7 @@ function processDayCycle(dt) {
       if (payroll.quitStaff.length > 0) {
         for (const q of payroll.quitStaff) {
           removeStaff(q.staff);
+          recordVacancy(q.businessId, q.staff.roleKey, q.staff.name);
           showToast(P.quitToast.replace('{name}', q.staff.name).replace('{days}', q.unpaidDays), { kind: 'error' });
         }
       }
@@ -374,6 +376,7 @@ function processDayCycle(dt) {
           .replace('{cash}', formatMoney(G.money))
           .replace('{daily}', formatMoney(nextDaily)), { kind: 'warning' });
       }
+      runAutomation();
     }
     const dayProfit = dayRevenue - dayCogs - costs;
     G.metrics.dailyRevenue = dayRevenue;

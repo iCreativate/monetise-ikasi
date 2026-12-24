@@ -8,16 +8,17 @@
 // is detected and the backup is used instead. Field list: docs/SAVE_SYSTEM.md.
 
 import { BUSINESS_CATALOG } from './business-catalog.js';
-import { FINANCE } from './business-config.js';
+import { FINANCE, AUTOMATION } from './business-config.js';
 import { cleanPrices } from './pricing.js';
 import { syncBatches } from './spoilage.js';
+import { emptyAutomation } from './automation-rules.js';
 
 const isObj = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
 const isNum = (x) => typeof x === 'number' && Number.isFinite(x);
 const isStrArray = (x) => Array.isArray(x) && x.every(s => typeof s === 'string');
 
 export const SAVE_FORMAT = 'monetise-ikasi-save';
-export const SAVE_VERSION = 12;
+export const SAVE_VERSION = 13;
 
 // FNV-1a 32-bit. Detects damage, not tampering.
 export function checksum(text) {
@@ -137,6 +138,11 @@ export const MIGRATIONS = {
   11(d) {
     const staff = Array.isArray(d.staff) ? d.staff.map(s => (isObj(s) ? { ...s, hiredDay: null } : s)) : d.staff;
     return { ...d, staff };
+  },
+  // v12 had no automation: no tier bought, default limits.
+  12(d) {
+    const empire = isObj(d.empire) ? { ...d.empire, automation: emptyAutomation() } : d.empire;
+    return { ...d, empire };
   },
 };
 
@@ -289,7 +295,35 @@ export function normaliseEmpire(e) {
       amountCents: cents(t.amountCents),
       label: typeof t.label === 'string' ? t.label : '',
     }));
-  return { businesses, log };
+  return { businesses, log, automation: normaliseAutomation(e?.automation, businesses) };
+}
+
+// Tier within the catalogue, limits not negative, the branch an owned
+// business, and vacancies only for owned businesses.
+export function normaliseAutomation(a, businesses = {}) {
+  const base = emptyAutomation();
+  if (!isObj(a)) return base;
+  const tier = Number.isInteger(a.tier) ? Math.max(0, Math.min(AUTOMATION.tiers.length, a.tier)) : 0;
+  const last = isObj(a.last) && isNum(a.last.day) ? {
+    day: a.last.day,
+    businesses: isStrArray(a.last.businesses) ? a.last.businesses : [],
+    actions: isStrArray(a.last.actions) ? a.last.actions.slice(0, 50) : [],
+    spentCents: cents(a.last.spentCents),
+    wagesCents: cents(a.last.wagesCents),
+    heldBack: a.last.heldBack === 'budget' || a.last.heldBack === 'reserve' ? a.last.heldBack : null,
+  } : null;
+  return {
+    tier,
+    on: typeof a.on === 'boolean' ? a.on : true,
+    budgetCents: isNum(a.budgetCents) && a.budgetCents >= 0 ? Math.round(a.budgetCents) : base.budgetCents,
+    reserveCents: isNum(a.reserveCents) && a.reserveCents >= 0 ? Math.round(a.reserveCents) : base.reserveCents,
+    branch: typeof a.branch === 'string' && businesses[a.branch] ? a.branch : null,
+    vacancies: (Array.isArray(a.vacancies) ? a.vacancies : [])
+      .filter(v => isObj(v) && businesses[v.businessId] && typeof v.roleKey === 'string' && isNum(v.day))
+      .slice(-AUTOMATION.maxVacancies)
+      .map(v => ({ businessId: v.businessId, roleKey: v.roleKey, day: v.day, name: typeof v.name === 'string' ? v.name : null })),
+    last,
+  };
 }
 
 // Fits a saved ledger to the current catalogue (`def` from business-config):

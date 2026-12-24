@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { SPAZA_BUSINESS as DEF, KOTA_BUSINESS as KOTA } from '../src/business-config.js';
 import { createFoodLedger, buyIngredients, closeFoodDay } from '../src/kitchen.js';
 import { OFFLINE } from '../src/save-config.js';
+import { emptyAutomation } from '../src/automation-rules.js';
 import {
   SAVE_FORMAT, SAVE_VERSION, checksum, encodeSave, decodeSave, normaliseBusiness, normaliseEmpire,
   normaliseFoodLedger,
@@ -182,12 +183,12 @@ test('v2 save gains an ownership record for its business', () => {
   const d = decodeSave(JSON.stringify(env));
   assert.ok(d.ok, d.reason);
   assert.equal(d.migratedFrom, 2);
-  assert.deepEqual(d.save.data.empire, { businesses: { spaza_shop: spazaRecord() }, log: [] });
+  assert.deepEqual(d.save.data.empire, { businesses: { spaza_shop: spazaRecord() }, log: [], automation: emptyAutomation() });
   const none = { ...gameData({ business: null }) };
   delete none.empire;
   const b2 = JSON.stringify(none);
   const d2 = decodeSave(JSON.stringify({ format: SAVE_FORMAT, version: 2, savedAt: T0, checksum: checksum(b2), data: none }));
-  assert.deepEqual(d2.save.data.empire, { businesses: {}, log: [] });
+  assert.deepEqual(d2.save.data.empire, { businesses: {}, log: [], automation: emptyAutomation() });
 });
 
 test('v3 spaza owner keeps the shop open, equipped and paid for', () => {

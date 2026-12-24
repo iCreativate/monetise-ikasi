@@ -485,6 +485,41 @@ export const WORKFORCE = {
   postSpread: [[0, 0], [0.45, 0.15], [-0.45, 0.15], [0.2, 0.45], [-0.2, 0.45], [0.45, -0.2]],
 };
 
+// Automation tiers (automation.js, docs/AUTOMATION.md): bought once with
+// in-game Rand, in order. Each tier adds its jobs to the ones before it.
+// Automation runs once at every day close, only at open businesses, and
+// never spends more than the player's daily limit or below their reserve.
+export const AUTOMATION = {
+  tiers: [
+    {
+      id: 'basic_staff', title: 'Basic Staff Automation', cost: 4000, requires: { owns: 1 },
+      text: 'Fills a job when someone quits, and any job the business needs that has no one in it.',
+    },
+    {
+      id: 'smart_operations', title: 'Smart Operations Automation', cost: 12000, requires: { level: 4 },
+      text: 'Reorders stock and ingredients that are running low, and services equipment before it breaks.',
+    },
+    {
+      id: 'advanced_business', title: 'Advanced Business Automation', cost: 35000, requires: { level: 6 },
+      text: 'Hires one more person into a free workstation when customers walked away yesterday and the business is making money.',
+    },
+    {
+      id: 'multi_branch', title: 'Multi-Branch Automation', cost: 90000, requires: { owns: 2 },
+      text: 'Runs your automation at every business you own instead of just one.',
+    },
+  ],
+  defaultBudget: 500,                 // Rand a day automation may spend
+  defaultReserve: 1000,               // Rand it always leaves in the bank
+  budgetChoices: [250, 500, 1000, 2500, 5000],
+  reserveChoices: [500, 1000, 2500, 5000, 10000],
+  serviceBelow: 60,                   // services equipment below this condition
+  hireWageDays: 3,                    // a hire needs this many days of their wage above the reserve
+  demandLostSales: 3,                 // customers lost yesterday before an extra hire
+  demandProfitDays: 3,                // closed days whose average net must be above zero
+  vacancyDays: 14,                    // a vacancy left by a quit is forgotten after this
+  maxVacancies: 20,
+};
+
 // Prices the player sets (pricing.js). The catalogue price of each product
 // or menu item is the local market price ("list price").
 export const PRICING = {

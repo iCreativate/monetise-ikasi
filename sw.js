@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v0.32';
+const CACHE_VERSION = 'v0.33';
 
 const PRECACHE_URLS = [
   './',
@@ -37,6 +37,8 @@ const PRECACHE_URLS = [
   './src/spoilage.js',
   './src/payroll.js',
   './src/service-ledger.js',
+  './src/automation-rules.js',
+  './src/automation.js',
   './src/food-customer.js',
   './src/character-config.js',
   './src/world-config.js',

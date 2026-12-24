@@ -4,22 +4,27 @@
 // Live cards for everyone in G.agents. Characters with sprite art get
 // a portrait cut from their idle frame; others use the staff icon.
 // Below the team: each owned business's workstations, headcount by role
-// and the roles that can be hired (docs/WORKFORCE.md).
+// and the roles that can be hired (docs/WORKFORCE.md). Last: automation
+// status, its limits and the tiers to buy (docs/AUTOMATION.md).
 
 import { G } from '../../game.js';
 import { GAME_UI } from '../../ui-config.js';
+import { AUTOMATION } from '../../business-config.js';
 import { formatMoney } from '../../format.js';
 import { characterLibrary, CharacterAnimator } from '../../character-anim.js';
 import {
   el, icon, button, chip, progressBar, setText, setClass, fill, card, section, confirmDialog, closeDialog,
+  toggleRow, segmented,
 } from '../ui-kit.js';
 import { getHiringStatus, getWorkstations, ownedBusinessIds, staffOf } from '../../empire.js';
 import { getCatalogEntry, getRole } from '../../business-registry.js';
 import { hireStaff, dismissStaff, checkReassign, reassignStaff } from '../../ownership.js';
+import { getAutomationStatus, buyAutomationTier, setAutomation } from '../../automation.js';
 import { showToast } from '../toast.js';
 import { focusPoint } from './focus.js';
 
 const S = GAME_UI.strings.employees;
+const SA = GAME_UI.strings.automation;
 const A = GAME_UI.art;
 const PORTRAIT_PX = 96;
 
@@ -144,6 +149,9 @@ function mount(view) {
   r.noBusiness = el('div', 'mi-note', S.noBusiness);
   view.append(r.hire, r.noBusiness, el('div', 'mi-note', S.hireNote));
   r.hireSig = '';
+  r.auto = el('div', 'mi-automation');
+  view.append(section(SA.title), r.auto, el('div', 'mi-note', SA.note));
+  r.autoSig = '';
 }
 
 function fittingNames(businessId, ids = []) {
@@ -211,6 +219,102 @@ function refreshHiring() {
   r.noBusiness.hidden = owned.length > 0;
 }
 
+// ─── Automation ────────────────────────────────────────────
+
+const rands = cents => formatMoney(cents / 100);
+
+function automationStatusText(st) {
+  const lines = [st.current
+    ? fill(SA.level, { n: st.tier, total: st.tiers.length, title: st.current.title })
+    : SA.none];
+  if (st.current) {
+    lines.push(!st.on ? SA.paused
+      : st.covered.length ? fill(SA.running, { businesses: st.covered.map(businessName).join(', ') })
+        : SA.notRunning);
+  }
+  const L = st.last;
+  if (L) {
+    lines.push(L.actions.length
+      ? fill(SA.lastRun, { day: L.day, n: L.actions.length, amount: rands(L.spentCents), wages: rands(L.wagesCents) })
+      : fill(SA.lastNone, { day: L.day }));
+    lines.push(...L.actions);
+    if (L.heldBack) lines.push(SA.heldBack[L.heldBack]);
+  }
+  if (st.current && st.vacancies) lines.push(fill(SA.vacancies, { n: st.vacancies }));
+  return lines;
+}
+
+async function confirmBuyTier(tier, costCents) {
+  const vars = { title: tier.title, text: tier.text, amount: rands(costCents) };
+  const ok = await confirmDialog({
+    title: fill(SA.buyTitle, vars), body: fill(SA.buyBody, vars), confirmLabel: SA.buy, tone: 'green', art: A.gears,
+  });
+  if (ok !== true) return;
+  const res = buyAutomationTier();
+  if (res.ok) showToast(fill(SA.bought, { title: res.tier.title }));
+  else showToast(`❌ ${fill(SA.reasons[res.reason] || res.reason, { need: res.need ?? '', amount: rands(res.shortfallCents || 0) })}`);
+}
+
+function tierCard(st, tier, i) {
+  const n = i + 1;
+  const c = card({ art: A.gears, title: tier.title, sub: tier.text });
+  if (n <= st.tier) {
+    c.tail.append(chip(SA.tierOwned, 'good'));
+  } else if (n === st.tier + 1) {
+    const next = st.next;
+    const amount = rands(Math.round(tier.cost * 100));
+    if (next.ok) {
+      c.tail.append(button(fill(SA.tierNext, { amount }), {
+        variant: 'green', small: true, onClick: () => confirmBuyTier(tier, next.costCents),
+      }));
+    } else {
+      c.tail.append(chip(amount, 'neutral'));
+      c.body.append(el('div', 'mi-card-sub', fill(SA.reasons[next.reason] || next.reason, {
+        need: next.need ?? '', amount: rands(next.shortfallCents || 0),
+      })));
+    }
+  } else {
+    c.tail.append(chip(SA.tierLocked, 'neutral'));
+  }
+  return c.root;
+}
+
+function buildAutomation(st) {
+  const nodes = [];
+  const status = el('div', 'mi-workforce');
+  status.append(el('div', 'mi-card-title', SA.status));
+  for (const line of automationStatusText(st)) status.append(el('div', 'mi-card-sub', line));
+  nodes.push(status);
+  if (st.tier > 0) {
+    nodes.push(toggleRow(SA.onLabel, { get: () => getAutomationStatus().on, set: v => setAutomation({ on: v }) }).root);
+    nodes.push(el('div', 'mi-card-sub', SA.budget), segmented(
+      AUTOMATION.budgetChoices.map(v => [v * 100, formatMoney(v)]),
+      { get: () => getAutomationStatus().budgetCents, set: v => setAutomation({ budgetCents: v }) },
+    ).root);
+    nodes.push(el('div', 'mi-card-sub', SA.reserve), segmented(
+      AUTOMATION.reserveChoices.map(v => [v * 100, formatMoney(v)]),
+      { get: () => getAutomationStatus().reserveCents, set: v => setAutomation({ reserveCents: v }) },
+    ).root);
+    if (!st.multiBranch && st.owned.length > 1) {
+      nodes.push(el('div', 'mi-card-sub', SA.branch), segmented(
+        st.owned.map(id => [id, businessName(id)]),
+        { get: () => getAutomationStatus().branch || getAutomationStatus().covered[0] || null, set: v => setAutomation({ branch: v }) },
+      ).root, el('div', 'mi-note', SA.branchNote));
+    }
+  }
+  st.tiers.forEach((t, i) => nodes.push(tierCard(st, t, i)));
+  return nodes;
+}
+
+function refreshAutomation() {
+  const st = getAutomationStatus();
+  const sig = JSON.stringify([st.tier, st.on, st.budgetCents, st.reserveCents, st.branch, st.covered, st.owned,
+    st.vacancies, st.last, st.next.ok, st.next.reason, Math.round((st.next.shortfallCents || 0) / 10000)]);
+  if (sig === r.autoSig) return;
+  r.autoSig = sig;
+  r.auto.replaceChildren(...buildAutomation(st));
+}
+
 function rebuildIfNeeded() {
   const sig = G.agents.map(a => a.id).join(',');
   if (sig === r.sig) return;
@@ -223,6 +327,7 @@ function refresh() {
   if (!r) return;
   rebuildIfNeeded();
   refreshHiring();
+  refreshAutomation();
   let wages = 0;
   let count = 0;
   for (const c of r.cards) {
