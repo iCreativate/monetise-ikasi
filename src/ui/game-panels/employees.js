@@ -24,6 +24,7 @@ import { confirmHire } from './decision-ui.js';
 import { getAutomationStatus, buyAutomationTier, setAutomation } from '../../automation.js';
 import { showToast } from '../toast.js';
 import { focusPoint } from './focus.js';
+import { isHiddenAgent } from '../../world.js';
 
 const S = GAME_UI.strings.employees;
 const DR = GAME_UI.strings.dayReport;
@@ -143,7 +144,7 @@ function buildCard(a) {
 }
 
 function mount(view) {
-  r = { cards: [], sig: '' };
+  r = { cards: [], sig: null };
   r.summary = el('div', 'mi-alert-row');
   r.summaryText = el('span', 'mi-alert-text');
   r.summary.append(icon(A.cashStack, 'mi-stat-ico'), r.summaryText);
@@ -320,11 +321,12 @@ function refreshAutomation() {
 }
 
 function rebuildIfNeeded() {
-  const sig = G.agents.map(a => a.id).join(',');
+  const people = G.agents.filter(a => !isHiddenAgent(a));
+  const sig = people.map(a => a.id).join(',');
   if (sig === r.sig) return;
   r.sig = sig;
-  r.cards = G.agents.map(buildCard);
-  r.list.replaceChildren(...r.cards.map(c => c.root));
+  r.cards = people.map(buildCard);
+  r.list.replaceChildren(...(r.cards.length ? r.cards.map(c => c.root) : [el('div', 'mi-note', S.noStaff)]));
 }
 
 function refresh() {

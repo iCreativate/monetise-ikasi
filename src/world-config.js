@@ -10,6 +10,9 @@
 export const TOWNSHIP_WORLD = {
   // Off = the original random office floor plans and company picker.
   enabled: true,
+  // The office game's founder ("You") walking the map. Off: it has no job
+  // in the township, so it is not drawn, listed or moved (isHiddenAgent).
+  ownerOnMap: false,
 
   baseUrl: 'assets/world/township/',
   groundUrl: 'assets/world/ground/',

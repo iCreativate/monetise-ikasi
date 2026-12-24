@@ -7,7 +7,7 @@ import { toTile, toScreen, getSize, getZoom, getCam, setCam } from '../engine.js
 import { getRoomInstances } from '../map.js';
 import { getFloorMask } from '../floorplan.js';
 import { G } from '../game.js';
-import { isHiddenRoom } from '../world.js';
+import { isHiddenRoom, isHiddenAgent } from '../world.js';
 
 let mmCanvas, mmCtx;
 const SCALE = 4.5, OX = 30, OY = 5;
@@ -91,6 +91,7 @@ export function drawMinimap() {
 
   // Agents as dots
   for (const agent of G.agents) {
+    if (isHiddenAgent(agent)) continue;
     mmCtx.fillStyle = agent.role.color;
     const ax = (agent.x - agent.y) * scale / 2 + ox;
     const ay = (agent.x + agent.y) * scale / 4 + oy;

@@ -30,7 +30,7 @@ import { showToast } from './ui/toast.js';
 import { initHudPopovers } from './ui/hud-popover.js';
 import { aiCeoTick, toggleAiCeo, enableAiCeo } from './ai-ceo.js';
 import { TOWNSHIP_WORLD } from './world-config.js';
-import { isTownshipEnabled, getTownshipPlan, buildTownshipMap, startTownship, updateWorld, selectWorld, getStartCamera, syncAllPremisesLayouts, staffArrivalPoint } from './world.js';
+import { isTownshipEnabled, getTownshipPlan, buildTownshipMap, startTownship, updateWorld, selectWorld, getStartCamera, syncAllPremisesLayouts, staffArrivalPoint, isHiddenAgent } from './world.js';
 import { SPAZA_BUSINESS, restoreBusiness } from './business.js';
 import { KOTA_BUSINESS, BARBER_BUSINESS } from './business-config.js';
 import { foodDef } from './food.js';
@@ -383,6 +383,7 @@ setClickHandler((sx, sy) => {
   // Check agent clicks
   const zoom = getZoom();
   for (const agent of G.agents) {
+    if (isHiddenAgent(agent)) continue;
     const s = toScreen(agent.x, agent.y);
     const dx = sx - s.x, dy = sy - (s.y - 10 * zoom);
     if (Math.abs(dx) < 14 * zoom && Math.abs(dy) < 20 * zoom) {

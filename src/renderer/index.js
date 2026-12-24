@@ -22,7 +22,7 @@ import { drawRoomActivity, drawParticles, drawEntrance, drawConstruction } from 
 import { drawBuildGhost } from '../build-mode.js';
 import { drawWorldGround, drawWorldPlots, pushWorldRenderables, drawWorldItem, drawWorldBadges, worldHitTest } from './world.js';
 import { collectScenes, claimPerson, drawScene } from './scene.js';
-import { isHiddenRoom } from '../world.js';
+import { isHiddenRoom, isHiddenAgent } from '../world.js';
 
 let gameOverOverlayShown = false;
 
@@ -33,6 +33,7 @@ export function updateHover() {
   let foundFurniture = null;
 
   for (const agent of G.agents) {
+    if (isHiddenAgent(agent)) continue;
     const s = toScreen(agent.x, agent.y);
     const dx = mouseX - s.x, dy = mouseY - (s.y - 10 * zoom);
     if (Math.abs(dx) < 14 * zoom && Math.abs(dy) < 20 * zoom) {
@@ -119,7 +120,7 @@ export function render() {
     }
   }
   for (const agent of G.agents) {
-    if (claimPerson(scenes, 'a', agent)) continue;
+    if (isHiddenAgent(agent) || claimPerson(scenes, 'a', agent)) continue;
     renderables.push({ type: 'a', data: agent, depth: agent.x + agent.y, y: agent.y });
   }
   for (const v of G.visitors) {

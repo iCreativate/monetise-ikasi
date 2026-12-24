@@ -25,6 +25,13 @@ export function isHiddenRoom(room) {
   return !!room && isTownshipEnabled() && (T.plan.hiddenRooms || []).includes(room.typeKey);
 }
 
+// The office game's founder (G.ceo) stays in G.agents for the systems that
+// refer to it, but in the township it has no job: it is not drawn, listed,
+// tapped or moved unless TOWNSHIP_WORLD.ownerOnMap is set.
+export function isHiddenAgent(agent) {
+  return !!agent && agent.roleKey === 'ceo' && isTownshipEnabled() && !T.ownerOnMap;
+}
+
 function roadRect(r) {
   return r.axis === 'x'
     ? { x: 0, y: r.at, w: MAP_W, h: T.blockSize }

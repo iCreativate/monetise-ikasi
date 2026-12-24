@@ -38,6 +38,7 @@ import {
   customerArrivalChance, finishCustomerVisit, prepareCustomer, spazaRole,
 } from './business.js';
 import { tickFood, closeFoodDays } from './food.js';
+import { isHiddenAgent } from './world.js';
 import { wearAllEquipment } from './equipment.js';
 import { emptyCosts, toCents, fromCents } from './inventory.js';
 import { lowCashWarning } from './payroll.js';
@@ -1481,7 +1482,7 @@ export function simulationTick(dt) {
   updateStandup(dt);
 
   // Update agents
-  for (const agent of G.agents) agent.update(dt);
+  for (const agent of G.agents) if (!isHiddenAgent(agent)) agent.update(dt);
 
   // Project management (skip task assignment during meetings)
   updateProjects(dt);
