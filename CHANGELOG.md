@@ -357,6 +357,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 ### Price notes no longer widen panels
 - In the spaza's Inventory, the Kota kitchen and the barber's Services, the one-line price estimate under each item widened the whole list instead of being cut short, so the panel scrolled sideways and the end of each line was hidden (up to 135 px on a 1280-wide screen). The item list now keeps to the panel's width (`.mi-products`). Service worker cache bumped to v0.46.
 
+### Coming-soon businesses no longer say several businesses are missing
+- The Car Wash and Hair Salon opportunities listed "Running more than one business at once" under "Still to come", and the fallback for a business that cannot be bought said running more than one business was not in the game. Both were out of date: the spaza, Kota and barber run side by side. The item is gone from their lists and the fallback now says the business is not in the game yet. `docs/BUSINESS_FRAMEWORK.md`. Service worker cache bumped to v0.47.
+
 ### Fixed
 - Spaza runs no longer fire the office game's random events (angel and VC offers, grants, floods, sweat-equity hires). They paused the game with an office dialog around day 13 and moved cash and staff outside the shop ledger. Set by `officeEvents: false` on the spaza; office runs keep them.
 - Spaza runs no longer show "Tech Tree: … unlocked!" toasts for office rooms that cannot be built there. The unlock bookkeeping itself still runs.

@@ -429,7 +429,7 @@ export const GAME_UI = {
         locked: 'Locked until the requirements below are met.',
         coming_soon: 'Not for sale yet: this business is still being built.',
         owned: 'You own this business.',
-        not_playable: 'Running more than one business is not in the game yet.',
+        not_playable: 'This business is not in the game yet.',
       },
       confirmTitle: 'Buy the {name}?',
       confirmBody: 'You pay {price} for the premises and keep {after}. The business starts empty: buy equipment, stock and hire staff before you can open. Expected cost to open: about {startup}.',

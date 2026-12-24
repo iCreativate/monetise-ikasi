@@ -469,7 +469,7 @@ export const BUSINESS_CATALOG = [
       vehicles: { status: 'blocked', note: 'No usable car or taxi art; vehicles are needed for the wash bay.' },
       interior: { status: 'missing' },
     },
-    missingSystems: ['service_queue', 'vehicles', 'multi_business', 'car_wash_building_art'],
+    missingSystems: ['service_queue', 'vehicles', 'car_wash_building_art'],
   },
 
   {
@@ -536,7 +536,7 @@ export const BUSINESS_CATALOG = [
       icon: ICONS + 'happy_customer.png',
       interior: { status: 'missing', note: 'No salon chair, basin or dryer props; seated customer art is blocked.' },
     },
-    missingSystems: ['service_queue', 'multi_business', 'salon_building_art', 'seated_animation'],
+    missingSystems: ['service_queue', 'salon_building_art', 'seated_animation'],
   },
 ];
 
