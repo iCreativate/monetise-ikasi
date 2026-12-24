@@ -102,7 +102,7 @@ test('each premises level adds services, supplies, customers and chairs', () => 
     last = { perDay: d.customers.perDay, maxVisitors: d.customers.maxVisitors, chairs };
     if (p.level > 1) assert.ok(p.cost > 0 && p.requires?.totalRevenue > 0 && p.effects.upkeepPerDay > 0, `level ${p.level}: costs and requirements`);
   }
-  assert.deepEqual([1, 2, 3].map(lv => workstationCapacity(ENTRY, 'chair', { level: lv, owned: fittings })), [2, 3, 4]);
+  assert.deepEqual([1, 2, 3].map(lv => workstationCapacity(ENTRY, 'chair', { level: lv, owned: fittings })), [2, 4, 6]);
 });
 
 test('premium lounge services: asked for only by those who like them, and affordable to them', () => {

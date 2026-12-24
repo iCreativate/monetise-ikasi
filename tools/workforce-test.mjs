@@ -161,14 +161,14 @@ test('barber: one barber per chair; the second chair and bigger premises add cha
   assert.equal(hireUntilFull(BARBER, 'barber_receptionist', more, r.team).reason, 'premises_level', 'reception from level 2');
   const reception = { level: 2, owned: [...more.owned, 'reception_desk'] };
   r = hireUntilFull(BARBER, 'barber', reception);
-  assert.equal(r.hired, 3, 'level 2 adds a third chair');
+  assert.equal(r.hired, 4, 'level 2 adds two chairs');
   r = hireUntilFull(BARBER, 'barber_receptionist', reception, r.team);
   assert.equal(r.hired, 1);
   const lounge = { level: 3, owned: [...reception.owned, 'premium_clippers'] };
   r = hireUntilFull(BARBER, 'barber', lounge);
-  assert.equal(r.hired, 4, 'the lounge has four chairs');
+  assert.equal(r.hired, 6, 'the lounge has six chairs');
   assert.equal(hireUntilFull(BARBER, 'senior_barber', lounge, r.team).reason, 'no_workstation', 'a senior barber needs a free chair');
-  assert.equal(hireUntilFull(BARBER, 'senior_barber', lounge).hired, 4);
+  assert.equal(hireUntilFull(BARBER, 'senior_barber', lounge).hired, 6);
   assert.equal(rows(BARBER, [], { level: 1, owned: ['barber_chair'] }).find(x => x.role.role === 'barber').reason, 'needs_equipment', 'no clippers, no barber');
 });
 

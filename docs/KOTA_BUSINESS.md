@@ -36,7 +36,7 @@ A quarter kota (R30) costs R10.70 in ingredients and a full house kota (R55) cos
 
 ### At the hatch
 
-The hatch has two spots and seven waiting spots. A customer walks in from the street without reserving a spot and takes a free hatch spot when they get there; otherwise they wait, leaving two waiting spots free for customers whose food is being made. After ordering, a customer whose order is already cooking stays at the hatch; one whose order is still waiting for the cook steps aside and comes back to collect. Holding a hatch spot during the long walk in, or walking aside and back for food that is nearly ready, kept the hatch busy without serving anyone.
+The hatch has two spots and seven waiting spots. A customer walks in from the street without reserving a spot and takes a free hatch spot when they get there; otherwise they wait, leaving two waiting spots free for customers whose food is being made. When a hatch spot frees, the waiting customer nearest it takes it. After ordering, a customer whose order is already cooking stays at the hatch; one whose order is still waiting for the cook steps aside and comes back to collect. Holding a hatch spot during the long walk in, or walking aside and back for food that is nearly ready, kept the hatch busy without serving anyone.
 
 ### Upgrades
 

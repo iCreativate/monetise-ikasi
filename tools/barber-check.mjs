@@ -243,7 +243,7 @@ console.log('  ', JSON.stringify(grow));
 check(grow.chair && grow.hire2 && grow.hire3 === 'no_workstation', 'second chair: a second barber, and no third');
 check(grow.deskEarly === 'premises_level', 'the reception desk needs premises level 2');
 check(grow.level.ok && grow.level.paid === grow.level.cost && grow.level.cost > 0, 'premises level 2 charges exactly its cost', `R${grow.level.paid / 100}`);
-check(grow.desk && grow.towels && grow.hire3b && grow.reception && grow.chairs === 3, 'level 2: a third chair, a reception desk and a receptionist', grow.staff.join(', '));
+check(grow.desk && grow.towels && grow.hire3b && grow.reception && grow.chairs === 4, 'level 2: four chairs, a reception desk and a receptionist', grow.staff.join(', '));
 check(grow.menu.includes('hot_towel_shave'), 'the hot towel shave is offered');
 check(await finishBuilders(), 'builders finished');
 const room2 = await run(async () => {
@@ -251,7 +251,7 @@ const room2 = await run(async () => {
   const r = getPremisesRoom('barber_shop');
   return { layout: r.layoutKey, seats: r.seatPositions.length, reception: !!r.stations?.reception };
 });
-check(room2.layout === 'barber_2' && room2.seats === 3 && room2.reception, 'the premises were rebuilt with three chairs and a reception', JSON.stringify(room2));
+check(room2.layout === 'barber_2' && room2.seats === 4 && room2.reception, 'the premises were rebuilt with four chairs and a reception', JSON.stringify(room2));
 
 console.log('trading, level 2');
 const t2 = await trade(2);

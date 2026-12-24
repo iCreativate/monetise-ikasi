@@ -22,8 +22,8 @@ The third playable business and the first **service business**: customers pay fo
 
 With `kitchen.seated`, a customer:
 
-1. books in at the counter (`customerTiles`) with the receptionist, or with a barber when there is no receptionist;
-2. takes a free chair (`seatTiles` in the interior theme, `room.seatPositions`) as soon as they have booked, so a barber never waits for the walk; a free barber starts on whoever is already seated;
+1. books in at the counter (`customerTiles`) with the receptionist, or with a barber when there is no receptionist; a free counter place goes to the waiting customer nearest it;
+2. takes a free chair (`seatTiles` in the interior theme, `room.seatPositions`) as soon as they have booked, so a barber never waits for the walk; with every chair taken, they wait on the free waiting spot nearest a chair; a free barber starts on whoever is already seated;
 3. is worked on only while seated: `seatedFor` in `src/food.js` holds the work until `order.seated` is set (premises with no chairs do not wait);
 4. pays in the chair, then leaves.
 
@@ -44,9 +44,9 @@ Opening costs: R6,000 premises, R8,700 equipment (chair R4,500, clippers R1,800,
 
 | Level | Stage | Cost | Requires | Chairs | Adds |
 |---|---|---|---|---|---|
-| 1 | Barber shop | included | — | 1 (2 with Second chair) | the five opening services, the waiting bench |
-| 2 | Barber shop with reception | R15,000 | R160,000 total revenue | +1 | reception desk and receptionist, hot towel shave (with the hot towel cabinet), professional clippers; customers ×2.2 (up to 24 on the map), R20 a day |
-| 3 | Barber lounge | R40,000 | R400,000 total revenue | +1 | senior barber, fade with design, colour and fade (with the colour station); customers ×3.2 (up to 30 on the map) with 30% more to spend (`budgetMult`), R45 a day |
+| 1 | Barber shop | included | — | 1 (2 with Second chair) | the five opening services, the waiting bench; two places to book in |
+| 2 | Barber shop with reception | R15,000 | R160,000 total revenue | +2 | three places to book in, reception desk and receptionist, hot towel shave (with the hot towel cabinet), professional clippers; customers ×2.2 (up to 24 on the map), R20 a day |
+| 3 | Barber lounge | R32,000 | R400,000 total revenue | +2 | six chairs and three places to book in, senior barber, fade with design, colour and fade (with the colour station); customers ×3.2 (up to 30 on the map) with 30% more to spend (`budgetMult`), R45 a day |
 
 | Fitting | Cost | From level | What it does |
 |---|---|---|---|
@@ -61,7 +61,7 @@ More chairs only pay when there are customers to fill them: a second barber cost
 
 ## Premises layouts
 
-Each premises level is an interior theme in `src/interior-config.js` (`barber_1` 6×6, `barber_2` 8×7, `barber_3` 8×8), placed by `plan.premisesLayouts` in `src/world-config.js`. Every layout keeps its door on School Street and grows back into the plot. Customers come from School Street and the taxi route.
+Each premises level is an interior theme in `src/interior-config.js` (`barber_1` 6×6 with two chairs, `barber_2` 8×7 with four, `barber_3` 8×8 with six; levels 2 and 3 have three places at the counter), placed by `plan.premisesLayouts` in `src/world-config.js`. Every layout keeps its door on School Street and grows back into the plot. Customers come from School Street and the taxi route.
 
 No barber interior art has been supplied, so the room is drawn procedurally: a shelf for each mirror station, a chair for each barber chair, a couch for the waiting bench and a till for the reception desk. The barber building sprite is shown on the plot until the premises are bought, then the procedural room replaces it (`src/renderer/world.js`). Customers stand at the chair while they are served, because no customer has a seated animation.
 
@@ -71,20 +71,18 @@ The Kitchen panel shows the service copy for a service business (`GAME_UI.string
 
 ## Measured trading
 
-`node tools/township-measure.mjs --business barber --days 10 [--level 2] [--staff barber,barber,barber_receptionist] [--verbose]`, starting reputation (35), 10 days each, the mean of three runs:
+`node tools/township-measure.mjs --business barber --days 10 [--level 2] [--staff barber,barber,barber_receptionist] [--verbose]`, starting reputation (35), 10 days each, the mean of two or three runs:
 
 | Set-up | Customers a day | Net a day |
 |---|---|---|
-| Level 1, one barber | 8.0 | +R198 |
-| Level 2, one barber | 9.0 | +R235 |
-| Level 2, two barbers | 9.4 | +R129 |
-| Level 3, one barber | 9.8 | +R309 |
-| Level 3, two barbers | 11.6 | +R290 |
-| Level 3, three barbers | 11.7 | +R133 |
+| Level 1, one barber | 8.1 | +R200 |
+| Level 2, one barber | 10.6 | +R317 |
+| Level 2, two barbers | 12.4 | +R296 |
+| Level 3, one barber | 12.8 | +R496 |
+| Level 3, two barbers | 15.1 | +R495 |
+| Level 3, three barbers | 14.6 | +R319 |
 
-Every set-up makes money. Staffing matters: a shop of any size serves about 10–12 customers a day, because a chair is held while its customer walks over from the counter (about 100 ticks, longer than most services), so extra barbers mostly wait. The lounge earns more per customer: its customers have more to spend, and the fade with design and the colour are asked for only by customers who like them.
-
-Known limit: the upgrades pay back slowly (level 2 about R35 a day more than level 1, level 3 about R75 more than level 2) because of that walk; see `docs/balance.md`. Results vary from day to day.
+Every set-up makes money. Level 2 pays back its R15,000 in about four months of game days (about R117 a day more than level 1) and level 3 its R32,000 in about six (about R179 a day more than level 2), at the starting reputation. Staffing matters: walking to and from the chair is most of a visit, so one barber keeps several chairs busy and a second barber does not pay at the starting reputation. The lounge earns more per customer: its customers have more to spend, and the fade with design and the colour are asked for only by customers who like them. Results vary from day to day; see `docs/balance.md`.
 
 ## Verification
 

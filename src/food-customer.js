@@ -106,6 +106,24 @@ export class FoodCustomer extends Visitor {
     return (list || []).find(p => !this._spotTaken(p)) || null;
   }
 
+  // A free counter spot goes to the waiting customer nearest it: one
+  // farther back would hold it for the whole walk while others stand by.
+  _nearerQueuer(pos) {
+    const d = (o) => Math.abs(o.x - pos.x) + Math.abs(o.y - pos.y);
+    const mine = d(this);
+    return G.visitors.some(o => o !== this && o.businessId === this.businessId && o.state === 'queuing' && d(o) < mine);
+  }
+
+  // Where a booked customer steps aside: in a shop served in chairs, the
+  // free waiting spot nearest a chair, so the walk that holds a chair is short.
+  _asideSpot() {
+    const seats = this.def.kitchen.seated ? this.targetRoom.seatPositions || [] : [];
+    if (!seats.length) return this._freeSpot('wait');
+    const free = (this.targetRoom.waitPositions || []).filter(p => !this._spotTaken(p));
+    const near = (p) => Math.min(...seats.map(s => Math.max(Math.abs(s.x - p.x), Math.abs(s.y - p.y))));
+    return free.sort((a, b) => near(a) - near(b))[0] || null;
+  }
+
   _at(pos) {
     return !!pos && Math.round(this.x) === pos.x && Math.round(this.y) === pos.y;
   }
@@ -229,7 +247,7 @@ export class FoodCustomer extends Visitor {
         if (this.stateTimer < QUEUE_CHECK_TICKS) break;
         this.stateTimer = 0;
         const hatch = this._freeSpot('hatch');
-        if (hatch && this._goTo(hatch, 'hatch')) this._setState('arriving');
+        if (hatch && !this._nearerQueuer(hatch) && this._goTo(hatch, 'hatch')) this._setState('arriving');
         break;
       }
       case 'at_hatch': {
@@ -256,7 +274,7 @@ export class FoodCustomer extends Visitor {
           // Step aside so the next customer can order, unless the food is
           // already on: walking aside and back holds the hatch longer than
           // the cooking. A fixed customer waits where they are.
-          const aside = this.fixed || this.order.state !== 'queued' ? null : this._freeSpot('wait');
+          const aside = this.fixed || this.order.state !== 'queued' ? null : this._asideSpot();
           if (aside) this._goTo(aside, 'wait');
           this._setState('waiting_food');
         }

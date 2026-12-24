@@ -344,7 +344,7 @@ export const BUSINESS_CATALOG = [
     // One barber per chair: the first chair comes with the equipment, the
     // Second chair upgrade adds one, and the bigger premises add more.
     workstations: {
-      chair: { name: 'Barber chair', from: { barber_chair: 1, second_chair: 1 }, byLevel: { 2: 1, 3: 2 } },
+      chair: { name: 'Barber chair', from: { barber_chair: 1, second_chair: 1 }, byLevel: { 2: 2, 3: 4 } },
       assist: { name: 'Steriliser and towels', from: { sterilizer: 1 } },
       reception: { name: 'Reception desk', from: { reception_desk: 1 } },
     },
@@ -396,11 +396,11 @@ export const BUSINESS_CATALOG = [
         text: 'A small barber shop: room for two chairs and a waiting bench.', effects: {} },
       { level: 2, stage: 'barber_reception', title: 'Barber shop with reception', access: 'walk_in', layout: 'barber_2', cost: 15000,
         requires: { totalRevenue: 160000 },
-        text: 'A bigger shop with a third chair and space for a reception desk; hot towel shaves can be added.',
+        text: 'A bigger shop: two more chairs, a third place to book in and space for a reception desk; hot towel shaves can be added.',
         effects: { trafficMult: 2.2, maxVisitors: 24, upkeepPerDay: 20 } },
-      { level: 3, stage: 'barber_lounge', title: 'Barber lounge', access: 'walk_in', layout: 'barber_3', cost: 40000,
+      { level: 3, stage: 'barber_lounge', title: 'Barber lounge', access: 'walk_in', layout: 'barber_3', cost: 32000,
         requires: { totalRevenue: 400000 },
-        text: 'A full barber lounge: four chairs, a TV for the waiting customers, a senior barber and designer cuts and colour.',
+        text: 'A full barber lounge: six chairs, a TV for the waiting customers, a senior barber and designer cuts and colour.',
         effects: { trafficMult: 3.2, maxVisitors: 30, budgetMult: 1.3, upkeepPerDay: 45 } },
     ],
     missingSystems: [],

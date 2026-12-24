@@ -341,6 +341,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - Known limit: the upgrades pay back slowly, because a chair is held while its customer walks over from the counter (`docs/balance.md`). `docs/BARBER_BUSINESS.md`.
 - **Tests:** `tools/barber-test.mjs` (10) and two checks in `tools/barber-check.mjs`. Service worker cache bumped to v0.43.
 
+### Barber shop grows with more chairs
+- The barber shop now has 2, 4 and 6 chairs at levels 1–3 (was 2, 3 and 4), and levels 2 and 3 have a third place at the counter to book in. The barber lounge costs R32,000 (was R40,000).
+- Customers move better through the shop: a free counter place goes to the waiting customer nearest it (the Kota's hatch too), and a booked customer who finds every chair taken waits on the spot nearest a chair.
+- Each upgrade now pays: one barber makes about +R200 a day at level 1, +R317 at level 2 and +R496 at level 3, so level 2 pays back in about four months of game days and level 3 in about six. `docs/BARBER_BUSINESS.md`, `docs/balance.md`.
+- Service worker cache bumped to v0.44.
+
 ### Fixed
 - Spaza runs no longer fire the office game's random events (angel and VC offers, grants, floods, sweat-equity hires). They paused the game with an office dialog around day 13 and moved cash and staff outside the shop ledger. Set by `officeEvents: false` on the spaza; office runs keep them.
 - Spaza runs no longer show "Tech Tree: … unlocked!" toasts for office rooms that cannot be built there. The unlock bookkeeping itself still runs.
