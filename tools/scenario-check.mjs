@@ -178,7 +178,7 @@ await scenario('overstaffing', async () => {
     L.seed(setupSeed);
     const open = L.openSpaza({ assistants: 2 });
     L.restoreRandom();
-    const days = L.tradeDays(2, { reputation: 20, seedWith: daySeed });
+    const days = L.tradeDays(2, { reputation: 10, seedWith: daySeed });
     return { open: open.ok, row: L.rowOf(days[1], 'spaza_shop') };
   }, LIB, SETUP_SEED, DAY_SEED);
   const staff = r.row?.staff?.[0];

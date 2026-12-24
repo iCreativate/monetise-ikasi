@@ -13,7 +13,7 @@ Helpers loaded by the page are in `tools/scenario-lib.js`: open a spaza or the K
 
 | Scenario | Decision | Told before | Outcome checked | Told after |
 |----------|----------|-------------|-----------------|------------|
-| Overstaffing | Two assistants on a quiet spaza (reputation 20) | Hire dialog: wages and cash cover | R200 a day in wages; the assistants are busy about a quarter of the open day | Day report: *idle most of the day (wages paid for waiting)* |
+| Overstaffing | Two assistants on a quiet spaza (reputation 10) | Hire dialog: wages and cash cover | R200 a day in wages; the assistants are busy under a fifth of the open day (at reputation 20 it was 20–39% depending on the day, either side of the 30% idle line) | Day report: *idle most of the day (wages paid for waiting)* |
 | Understaffing | One assistant on a busy spaza (reputation 100) | — | The assistant is busy over 90% of the open day | Day report: *barely a pause (customers may wait; another hire may help)*; anyone who gave up waiting is listed with *more staff or faster equipment* |
 | Excessive pricing | Every product at the top of its range, for a week | Price estimate: fewer buyers and fewer customers coming | Fewer customers served, reputation falls behind, less gross profit than at market prices | Lost sales by reason |
 | Underpricing | Every product at the bottom of its range, for a week | Price estimate: less gross per 10 customers than at the market price | Gross margin on takings drops by about half; gross profit falls even though a few more buy | Day report books |
