@@ -100,7 +100,8 @@ const startGame = async (clear) => {
     for (let i = 0; i < 300 && play && play.disabled; i++) await wait(100);
     play?.click();
     await wait(900);
-    document.getElementById('mission-start-btn')?.click();
+    // Hidden once a save is restored; clicking it then would begin a new run.
+    if (document.getElementById('mission-modal')?.style.display !== 'none') document.getElementById('mission-start-btn')?.click();
     await wait(600);
   }, clear);
 };
