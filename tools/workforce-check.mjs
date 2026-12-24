@@ -224,6 +224,8 @@ const built = await run(async (stepDt) => {
 }, STEP_DT);
 check(!built.building, 'builders finished the premises', `${built.ticks} steps`);
 const rand = c => `R${(c / 100).toFixed(2)}`;
+// Seed the trading days so a quiet random day does not hide a second server.
+await run(async () => { (await import('/tools/scenario-lib.js')).seed(2026); });
 for (let d = 0; d < 2; d++) {
   const row = await run(async (stepDt) => {
     const { G } = await import('/src/game.js');

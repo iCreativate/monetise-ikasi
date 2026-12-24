@@ -296,7 +296,9 @@ const state = async () => {
     money: Math.round(G.money * 100),
     levels: E.ownedBusinessIds().map(id => `${id}:${E.premisesLevelOf(id)}`),
     maize: G.business.products.maize_meal.shelf + G.business.products.maize_meal.store,
+    maizeSold: G.business.products.maize_meal.soldTotal,
     wings: F.foodLedger('kota_takeaway').ingredients.chicken_wing.store,
+    wingsUsed: F.foodLedger('kota_takeaway').ingredients.chicken_wing.usedTotal,
     staff: E.ownedBusinessIds().map(id => E.staffOf(id).length),
   };
 };
@@ -305,18 +307,25 @@ check(await run(async () => (await import('/src/save.js')).saveNow('growth-check
 await send('Page.reload');
 await sleep(2500);
 await startGame(false);
-// A restored run starts at normal speed, so cash is compared with the save itself.
-const savedMoney = await run(async () => {
+// A restored run starts at normal speed and may sell before it is paused,
+// so cash and stock are compared with the save itself.
+const saved = await run(async () => {
   const { decodeSave } = await import('/src/save-format.js');
   const { SAVE_CONFIG } = await import('/src/save-config.js');
   const d = decodeSave(localStorage.getItem(SAVE_CONFIG.storageKey));
-  return d.ok ? Math.round(d.save.data.money * 100) : null;
+  if (!d.ok) return null;
+  const p = d.save.data.business.products.maize_meal;
+  const w = d.save.data.ledgers.kota_takeaway.ingredients.chicken_wing;
+  return { money: Math.round(d.save.data.money * 100), maize: p.shelf + p.store, maizeSold: p.soldTotal, wings: w.store, wingsUsed: w.usedTotal };
 });
 await run(async () => { (await import('/src/game.js')).G.gameSpeed = 0; });
 const after = await run(state);
-const strip = ({ money, ...rest }) => rest;
-check(savedMoney === before.money, 'cash in the save matches', `R${(savedMoney / 100).toFixed(2)}`);
-check(JSON.stringify(strip(before)) === JSON.stringify(strip(after)), 'levels, new stock and staff unchanged after reload', JSON.stringify(strip(after)));
+check(saved?.money === before.money, 'cash in the save matches', `R${((saved?.money || 0) / 100).toFixed(2)}`);
+check(saved && saved.maize === before.maize && saved.maizeSold === before.maizeSold && saved.wings === before.wings && saved.wingsUsed === before.wingsUsed,
+  'stock in the save matches', JSON.stringify(saved));
+check(JSON.stringify([after.levels, after.staff]) === JSON.stringify([before.levels, before.staff]), 'levels and staff unchanged after reload', JSON.stringify([after.levels, after.staff]));
+check(saved && after.maize + (after.maizeSold - saved.maizeSold) === saved.maize && after.wings + (after.wingsUsed - saved.wingsUsed) === saved.wings,
+  'stock restored from the save (less what sold since)', `maize ${saved?.maize} → ${after.maize} (${after.maizeSold - (saved?.maizeSold || 0)} sold), wings ${saved?.wings} → ${after.wings} (${after.wingsUsed - (saved?.wingsUsed || 0)} used)`);
 
 check(errors.length === 0, 'no console errors', errors.length ? [...new Set(errors)].join(' | ') : '');
 console.log(failures ? `\n${failures} check(s) failed` : '\nall checks passed');

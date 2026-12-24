@@ -347,6 +347,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - Each upgrade now pays: one barber makes about +R200 a day at level 1, +R317 at level 2 and +R496 at level 3, so level 2 pays back in about four months of game days and level 3 in about six. `docs/BARBER_BUSINESS.md`, `docs/balance.md`.
 - Service worker cache bumped to v0.44.
 
+### More reliable live checks
+- `tools/growth-check.mjs` now checks stock against the save itself and allows for sales that happen in the brief moment after a reload before the game is paused.
+- `tools/workforce-check.mjs` seeds its trading days (`tools/scenario-lib.js`) so a quiet random day no longer causes a false failure.
+
 ### Fixed
 - Spaza runs no longer fire the office game's random events (angel and VC offers, grants, floods, sweat-equity hires). They paused the game with an office dialog around day 13 and moved cash and staff outside the shop ledger. Set by `officeEvents: false` on the spaza; office runs keep them.
 - Spaza runs no longer show "Tech Tree: … unlocked!" toasts for office rooms that cannot be built there. The unlock bookkeeping itself still runs.
