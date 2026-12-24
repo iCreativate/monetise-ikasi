@@ -284,6 +284,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - **Balance:** measured with `tools/township-measure.mjs --business barber` (about 5 customers and +R70 a day with one barber at the starting reputation; `docs/balance.md`). Marketplace estimates updated to match.
 - **Docs and tests:** `docs/BARBER_BUSINESS.md`, `tools/barber-test.mjs` (9 tests) and `tools/barber-check.mjs` (headless Chrome); catalogue, ownership and workforce tests updated now the barber is playable. Service worker cache bumped to v0.35.
 
+### Barber shop level 2 balance
+- **Fixed a gridlock in busy barber shops:** finished customers walked back to the counter to pay and held their chair until a counter spot freed, while booked customers held the counter until a chair freed. Customers now pay in the chair.
+- **Barbers no longer wait for the walk:** a customer takes a free chair as soon as they have booked, and a free barber starts on whoever is already seated. One barber now serves about 8–9 customers a day instead of 5.
+- **Level 2 pays when it is staffed sensibly:** customers ×2.2 (was 1.6) with up to 24 on the map; level 3 ×3.2 with 30; up to five of each customer character on the map (the old limit capped every level at 12 people). Measured over 10 days at the starting reputation: level 2 with one barber +R251 a day and two +R210, but three barbers and a receptionist lose R112 a day. Level 3 is not yet tuned.
+- `tools/township-measure.mjs --business barber` takes `--level`, `--staff` and `--verbose` (visitor states and room tiles). Service worker cache bumped to v0.36.
+
 ### Fixed
 - Spaza runs no longer fire the office game's random events (angel and VC offers, grants, floods, sweat-equity hires). They paused the game with an office dialog around day 13 and moved cash and staff outside the shop ledger. Set by `officeEvents: false` on the spaza; office runs keep them.
 - Spaza runs no longer show "Tech Tree: … unlocked!" toasts for office rooms that cannot be built there. The unlock bookkeeping itself still runs.

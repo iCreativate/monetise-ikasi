@@ -540,13 +540,13 @@ export const BARBER_BUSINESS = {
   customers: {
     perDay: 20,              // arrival target at reputation 50; the chairs cap actual sales
     reputationRef: 50,
-    maxVisitors: 12,         // most of them are walking to or from the street
+    maxVisitors: 15,         // most of them are walking to or from the street, so this caps sales
     walkSpeedMult: 2.7,
     fadeTicks: 18,
     patienceTicks: 800,      // people wait longer for a cut than for food
     orderPauses: [16, 12],   // ticks: asking for the cut, the barber's reply
     collectPause: 14,        // ticks to pay
-    maxSameCharacter: 2,
+    maxSameCharacter: 5,     // roster x this must reach the level 3 maxVisitors (30)
     saleReputation: 0.3,
     lostSaleReputation: 0.4,
     // Only characters with a walk cycle. likes: chance weight per service.

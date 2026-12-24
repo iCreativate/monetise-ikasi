@@ -6,7 +6,10 @@
 //  business's daily books: customers, revenue, cost of sales, running
 //  costs and net profit.
 //    node tools/township-measure.mjs [--days 10] [--business spaza|kota|both|barber]
-//  barber: the barber shop on its own, with one barber (docs/BARBER_BUSINESS.md).
+//  barber: the barber shop on its own (docs/BARBER_BUSINESS.md).
+//    --level N    premises level, with every upgrade the level allows
+//    --staff a,b  roles to hire, in order (default: one barber)
+//    --verbose    room tiles, and where the barber's customers spend the day
 //  Needs Google Chrome and python3 (for the static server). Set CHROME to
 //  use another Chrome binary. Customer arrivals are random, so compare
 //  averages over several days, not single days.
@@ -24,6 +27,9 @@ const arg = (name, fallback) => {
 };
 const DAYS = Number(arg('days', 10));
 const WHICH = arg('business', 'both');
+const LEVEL = Number(arg('level', 1));
+const VERBOSE = process.argv.includes('--verbose');
+const STAFF = arg('staff', 'barber').split(',');
 const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const HTTP_PORT = 8790 + Math.floor(Math.random() * 100);
@@ -101,7 +107,7 @@ await run(async () => {
   await wait(500);
 });
 
-const setup = await run(async (which) => {
+const setup = await run(async (which, level, staff, verbose) => {
   const { G } = await import('/src/game.js');
   const O = await import('/src/ownership.js');
   const B = await import('/src/business.js');
@@ -132,8 +138,41 @@ const setup = await run(async (which) => {
     entry.unlock = unlock;
     equipAll('barber_shop');
     F.restockLowIngredients('barber_shop');
-    out.barberHire = O.hireStaff('barber_shop', 'barber').ok;
+    const { simulationTick } = await import('/src/simulation.js');
+    const { getRoomInstances } = await import('/src/map.js');
+    const finishBuilders = () => {
+      for (let n = 0; n < 30000 && getRoomInstances().some(r => r.premisesOf && r.constructionProgress < 1); n++) simulationTick(4);
+    };
+    const hire = role => { const r = O.hireStaff('barber_shop', role); return r.ok || r.reason; };
+    out.barberHire = [hire(staff[0])];
     out.barberOpen = O.openBusiness('barber_shop');
+    if (level >= 2) {
+      const E = await import('/src/empire.js');
+      finishBuilders();
+      G.money += 60000;
+      out.injected += 60000;
+      E.buyUpgrade('barber_shop', 'second_chair');
+      const total = G.totalRevenue;
+      G.totalRevenue = 1e7;
+      out.levels = [];
+      for (let l = 2; l <= level; l++) {
+        const r = O.upgradePremises('barber_shop');
+        out.levels.push(r.ok || r.reason);
+        finishBuilders();
+      }
+      G.totalRevenue = total;
+      for (const u of ['reception_desk', 'hot_towel_cabinet', 'premium_clippers', 'colour_station']) E.buyUpgrade('barber_shop', u);
+      F.restockLowIngredients('barber_shop');
+    }
+    out.barberHire.push(...staff.slice(1).map(hire));
+    if (verbose) {
+      const { getPremisesRoom } = await import('/src/world.js');
+      const { getWalkable } = await import('/src/map.js');
+      const room = getPremisesRoom('barber_shop');
+      const w = getWalkable();
+      const tag = list => (list || []).map(p => `${p.x},${p.y}${w[p.y]?.[p.x] ? '' : '!'}`).join(' ');
+      out.room = { layout: room.layoutKey, at: [room.x, room.y, room.w, room.h], doors: tag(room.doors), hatch: tag(room.customerPositions), seats: tag(room.seatPositions), wait: tag(room.waitPositions) };
+    }
   }
   if (which !== 'spaza' && which !== 'barber') {
     // The Kota's unlock and price are skipped: this run measures trading, not progression.
@@ -152,7 +191,7 @@ const setup = await run(async (which) => {
     out.kotaOpen = O.openBusiness('kota_takeaway');
   }
   return out;
-}, WHICH);
+}, WHICH, LEVEL, STAFF, VERBOSE);
 console.log('setup', JSON.stringify(setup));
 
 const days = [];
@@ -177,7 +216,11 @@ for (let d = 0; d < DAYS; d++) {
     const cashBefore = G.money - drift;
     const arrivedBefore = G.business?.customerStats?.arrived || 0;
     const paidBefore = G.business?.customerStats?.paid || 0;
-    for (let i = 0; i < 2000 && G.day === startDay && !G.gameOver; i++) simulationTick(stepDt);
+    const states = {};
+    for (let i = 0; i < 2000 && G.day === startDay && !G.gameOver; i++) {
+      simulationTick(stepDt);
+      for (const v of G.visitors) if (v.businessId === 'barber_shop' && v.state !== 'gone') states[v.state] = (states[v.state] || 0) + 1;
+    }
     const book = (y) => y && {
       sales: y.sales || 0,
       revenue: (y.revenueCents || 0) / 100,
@@ -188,7 +231,8 @@ for (let d = 0; d < DAYS; d++) {
     const food = {};
     for (const id of F.foodBusinessIds()) {
       const L = F.foodLedger(id);
-      food[id] = { ...book(L.yesterday), served: L.customerStats?.served, lost: L.customerStats?.lost };
+      food[id] = { ...book(L.yesterday), served: L.customerStats?.served, lost: L.customerStats?.lost, arrived: L.customerStats?.arrived };
+      if (id === 'barber_shop') food[id].states = states;
     }
     window.__cashMark = G.money;
     // Cash that moved without passing through any business's books (events,
@@ -219,7 +263,8 @@ for (let d = 0; d < DAYS; d++) {
   console.log(`day ${row.day}  cash R${row.cash}  reputation ${row.reputation} (off the books R${row.offBooks})` +
     (s ? `  spaza: ${s.paid}/${s.arrived} paid, rev R${s.revenue}, cogs R${s.cogs}, costs R${s.expenses}, net R${s.net}` : '') +
     (k ? `  kota: ${k.sales} sales, rev R${k.revenue}, cogs R${k.cogs}, costs R${k.expenses}, net R${k.net}` : '') +
-    (b ? `  barber: ${b.sales} sales, rev R${b.revenue}, supplies R${b.cogs}, costs R${b.expenses}, net R${b.net}` : ''));
+    (b ? `  barber: ${b.sales} sales, rev R${b.revenue}, supplies R${b.cogs}, costs R${b.expenses}, net R${b.net}` : '') +
+    (b && VERBOSE ? `\n    arrived so far ${b.arrived}, lost so far ${JSON.stringify(b.lost)}, visitor-steps by state ${JSON.stringify(b.states)}` : ''));
   if (row.gameOver) break;
 }
 

@@ -271,15 +271,20 @@ export class FoodCustomer extends Visitor {
           this._giveUp('out_of_stock', null);
           break;
         }
-        // A service is done in a chair: the customer sits down once their
-        // barber starts, and the work begins when they are in the seat.
-        if (o.state === 'cooking' && def.kitchen.seated && !this.fixed && this.spotKind !== 'seat') {
+        // A service is done in a chair: the customer takes a free chair as
+        // soon as they have booked, so the barber does not wait for the walk,
+        // and the work begins when they are in the seat.
+        if ((o.state === 'cooking' || o.state === 'queued') && def.kitchen.seated && !this.fixed && this.spotKind !== 'seat') {
           const seat = this._freeSpot('seat');
           if (seat) this._goTo(seat, 'seat');
         }
         if (this.fixed || (this.spotKind === 'seat' && !walking && this._at(this.spot))) o.seated = true;
         if (o.state !== 'ready' || walking) break;
-        if (this.fixed || (this.spotKind === 'hatch' && this._at(this.spot))) { this._setState('collecting'); break; }
+        // A seated customer pays in the chair: walking back to the counter
+        // would hold the chair until a counter spot frees, and new bookings
+        // hold the counter until a chair frees.
+        const seatedHere = this.spotKind === 'seat' && this._at(this.spot);
+        if (this.fixed || seatedHere || (this.spotKind === 'hatch' && this._at(this.spot))) { this._setState('collecting'); break; }
         const hatch = this._freeSpot('hatch');
         if (hatch && this._goTo(hatch, 'hatch')) this._setState('to_collect');
         break;
