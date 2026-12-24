@@ -366,6 +366,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - `opportunity.js` and `ui-config.js` now label actual costs vs estimates, display estimated 3-day working capital alongside cash left after purchase, and show a non-blocking working-capital warning on the card and confirmation dialog when remaining cash will not cover setup or early operating costs.
 - Updated `tools/ownership-test.mjs` and `tools/business-catalog-test.mjs`. Service worker cache bumped to v0.50.
 
+### Checks open a part-stocked spaza at the new minimum stock
+- `tools/day-report-check.mjs` and the `stock_shortage` scenario (`tools/scenario-lib.js` `openSpaza`) open a spaza with half its products empty. Since the R20,000 economy raised the minimum opening stock to R1,000, a single unit of each empty item no longer reached it and the spaza never opened. They now fill the stocked products' storerooms first.
+
 ### Stock deliveries from suppliers, with auto-ordering
 - **Ordering:** stock can now be ordered from suppliers for delivery. An order is paid at once and booked as the business's stock purchases. Its stock reaches the storeroom when the delivery arrives in one of three game-time windows: 08:00–10:00, 12:00–14:00 or 16:00–18:00. Each supplier has 30-minute stops, so busy windows spill into the next one. The instant **Buy** buttons stay and still have no fee.
 - **Fees and missed windows:**

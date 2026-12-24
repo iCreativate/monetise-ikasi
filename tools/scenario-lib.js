@@ -49,7 +49,9 @@ export function openSpaza({ assistants = 1, emptyShare = 0, cash = 20000 } = {})
   for (let i = 0; i < assistants && O.checkHire('spaza_shop').ok; i++) O.hireStaff('spaza_shop');
   let open = O.openBusiness('spaza_shop');
   if (!open.ok && empty > 0) {
-    // Opening needs a little of everything; sell it off the shelf first.
+    // Opening needs a little of everything and the minimum stock value;
+    // fill the stocked products' storerooms, and clear the token units after.
+    for (const p of low.slice(empty)) B.orderProduct(p.id, B.orderLimits(p.id).maxQty, { quiet: true });
     for (const p of low.slice(0, empty)) B.orderProduct(p.id, 1, { quiet: true });
     open = O.openBusiness('spaza_shop');
     for (const p of low.slice(0, empty)) Object.assign(G.business.products[p.id], { shelf: 0, store: 0, batches: [] });

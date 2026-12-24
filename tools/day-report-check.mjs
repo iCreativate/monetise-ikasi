@@ -137,6 +137,9 @@ const setup = await run(async () => {
   while (E.getSetup('spaza_shop').steps.some(s => s.type === 'staff' && !s.done) && O.checkHire('spaza_shop').ok) O.hireStaff('spaza_shop');
   let open = O.openBusiness('spaza_shop');
   if (!open.ok) {
+    // Opening needs a little of everything and the minimum stock value:
+    // fill the stocked half's storerooms rather than the empty items.
+    for (const p of low.slice(keepEmpty)) B.orderProduct(p.id, B.orderLimits(p.id).maxQty, { quiet: true });
     for (const p of low.slice(0, keepEmpty)) B.orderProduct(p.id, 1, { quiet: true });
     open = O.openBusiness('spaza_shop');
   }
