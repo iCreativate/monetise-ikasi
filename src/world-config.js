@@ -158,13 +158,12 @@ export const TOWNSHIP_WORLD = {
   // be bought once the business planned for it (business-catalog.js) can
   // be opened, so no plot is for sale yet.
   plots: [
-    { id: 'lot_spaza', kind: 'spaza', status: 'available', x: 24, y: 22, w: 15, h: 11, price: 1200 },
+    { id: 'lot_spaza', kind: 'spaza', status: 'available', x: 24, y: 22, w: 15, h: 11, price: 3500 },
     { id: 'plot_corner', kind: 'vacant', status: 'available', x: 15, y: 27, w: 6, h: 6, price: 3000 },
     { id: 'plot_east', kind: 'vacant', status: 'available', x: 40, y: 25, w: 9, h: 8, price: 5000 },
     { id: 'plot_kota', kind: 'future_kota', status: 'locked', x: 25, y: 4, w: 8, h: 8, price: 6000,
       unlock: { totalRevenue: 25000 } },
-    { id: 'plot_barber', kind: 'future_barber', status: 'locked', x: 34, y: 4, w: 8, h: 8, price: 6000,
-      unlock: { totalRevenue: 75000 } },
+    { id: 'plot_barber', kind: 'future_barber', status: 'available', x: 34, y: 4, w: 8, h: 8, price: 6000 },
   ],
 
   // Landmarks: selectable areas without ownership.

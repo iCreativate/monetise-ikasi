@@ -57,12 +57,14 @@ test('the spaza, kota shop and barber are playable; the rest are configuration o
   }
 });
 
-test('each business requires the one before it, in order', () => {
-  for (let i = 1; i < APPROVED_ORDER.length; i++) {
-    const b = byId(APPROVED_ORDER[i]);
-    assert.deepEqual(b.unlock.owns, [APPROVED_ORDER[i - 1]], b.id);
-    assert.ok(b.unlock.totalRevenue > (byId(APPROVED_ORDER[i - 1]).unlock.totalRevenue || 0), `${b.id} revenue rises`);
-  }
+test('starting choices are unlocked on day 1; later businesses require progression', () => {
+  // Spaza and Barber are Day-1 starting choices; Kota, Car Wash and Hair Salon
+  // require growing revenue and levels.
+  assert.deepEqual(byId('spaza_shop').unlock, {});
+  assert.deepEqual(byId('barber_shop').unlock, {});
+  assert.ok(byId('kota_takeaway').unlock.totalRevenue > 0);
+  assert.ok(byId('car_wash').unlock.totalRevenue > byId('kota_takeaway').unlock.totalRevenue);
+  assert.ok(byId('hair_salon').unlock.totalRevenue > byId('car_wash').unlock.totalRevenue);
 });
 
 test('every business has its own plot that exists in the world', () => {
@@ -222,7 +224,7 @@ test('requirements report progress for each condition', () => {
   const owns = (id) => id === 'spaza_shop';
   const r = checkRequirements(byId('kota_takeaway').unlock, { totalRevenue: 10000, level: 6, owns });
   assert.equal(r.met, false);
-  assert.deepEqual(r.items.map(i => [i.type, i.met]), [['totalRevenue', false], ['level', true], ['owns', true]]);
+  assert.deepEqual(r.items.map(i => [i.type, i.met]), [['totalRevenue', false], ['level', true]]);
   assert.equal(checkRequirements(byId('kota_takeaway').unlock, { totalRevenue: 25000, level: 5, owns }).met, true);
   assert.equal(checkRequirements({}, { totalRevenue: 0, level: 1, owns }).met, true);
 });

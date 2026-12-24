@@ -360,6 +360,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 ### Coming-soon businesses no longer say several businesses are missing
 - The Car Wash and Hair Salon opportunities listed "Running more than one business at once" under "Still to come", and the fallback for a business that cannot be bought said running more than one business was not in the game. Both were out of date: the spaza, Kota and barber run side by side. The item is gone from their lists and the fallback now says the business is not in the game yet. `docs/BUSINESS_FRAMEWORK.md`. Service worker cache bumped to v0.47.
 
+### Starting capital set to R20,000 and starting economy balanced
+- New township games now start with **R20,000** (`NEW_GAME.startCash` in `src/new-game-config.js`) and no businesses, employees, equipment, inventory, revenue or debt. Existing saved games are untouched: `beginRun` in `src/main.js` applies `NEW_GAME.startCash` only when `!restored`.
+- Two distinct Day-1 business choices are available in the marketplace: **Spaza Shop** (~R7,500 to open: premises R3,500, equipment R3,000, minimum stock R1,000; lower risk, ~R12,500 working capital left) and **Barber Shop** (~R14,900 to open: premises R6,000, equipment R8,700, supplies R200; higher margin, ~R5,100 working capital left). Players cannot buy and open both immediately (R22,400 > R20,000). **Kota Takeaway** (R16,400) unlocks at R25,000 revenue and level 5 from either starting business.
+- `opportunity.js` and `ui-config.js` now label actual costs vs estimates, display estimated 3-day working capital alongside cash left after purchase, and show a non-blocking working-capital warning on the card and confirmation dialog when remaining cash will not cover setup or early operating costs.
+- Updated `tools/ownership-test.mjs` and `tools/business-catalog-test.mjs`. Service worker cache bumped to v0.50.
+
+### Welcome briefing button alignment
+- Fixed the **Continue →** button clipping off the right edge of `#mission-modal` (`styles/brand.css`: `width: auto !important` on `#mission-modal > div > :not(#mission-icon)`).
+
 ### Owner no longer wanders the township
 - The office game's founder ("You") walked the empty land saying office lines such as "Stretching…", and the Employees panel showed it as an owner card with energy and mood bars that did nothing; it never served a customer or did any other work in a township run. It is now not drawn, tapped, shown on the minimap, listed under Employees or moved (`TOWNSHIP_WORLD.ownerOnMap: false`, `isHiddenAgent` in `src/world.js`). It stays in `G.agents` for the systems that refer to it and is not part of the save, so saves are unchanged. With nobody hired, the Employees panel says "No one works here yet." `docs/TOWNSHIP_WORLD.md`. Service worker cache bumped to v0.49.
 

@@ -87,14 +87,16 @@ function build(view, entry) {
   r.availability = el('div', 'mi-note');
   const buy = keyValueList([
     ['price', S.price], ['equipment', S.equipmentTotal], ['stock', S.minStock],
-    ['startup', S.startupTotal], ['after', S.afterBuying],
+    ['working', S.workingCapital], ['startup', S.startupTotal], ['after', S.afterBuying],
   ]);
   r.buy = buy.refs;
   setText(r.buy.equipment, formatMoney(equipmentCost(entry)));
   setText(r.buy.stock, formatMoney(entry.setup?.minStockValue || 0));
+  setText(r.buy.working, formatMoney(plannedRunningCost(entry) * 3));
+  r.capitalWarn = el('div', 'mi-note mi-note-warn');
   r.buyBtn = button('', { variant: 'green', onClick: () => confirmBuy(entry) });
   r.manageBtn = button(S.manageButton, { variant: 'orange', onClick: () => openPanel('business', entry.id) });
-  view.append(r.availability, buy.root, r.buyBtn, r.manageBtn);
+  view.append(r.availability, buy.root, r.capitalWarn, r.buyBtn, r.manageBtn);
 
   // ── Estimates ──
   const roles = staffRoles(entry);
@@ -171,6 +173,16 @@ function build(view, entry) {
     .map(([k, a]) => [S.artLabels[k] || k, S.artStatus[a.status] || a.status])).root);
 }
 
+function workingCapitalWarning(entry, price) {
+  const after = G.money - (price || 0);
+  if (after < 0) return '';
+  const setup = equipmentCost(entry) + (entry.setup?.minStockValue || 0);
+  const working = plannedRunningCost(entry) * 3;
+  if (after < setup) return fill(S.warnSetup, { after: formatMoney(after), setup: formatMoney(setup) });
+  if (after < setup + working) return fill(S.warnTight, { after: formatMoney(after), working: formatMoney(working) });
+  return '';
+}
+
 async function confirmBuy(entry) {
   const check = checkBusinessPurchase(entry.id);
   if (!check.ok) {
@@ -180,13 +192,15 @@ async function confirmBuy(entry) {
   const plotId = entry.location.plotId;
   const plot = TOWNSHIP_WORLD.plots.find(p => p.id === plotId);
   const price = formatMoney(check.price);
+  const baseBody = fill(S.confirmBody, {
+    price,
+    after: formatMoney(G.money - check.price),
+    startup: formatMoney(startupCost(entry, plot, plotStatus(plotId))),
+  });
+  const warn = workingCapitalWarning(entry, check.price);
   const ok = await confirmDialog({
     title: fill(S.confirmTitle, { name: entry.name }),
-    body: fill(S.confirmBody, {
-      price,
-      after: formatMoney(G.money - check.price),
-      startup: formatMoney(startupCost(entry, plot, plotStatus(plotId))),
-    }),
+    body: warn ? `${baseBody}\n\n${warn}` : baseBody,
     confirmLabel: fill(S.confirmButton, { price }),
     art: businessArt(entry),
   });
@@ -214,6 +228,9 @@ function refreshBuy(o) {
   const after = G.money - (check.price || 0);
   setText(r.buy.after, owned ? '—' : formatMoney(after));
   r.buy.after.classList.toggle('neg', !owned && after < 0);
+  const warn = !owned && check.ok ? workingCapitalWarning(entry, check.price) : '';
+  setText(r.capitalWarn, warn);
+  r.capitalWarn.hidden = !warn;
   r.buyBtn.hidden = owned;
   r.buyBtn.disabled = !check.ok;
   r.buyBtn.setLabel(fill(S.buyButton, { price: formatMoney(check.price || 0) }));

@@ -5,5 +5,5 @@
 // Balancing value, not a claim about real start-up capital.
 
 export const NEW_GAME = {
-  startCash: 5000,
+  startCash: 20000,
 };

@@ -63,14 +63,14 @@ export const BUSINESS_CATALOG = [
       // wear: condition points lost per trading day and per sale, service
       // call-out and cost per point restored (rands), and what wear slows
       // ('service' at the counter, 'cooking' in the kitchen). See MAINTENANCE.
-      { id: 'shelving', name: 'Shelving and display racks', cost: 350,
+      { id: 'shelving', name: 'Shelving and display racks', cost: 800,
         wear: { perDay: 0.8, perSale: 0.02, callOut: 40, perPoint: 1, slows: 'service' } },
-      { id: 'counter_till', name: 'Counter and till', cost: 250,
+      { id: 'counter_till', name: 'Counter and till', cost: 900,
         wear: { perDay: 1.2, perSale: 0.08, callOut: 50, perPoint: 1.5, slows: 'service' } },
-      { id: 'drinks_fridge', name: 'Drinks fridge', cost: 400,
+      { id: 'drinks_fridge', name: 'Drinks fridge', cost: 1300,
         wear: { perDay: 2, perSale: 0, callOut: 80, perPoint: 2 } },
     ],
-    setup: { minStockValue: 500 },
+    setup: { minStockValue: 1000 },
     estimates: { customersPerDay: [14, 22], revenuePerDay: [250, 450] },
     // Places staff work (see WORKSTATIONS below the catalogue). Every role
     // here takes a place behind the counter; the window kiosk has room for
@@ -163,7 +163,7 @@ export const BUSINESS_CATALOG = [
     model: 'food',
     playableDef: 'kota_takeaway',
     location: { plotId: 'plot_kota' },
-    unlock: { totalRevenue: 25000, level: 5, owns: ['spaza_shop'] },
+    unlock: { totalRevenue: 25000, level: 5 },
     operating: { utilitiesPerDay: 35, rentPerDay: 30 },   // gas and electricity for the fryers
     setup: { minStockValue: 600 },
     estimates: { customersPerDay: [20, 35], revenuePerDay: [500, 1000] },
@@ -309,7 +309,7 @@ export const BUSINESS_CATALOG = [
     model: 'service',
     playableDef: 'barber_shop',
     location: { plotId: 'plot_barber' },
-    unlock: { totalRevenue: 75000, level: 7, owns: ['kota_takeaway'] },
+    unlock: {},
     operating: { utilitiesPerDay: 20, rentPerDay: 25 },
     setup: { minStockValue: 200 },
     // Measured with one barber (tools/township-measure.mjs --business barber):

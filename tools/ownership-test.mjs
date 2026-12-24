@@ -43,20 +43,25 @@ function setupFacts(overrides = {}) {
 
 // ─── New game ────────────────────────────────────────────────
 
-test('new game: R5,000 and nothing owned in the world config', () => {
-  assert.equal(NEW_GAME.startCash, 5000);
+test('new game: R20,000 and nothing owned in the world config', () => {
+  assert.equal(NEW_GAME.startCash, 20000);
   assert.ok(!('startCash' in SPAZA_BUSINESS), 'start cash is not tied to the spaza');
   assert.ok(!('openingStockBudget' in SPAZA_BUSINESS), 'no opening stock is bought for the player');
   assert.deepEqual(TOWNSHIP_WORLD.plots.filter(p => p.status === 'owned').map(p => p.id), [], 'no plot starts owned');
   assert.equal(SPAZA_PLOT.status, 'available');
 });
 
-test('the first business can be bought, equipped and stocked with new-game cash', () => {
-  const total = startupCost(SPAZA, SPAZA_PLOT, 'available');
-  assert.ok(total <= NEW_GAME.startCash, `startup ${total}`);
+test('starting businesses fit R20,000 individually with working capital, but not both at once', () => {
+  const BARBER = getCatalogEntry('barber_shop');
+  const BARBER_PLOT = plotOf(BARBER);
+  const spazaTotal = startupCost(SPAZA, SPAZA_PLOT, 'available');
+  const barberTotal = startupCost(BARBER, BARBER_PLOT, 'available');
+  assert.ok(spazaTotal <= NEW_GAME.startCash, `spaza startup ${spazaTotal}`);
+  assert.ok(barberTotal <= NEW_GAME.startCash, `barber startup ${barberTotal}`);
+  assert.ok(spazaTotal + barberTotal > NEW_GAME.startCash, `both ${spazaTotal + barberTotal} must exceed R20,000`);
   // Money left for the first days of wages and rent.
   const daily = plannedRunningCost(SPAZA, SPAZA_BUSINESS);
-  assert.ok(NEW_GAME.startCash - total >= daily * 3, `buffer ${NEW_GAME.startCash - total} vs ${daily}/day`);
+  assert.ok(NEW_GAME.startCash - spazaTotal >= daily * 3, `buffer ${NEW_GAME.startCash - spazaTotal} vs ${daily}/day`);
 });
 
 // ─── Marketplace figures ─────────────────────────────────────
@@ -90,11 +95,11 @@ test('opportunity state: for sale, cannot afford, locked, coming soon, owned', (
     plotStatus: (id) => TOWNSHIP_WORLD.plots.find(p => p.id === id)?.status,
     plot: (id) => TOWNSHIP_WORLD.plots.find(p => p.id === id),
   });
-  assert.equal(opportunityState(SPAZA, facts(5000)).state, 'ready');
+  assert.equal(opportunityState(SPAZA, facts(20000)).state, 'ready');
   assert.equal(opportunityState(SPAZA, facts(100)).state, 'cant_afford');
-  assert.equal(opportunityState(SPAZA, facts(5000, id => id === 'spaza_shop')).state, 'owned');
+  assert.equal(opportunityState(SPAZA, facts(20000, id => id === 'spaza_shop')).state, 'owned');
+  assert.equal(opportunityState(getCatalogEntry('barber_shop'), facts(20000)).state, 'ready');
   assert.equal(opportunityState(getCatalogEntry('kota_takeaway'), facts(99999)).state, 'locked');
-  assert.equal(opportunityState(getCatalogEntry('barber_shop'), facts(99999)).state, 'locked');
   assert.equal(opportunityState(getCatalogEntry('car_wash'), facts(99999)).state, 'coming_soon');
 });
 
