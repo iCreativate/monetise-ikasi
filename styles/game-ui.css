@@ -412,7 +412,7 @@ body.mi-sheet-open .mi-nav {
 .mi-bar-red > i { background: linear-gradient(#ff9a90, #d43a3a); }
 
 /* ── Inventory ── */
-.mi-products { display: grid; gap: 0.45em; }
+.mi-products { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.45em; }
 .mi-product {
   display: flex; align-items: center; gap: 0.55em;
   padding: 0.45em 0.55em; background: #fff;

@@ -354,6 +354,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 ### Office lobby no longer drawn in the township
 - The office game's lobby (a grey see-through room with a reception desk, labelled "Lobby", beside the spaza) is no longer drawn in a township run: not its floor, walls, label, furniture or minimap block. It stays on the map because shop staff and the owner arrive there and customers fall back to its door, so walking and spawning are unchanged. Rooms to hide are listed in `TOWNSHIP_WORLD.plan.hiddenRooms` (`isHiddenRoom` in `src/world.js`); office runs still draw it. `docs/TOWNSHIP_WORLD.md`. Service worker cache bumped to v0.45.
 
+### Price notes no longer widen panels
+- In the spaza's Inventory, the Kota kitchen and the barber's Services, the one-line price estimate under each item widened the whole list instead of being cut short, so the panel scrolled sideways and the end of each line was hidden (up to 135 px on a 1280-wide screen). The item list now keeps to the panel's width (`.mi-products`). Service worker cache bumped to v0.46.
+
 ### Fixed
 - Spaza runs no longer fire the office game's random events (angel and VC offers, grants, floods, sweat-equity hires). They paused the game with an office dialog around day 13 and moved cash and staff outside the shop ledger. Set by `officeEvents: false` on the spaza; office runs keep them.
 - Spaza runs no longer show "Tech Tree: … unlocked!" toasts for office rooms that cannot be built there. The unlock bookkeeping itself still runs.
