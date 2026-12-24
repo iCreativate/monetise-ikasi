@@ -183,7 +183,7 @@ body.mi-ui #company-picker-modal > div {
   max-height: 94vh; overflow-y: auto;
 }
 body.mi-ui #mission-modal > div { padding: 0 0 18px !important; max-width: 520px !important; overflow-x: hidden; }
-body.mi-ui #mission-modal > div > :not(#mission-icon) { margin-left: 22px; margin-right: 22px; }
+body.mi-ui #mission-modal > div > :not(#mission-icon) { width: auto !important; margin-left: 22px; margin-right: 22px; }
 body.mi-ui #mission-icon {
   margin: 0 0 12px !important;
   font-size: 0 !important; line-height: 0;
