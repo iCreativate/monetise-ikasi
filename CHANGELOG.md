@@ -212,6 +212,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - `tools/pricing-test.mjs` (14 tests, including the profit by price level); `tools/finance-check.mjs --price-share` checks in the real game that every sale is charged at the player's prices and that prices survive a reload. At market prices the measured profit is unchanged (`docs/balance.md`).
 - Service worker cache bumped to v0.27.
 
+### Equipment wear and maintenance (economy step B2)
+- **Equipment wears down each trading day** (`perDay + perSale × today.sales`) and can be serviced back to 100% condition from Businesses → Manage. New `src/maintenance.js` (pure rules), `src/equipment.js` (runtime, slowdowns, servicing), `MAINTENANCE` in `src/business-config.js`, and `wear` entries in `src/business-catalog.js`.
+- **Effects of wear:** below 50% condition, service or cooking equipment slows work linearly up to ×1.6 (toast warning); at 0% (broken), slowing equipment runs at ×2 and items that `needs` it are taken off sale until serviced (Kota menu items via `workingFittings`; spaza `soft_drink` and `milk` need `drinks_fridge`).
+- **Servicing & books:** paid on the spot from cash (`callOut + perPoint × (100 − condition)`), logged as `'maintenance'` (not capital), and booked to `today.maintenanceCents` / `lifetime.maintenanceCents` so day close includes it in `expensesCents` and `netCents` without double-charging. Dashboard shows `Equipment maintenance` in today's P&L and lifetime figures, and `Running costs due at close` excludes maintenance already paid.
+- Save version 9 adds `condition` per owned business and `maintenanceCents` on day/history/stats (`docs/SAVE_SYSTEM.md`).
+- `tools/maintenance-test.mjs` (12 tests) and updated `tools/finance-check.mjs` (services the drinks fridge on day 5, reconciles cash/books/reload).
+- Service worker cache bumped to v0.28 (precaches `src/maintenance.js` and `src/equipment.js`).
+
 ### Fixed
 - Spaza runs no longer fire the office game's random events (angel and VC offers, grants, floods, sweat-equity hires). They paused the game with an office dialog around day 13 and moved cash and staff outside the shop ledger. Set by `officeEvents: false` on the spaza; office runs keep them.
 - Spaza runs no longer show "Tech Tree: … unlocked!" toasts for office rooms that cannot be built there. The unlock bookkeeping itself still runs.

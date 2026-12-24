@@ -16,7 +16,7 @@ const DUPLICATE_WINDOW = 200;
 // wasteCents is also in cogsCents, so gross profit already pays for it.
 export function emptyFoodDay() {
   return {
-    revenueCents: 0, cogsCents: 0, purchasesCents: 0, capitalCents: 0, wasteCents: 0,
+    revenueCents: 0, cogsCents: 0, purchasesCents: 0, capitalCents: 0, maintenanceCents: 0, wasteCents: 0,
     sales: 0, unitsSold: 0, ordersCooked: 0, failedSales: 0, lostSales: 0,
   };
 }

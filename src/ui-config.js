@@ -276,6 +276,7 @@ export const GAME_UI = {
       rent: 'Rent',
       utilities: 'Electricity, gas and water',
       upkeep: 'Upkeep of upgrades and premises',
+      maintenance: 'Equipment maintenance',
       netToday: 'Net profit so far',
       yesterdayCogs: 'Cost of goods sold',
       yesterdayCosts: 'Running costs',
@@ -441,6 +442,20 @@ export const GAME_UI = {
       dear: 'Too dear for many customers: reputation falls with each sale.',
       steep: 'Above market price: some customers will not buy it.',
       compact: 'Market {list} · {margin}% margin · {share}% will pay',
+    },
+
+    equipment: {
+      heading: 'Equipment & maintenance',
+      intro: 'Equipment wears down each trading day. Below 50% it slows work; at 0% it breaks and stops items that rely on it. Servicing is paid on the spot and counts as a running cost.',
+      status: { good: 'Good', worn: 'Worn', broken: 'Broken' },
+      condition: '{pct}% condition',
+      service: 'Service · {amount}',
+      goodButton: 'In good order',
+      confirmTitle: 'Service {item}?',
+      confirmBody: 'Restore {item} to 100% condition for {amount}? Paid from cash now and booked as maintenance.',
+      serviced: '{item} serviced for {amount}.',
+      wornToast: '{item} at {business} is worn and slowing work down.',
+      brokeToast: '{item} at {business} broke down! Service it to get back to full trade.',
     },
 
     inventory: {

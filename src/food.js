@@ -13,7 +13,8 @@ import { G } from './game.js';
 import { ECONOMY } from './config.js';
 import { BUSINESSES, FINANCE } from './business-config.js';
 import { toCents, fromCents } from './inventory.js';
-import { businessCostLines, allCostLines, costTotalCents } from './finance.js';
+import { businessCostLines, todayCostLines, allCostLines, costTotalCents } from './finance.js';
+import { workingFittings, brokenEquipment, cookingSlow } from './equipment.js';
 import { trafficFactor, saleReputationFactor } from './pricing.js';
 import {
   createFoodLedger, buyIngredients, affordableIngredientQty, ingredientSpace, reservedUnits, portionsLeft,
@@ -21,7 +22,7 @@ import {
   ingredientStatus, lowIngredients, orderTotalCents, menuItem,
 } from './kitchen.js';
 import { getCatalogEntry } from './business-registry.js';
-import { resolveBusinessDef, isOperational, ownedBusinessIds, getBusinessRecord, ownedFittings } from './empire.js';
+import { resolveBusinessDef, isOperational, ownedBusinessIds, getBusinessRecord } from './empire.js';
 import { emptyBusinessExtras, spawnStaff } from './business.js';
 import { getPremisesRoom } from './world.js';
 import { toScreen } from './engine.js';
@@ -111,11 +112,12 @@ function inRoom(p, r) {
   return !!r && x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h;
 }
 
-// Staff in the premises, not on a break, whose role's equipment is owned.
+// Staff in the premises, not on a break, whose role's equipment is owned
+// and working.
 export function staffOnShift(id, room = getPremisesRoom(id)) {
   const def = foodDef(id);
   if (!def || !room || room.constructionProgress < 1) return [];
-  const owned = ownedFittings(id);
+  const owned = workingFittings(id);
   const needs = (k) => getCatalogEntry(id)?.employees?.find(e => e.role === k)?.needs || [];
   return foodStaff(id).filter(a => def.staff[a.roleKey] && a.state !== 'break' && inRoom(a, room)
     && needs(a.roleKey).every(e => owned.includes(e)));
@@ -196,11 +198,14 @@ export function menuAvailability(id) {
   const L = foodLedger(id);
   if (!def || !L) return [];
   const owned = getBusinessRecord(id)?.equipment || [];
+  const broken = brokenEquipment(id);
   const reserved = reservedUnits(def, ordersFor(id));
   return def.menu.map(m => {
     const missingEquipment = (m.needs || []).filter(e => !owned.includes(e));
+    const brokenNeeds = (m.needs || []).filter(e => broken.includes(e));
+    const onMenu = missingEquipment.length === 0 && brokenNeeds.length === 0;
     const portions = portionsLeft(def, L, m.id, reserved);
-    return { item: m, missingEquipment, onMenu: missingEquipment.length === 0, portions, available: missingEquipment.length === 0 && portions > 0 };
+    return { item: m, missingEquipment, brokenEquipment: brokenNeeds, onMenu, portions, available: onMenu && portions > 0 };
   });
 }
 
@@ -295,7 +300,7 @@ function tickKitchen(id, def, L, room, dt) {
     const by = o.by === 'hand' ? 'hand' : 'cook';
     if (slots[by] <= 0) continue;
     slots[by]--;
-    o.prepLeft -= dt * speed;
+    o.prepLeft -= dt * speed / cookingSlow(id, def, o.items);
     if (o.prepLeft <= 0) ready(o);
   }
   for (const o of orders) {
@@ -403,8 +408,9 @@ export function getFoodDashboard(id) {
   if (!def || !L) return null;
   const t = L.today;
   const grossCents = t.revenueCents - t.cogsCents;
-  const costs = businessCostLines(id);
+  const costs = todayCostLines(id);
   const expensesCents = costTotalCents(costs);
+  const dueCents = expensesCents - costs.maintenanceCents;
   const queue = { queued: 0, cooking: 0, ready: 0 };
   for (const o of ordersFor(id)) if (o.state in queue) queue[o.state]++;
   return {
@@ -412,7 +418,7 @@ export function getFoodDashboard(id) {
     ledger: L,
     cashCents: toCents(G.money),
     stockCents: ingredientValueCents(def, L),
-    today: { ...t, grossCents, costs, expensesCents, netCents: grossCents - expensesCents },
+    today: { ...t, grossCents, costs, expensesCents, dueCents, netCents: grossCents - expensesCents },
     yesterday: L.yesterday,
     low: lowIngredients(def, L),
     ingredients: def.ingredients.map(g => ({

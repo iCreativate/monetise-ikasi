@@ -16,7 +16,7 @@ const isNum = (x) => typeof x === 'number' && Number.isFinite(x);
 const isStrArray = (x) => Array.isArray(x) && x.every(s => typeof s === 'string');
 
 export const SAVE_FORMAT = 'monetise-ikasi-save';
-export const SAVE_VERSION = 8;
+export const SAVE_VERSION = 9;
 
 // FNV-1a 32-bit. Detects damage, not tampering.
 export function checksum(text) {
@@ -114,6 +114,14 @@ export const MIGRATIONS = {
     for (const [id, L] of Object.entries(isObj(d.ledgers) ? d.ledgers : {})) ledgers[id] = withPrices(L);
     return { ...d, business: withPrices(d.business), ledgers };
   },
+  // v8 had no equipment wear: everything owned is in good order.
+  8(d) {
+    const businesses = {};
+    for (const [id, r] of Object.entries(isObj(d.empire?.businesses) ? d.empire.businesses : {})) {
+      businesses[id] = isObj(r) ? { ...r, condition: {} } : r;
+    }
+    return isObj(d.empire) ? { ...d, empire: { ...d.empire, businesses } } : d;
+  },
 };
 
 export function migrate(data, fromVersion) {
@@ -174,7 +182,7 @@ export function validateData(d) {
 
 const BUSINESS_STATUSES = ['setup', 'operational', 'closed'];
 const LOG_MAX = 100;
-const DAY_FIELDS = ['revenueCents', 'cogsCents', 'purchasesCents', 'capitalCents', 'sales', 'unitsSold', 'failedSales', 'lostSales'];
+const DAY_FIELDS = ['revenueCents', 'cogsCents', 'purchasesCents', 'capitalCents', 'maintenanceCents', 'sales', 'unitsSold', 'failedSales', 'lostSales'];
 const LOST_REASONS = ['nothing', 'too_dear', 'just_looking', 'walk_out', 'impatient'];
 const count = (x) => (Number.isFinite(x) && x > 0 ? Math.floor(x) : 0);
 const cents = (x) => (Number.isFinite(x) ? Math.round(x) : 0);
@@ -187,7 +195,7 @@ function cleanDay(d) {
 
 // Operating cost lines (inventory.js COST_LINES); null when the day was
 // closed before costs were itemised.
-const COST_LINES = ['wagesCents', 'rentCents', 'utilitiesCents', 'upkeepCents'];
+const COST_LINES = ['wagesCents', 'rentCents', 'utilitiesCents', 'upkeepCents', 'maintenanceCents'];
 function cleanCosts(c) {
   if (!isObj(c)) return null;
   const out = {};
@@ -215,6 +223,16 @@ function cleanClosedDay(y, clean) {
   };
 }
 
+// Condition (0-100) of owned equipment only; missing means 100.
+function cleanCondition(equipment, raw) {
+  const out = {};
+  for (const id of equipment) {
+    const v = raw?.[id];
+    if (isNum(v)) out[id] = Math.max(0, Math.min(100, v));
+  }
+  return out;
+}
+
 // Fits a saved ownership record to the current catalogue: unknown
 // businesses and upgrades are dropped, and an upgrade whose prerequisite
 // is missing is dropped with it.
@@ -238,6 +256,7 @@ export function normaliseEmpire(e) {
       level: levels.includes(r.level) ? r.level : 1,
       upgrades,
       equipment,
+      condition: cleanCondition(equipment, r.condition),
       costs: {
         purchaseCents: cents(c.purchaseCents), setupCents: cents(c.setupCents),
         upgradesCents: cents(c.upgradesCents), premisesCents: cents(c.premisesCents),
@@ -299,7 +318,7 @@ export function normaliseBusiness(def, b) {
   };
 }
 
-const FOOD_DAY_FIELDS = ['revenueCents', 'cogsCents', 'purchasesCents', 'capitalCents', 'wasteCents', 'sales', 'unitsSold',
+const FOOD_DAY_FIELDS = ['revenueCents', 'cogsCents', 'purchasesCents', 'capitalCents', 'maintenanceCents', 'wasteCents', 'sales', 'unitsSold',
   'ordersCooked', 'failedSales', 'lostSales'];
 const FOOD_LOST_REASONS = ['out_of_stock', 'budget', 'not_on_menu', 'impatient', 'closed'];
 

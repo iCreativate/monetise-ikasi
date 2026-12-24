@@ -46,9 +46,15 @@ export const BUSINESS_CATALOG = [
     // Rent comes from the shop's room costs (economy.js); wages from the staff.
     operating: { utilitiesPerDay: 0, rentPerDay: 20 },
     equipment: [
-      { id: 'shelving', name: 'Shelving and display racks', cost: 350 },
-      { id: 'counter_till', name: 'Counter and till', cost: 250 },
-      { id: 'drinks_fridge', name: 'Drinks fridge', cost: 400 },
+      // wear: condition points lost per trading day and per sale, service
+      // call-out and cost per point restored (rands), and what wear slows
+      // ('service' at the counter, 'cooking' in the kitchen). See MAINTENANCE.
+      { id: 'shelving', name: 'Shelving and display racks', cost: 350,
+        wear: { perDay: 0.8, perSale: 0.02, callOut: 40, perPoint: 1, slows: 'service' } },
+      { id: 'counter_till', name: 'Counter and till', cost: 250,
+        wear: { perDay: 1.2, perSale: 0.08, callOut: 50, perPoint: 1.5, slows: 'service' } },
+      { id: 'drinks_fridge', name: 'Drinks fridge', cost: 400,
+        wear: { perDay: 2, perSale: 0, callOut: 80, perPoint: 2 } },
     ],
     setup: { minStockValue: 500 },
     estimates: { customersPerDay: [14, 22], revenuePerDay: [250, 450] },
@@ -146,10 +152,14 @@ export const BUSINESS_CATALOG = [
       { id: 'canned_drink', name: 'Canned drink', unitCost: 9.50, storeCap: 48, perishableDays: 180 },
     ],
     equipment: [
-      { id: 'deep_fryer', name: 'Double deep fryer', cost: 3500 },
-      { id: 'griddle', name: 'Flat-top griddle', cost: 2000 },
-      { id: 'prep_counter', name: 'Prep counter and serving hatch', cost: 1800 },
-      { id: 'drinks_fridge', name: 'Drinks fridge', cost: 2500 },
+      { id: 'deep_fryer', name: 'Double deep fryer', cost: 3500,
+        wear: { perDay: 1.5, perSale: 0.08, callOut: 120, perPoint: 3, slows: 'cooking' } },
+      { id: 'griddle', name: 'Flat-top griddle', cost: 2000,
+        wear: { perDay: 1, perSale: 0.05, callOut: 80, perPoint: 2, slows: 'cooking' } },
+      { id: 'prep_counter', name: 'Prep counter and serving hatch', cost: 1800,
+        wear: { perDay: 0.6, perSale: 0.03, callOut: 40, perPoint: 1, slows: 'service' } },
+      { id: 'drinks_fridge', name: 'Drinks fridge', cost: 2500,
+        wear: { perDay: 1.5, perSale: 0, callOut: 80, perPoint: 2 } },
     ],
     // minLevel: hired from that premises level on (not a setup step before
     // opening). needs: equipment or upgrades the role works with; it cannot

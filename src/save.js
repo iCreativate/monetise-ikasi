@@ -19,8 +19,9 @@ import { awayWindow, awayCustomersPerDay, runAway, shopTrader, foodTrader, kitch
 import { onSaveRequest } from './save-events.js';
 import { BUSINESSES, FINANCE } from './business-config.js';
 import { allCostLines } from './finance.js';
-import { staffSnapshot } from './business.js';
-import { resolveBusinessDef, isOperational, ownedFittings, premisesLevelOf } from './empire.js';
+import { staffSnapshot, tradingDef } from './business.js';
+import { workingFittings, wearAllEquipment } from './equipment.js';
+import { resolveBusinessDef, isOperational, premisesLevelOf } from './empire.js';
 import { getPurchasedExpansionIds } from './floorplan.js';
 import { restoreExpansions } from './expansion.js';
 import { calculateDailyCosts } from './economy.js';
@@ -223,7 +224,8 @@ function awayTraders() {
   const dayTicks = ECONOMY.day_ticks;
   const traders = [];
   if (G.business && isOperational(G.business.businessId)) {
-    const def = resolveBusinessDef(G.business.businessId);
+    // Products whose equipment is broken stay off sale for the whole time away.
+    const def = tradingDef();
     traders.push(shopTrader({
       def, ledger: G.business, dayTicks,
       customersPerDay: awayCustomersPerDay(def, G.business, G.reputation, OFFLINE, dayTicks),
@@ -233,7 +235,7 @@ function awayTraders() {
     if (!isOperational(id)) continue;
     const def = foodDef(id);
     const L = foodLedger(id);
-    const owned = ownedFittings(id);
+    const owned = workingFittings(id);
     const roles = getCatalogEntry(id)?.employees || [];
     const cooks = foodStaff(id).filter(a => def.staff[a.roleKey]?.cooks
       && (roles.find(e => e.role === a.roleKey)?.needs || []).every(e => owned.includes(e))).length;
@@ -276,6 +278,7 @@ export function settleTimeAway(now = Date.now()) {
       G.day++;
       const lines = allCostLines();
       const costs = calculateDailyCosts();
+      wearAllEquipment();
       closeFoodDays(lines, G.day - 1);
       if (G.day % ECONOMY.week_days === 0) {
         G.week++;

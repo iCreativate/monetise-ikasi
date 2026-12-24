@@ -194,7 +194,8 @@ for (let d = 0; d < DAYS; d++) {
     const O = await import('/src/ownership.js');
     const { ownedBusinessIds, ledgerFor, staffOf, getBusinessRecord } = await import('/src/empire.js');
     const { lowStockProducts } = await import('/src/inventory.js');
-    const { businessCostLines } = await import('/src/finance.js');
+    const { businessCostLines, todayCostLines } = await import('/src/finance.js');
+    const { serviceEquipment, conditionOf } = await import('/src/equipment.js');
     G.gameSpeed = 0;
     const startDay = G.day;
     const kotaOwned = !!getBusinessRecord('kota_takeaway');
@@ -205,21 +206,26 @@ for (let d = 0; d < DAYS; d++) {
       for (const p of lowStockProducts(def, G.business)) B.orderProduct(p.id, B.suggestedOrder(p.id), { quiet: true });
     }
     for (const id of F.foodBusinessIds()) F.restockLowIngredients(id);
-    // What the close will charge, worked out before it happens (staff and rooms don't change mid-day).
-    const expected = {};
-    const salaries = {};
-    for (const id of ownedBusinessIds()) {
-      expected[id] = businessCostLines(id);
-      salaries[id] = Math.round(staffOf(id).reduce((t, a) => t + (a.salary || 0), 0) * 100);
-    }
     const moneyBefore = G.money;
     const todayBefore = {};
     for (const id of ownedBusinessIds()) {
       const t = ledgerFor(id).today;
-      todayBefore[id] = t.revenueCents - t.purchasesCents - (t.capitalCents || 0);
+      todayBefore[id] = t.revenueCents - t.purchasesCents - (t.capitalCents || 0) - (t.maintenanceCents || 0);
+    }
+    // Service one worn item on day 5 to verify on-the-spot payment and booking.
+    let serviced = null;
+    if (startDay === 5 && conditionOf('spaza_shop', 'drinks_fridge') < 100) {
+      serviced = serviceEquipment('spaza_shop', 'drinks_fridge');
+    }
+    // What the close will book: charged lines plus any maintenance paid today.
+    const expected = {};
+    const salaries = {};
+    for (const id of ownedBusinessIds()) {
+      expected[id] = todayCostLines(id);
+      salaries[id] = Math.round(staffOf(id).reduce((t, a) => t + (a.salary || 0), 0) * 100);
     }
     for (let i = 0; i < 2000 && G.day === startDay && !G.gameOver; i++) simulationTick(stepDt);
-    const out = { day: startDay, chargeCents: Math.round(G.metrics.dailyCosts * 100), deltaCents: Math.round((G.money - moneyBefore) * 100), biz: {} };
+    const out = { day: startDay, serviced, chargeCents: Math.round(G.metrics.dailyCosts * 100), deltaCents: Math.round((G.money - moneyBefore) * 100), biz: {} };
     for (const id of ownedBusinessIds()) {
       const L = ledgerFor(id);
       const y = L.yesterday;
@@ -229,8 +235,9 @@ for (let d = 0; d < DAYS; d++) {
         expected: expected[id], costs: y.costs, salaries: salaries[id],
         revenueCents: y.revenueCents, purchasesCents: y.purchasesCents, capitalCents: y.capitalCents || 0,
         cogsCents: y.cogsCents, expensesCents: y.expensesCents, netCents: y.netCents, sales: y.sales,
-        before: todayBefore[id], after: t.revenueCents - t.purchasesCents - (t.capitalCents || 0),
+        before: todayBefore[id], after: t.revenueCents - t.purchasesCents - (t.capitalCents || 0) - (t.maintenanceCents || 0),
         historyDay: L.history.at(-1)?.day,
+        condition: getBusinessRecord(id).condition,
       };
     }
     return out;
@@ -239,11 +246,13 @@ for (let d = 0; d < DAYS; d++) {
   console.log(`day ${row.day}: charge ${rand(row.chargeCents)}, cash moved ${rand(row.deltaCents)}`);
   let booked = 0;
   let lines = 0;
+  let maint = 0;
   for (const [id, b] of Object.entries(row.biz)) {
     console.log(`  ${id} [${b.status}]: revenue ${rand(b.revenueCents)}, stock ${rand(b.purchasesCents)}, capital ${rand(b.capitalCents)}, ` +
       `cogs ${rand(b.cogsCents)}, costs ${rand(b.expensesCents)} ${JSON.stringify(b.costs)}, net ${rand(b.netCents)}`);
     booked += b.revenueCents - b.purchasesCents - b.capitalCents - b.expensesCents - b.before + b.after;
     lines += b.expensesCents;
+    maint += b.costs.maintenanceCents || 0;
     check(JSON.stringify(b.costs) === JSON.stringify(b.expected), `${id}: booked cost lines are the business's own`);
     check(b.costs.wagesCents === b.salaries, `${id}: wages equal its staff's salaries`, rand(b.salaries));
     check(b.netCents === b.revenueCents - b.cogsCents - b.expensesCents, `${id}: net = revenue - cost of goods - costs`);
@@ -253,7 +262,11 @@ for (let d = 0; d < DAYS; d++) {
       check(b.expensesCents > 0, 'kota closed all day: still pays wages, rent and utilities', rand(b.expensesCents));
     }
   }
-  check(row.chargeCents === lines, 'day charge = sum of the businesses\' cost lines', `${rand(row.chargeCents)} vs ${rand(lines)}`);
+  if (row.serviced) {
+    check(row.serviced.ok && row.biz.spaza_shop.costs.maintenanceCents === row.serviced.costCents,
+      'service paid on the spot and booked as maintenance', rand(row.serviced.costCents));
+  }
+  check(row.chargeCents === lines - maint, 'day charge = sum of charged cost lines (excludes maintenance)', `${rand(row.chargeCents)} vs ${rand(lines - maint)}`);
   check(row.deltaCents === booked, 'cash moved = what the books say (nothing off the books)', `${rand(row.deltaCents)} vs ${rand(booked)}`);
 }
 
@@ -308,11 +321,11 @@ for (const [id, s] of Object.entries(stock)) {
 
 // Save, reload and continue: history and lifetime cost lines must come back unchanged.
 const snapshot = async () => {
-  const { ownedBusinessIds, ledgerFor } = await import('/src/empire.js');
+  const { ownedBusinessIds, ledgerFor, getBusinessRecord } = await import('/src/empire.js');
   const out = {};
   for (const id of ownedBusinessIds()) {
     const L = ledgerFor(id);
-    out[id] = JSON.stringify({ history: L.history, costs: L.stats.costs, expenses: L.stats.expensesCents, yesterday: L.yesterday.costs, capital: L.lifetime.capitalCents, prices: L.prices });
+    out[id] = JSON.stringify({ history: L.history, costs: L.stats.costs, expenses: L.stats.expensesCents, yesterday: L.yesterday.costs, capital: L.lifetime.capitalCents, prices: L.prices, condition: getBusinessRecord(id).condition });
   }
   return out;
 };

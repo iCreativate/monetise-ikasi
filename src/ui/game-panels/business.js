@@ -17,10 +17,11 @@ import { FINANCE } from '../../business-config.js';
 import {
   buyEquipment, checkEquipmentPurchase, hireStaff, checkHire, openBusiness, closeBusiness, upgradePremises,
 } from '../../ownership.js';
+import { equipmentList, checkService, serviceEquipment } from '../../equipment.js';
 import { formatMoney } from '../../format.js';
 import { showToast } from '../toast.js';
 import {
-  el, button, card, chip, section, statGrid, keyValueList, setText, fill, confirmDialog,
+  el, button, card, chip, section, statGrid, keyValueList, progressBar, setText, fill, confirmDialog,
 } from '../ui-kit.js';
 import { businessArt, STATUS_TONE } from './opportunity.js';
 import { openPanel } from '../sheet.js';
@@ -28,6 +29,7 @@ import { focusTiles } from './focus.js';
 
 const S = GAME_UI.strings.business;
 const B = GAME_UI.strings.businesses;
+const E = GAME_UI.strings.equipment;
 const A = GAME_UI.art;
 
 let r = null;
@@ -154,6 +156,7 @@ function build(view, entry) {
   const today = keyValueList([
     ['revenue', B.revenue], ['cogs', B.cogs], ['gross', S.grossProfit],
     ['wages', S.wages], ['rent', S.rent], ['utilities', S.utilities], ['upkeep', S.upkeep],
+    ['maintenance', S.maintenance],
     ['net', S.netToday], ['sales', B.sales], ['lost', B.walkouts],
     ...(r.food ? [['wasted', S.wasted]] : []),
   ]);
@@ -186,6 +189,41 @@ function build(view, entry) {
   r.hist = hist.refs;
   r.histList = hist.root;
   r.tradeRoot.append(r.histTitle, r.histEmpty, r.bars, r.trendNote, hist.root);
+
+  // ── Equipment & maintenance ──
+  r.equipRoot = el('div');
+  r.equipRows = {};
+  if ((entry.equipment || []).length > 0) {
+    r.equipRoot.append(section(E.heading), el('div', 'mi-note', E.intro));
+    for (const eq of entry.equipment) {
+      const c = card({ art: A.upgrade, title: eq.name, cls: 'mi-site' });
+      const bar = progressBar('green');
+      c.body.append(bar.root);
+      const tag = chip('', 'good');
+      const btn = button('', {
+        variant: 'orange', small: true,
+        onClick: async () => {
+          const check = checkService(r.id, eq.id);
+          if (!check.ok) { reportShortfall(check); return; }
+          const amount = formatCents(check.costCents);
+          const ok = await confirmDialog({
+            title: fill(E.confirmTitle, { item: eq.name }),
+            body: fill(E.confirmBody, { item: eq.name, amount }),
+            confirmLabel: fill(E.service, { amount }),
+            tone: 'orange',
+          });
+          if (!ok) return;
+          const res = serviceEquipment(r.id, eq.id);
+          if (res.ok) showToast(fill(E.serviced, { item: res.name, amount: res.amount }), { kind: 'success' });
+          else reportShortfall(res);
+        },
+      });
+      c.tail.append(tag, btn);
+      r.equipRoot.append(c.root);
+      r.equipRows[eq.id] = { c, bar, tag, btn };
+    }
+  }
+  r.tradeRoot.append(r.equipRoot);
 
   r.closeBtn = button(S.closeButton, {
     variant: 'cream',
@@ -235,6 +273,7 @@ function build(view, entry) {
   const fig = keyValueList([
     ['revenue', S.revenue], ['cogs', S.lifetimeCogs], ['gross', S.lifetimeGross],
     ['wages', S.wages], ['rent', S.rent], ['utilities', S.utilities], ['upkeep', S.upkeep],
+    ['maintenance', S.maintenance],
     ['earlier', S.earlierCosts], ['costs', S.lifetimeCosts], ['net', S.net],
     ['stock', S.lifetimeStock], ['employees', S.employees], ['upgrades', S.upgrades],
   ]);
@@ -331,7 +370,7 @@ function refreshTrading(p) {
   setText(r.money.earned, formatCents(t.revenueCents));
   setText(r.money.stock, formatCents(t.purchasesCents));
   setText(r.money.capital, formatCents(t.capitalCents || 0));
-  setText(r.money.due, formatCents(t.expensesCents));
+  setText(r.money.due, formatCents(t.dueCents));
   signedMoney(r.money.cash, d.cashCents);
 
   setText(r.today.revenue, formatCents(t.revenueCents));
@@ -341,6 +380,7 @@ function refreshTrading(p) {
   setText(r.today.rent, formatCents(t.costs.rentCents));
   setText(r.today.utilities, formatCents(t.costs.utilitiesCents));
   setText(r.today.upkeep, formatCents(t.costs.upkeepCents));
+  setText(r.today.maintenance, formatCents(t.costs.maintenanceCents || 0));
   signedMoney(r.today.net, t.netCents);
   setText(r.today.sales, t.sales);
   setText(r.today.lost, t.lostSales);
@@ -357,6 +397,29 @@ function refreshTrading(p) {
     setText(r.y.sales, yd.sales);
   }
   refreshHistory();
+  refreshEquipment();
+}
+
+const EQUIP_TONE = { good: 'good', worn: 'warn', broken: 'bad' };
+const BAR_TONE = { good: 'green', worn: 'orange', broken: 'red' };
+
+function refreshEquipment() {
+  const list = equipmentList(r.id);
+  r.equipRoot.hidden = list.length === 0;
+  const byId = new Map(list.map(x => [x.id, x]));
+  for (const [id, row] of Object.entries(r.equipRows)) {
+    const item = byId.get(id);
+    row.c.root.hidden = !item;
+    if (!item) continue;
+    const pct = Math.round(item.condition);
+    row.bar.tone(BAR_TONE[item.status]);
+    row.bar.set(item.condition / 100, fill(E.condition, { pct }));
+    row.tag.setTone(EQUIP_TONE[item.status]);
+    setText(row.tag, E.status[item.status]);
+    const check = checkService(r.id, id);
+    row.btn.disabled = !check.ok;
+    row.btn.setLabel(item.serviceCents > 0 ? fill(E.service, { amount: formatCents(item.serviceCents) }) : E.goodButton);
+  }
 }
 
 function refreshPremises(p) {
@@ -427,6 +490,7 @@ function refresh() {
   setText(r.fig.rent, formatCents(lines.rentCents || 0));
   setText(r.fig.utilities, formatCents(lines.utilitiesCents || 0));
   setText(r.fig.upkeep, formatCents(lines.upkeepCents || 0));
+  setText(r.fig.maintenance, formatCents(lines.maintenanceCents || 0));
   r.earlierRow.hidden = earlier === 0;
   setText(r.fig.earlier, formatCents(earlier));
   setText(r.fig.costs, formatCents(p.opexCents));

@@ -29,7 +29,7 @@ One `localStorage` entry, `monetise-ikasi.save`, holds a JSON envelope:
 - `sessionId` identifies the browser tab that wrote the save.
 - `checksum` is FNV-1a over the `data` JSON. It detects damage, not cheating: the save is on the player's own device.
 
-`data` (version 8):
+`data` (version 9):
 
 | Field | Contents |
 |-------|----------|
@@ -57,7 +57,7 @@ Then the ledger is fitted to the current catalogue, using the definition with th
 
 ## Versions and migrations
 
-`SAVE_VERSION` is 8. `MIGRATIONS[n]` turns version *n* data into *n + 1*, and loading applies every step in order. A save from a **newer** version is never loaded or overwritten; this tab then runs without saving and tells the player.
+`SAVE_VERSION` is 9. `MIGRATIONS[n]` turns version *n* data into *n + 1*, and loading applies every step in order. A save from a **newer** version is never loaded or overwritten; this tab then runs without saving and tells the player.
 
 | Version | Change |
 |---------|--------|

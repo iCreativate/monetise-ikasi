@@ -23,12 +23,15 @@ export function fromCents(cents) {
 
 // capitalCents: premises, equipment and upgrades paid for that day. It is
 // investment, not an operating cost, so it never reaches net profit.
+// maintenanceCents: equipment services paid that day (equipment.js), an
+// operating cost booked with the day's other cost lines at close.
 function emptyDay() {
   return {
     revenueCents: 0,
     cogsCents: 0,
     purchasesCents: 0,
     capitalCents: 0,
+    maintenanceCents: 0,
     sales: 0,
     unitsSold: 0,
     failedSales: 0,
@@ -36,9 +39,11 @@ function emptyDay() {
   };
 }
 
-// Operating costs, charged once at day close. Every ledger (shop or kitchen)
-// books the same lines.
-export const COST_LINES = ['wagesCents', 'rentCents', 'utilitiesCents', 'upkeepCents'];
+// Operating costs. Every ledger (shop or kitchen) books the same lines. The
+// first four are charged once at day close (CHARGED_LINES); maintenance is
+// paid when a service is bought and joins them in the day's books.
+export const CHARGED_LINES = ['wagesCents', 'rentCents', 'utilitiesCents', 'upkeepCents'];
+export const COST_LINES = [...CHARGED_LINES, 'maintenanceCents'];
 
 export function emptyCosts() {
   const out = {};
@@ -91,6 +96,7 @@ function historyRow(day, closed) {
 export function closeLedgerDay(ledger, costs, opts, fresh) {
   const t = ledger.today;
   const lines = toCostLines(costs);
+  lines.maintenanceCents += t.maintenanceCents || 0;
   const expensesCents = costTotalCents(lines);
   const grossCents = t.revenueCents - t.cogsCents;
   ledger.yesterday = { ...t, costs: lines, expensesCents, grossCents, netCents: grossCents - expensesCents };

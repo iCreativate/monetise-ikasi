@@ -20,6 +20,7 @@ import { characterLibrary } from './character-anim.js';
 import { pickCustomerProfile, rollBudgetCents } from './customer.js';
 import { chooseFoodOrder, reservedUnits, menuItem } from './kitchen.js';
 import { isOperational } from './empire.js';
+import { slowFor } from './equipment.js';
 import { formatMoney } from './format.js';
 import { fromCents } from './inventory.js';
 import {
@@ -42,8 +43,10 @@ function hasPose(id) {
 }
 
 // The serving role's turn-length multiplier (a cashier is quicker than a cook).
+// The order taker's speed, slowed by worn serving equipment (equipment.js).
 function pauseMult(def, taker, key) {
-  return (taker && def.staff[taker.roleKey]?.[key]) || 1;
+  const id = taker?.businessId || def.id;
+  return ((taker && def.staff[taker.roleKey]?.[key]) || 1) * slowFor(id, 'service');
 }
 
 function randInt(min, max) {

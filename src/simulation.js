@@ -38,6 +38,7 @@ import {
   customerArrivalChance, finishCustomerVisit, prepareCustomer,
 } from './business.js';
 import { tickFood, closeFoodDays } from './food.js';
+import { wearAllEquipment } from './equipment.js';
 import { allCostLines } from './finance.js';
 import { emptyCosts } from './inventory.js';
 import { formatMoney } from './format.js';
@@ -332,6 +333,8 @@ function processDayCycle(dt) {
     const dayRevenue = G.dayRevenueAcc;
     let dayCogs = 0;
     if (costLines) {
+      // Equipment wears by the day's sales before the books close.
+      wearAllEquipment();
       dayCogs = closeFoodDays(costLines, G.day - 1).cogs
         + closeBusinessDay(G.business ? costLines[G.business.businessId] || emptyCosts() : 0, G.day - 1);
     }

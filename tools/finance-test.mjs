@@ -31,8 +31,8 @@ function seeded(seed) {
 
 const KEEP = FINANCE.historyDays;
 // Level 1 spaza: rent R20, one assistant R100. Level 1 kota: rent R30, cook R130, gas and power R35.
-const SPAZA_DAY = { wagesCents: 10000, rentCents: 2000, utilitiesCents: 0, upkeepCents: 0 };
-const KOTA_DAY = { wagesCents: 13000, rentCents: 3000, utilitiesCents: 3500, upkeepCents: 0 };
+const SPAZA_DAY = { wagesCents: 10000, rentCents: 2000, utilitiesCents: 0, upkeepCents: 0, maintenanceCents: 0 };
+const KOTA_DAY = { wagesCents: 13000, rentCents: 3000, utilitiesCents: 3500, upkeepCents: 0, maintenanceCents: 0 };
 
 function withExtras(L) {
   L.stats = { daysClosed: 0, profitableDays: 0, expensesCents: 0, costs: emptyCosts() };
@@ -206,7 +206,7 @@ test('history, cost lines and capital survive a save and load unchanged', () => 
   const K2 = normaliseFoodLedger(KOTA, 'kota_takeaway', d.save.data.ledgers.kota_takeaway);
   assert.deepEqual(S2.history, JSON.parse(JSON.stringify(L.history)));
   assert.deepEqual(S2.yesterday.costs, SPAZA_DAY);
-  assert.deepEqual(S2.stats.costs, { wagesCents: 30000, rentCents: 6000, utilitiesCents: 0, upkeepCents: 0 });
+  assert.deepEqual(S2.stats.costs, { wagesCents: 30000, rentCents: 6000, utilitiesCents: 0, upkeepCents: 0, maintenanceCents: 0 });
   assert.equal(S2.lifetime.capitalCents, toCents(400));
   assert.deepEqual(K2.history, JSON.parse(JSON.stringify(K.history)));
   assert.deepEqual(K2.stats.costs, KOTA_DAY);

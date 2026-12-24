@@ -111,10 +111,10 @@ export const SPAZA_BUSINESS = {
   lowStockFraction: 0.25,    // warn when shelf + storeroom falls to this share of shelfCap
 
   products: [
-    { id: 'soft_drink',  name: 'Cool drink 500 ml',    icon: '🥤', wholesale: 9.50,  price: 15.50, shelfCap: 24, storeCap: 72, reorderQty: 24, demand: 0.85, maxPerBasket: 3, openingQty: 24, display: 'spaza_drinks_fridge', spoken: 'cool drink' },
+    { id: 'soft_drink',  name: 'Cool drink 500 ml',    icon: '🥤', wholesale: 9.50,  price: 15.50, needs: ['drinks_fridge'], shelfCap: 24, storeCap: 72, reorderQty: 24, demand: 0.85, maxPerBasket: 3, openingQty: 24, display: 'spaza_drinks_fridge', spoken: 'cool drink' },
     { id: 'water',       name: 'Bottled water 500 ml', icon: '💧', wholesale: 5.00,  price: 9.00,  shelfCap: 12, storeCap: 48, reorderQty: 12, demand: 0.40, maxPerBasket: 2, openingQty: 12, display: 'spaza_water_rack', spoken: 'water' },
     { id: 'bread',       name: 'Bread loaf',           icon: '🍞', wholesale: 15.50, price: 21.00, shelfCap: 12, storeCap: 24, reorderQty: 10, demand: 0.90, maxPerBasket: 2, openingQty: 10, display: 'spaza_bread_rack', spoken: 'bread' },
-    { id: 'milk',        name: 'Milk 1 L',             icon: '🥛', wholesale: 16.00, price: 22.00, shelfCap: 10, storeCap: 24, reorderQty: 8,  demand: 0.65, maxPerBasket: 2, openingQty: 8, display: 'spaza_drinks_fridge', spoken: 'milk' },
+    { id: 'milk',        name: 'Milk 1 L',             icon: '🥛', wholesale: 16.00, price: 22.00, needs: ['drinks_fridge'], shelfCap: 10, storeCap: 24, reorderQty: 8,  demand: 0.65, maxPerBasket: 2, openingQty: 8, display: 'spaza_drinks_fridge', spoken: 'milk' },
     { id: 'eggs',        name: 'Eggs (6)',             icon: '🥚', wholesale: 19.00, price: 27.50, shelfCap: 8,  storeCap: 18, reorderQty: 6,  demand: 0.40, maxPerBasket: 1, openingQty: 6, display: 'spaza_display_rack', spoken: 'eggs' },
     { id: 'chips',       name: 'Chips packet',         icon: '🍟', wholesale: 6.50,  price: 11.00, shelfCap: 24, storeCap: 60, reorderQty: 20, demand: 0.70, maxPerBasket: 3, openingQty: 20, display: 'spaza_snack_rack', spoken: 'chips' },
     { id: 'sweets',      name: 'Sweets pack',          icon: '🍬', wholesale: 4.00,  price: 6.50,  shelfCap: 24, storeCap: 60, reorderQty: 20, demand: 0.55, maxPerBasket: 3, openingQty: 20, display: 'spaza_display_rack', spoken: 'sweets' },
@@ -432,6 +432,18 @@ export const FINANCE = {
   historyDays: 30,         // closed days kept per business (saved)
   trendDays: 7,            // the dashboard compares the last week with the week before
   flatTrendShare: 0.1,     // average daily net within 10% (at least R1) counts as level
+};
+
+// Equipment wear and servicing (maintenance.js). Each item of equipment
+// has a condition from 100 (new or just serviced) to 0 (broken). Per-item
+// numbers are in the catalogue (`equipment[].wear`); these are the rules
+// and the defaults for items without them.
+export const MAINTENANCE = {
+  wornBelow: 50,           // below this, work it is used for slows down
+  slowAtZero: 1.6,         // how much slower just before it breaks (linear from wornBelow)
+  brokenSlow: 2,           // broken equipment that only slows work: twice as slow
+  // Broken equipment that an item `needs` takes that item off sale.
+  defaults: { perDay: 1, perSale: 0.05, callOutShare: 0.02, minCallOut: 30, pointShare: 0.0006 },
 };
 
 // Prices the player sets (pricing.js). The catalogue price of each product

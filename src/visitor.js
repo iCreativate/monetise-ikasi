@@ -5,7 +5,7 @@
 import { findPath } from './pathfinding.js';
 import {
   customerDialogue, checkoutCustomer, customerLeaveSpeech, roomVisitorCapacity, counterSpots,
-  customerDisplayType, customerBrowseTicks, customerShelfDecision, pickCustomerEntry, getBusinessDef,
+  customerDisplayType, customerBrowseTicks, customerShelfDecision, pickCustomerEntry, getBusinessDef, shopServiceSlow,
 } from './business.js';
 import { getWalkable, getRoomInstances, findRoomByType, findAllRoomsByType } from './map.js';
 import {
@@ -575,7 +575,7 @@ export class Visitor {
 
       case 'wrapping_up':
         this.stateTimer += dt;
-        if (this.stateTimer >= (this.shopper ? getBusinessDef()?.customers.wrapUpTicks ?? 30 : 30)) {
+        if (this.stateTimer >= (this.shopper ? (getBusinessDef()?.customers.wrapUpTicks ?? 30) * shopServiceSlow() : 30)) {
           this.leave(this.satisfaction > 0.5);
         }
         break;

@@ -53,7 +53,7 @@ const ZERO_COSTS = { purchaseCents: 0, setupCents: 0, upgradesCents: 0, premises
 function spazaRecord(overrides = {}) {
   return {
     plotId: 'lot_spaza', status: 'operational', purchasedDay: 1, openedDay: 1, level: 1,
-    upgrades: [], equipment: [...SPAZA_EQUIPMENT], costs: { ...ZERO_COSTS }, ...overrides,
+    upgrades: [], equipment: [...SPAZA_EQUIPMENT], condition: {}, costs: { ...ZERO_COSTS }, ...overrides,
   };
 }
 
@@ -280,7 +280,7 @@ test('ownership is fitted to the catalogue on load', () => {
   const ok = normaliseEmpire({ businesses: { spaza_shop: { upgrades: ['second_fridge', 'storeroom_racks'] } } });
   assert.deepEqual(ok.businesses.spaza_shop, {
     plotId: 'lot_spaza', status: 'setup', purchasedDay: 1, openedDay: null, level: 1,
-    upgrades: ['storeroom_racks', 'second_fridge'], equipment: [], costs: { ...ZERO_COSTS },
+    upgrades: ['storeroom_racks', 'second_fridge'], equipment: [], condition: {}, costs: { ...ZERO_COSTS },
   });
   assert.deepEqual(ok.log, []);
 });
@@ -462,7 +462,7 @@ function kotaLedger() {
   const L = createFoodLedger(KOTA, 'kota_takeaway');
   buyIngredients(KOTA, L, { cents: toCents(5000) }, 'bread_quarter', 20);
   L.customerStats = { arrived: 4, served: 3, lost: { out_of_stock: 1, budget: 0, not_on_menu: 0, impatient: 0, closed: 0 } };
-  L.stats = { daysClosed: 2, profitableDays: 1, expensesCents: 30000, costs: { wagesCents: 20000, rentCents: 5000, utilitiesCents: 5000, upkeepCents: 0 } };
+  L.stats = { daysClosed: 2, profitableDays: 1, expensesCents: 30000, costs: { wagesCents: 20000, rentCents: 5000, utilitiesCents: 5000, upkeepCents: 0, maintenanceCents: 0 } };
   L.demand = { ticks: 1200, arrivals: 30 };
   L.history = [];
   return L;

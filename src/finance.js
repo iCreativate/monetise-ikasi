@@ -13,6 +13,8 @@
 //   utilities  BUSINESSES[def].utilitiesPerDay (gas and power for fryers)
 //   upkeep     running costs of owned upgrades and premises levels
 // A business pays them while closed too; a business not owned pays nothing.
+// A fifth line, maintenance, is paid when equipment is serviced
+// (equipment.js) and booked with the others when the day closes.
 
 import { G } from './game.js';
 import { ROOM_COSTS, AGENT_SALARY, ECONOMY } from './config.js';
@@ -38,6 +40,14 @@ export function businessCostLines(id) {
   for (const a of staffOf(id)) lines.wagesCents += toCents(a.salary ?? AGENT_SALARY[a.roleKey] ?? 0);
   lines.utilitiesCents = toCents(BUSINESSES[entry.playableDef]?.utilitiesPerDay || 0);
   lines.upkeepCents = toCents(upgradeUpkeepPerDay(entry, ownedUpgrades(id)) + premisesUpkeepPerDay(entry, premisesLevelOf(id)));
+  return lines;
+}
+
+// Today's cost lines so far: what the close will charge plus servicing
+// already paid today.
+export function todayCostLines(id) {
+  const lines = businessCostLines(id);
+  lines.maintenanceCents = ledgerFor(id)?.today?.maintenanceCents || 0;
   return lines;
 }
 

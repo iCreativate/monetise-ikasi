@@ -19,7 +19,8 @@ import { toScreen } from './engine.js';
 import { showToast } from './ui/toast.js';
 import { formatMoney } from './format.js';
 import { createParticle } from './simulation.js';
-import { businessCostLines, costTotalCents } from './finance.js';
+import { todayCostLines, costTotalCents } from './finance.js';
+import { brokenEquipment, slowFor } from './equipment.js';
 import { trafficFactor, saleReputationFactor } from './pricing.js';
 import { characterLibrary } from './character-anim.js';
 import { requestSave } from './save-events.js';
@@ -45,6 +46,29 @@ export function isBusinessOperational() {
 // Includes the business's owned facility upgrades (empire.js).
 export function getBusinessDef() {
   return G.business ? resolveBusinessDef(G.business.businessId) : null;
+}
+
+// The definition customers buy from: products whose equipment is broken
+// (a drinks fridge) are off sale until it is serviced. Stock, ordering
+// and the books keep using getBusinessDef().
+const sellable = { def: null, key: '', out: null };
+export function tradingDef() {
+  const def = getBusinessDef();
+  if (!def) return null;
+  const broken = brokenEquipment(G.business.businessId);
+  if (!broken.length) return def;
+  const key = broken.join(',');
+  if (sellable.def !== def || sellable.key !== key) {
+    sellable.def = def;
+    sellable.key = key;
+    sellable.out = { ...def, products: def.products.filter(p => !(p.needs || []).some(e => broken.includes(e))) };
+  }
+  return sellable.out;
+}
+
+// How much slower the counter works with worn shelving or till.
+export function shopServiceSlow() {
+  return G.business ? slowFor(G.business.businessId, 'service') : 1;
 }
 
 function fill(template, vars) {
@@ -294,7 +318,7 @@ function describeItems(def, items, withQty = true) {
 export function customerShelfDecision(v) {
   const def = getBusinessDef();
   if (!def) return { buy: false, speech: null };
-  const r = decideAtShelf(def, G.business, v.wants, v.budgetCents);
+  const r = decideAtShelf(tradingDef(), G.business, v.wants, v.budgetCents);
   v.basket = r.basket;
   if (r.buy) return { buy: true };
   v.leftReason = r.reason;
@@ -309,9 +333,10 @@ export function customerDialogue(v) {
   const def = getBusinessDef();
   if (!def) return null;
   const s = def.strings;
-  const pause = def.customers.linePauses;
+  const slow = shopServiceSlow();
+  const pause = def.customers.linePauses.map(t => t * slow);
   // Customers who could not reach a shelf decide at the counter, within budget.
-  if (!v.basket) v.basket = fillBasket(def, G.business, v.wants, v.budgetCents).basket;
+  if (!v.basket) v.basket = fillBasket(tradingDef(), G.business, v.wants, v.budgetCents).basket;
   v.basket = trimToShelf(G.business, v.basket);
 
   if (v.basket.length === 0) {
@@ -337,7 +362,9 @@ export function checkoutCustomer(v) {
   // Closed while the customer was inside: no sale.
   if (!isBusinessOperational()) { v.leftReason = 'closed'; return null; }
   // Stock can change while the customer talks; the ledger rejects anything the shelf cannot cover.
-  v.basket = trimToShelf(G.business, v.basket);
+  // Equipment can break too (no cold drinks without the fridge).
+  const onSale = tradingDef().products;
+  v.basket = trimToShelf(G.business, v.basket).filter(it => onSale.some(p => p.id === it.id));
   if (v.basket.length === 0) { v.leftReason = 'nothing'; return null; }
   if (!v.txId) v.txId = newTxId(G.business);
   const r = withWallet(w => sellBasket(def, G.business, w, v.txId, v.basket));
@@ -445,13 +472,14 @@ export function getDashboard() {
   const t = G.business.today;
   const grossCents = t.revenueCents - t.cogsCents;
   // Running costs are charged when the day closes.
-  const costs = businessCostLines(G.business.businessId);
+  const costs = todayCostLines(G.business.businessId);
   const expensesCents = costTotalCents(costs);
+  const dueCents = expensesCents - costs.maintenanceCents;
   return {
     def,
     cashCents: toCents(G.money),
     inventoryCents: inventoryValueCents(def, G.business),
-    today: { ...t, grossCents, costs, expensesCents, netCents: grossCents - expensesCents },
+    today: { ...t, grossCents, costs, expensesCents, dueCents, netCents: grossCents - expensesCents },
     yesterday: G.business.yesterday,
     lowStock: lowStockProducts(def, G.business),
     products: def.products.map(p => ({
