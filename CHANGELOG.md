@@ -234,6 +234,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - `tools/payroll-test.mjs` (6 tests); all 91 unit tests and `tools/finance-check.mjs` pass.
 - Service worker cache bumped to v0.30 (precaches `src/payroll.js`).
 
+### Service business ledger (economy step C)
+- **Pure service-business ledger (`src/service-ledger.js`):** ready-to-wire accounting and daily capacity rules for the planned Barber Shop, Car Wash, and Hair Salon (`createServiceLedger`, `buyConsumables`, `consumableValueCents`, `canPerformService`, `serviceCapacityPerDay`, `performService`, `closeServiceDay`). Integrates with `src/pricing.js` and `closeLedgerDay` (`COST_LINES`, `maintenanceCents`, 30-day `history`).
+- `tools/service-ledger-test.mjs` (5 tests covering all three planned service businesses).
+- Service worker cache bumped to v0.31 (precaches `src/service-ledger.js`).
+
 ### Fixed
 - Spaza runs no longer fire the office game's random events (angel and VC offers, grants, floods, sweat-equity hires). They paused the game with an office dialog around day 13 and moved cash and staff outside the shop ledger. Set by `officeEvents: false` on the spaza; office runs keep them.
 - Spaza runs no longer show "Tech Tree: … unlocked!" toasts for office rooms that cannot be built there. The unlock bookkeeping itself still runs.

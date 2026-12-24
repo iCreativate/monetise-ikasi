@@ -90,9 +90,13 @@ Rules are in `src/payroll.js` and `PAYROLL` in `src/business-config.js`.
 - **Unpaid wages:** at township day close, `settlePayroll` charges fixed costs (`rent`, `utilities`, `upkeep`) and pays each business's wages only if remaining cash covers them. If cash is short, that business's wages go unpaid (`wagesCents = 0` in both the charge and the books, keeping cash and books reconciled): staff lose `0.25` mood (floor `0.2`), work `+20%` slower per unpaid day (`unpaidSlowFactor`), and quit after **3 consecutive unpaid days**. Paying wages in full resets `unpaidDays` to `0`.
 - **Save version 11:** `unpaidDays` is saved on each staff snapshot.
 
+## Service business ledger (step C)
+
+Pure accounting and capacity rules for planned service businesses (`barber_shop`, `car_wash`, `hair_salon`) live in `src/service-ledger.js`. They follow the exact same ledger contract as `inventory.js` (retail) and `kitchen.js` (food) — consumables bought at weighted average cost, services priced via `src/pricing.js`, capacity computed from `minutes` per service and active staff (`serviceCapacityPerDay`), and days closed via `closeLedgerDay` (`COST_LINES`, `maintenanceCents`, 30-day `history`). These businesses remain `status: 'planned'` until their art and service-queue runtime are added.
+
 ## Not done yet
 
-Step C: rules for service businesses (barber, hair salon, car wash) and the shisanyama. Those four businesses are not playable yet (art), so the books, prices, maintenance, spoilage and payroll have been checked on the spaza and the Kota only.
+Runtime wiring for service businesses (barber, hair salon, car wash) and the shisanyama once their art is supplied.
 
 ## Tests
 
@@ -101,4 +105,5 @@ Step C: rules for service businesses (barber, hair salon, car wash) and the shis
 - `node tools/maintenance-test.mjs` (12 tests): condition clamping, catalog wear and defaults, daily wear by sales, good/worn/broken status, slow factor, service cost, `COST_LINES` vs `CHARGED_LINES`, day close booking for spaza and Kota, `needs` declarations, v8 → v10 migration and clamping, `maintenanceCents` round-trip.
 - `node tools/spoilage-test.mjs` (8 tests): FIFO batch merging and consumption, aging and expiry, spaza and Kota spoilage booking to `wasteCents`/`cogsCents` and stock reconciliation, non-perishables, v9 → v11 migration and clamping.
 - `node tools/payroll-test.mjs` (6 tests): low-cash warning threshold (< 2 days), `unpaidSlowFactor`, full payroll settlement, unpaid wages (0 booked, mood drop), quitting after 3 consecutive unpaid days, v10 → v11 migration.
+- `node tools/service-ledger-test.mjs` (5 tests): `createServiceLedger`, `buyConsumables`, `performService` (list & player-set prices, duplicate tx), `serviceCapacityPerDay`, `closeServiceDay` and cash/consumables reconciliation across Barber Shop, Car Wash, and Hair Salon.
 - `node tools/finance-check.mjs [--days 6] [--business spaza|kota|both] [--price-share 1.1] [--shot out.png]` (headless Chrome): every day, each business's booked cost lines equal its own costs, wages equal its staff's salaries, net = takings − cost of goods − costs, the day is in history, the day's charge equals the sum of charged cost lines (excluding maintenance paid on the spot) and the cash moved equals the books; day 5 services the spaza's drinks fridge and reconciles cash and books; the Kota is closed on day 3 and takes nothing while still paying R195; since the start, cash and stock held reconcile; takings equal units sold × the business's own prices; history, cost lines, prices and equipment condition survive a save and reload; no console errors.
