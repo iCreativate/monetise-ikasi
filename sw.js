@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v0.50';
+const CACHE_VERSION = 'v0.51';
 
 const PRECACHE_URLS = [
   './',
@@ -47,6 +47,9 @@ const PRECACHE_URLS = [
   './src/service-ledger.js',
   './src/automation-rules.js',
   './src/automation.js',
+  './src/procurement-config.js',
+  './src/procurement-rules.js',
+  './src/procurement.js',
   './src/food-customer.js',
   './src/character-config.js',
   './src/world-config.js',
@@ -110,6 +113,7 @@ const PRECACHE_URLS = [
   './src/ui/game-panels/day-report-ui.js',
   './src/ui/game-panels/inventory.js',
   './src/ui/game-panels/kitchen.js',
+  './src/ui/game-panels/deliveries.js',
   './src/ui/game-panels/price-control.js',
   './src/ui/game-panels/build.js',
   './src/ui/game-panels/missions.js',

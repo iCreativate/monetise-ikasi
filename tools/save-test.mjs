@@ -7,6 +7,7 @@ import { SPAZA_BUSINESS as DEF, KOTA_BUSINESS as KOTA } from '../src/business-co
 import { createFoodLedger, buyIngredients, closeFoodDay } from '../src/kitchen.js';
 import { OFFLINE } from '../src/save-config.js';
 import { emptyAutomation } from '../src/automation-rules.js';
+import { emptyProcurement } from '../src/procurement-rules.js';
 import {
   SAVE_FORMAT, SAVE_VERSION, checksum, encodeSave, decodeSave, normaliseBusiness, normaliseEmpire,
   normaliseFoodLedger,
@@ -188,7 +189,9 @@ test('v2 save gains an ownership record for its business', () => {
   const d = decodeSave(JSON.stringify(env));
   assert.ok(d.ok, d.reason);
   assert.equal(d.migratedFrom, 2);
-  assert.deepEqual(normaliseEmpire(d.save.data.empire), { businesses: { spaza_shop: spazaRecord() }, log: [], automation: emptyAutomation(), ...EMPIRE_EXTRAS });
+  assert.deepEqual(normaliseEmpire(d.save.data.empire), {
+    businesses: { spaza_shop: spazaRecord() }, log: [], automation: emptyAutomation(), ...EMPIRE_EXTRAS, procurement: emptyProcurement(),
+  });
   const none = { ...gameData({ business: null }) };
   delete none.empire;
   const b2 = JSON.stringify(none);

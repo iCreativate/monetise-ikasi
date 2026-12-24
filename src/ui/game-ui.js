@@ -25,6 +25,8 @@ import { businessPanel } from './game-panels/business.js';
 import { opportunityPanel } from './game-panels/opportunity.js';
 import { inventoryPanel, orderPanel } from './game-panels/inventory.js';
 import { kitchenPanel } from './game-panels/kitchen.js';
+import { deliveriesPanel } from './game-panels/deliveries.js';
+import { gameClockText } from '../procurement.js';
 import { buildPanel } from './game-panels/build.js';
 import { missionsPanel } from './game-panels/missions.js';
 import { employeesPanel } from './game-panels/employees.js';
@@ -167,7 +169,7 @@ function updateHud() {
   hud.level.title = `${info.title} · ${info.next ? fill(S.xpLine, { xp: info.xp, next: info.next }) : S.xpMax}`;
   setCount(hud.levelDot, readyMissionCount());
 
-  setText(hud.dayVal, fill(S.dayLabel, { day: G.day }));
+  setText(hud.dayVal, fill(S.dayLabel, { day: G.day, time: gameClockText() }));
   hud.dayBar.set(G.dayTicks / ECONOMY.day_ticks);
   if (G.gameSpeed > 0) lastSpeed = G.gameSpeed;
   const paused = G.gameSpeed === 0;
@@ -195,7 +197,7 @@ export function startGameUi() {
   started = true;
   buildHud();
   initSheet();
-  for (const p of [businessesPanel, businessPanel, opportunityPanel, inventoryPanel, orderPanel, kitchenPanel, growthPanel, buildPanel, missionsPanel, employeesPanel,
+  for (const p of [businessesPanel, businessPanel, opportunityPanel, inventoryPanel, orderPanel, kitchenPanel, deliveriesPanel, growthPanel, buildPanel, missionsPanel, employeesPanel,
     morePanel, settingsPanel, notificationsPanel, helpPanel, aboutPanel, savePanel, achievementsPanel]) {
     registerPanel(p);
   }

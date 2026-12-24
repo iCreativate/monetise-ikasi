@@ -135,7 +135,7 @@ button.mi-chip:active { transform: translateY(0.1em) scale(0.97); }
   filter: drop-shadow(0 0.1em 0.12em rgba(0, 0, 0, 0.35));
 }
 .mi-chip-level .mi-chip-stack { width: 4.4em; }
-.mi-chip-day .mi-chip-stack { width: 3.9em; }
+.mi-chip-day .mi-chip-stack { width: 6.2em; }
 .mi-chip-day { padding-right: 0.25em; }
 .mi-speed-btn {
   width: 1.95em; height: 1.95em; border-radius: 50%; border: 0; flex: none;
@@ -431,6 +431,10 @@ body.mi-sheet-open .mi-nav {
 .mi-product-name { font-weight: 900; font-size: 0.88em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mi-product-sub { font-size: 0.7em; color: var(--mi-ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mi-product-buy { flex: none; }
+.mi-delivery-item .mi-product-sub { white-space: normal; }
+.mi-delivery-item:active { transform: none; border-color: inherit; }
+.mi-delivery-settings { display: flex; flex-direction: column; gap: 0.35em; margin-top: 0.3em; }
+.mi-delivery-settings[hidden] { display: none; }
 
 .mi-order-hero {
   display: flex; align-items: center; gap: 0.7em; padding: 0.55em 0.7em;

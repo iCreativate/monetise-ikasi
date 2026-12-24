@@ -23,6 +23,7 @@ import { sfxMoney, sfxError } from '../../sfx.js';
 import {
   el, button, chip, statGrid, keyValueList, progressBar, section, setText, setClass, fill, confirmDialog,
 } from '../ui-kit.js';
+import { openPanel } from '../sheet.js';
 
 // The kitchen's copy, or the service copy for a service business (the barber).
 const KITCHEN = GAME_UI.strings.kitchen;
@@ -103,7 +104,8 @@ function build() {
   k.stats = stats.refs;
   const actions = el('div', 'mi-actions');
   k.orderLow = button(S.orderLow, { variant: 'orange', iconSrc: A.truck, onClick: orderLow });
-  actions.append(k.orderLow);
+  actions.append(k.orderLow,
+    button(GAME_UI.strings.procurement.open, { variant: 'cream', iconSrc: A.truck, onClick: () => openPanel('deliveries', k.id, { push: true }) }));
   view.append(stats.root, actions);
 
   view.append(section(S.now));

@@ -28,6 +28,7 @@ import { staffOf } from './empire.js';
 import { trafficFactor, saleReputationFactor } from './pricing.js';
 import { characterLibrary } from './character-anim.js';
 import { requestSave } from './save-events.js';
+import { pendingUnits } from './procurement-rules.js';
 import { TOWNSHIP_WORLD } from './world-config.js';
 import { resolveBusinessDef, isOperational } from './empire.js';
 import {
@@ -217,7 +218,10 @@ export function staffSnapshot() {
 export function orderProduct(productId, qty, { quiet = false } = {}) {
   const def = getBusinessDef();
   if (!def) return { ok: false, reason: 'unknown_product' };
-  const r = withWallet(w => purchaseStock(def, G.business, w, productId, qty));
+  const onOrder = pendingUnits(G.empire?.procurement, G.business.businessId, productId);
+  const r = onOrder > 0 && qty > freeSpace(def, productId)
+    ? { ok: false, reason: 'storeroom_full' }
+    : withWallet(w => purchaseStock(def, G.business, w, productId, qty));
   const p = def.products.find(x => x.id === productId);
   if (r.ok) requestSave('stock_order');
   if (quiet) return r;
@@ -229,12 +233,17 @@ export function orderProduct(productId, qty, { quiet = false } = {}) {
   return r;
 }
 
+// Storeroom space not already taken by a delivery on its way.
+function freeSpace(def, productId) {
+  return Math.max(0, storeroomSpace(def, G.business, productId) - pendingUnits(G.empire?.procurement, G.business.businessId, productId));
+}
+
 // Default order size: the reorder quantity, trimmed to storeroom space and cash.
 export function suggestedOrder(productId) {
   const def = getBusinessDef();
   const p = def?.products.find(x => x.id === productId);
   if (!p) return 0;
-  return affordableQty(def, G.business, { cents: toCents(G.money) }, productId, p.reorderQty);
+  return Math.min(freeSpace(def, productId), affordableQty(def, G.business, { cents: toCents(G.money) }, productId, p.reorderQty));
 }
 
 // How many units of a product can be bought right now, and why not more.
@@ -242,7 +251,7 @@ export function orderLimits(productId) {
   const def = getBusinessDef();
   const p = def?.products.find(x => x.id === productId);
   if (!p) return { space: 0, maxQty: 0, unitCents: 0 };
-  const space = storeroomSpace(def, G.business, productId);
+  const space = freeSpace(def, productId);
   const maxQty = space > 0 ? affordableQty(def, G.business, { cents: toCents(G.money) }, productId, space) : 0;
   return { space, maxQty, unitCents: toCents(p.wholesale) };
 }

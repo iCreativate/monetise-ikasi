@@ -4,9 +4,10 @@
 // Automation tiers bought once with in-game Rand (AUTOMATION in
 // business-config.js). State lives in G.empire.automation and is saved with
 // the empire. runAutomation() runs once after every day close and only uses
-// the normal hire, order and service actions, so workstation capacity,
+// the normal hire and service actions, so workstation capacity,
 // equipment, premises level and cash checks all still apply on top of the
-// player's daily limit and reserve (docs/AUTOMATION.md).
+// player's daily limit and reserve (docs/AUTOMATION.md). Smart Operations'
+// stock reordering is supplier deliveries, run hourly by procurement.js.
 
 import { G } from './game.js';
 import { AUTOMATION } from './business-config.js';
@@ -19,10 +20,7 @@ import {
 } from './empire.js';
 import { getCatalogEntry, staffRoles } from './business-registry.js';
 import { checkHire, hireStaff } from './ownership.js';
-import { getBusinessDef, orderProduct, orderLimits } from './business.js';
-import { stockStatus, lowStockProducts, toCents } from './inventory.js';
-import { isFoodBusiness, foodDef, foodLedger, orderIngredients, ingredientLimits } from './food.js';
-import { lowIngredients } from './kitchen.js';
+import { toCents } from './inventory.js';
 import { equipmentList, serviceEquipment } from './equipment.js';
 import { GAME_UI } from './ui-config.js';
 import { formatMoney } from './format.js';
@@ -158,46 +156,6 @@ function serviceWorn(run, id) {
   }
 }
 
-function orderWithin(run, unitCents, space, reorderQty, buy) {
-  if (unitCents <= 0 || space <= 0) return null;
-  const qty = Math.min(reorderQty, space, Math.floor(run.allowance.leftCents / unitCents));
-  if (qty <= 0) { run.heldBack = true; return null; }
-  const r = buy(qty);
-  if (!r?.ok) return null;
-  run.allowance.leftCents -= r.costCents;
-  run.spentCents += r.costCents;
-  return { qty, costCents: r.costCents };
-}
-
-// Smart: reorder what is low or out (not shelves a restocker can refill
-// from the storeroom).
-function restock(run, id) {
-  let lines = 0, cents = 0;
-  if (G.business?.businessId === id) {
-    const def = getBusinessDef();
-    for (const p of lowStockProducts(def, G.business)) {
-      if (stockStatus(def, G.business, p.id) === 'shelf_empty') continue;
-      const lim = orderLimits(p.id);
-      const r = orderWithin(run, lim.unitCents, lim.space, p.reorderQty, q => orderProduct(p.id, q, { quiet: true }));
-      if (r) { lines++; cents += r.costCents; }
-    }
-  } else if (isFoodBusiness(id)) {
-    const def = foodDef(id);
-    for (const gid of lowIngredients(def, foodLedger(id))) {
-      const g = def.ingredients.find(x => x.id === gid);
-      const lim = ingredientLimits(id, gid);
-      const r = orderWithin(run, lim.unitCents, lim.space, g.reorderQty, q => orderIngredients(id, gid, q, { quiet: true }));
-      if (r) { lines++; cents += r.costCents; }
-    }
-  }
-  if (lines > 0) {
-    run.actions.push({
-      kind: 'stock', businessId: id,
-      text: fill(S().restocked, { n: lines, business: getCatalogEntry(id)?.name || id, amount: formatMoney(cents / 100, { cents: true }) }),
-    });
-  }
-}
-
 // Advanced: one extra hire into a free workstation when demand and profit
 // justify it. The role with the most free places is chosen.
 function demandHire(run, id) {
@@ -215,10 +173,7 @@ export function runAutomation() {
     auto, allowance: dayAllowance(auto, toCents(G.money)), actions: [], spentCents: 0, wagesCents: 0, heldBack: false,
   };
   if (hasTier(auto, 'basic_staff')) for (const id of ids) refillStaff(run, id);
-  if (hasTier(auto, 'smart_operations')) {
-    for (const id of ids) serviceWorn(run, id);
-    for (const id of ids) restock(run, id);
-  }
+  if (hasTier(auto, 'smart_operations')) for (const id of ids) serviceWorn(run, id);
   if (hasTier(auto, 'advanced_business')) for (const id of ids) demandHire(run, id);
   auto.last = {
     day: G.day,

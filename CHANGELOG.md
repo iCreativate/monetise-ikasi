@@ -366,6 +366,29 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - `opportunity.js` and `ui-config.js` now label actual costs vs estimates, display estimated 3-day working capital alongside cash left after purchase, and show a non-blocking working-capital warning on the card and confirmation dialog when remaining cash will not cover setup or early operating costs.
 - Updated `tools/ownership-test.mjs` and `tools/business-catalog-test.mjs`. Service worker cache bumped to v0.50.
 
+### Stock deliveries from suppliers, with auto-ordering
+- **Ordering:** stock can now be ordered from suppliers for delivery. An order is paid at once and booked as the business's stock purchases. Its stock reaches the storeroom when the delivery arrives in one of three game-time windows: 08:00–10:00, 12:00–14:00 or 16:00–18:00. Each supplier has 30-minute stops, so busy windows spill into the next one. The instant **Buy** buttons stay and still have no fee.
+- **Fees and missed windows:**
+  - The delivery fee is part of the stock's cost (landed cost), so cost of goods includes it.
+  - A closed business misses its delivery; the delivery moves to the next window with a notification, and is cancelled and refunded after three misses.
+  - The player can cancel until the truck is on its way, for a full refund booked as a purchase return.
+  - Stock on order counts against storeroom space.
+- **Suppliers per business** (fictional names):
+  - Kasi Cash & Carry;
+  - Sunrise Bakery & Dairy (spaza bread, milk and eggs);
+  - Ekasi Butchery & Bakery (Kota meat, bread, cheese and eggs);
+  - Fade Pro Barber Supplies.
+- **Smart Operations Automation** now auto-orders hourly by each item's settings (on or off, minimum, target, supplier, priority), within a per-business daily limit (default R1,500) and the automation reserve. Its old instant day-close restock is removed.
+- **Display:** a new **Deliveries** panel (from Inventory, the kitchen or the services screen) shows each item's stock against its minimum and target, supplier, unit cost, a quote with fee and arrival time, deliveries booked with their status, and the order history. The HUD shows the time of day.
+- **Trucks:** no truck is drawn yet. The only truck sprite is trademark-blocked and has one facing; it waits for unbranded art.
+- **Saves:** `empire.procurement` is optional, so older saves load with nothing on order.
+- **Files and checks:**
+  - New: `src/procurement-config.js`, `src/procurement-rules.js`, `src/procurement.js`, `src/ui/game-panels/deliveries.js`, `tools/procurement-test.mjs`.
+  - `receiveStock` and `receiveIngredients` are split out of the purchase functions with no change in behaviour.
+  - `tools/automation-check.mjs` covers deliveries.
+  - Docs: `docs/PROCUREMENT.md`, `docs/AUTOMATION.md`, `docs/SAVE_SYSTEM.md`.
+  - Service worker cache bumped to v0.51.
+
 ### Welcome briefing button alignment
 - Fixed the **Continue →** button clipping off the right edge of `#mission-modal` (`styles/brand.css`: `width: auto !important` on `#mission-modal > div > :not(#mission-icon)`).
 

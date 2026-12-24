@@ -34,6 +34,7 @@ import { createParticle } from './simulation.js';
 import { showToast } from './ui/toast.js';
 import { formatMoney } from './format.js';
 import { requestSave } from './save-events.js';
+import { pendingUnits } from './procurement-rules.js';
 import { spawnFoodCustomer } from './food-customer.js';
 
 // Why a customer left without buying (customerStats.lost).
@@ -149,7 +150,10 @@ export function orderIngredients(id, ingredientId, qty, { quiet = false } = {}) 
   const def = foodDef(id);
   const L = foodLedger(id);
   if (!def || !L) return { ok: false, reason: 'unknown_ingredient' };
-  const r = withWallet(w => buyIngredients(def, L, w, ingredientId, qty));
+  const onOrder = pendingUnits(G.empire?.procurement, id, ingredientId);
+  const r = onOrder > 0 && qty > freeIngredientSpace(def, L, id, ingredientId)
+    ? { ok: false, reason: 'storeroom_full' }
+    : withWallet(w => buyIngredients(def, L, w, ingredientId, qty));
   const g = def.ingredients.find(x => x.id === ingredientId);
   if (r.ok) requestSave('stock_order');
   if (quiet) return r;
@@ -158,13 +162,19 @@ export function orderIngredients(id, ingredientId, qty, { quiet = false } = {}) 
   return r;
 }
 
+// Storeroom space not already taken by a delivery on its way.
+function freeIngredientSpace(def, L, id, ingredientId) {
+  return Math.max(0, ingredientSpace(def, L, ingredientId) - pendingUnits(G.empire?.procurement, id, ingredientId));
+}
+
 // Default order size: the reorder quantity, trimmed to storeroom space and cash.
 export function suggestedIngredientOrder(id, ingredientId) {
   const def = foodDef(id);
   const L = foodLedger(id);
   const g = def?.ingredients.find(x => x.id === ingredientId);
   if (!g || !L) return 0;
-  return affordableIngredientQty(def, L, { cents: toCents(G.money) }, ingredientId, g.reorderQty);
+  return Math.min(freeIngredientSpace(def, L, id, ingredientId),
+    affordableIngredientQty(def, L, { cents: toCents(G.money) }, ingredientId, g.reorderQty));
 }
 
 export function ingredientLimits(id, ingredientId) {
@@ -172,7 +182,7 @@ export function ingredientLimits(id, ingredientId) {
   const L = foodLedger(id);
   const g = def?.ingredients.find(x => x.id === ingredientId);
   if (!g || !L) return { space: 0, maxQty: 0, unitCents: 0 };
-  const space = ingredientSpace(def, L, ingredientId);
+  const space = freeIngredientSpace(def, L, id, ingredientId);
   const maxQty = space > 0 ? affordableIngredientQty(def, L, { cents: toCents(G.money) }, ingredientId, space) : 0;
   return { space, maxQty, unitCents: toCents(g.unitCost) };
 }

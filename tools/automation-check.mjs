@@ -4,8 +4,9 @@
 //  automation tiers in the live game (docs/AUTOMATION.md):
 //    - tiers are bought in order with game Rand; requirements apply
 //    - Basic: a job left by a quit is filled at the next day close
-//    - Smart: worn equipment is serviced and low stock reordered,
-//      within the daily limit and never below the reserve
+//    - Smart: worn equipment is serviced; low stock is ordered for
+//      delivery within the daily limit and never below the reserve, and
+//      arrives in a delivery window (a closed business misses it)
 //    - Advanced: an extra hire only with lost customers, profit and a
 //      free workstation
 //    - one business until Multi-Branch; closed businesses and a paused
@@ -183,60 +184,108 @@ check(basic.staff.length === 2 && basic.vacanciesAfter === 0, 'the job is filled
 check(!basic.staff.some(s => s.startsWith(`${basic.quitter}:`)), 'by someone new, not the person who quit');
 check(basic.last?.actions.some(t => t.includes('fill a job left empty')), 'automation status reports the hire', basic.last?.actions.join(' | '));
 
-// ─── Smart: service and restock within the limits ───────────
+// ─── Smart: service, and stock ordered for delivery ─────────
 console.log('smart operations');
-const smart = await run(async () => {
+const smart = await run(async (stepDt) => {
   const { G } = await import('/src/game.js');
+  const { simulationTick } = await import('/src/simulation.js');
   const B = await import('/src/business.js');
   const E = await import('/src/empire.js');
   const A = await import('/src/automation.js');
+  const P = await import('/src/procurement.js');
   const EQ = await import('/src/equipment.js');
+  const id = 'spaza_shop';
   const out = {};
-  const rec = E.getBusinessRecord('spaza_shop');
-  const item = EQ.equipmentList('spaza_shop')[0];
+  const rec = E.getBusinessRecord(id);
+  const item = EQ.equipmentList(id)[0];
   out.item = item.name;
   const drain = () => {
     rec.condition[item.id] = 40;
     for (const s of Object.values(G.business.products)) { s.store = 0; s.shelf = Math.min(s.shelf, 1); }
+    P.procurementState().spent = {};
   };
-  // Plenty of room: the limit is the daily budget.
+  const pendingIds = () => P.procurementState().orders.map(o => o.id);
+  const cents = () => Math.round(G.money * 100);
+  // Servicing still runs at the day close, within the automation budget.
   drain();
   A.setAutomation({ budgetCents: 500000, reserveCents: 100000 });
-  const cash0 = Math.round(G.money * 100);
   const r1 = A.runAutomation();
-  out.serviced = EQ.conditionOf('spaza_shop', item.id);
-  out.spent1 = r1.spentCents;
-  out.cashDrop1 = cash0 - Math.round(G.money * 100);
-  out.low1 = B.getBusinessDef().products.filter(p => G.business.products[p.id].store === 0).length;
-  out.actions1 = r1.actions;
-  // A small limit: spending stops at the limit.
+  out.serviced = EQ.conditionOf(id, item.id);
+  out.serviceSpent = r1.spentCents;
+  out.noInstantStock = B.getBusinessDef().products.every(p => G.business.products[p.id].store === 0);
+  // Auto-ordering: every low product is ordered for delivery, paid now.
+  P.setSpendLimit(id, 500000);
+  const cash0 = cents();
+  const purchases0 = G.business.today.purchasesCents;
+  const placed = P.runAutoOrders();
+  out.orders = placed.length;
+  out.paid = placed.reduce((s, o) => s + o.goodsCents + o.feeCents, 0);
+  out.cashDrop = cash0 - cents();
+  out.booked = G.business.today.purchasesCents - purchases0;
+  out.allOnOrder = B.getBusinessDef().products.every(p => P.stockItems(id).find(i => i.id === p.id).pending > 0);
+  out.storeStillEmpty = B.getBusinessDef().products.every(p => G.business.products[p.id].store === 0);
+  out.etaFuture = placed.every(o => o.day > G.day || o.hour > P.gameHour());
+  out.windows = [...new Set(placed.map(o => o.window))];
+  // Deliveries arrive in their windows, not before.
+  const ids = placed.map(o => o.id);
+  for (let i = 0; i < 4000 && pendingIds().some(x => ids.includes(x)); i++) simulationTick(stepDt);
+  const hist = P.procurementState().history.filter(h => ids.includes(h.id));
+  out.delivered = hist.filter(h => h.outcome === 'delivered').length;
+  out.arrivedInWindow = hist.every(h => [8, 12, 16].some(f => h.hour >= f && h.hour < f + 2));
+  out.stocked = B.getBusinessDef().products.filter(p => G.business.products[p.id].store + G.business.products[p.id].shelf > 1).length;
+  out.products = B.getBusinessDef().products.length;
+  // A small daily limit caps auto-ordering.
   drain();
-  A.setAutomation({ budgetCents: 25000 });
-  const r2 = A.runAutomation();
-  out.spent2 = r2.spentCents;
-  out.held2 = r2.heldBack;
+  P.setSpendLimit(id, 25000);
+  const r2 = P.runAutoOrders();
+  out.spent2 = r2.reduce((s, o) => s + o.goodsCents + o.feeCents, 0);
+  for (const o of r2) P.cancelDelivery(o.id);
   // Cash just above the reserve: nothing below the reserve is spent.
   drain();
-  A.setAutomation({ budgetCents: 500000, reserveCents: 100000 });
+  P.setSpendLimit(id, 500000);
   const keep = G.money;
   G.money = 1005;
-  const r3 = A.runAutomation();
-  out.spent3 = r3.spentCents;
+  const r3 = P.runAutoOrders();
+  out.spent3 = r3.reduce((s, o) => s + o.goodsCents + o.feeCents, 0);
   out.cash3 = G.money;
-  out.held3 = r3.heldBack;
   G.money = keep;
-  // Paused: nothing happens.
+  // Paused: nothing is ordered.
   A.setAutomation({ on: false });
-  out.paused = A.runAutomation();
+  out.paused = P.runAutoOrders().length;
   A.setAutomation({ on: true });
+  // Manual delivery, cancelled before the truck leaves: full refund.
+  const c0 = cents();
+  const p0 = G.business.today.purchasesCents;
+  const m = P.placeOrder(id, 'kasi_wholesale', [{ itemId: 'chips', qty: 5 }], { quiet: true });
+  out.manualPaid = c0 - cents();
+  const c = P.cancelDelivery(m.order.id);
+  out.refunded = c.ok && cents() === c0 && G.business.today.purchasesCents === p0;
+  // A closed business misses its window; the delivery moves to the next one.
+  const m2 = P.placeOrder(id, 'kasi_wholesale', [{ itemId: 'water', qty: 4 }], { quiet: true });
+  const firstWindow = `${m2.order.day}:${m2.order.window}`;
+  rec.status = 'closed';
+  for (let i = 0; i < 4000 && m2.order.rolled === 0 && pendingIds().includes(m2.order.id); i++) simulationTick(stepDt);
+  out.rolled = m2.order.rolled;
+  out.movedFrom = firstWindow;
+  out.movedTo = `${m2.order.day}:${m2.order.window}`;
+  rec.status = 'operational';
+  for (let i = 0; i < 4000 && pendingIds().includes(m2.order.id); i++) simulationTick(stepDt);
+  out.lateDelivered = P.procurementState().history.some(h => h.id === m2.order.id && h.outcome === 'delivered');
   return out;
-});
+}, STEP_DT);
 console.log('  ', JSON.stringify(smart));
-check(smart.serviced === 100, `worn ${smart.item} serviced`);
-check(smart.spent1 > 0 && smart.spent1 === smart.cashDrop1 && smart.low1 === 0, 'every low product reordered; spend matches the cash taken', rand(smart.spent1));
-check(smart.spent2 <= 25000 && smart.held2 === 'budget', 'a R250 limit caps the day\'s spending', rand(smart.spent2));
-check(smart.spent3 <= 500 && smart.cash3 >= 1000 && smart.held3 === 'reserve', 'never spends below the R1 000 reserve', `cash R${smart.cash3}`);
-check(smart.paused === null, 'paused automation does nothing');
+check(smart.serviced === 100 && smart.serviceSpent > 0, `worn ${smart.item} serviced at the day close`);
+check(smart.noInstantStock, 'the day close no longer buys stock instantly');
+check(smart.orders > 0 && smart.allOnOrder, 'every low product is auto-ordered for delivery', `${smart.orders} order(s), windows ${smart.windows.join(', ')}`);
+check(smart.paid === smart.cashDrop && smart.paid === smart.booked, 'goods and fees paid now and booked as stock purchases', rand(smart.paid));
+check(smart.storeStillEmpty && smart.etaFuture, 'nothing arrives at once; every delivery is later in the day or after');
+check(smart.delivered === smart.orders && smart.arrivedInWindow, 'every delivery arrives inside a delivery window');
+check(smart.stocked === smart.products, 'the delivered stock is in the shop', `${smart.stocked}/${smart.products}`);
+check(smart.spent2 > 0 && smart.spent2 <= 25000, 'a R250 daily limit caps auto-ordering', rand(smart.spent2));
+check(smart.spent3 === 0 && smart.cash3 >= 1000, 'never orders below the R1 000 reserve', `cash R${smart.cash3}`);
+check(smart.paused === 0, 'paused automation orders nothing');
+check(smart.manualPaid > 0 && smart.refunded, 'a cancelled delivery is refunded in full and unbooked');
+check(smart.rolled === 1 && smart.movedTo !== smart.movedFrom && smart.lateDelivered, 'a closed business misses its window; it arrives in the next', `${smart.movedFrom} -> ${smart.movedTo}`);
 
 // ─── Advanced and Multi-Branch at the Kota ──────────────────
 console.log('advanced and multi-branch');
@@ -307,11 +356,29 @@ check(adv.closedCovered.join() === 'spaza_shop', 'a closed business is not autom
 const state = async () => {
   const A = await import('/src/automation.js');
   const { G } = await import('/src/game.js');
+  const P = await import('/src/procurement.js');
   const s = A.getAutomationStatus();
-  return { money: Math.round(G.money * 100), tier: s.tier, on: s.on, budget: s.budgetCents, reserve: s.reserveCents, branch: s.branch, last: s.last?.day };
+  return {
+    money: Math.round(G.money * 100), tier: s.tier, on: s.on, budget: s.budgetCents, reserve: s.reserveCents, branch: s.branch, last: s.last?.day,
+    limit: P.spendLimitCents('spaza_shop'),
+  };
 };
-await run(async () => (await import('/src/automation.js')).setAutomation({ budgetCents: 100000, reserveCents: 250000 }));
+const deliveries = async () => {
+  const P = await import('/src/procurement.js');
+  const st = P.procurementState();
+  return {
+    booked: st.orders.map(o => `${o.id}:${o.businessId}:${o.goodsCents + o.feeCents}`),
+    delivered: st.history.filter(h => h.outcome === 'delivered').map(h => `${h.id}:${h.businessId}:${h.goodsCents + h.feeCents}`),
+  };
+};
+// Whatever is due this hour is ordered before saving, so the first hourly
+// check after the reload finds it already on order.
+await run(async () => {
+  (await import('/src/automation.js')).setAutomation({ budgetCents: 100000, reserveCents: 250000 });
+  (await import('/src/procurement.js')).runAutoOrders();
+});
 const before = await run(state);
+const bookedBefore = (await run(deliveries)).booked;
 const saved = await run(async () => (await import('/src/save.js')).saveNow('automation-check'));
 check(saved === true, 'game saved');
 await send('Page.reload');
@@ -319,6 +386,9 @@ await sleep(2500);
 await startGame(false);
 const after = await run(state);
 check(JSON.stringify(before) === JSON.stringify(after), 'cash, automation tier, limits and last run unchanged after reload', JSON.stringify(after));
+const dAfter = await run(deliveries);
+check(bookedBefore.length > 0 && bookedBefore.every(x => dAfter.booked.includes(x) || dAfter.delivered.includes(x)),
+  'booked deliveries survive the reload (still booked, or delivered on time)', `${bookedBefore.length} booked`);
 
 if (SHOT) {
   await run(async () => {

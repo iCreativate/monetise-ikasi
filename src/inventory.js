@@ -170,22 +170,30 @@ export function purchaseStock(def, ledger, wallet, id, qty) {
   if (!q.ok) return q;
   if (!Number.isInteger(wallet.cents) || wallet.cents < q.costCents) return fail('insufficient_funds');
 
-  const s = ledger.products[id];
-  const held = s.shelf + s.store;
-  s.avgCostCents = held > 0
-    ? Math.round((s.avgCostCents * held + q.costCents) / (held + qty))
-    : q.unitCents;
-  s.store += qty;
-  const p = productDef(def, id);
-  if (p?.shelfLifeDays) {
-    if (!Array.isArray(s.batches)) s.batches = [];
-    addBatch(s.batches, qty, p.shelfLifeDays, q.unitCents);
-  }
-  s.warned = '';
+  receiveStock(def, ledger, id, qty, q.costCents);
   wallet.cents -= q.costCents;
   ledger.today.purchasesCents += q.costCents;
   ledger.lifetime.purchasesCents += q.costCents;
   return { ok: true, qty, costCents: q.costCents };
+}
+
+// Puts stock already paid for into the storeroom (a delivery, or the last
+// step of purchaseStock). costCents is what the units cost in total,
+// fees included; it is averaged into the unit cost. Books nothing.
+export function receiveStock(def, ledger, id, qty, costCents) {
+  const s = ledger.products[id];
+  if (!s || !isWholeQty(qty)) return false;
+  const held = s.shelf + s.store;
+  const unitCents = Math.round(costCents / qty);
+  s.avgCostCents = held > 0 ? Math.round((s.avgCostCents * held + costCents) / (held + qty)) : unitCents;
+  s.store += qty;
+  const p = productDef(def, id);
+  if (p?.shelfLifeDays) {
+    if (!Array.isArray(s.batches)) s.batches = [];
+    addBatch(s.batches, qty, p.shelfLifeDays, unitCents);
+  }
+  s.warned = '';
+  return true;
 }
 
 // Largest order that fits both the storeroom and the wallet (0 if none).

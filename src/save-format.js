@@ -13,6 +13,7 @@ import { ARREARS_LINES, emptyArrears, newLoan, loanOwedCents } from './distress-
 import { cleanPrices } from './pricing.js';
 import { syncBatches } from './spoilage.js';
 import { emptyAutomation } from './automation-rules.js';
+import { normaliseProcurement } from './procurement-rules.js';
 
 const isObj = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
 const isNum = (x) => typeof x === 'number' && Number.isFinite(x);
@@ -356,6 +357,7 @@ export function normaliseEmpire(e) {
     businesses, log, automation: normaliseAutomation(e?.automation, businesses),
     loan: cleanLoan(e?.loan),
     distress: { bankruptDays: count(e?.distress?.bankruptDays) },
+    procurement: normaliseProcurement(e?.procurement, businesses),
   };
 }
 

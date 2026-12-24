@@ -29,6 +29,7 @@ import { isFoodBusiness, closeFoodDays, foodBusinessIds, foodDef, foodLedger, fo
 import { getCatalogEntry } from './business-registry.js';
 import { toCents, fromCents, closeDay, emptyCosts } from './inventory.js';
 import { earnedXp } from './progress.js';
+import { processDeliveries } from './procurement.js';
 import { GAME_UI } from './ui-config.js';
 import { showToast } from './ui/toast.js';
 
@@ -310,6 +311,8 @@ export function settleTimeAway(now = Date.now()) {
   let todayCents = G.business?.today.revenueCents || 0;
   for (const id of foodBusinessIds()) todayCents += foodLedger(id).today.revenueCents;
   G.dayRevenueAcc = fromCents(todayCents);
+  // Deliveries due while away arrive now; their stock was not traded away.
+  processDeliveries();
   G.uiDirty = true;
   state.lastActiveAt = Math.max(state.lastActiveAt, now);
   saveNow('time_away');

@@ -74,19 +74,28 @@ export function buyIngredients(def, ledger, wallet, id, qty) {
   const q = quoteIngredients(def, ledger, id, qty);
   if (!q.ok) return q;
   if (!Number.isInteger(wallet.cents) || wallet.cents < q.costCents) return fail('insufficient_funds');
-  const s = ledger.ingredients[id];
-  s.avgCostCents = s.store > 0 ? Math.round((s.avgCostCents * s.store + q.costCents) / (s.store + qty)) : q.unitCents;
-  s.store += qty;
-  const g = ingredientDef(def, id);
-  if (g?.shelfLifeDays) {
-    if (!Array.isArray(s.batches)) s.batches = [];
-    addBatch(s.batches, qty, g.shelfLifeDays, q.unitCents);
-  }
-  s.warned = '';
+  receiveIngredients(def, ledger, id, qty, q.costCents);
   wallet.cents -= q.costCents;
   ledger.today.purchasesCents += q.costCents;
   ledger.lifetime.purchasesCents += q.costCents;
   return { ok: true, qty, costCents: q.costCents };
+}
+
+// Puts ingredients already paid for into the storeroom (a delivery, or
+// the last step of buyIngredients); costCents includes any fee. Books nothing.
+export function receiveIngredients(def, ledger, id, qty, costCents) {
+  const s = ledger.ingredients[id];
+  if (!s || !Number.isInteger(qty) || qty <= 0) return false;
+  const unitCents = Math.round(costCents / qty);
+  s.avgCostCents = s.store > 0 ? Math.round((s.avgCostCents * s.store + costCents) / (s.store + qty)) : unitCents;
+  s.store += qty;
+  const g = ingredientDef(def, id);
+  if (g?.shelfLifeDays) {
+    if (!Array.isArray(s.batches)) s.batches = [];
+    addBatch(s.batches, qty, g.shelfLifeDays, unitCents);
+  }
+  s.warned = '';
+  return true;
 }
 
 // Largest order that fits both the storeroom and the wallet.

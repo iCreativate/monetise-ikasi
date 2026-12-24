@@ -34,6 +34,7 @@ import { ingredientValueCents } from './kitchen.js';
 import { levelForXp, earnedXp } from './progress.js';
 import { requestSave } from './save-events.js';
 import { emptyAutomation } from './automation-rules.js';
+import { emptyProcurement } from './procurement-rules.js';
 import { emptyArrears } from './distress-rules.js';
 
 const LOG_MAX = 100;
@@ -65,7 +66,7 @@ export function ownedUpgrades(id) {
 }
 
 export function emptyEmpire() {
-  return { businesses: {}, log: [], automation: emptyAutomation(), loan: null, distress: { bankruptDays: 0 } };
+  return { businesses: {}, log: [], automation: emptyAutomation(), loan: null, distress: { bankruptDays: 0 }, procurement: emptyProcurement() };
 }
 
 export function newBusinessRecord(plotId, purchaseCents) {

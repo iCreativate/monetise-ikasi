@@ -108,6 +108,7 @@ function buildList() {
   actions.append(
     button(S.restock, { variant: 'blue', iconSrc: A.upgrade, onClick: () => { restockShelvesNow(); refreshList(); } }),
     list.orderLow = button(S.orderLow, { variant: 'orange', iconSrc: A.truck, onClick: orderAllLow }),
+    button(GAME_UI.strings.procurement.open, { variant: 'cream', iconSrc: A.truck, onClick: () => openPanel('deliveries', G.business?.businessId, { push: true }) }),
   );
   view.append(stats.root, actions);
 
@@ -284,9 +285,9 @@ function refreshOrder() {
   setText(order.facts.space, limits.space);
 
   order.usual.setLabel(`${S.reorder} (${p.reorderQty})`);
-  order.usual.disabled = limits.maxQty < 1;
+  order.usual.disabled = limits.maxQty < 1 || order.step.value === Math.min(p.reorderQty, limits.maxQty);
   order.max.setLabel(`${S.max} (${limits.maxQty})`);
-  order.max.disabled = limits.maxQty < 1;
+  order.max.disabled = limits.maxQty < 1 || order.step.value === limits.maxQty;
 
   const qty = order.step.value;
   const costCents = limits.unitCents * qty;

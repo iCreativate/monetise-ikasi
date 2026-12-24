@@ -29,6 +29,7 @@
 | [BRAND_ASSETS.md](BRAND_ASSETS.md) | Monetise iKasi brand artwork audit, runtime and Android icon outputs, loading/splash use, brand tokens |
 | [BUSINESS_FRAMEWORK.md](BUSINESS_FRAMEWORK.md) | Business catalogue, ownership, unlocks, upgrades, plots, hiring; what is playable and what is configuration only |
 | [FINANCE.md](FINANCE.md) | Business books: running costs per business, capital, profit and loss, 30-day history, financial dashboard, cash reconciliation |
+| [PROCUREMENT.md](PROCUREMENT.md) | Ordering stock from suppliers: delivery windows, fees, missed deliveries, auto-ordering, Deliveries panel |
 | [DECISIONS.md](DECISIONS.md) | Labelled estimates before hiring, buying, pricing and ordering stock |
 | [SCENARIOS.md](SCENARIOS.md) | Ten player decisions played headless: outcomes, what the player is told, and findings |
 | [SAVE_SYSTEM.md](SAVE_SYSTEM.md) | Save format, versions and migrations, autosave, damaged saves, idle income rules and numbers, XP, ranks, missions, achievements, tests |
