@@ -23,6 +23,8 @@ import { createParticle } from './simulation.js';
 import { todayCostLines, costTotalCents } from './finance.js';
 import { brokenEquipment, slowFor } from './equipment.js';
 import { spoilLedger } from './spoilage.js';
+import { unpaidSlowFactor } from './payroll.js';
+import { staffOf } from './empire.js';
 import { trafficFactor, saleReputationFactor } from './pricing.js';
 import { characterLibrary } from './character-anim.js';
 import { requestSave } from './save-events.js';
@@ -68,9 +70,14 @@ export function tradingDef() {
   return sellable.out;
 }
 
-// How much slower the counter works with worn shelving or till.
+// How much slower the counter works with worn shelving/till or unpaid staff.
 export function shopServiceSlow() {
-  return G.business ? slowFor(G.business.businessId, 'service') : 1;
+  if (!G.business) return 1;
+  let slow = slowFor(G.business.businessId, 'service');
+  for (const a of staffOf(G.business.businessId)) {
+    if (a.unpaidDays > 0) slow = Math.max(slow, unpaidSlowFactor(a.unpaidDays));
+  }
+  return slow;
 }
 
 function fill(template, vars) {
@@ -171,6 +178,7 @@ export function staffSnapshot() {
     mood: a.mood,
     energy: a.energy,
     skill: a.skill,
+    unpaidDays: a.unpaidDays || 0,
   }));
 }
 

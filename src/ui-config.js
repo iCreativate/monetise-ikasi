@@ -459,6 +459,13 @@ export const GAME_UI = {
       brokeToast: '{item} at {business} broke down! Service it to get back to full trade.',
     },
 
+    payroll: {
+      lowCashToast: 'Low cash: less than {days} days of running costs left ({cash} vs {daily}/day).',
+      unpaidToast: 'Not enough cash to pay wages at {business}. Staff mood and speed dropped.',
+      quitToast: '{name} quit after {days} unpaid days!',
+      lowCashBanner: 'Low cash warning: {cash} covers less than 2 days of running costs ({daily}/day).',
+    },
+
     inventory: {
       title: 'Inventory',
       subtitle: 'Shelves, storeroom and ordering',

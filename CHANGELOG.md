@@ -227,6 +227,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - `tools/spoilage-test.mjs` (8 tests); `tools/finance-check.mjs` and `tools/township-measure.mjs` verified with spoilage active.
 - Service worker cache bumped to v0.29 (precaches `src/spoilage.js`).
 
+### Unpaid wages and low-cash warnings (economy step B4)
+- **Payroll & unpaid wages (`src/payroll.js`, `PAYROLL` in `src/business-config.js`):** when cash at day close cannot cover a business's wages after fixed costs, wages go unpaid (`wagesCents = 0` in both the charge and the books, keeping cash and books reconciled). Unpaid staff lose 0.25 mood/day, work 20% slower per unpaid day (at the spaza counter and Kota kitchen), and quit after 3 consecutive unpaid days.
+- **Low-cash warnings:** when cash covers fewer than 2 days of combined running costs, a warning banner appears in Businesses → Manage and a warning toast fires at day close.
+- Save version 11 adds `unpaidDays` on staff snapshots (`docs/SAVE_SYSTEM.md`).
+- `tools/payroll-test.mjs` (6 tests); all 91 unit tests and `tools/finance-check.mjs` pass.
+- Service worker cache bumped to v0.30 (precaches `src/payroll.js`).
+
 ### Fixed
 - Spaza runs no longer fire the office game's random events (angel and VC offers, grants, floods, sweat-equity hires). They paused the game with an office dialog around day 13 and moved cash and staff outside the shop ledger. Set by `officeEvents: false` on the spaza; office runs keep them.
 - Spaza runs no longer show "Tech Tree: … unlocked!" toasts for office rooms that cannot be built there. The unlock bookkeeping itself still runs.

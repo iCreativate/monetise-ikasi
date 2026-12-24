@@ -40,7 +40,11 @@ import {
 import { tickFood, closeFoodDays } from './food.js';
 import { wearAllEquipment } from './equipment.js';
 import { allCostLines } from './finance.js';
-import { emptyCosts } from './inventory.js';
+import { emptyCosts, toCents, fromCents } from './inventory.js';
+import { settlePayroll, lowCashWarning } from './payroll.js';
+import { ownedBusinessIds, staffOf } from './empire.js';
+import { getCatalogEntry } from './business-registry.js';
+import { GAME_UI } from './ui-config.js';
 import { formatMoney } from './format.js';
 
 // ─── Task Assignment ───────────────────────────────────────
@@ -314,7 +318,32 @@ function processDayCycle(dt) {
     // Daily costs. A township run charges each owned business's own lines,
     // worked out once here so the charge and the books cannot differ.
     const costLines = G.businessRun ? allCostLines() : null;
-    const costs = calculateDailyCosts();
+    let costs = calculateDailyCosts();
+    let bookedLines = costLines;
+    if (costLines) {
+      const staffByBiz = {};
+      for (const id of ownedBusinessIds()) staffByBiz[id] = staffOf(id);
+      const payroll = settlePayroll(toCents(G.money), costLines, staffByBiz);
+      bookedLines = payroll.paidLines;
+      costs = fromCents(payroll.chargedCents);
+      for (const p of payroll.paidStaff) p.staff.unpaidDays = 0;
+      for (const u of payroll.unpaidStaff) {
+        u.staff.unpaidDays = u.unpaidDays;
+        u.staff.mood = u.mood;
+      }
+      const P = GAME_UI.strings.payroll;
+      for (const id of payroll.unpaidBusinesses) {
+        const name = getCatalogEntry(id)?.name || id;
+        showToast(P.unpaidToast.replace('{business}', name), { kind: 'warning' });
+      }
+      if (payroll.quitStaff.length > 0) {
+        const quitIds = new Set(payroll.quitStaff.map(q => q.staff));
+        G.agents = G.agents.filter(a => !quitIds.has(a));
+        for (const q of payroll.quitStaff) {
+          showToast(P.quitToast.replace('{name}', q.staff.name).replace('{days}', q.unpaidDays), { kind: 'error' });
+        }
+      }
+    }
     G.money -= costs;
     G.metrics.dailyCosts = costs;
 
@@ -332,11 +361,20 @@ function processDayCycle(dt) {
     // Revenue/profit metrics. Every business books its own costs.
     const dayRevenue = G.dayRevenueAcc;
     let dayCogs = 0;
-    if (costLines) {
+    if (bookedLines) {
       // Equipment wears by the day's sales before the books close.
       wearAllEquipment();
-      dayCogs = closeFoodDays(costLines, G.day - 1).cogs
-        + closeBusinessDay(G.business ? costLines[G.business.businessId] || emptyCosts() : 0, G.day - 1);
+      dayCogs = closeFoodDays(bookedLines, G.day - 1).cogs
+        + closeBusinessDay(G.business ? bookedLines[G.business.businessId] || emptyCosts() : 0, G.day - 1);
+      const nextDaily = calculateDailyCosts();
+      const warn = lowCashWarning(toCents(G.money), toCents(nextDaily));
+      if (warn.low) {
+        const P = GAME_UI.strings.payroll;
+        showToast(P.lowCashToast
+          .replace('{days}', String(Math.max(1, Math.ceil(warn.daysCover))))
+          .replace('{cash}', formatMoney(G.money))
+          .replace('{daily}', formatMoney(nextDaily)), { kind: 'warning' });
+      }
     }
     const dayProfit = dayRevenue - dayCogs - costs;
     G.metrics.dailyRevenue = dayRevenue;

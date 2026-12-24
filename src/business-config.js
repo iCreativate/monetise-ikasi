@@ -446,6 +446,14 @@ export const MAINTENANCE = {
   defaults: { perDay: 1, perSale: 0.05, callOutShare: 0.02, minCallOut: 30, pointShare: 0.0006 },
 };
 
+// Unpaid wages and low-cash warnings (payroll.js).
+export const PAYROLL = {
+  quitAfterDays: 3,        // consecutive unpaid days before staff quit
+  moodDropPerDay: 0.25,    // mood drop per unpaid day (floor 0.2)
+  speedPenaltyPerDay: 0.2, // +20% slower per unpaid day
+  warnDaysCover: 2,        // warn when cash covers fewer than 2 days of running costs
+};
+
 // Prices the player sets (pricing.js). The catalogue price of each product
 // or menu item is the local market price ("list price").
 export const PRICING = {

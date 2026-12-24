@@ -82,14 +82,23 @@ Perishable products and ingredients declare `shelfLifeDays` in `src/business-con
 - **Expiry:** once per day at day close, before the books close (live and while away), `spoilLedger` and `spoilFoodLedger` decrement `daysLeft` by 1 and remove any batch reaching 0. Expired units are removed from stock (shelf first, then store for spaza; store for Kota), and their cost is booked to `wasteCents` and `cogsCents` so gross profit pays for spoilage and stock reconciliation (`held = bought − cogs`) stays exact.
 - **Save version 10:** `batches` are saved and normalised on load; older saves seed one fresh batch at `shelfLifeDays` for any held perishable stock so nothing spoils unfairly on upgrade.
 
+## Unpaid wages and low-cash warnings (step B4)
+
+Rules are in `src/payroll.js` and `PAYROLL` in `src/business-config.js`.
+
+- **Low-cash warning:** when shared cash covers fewer than 2 days of combined running costs (`lowCashWarning`), a warning banner appears in Businesses → Manage and a warning toast fires at day close.
+- **Unpaid wages:** at township day close, `settlePayroll` charges fixed costs (`rent`, `utilities`, `upkeep`) and pays each business's wages only if remaining cash covers them. If cash is short, that business's wages go unpaid (`wagesCents = 0` in both the charge and the books, keeping cash and books reconciled): staff lose `0.25` mood (floor `0.2`), work `+20%` slower per unpaid day (`unpaidSlowFactor`), and quit after **3 consecutive unpaid days**. Paying wages in full resets `unpaidDays` to `0`.
+- **Save version 11:** `unpaidDays` is saved on each staff snapshot.
+
 ## Not done yet
 
-Waiting for approval: unpaid wages when cash runs out (B4). Step C: rules for service businesses (barber, hair salon, car wash) and the shisanyama. Those four businesses are not playable yet (art), so the books, prices, maintenance and spoilage have been checked on the spaza and the Kota only.
+Step C: rules for service businesses (barber, hair salon, car wash) and the shisanyama. Those four businesses are not playable yet (art), so the books, prices, maintenance, spoilage and payroll have been checked on the spaza and the Kota only.
 
 ## Tests
 
 - `node tools/finance-test.mjs` (11 tests): cost lines and net; stock bought is not a running cost; capital never reaches net; each day booked once (lifetime = sum of days); 30-day cap; a bare amount booked as upkeep; kitchen lines, recipe use and waste; a random month of both ledgers reconciles cash, profit and stock to the cent; history survives save and load; long or damaged history cleaned; v6 → v9 migration.
 - `node tools/pricing-test.mjs` (14 tests): range and steps, setting and clamping, sales at own prices, list price most profitable per item, who still buys, too dear, budget stretch, kitchen order prices, footfall, reputation, loading, v7 → v9 migration, and the profit table above.
 - `node tools/maintenance-test.mjs` (12 tests): condition clamping, catalog wear and defaults, daily wear by sales, good/worn/broken status, slow factor, service cost, `COST_LINES` vs `CHARGED_LINES`, day close booking for spaza and Kota, `needs` declarations, v8 → v10 migration and clamping, `maintenanceCents` round-trip.
-- `node tools/spoilage-test.mjs` (8 tests): FIFO batch merging and consumption, aging and expiry, spaza and Kota spoilage booking to `wasteCents`/`cogsCents` and stock reconciliation, non-perishables, v9 → v10 migration and clamping.
+- `node tools/spoilage-test.mjs` (8 tests): FIFO batch merging and consumption, aging and expiry, spaza and Kota spoilage booking to `wasteCents`/`cogsCents` and stock reconciliation, non-perishables, v9 → v11 migration and clamping.
+- `node tools/payroll-test.mjs` (6 tests): low-cash warning threshold (< 2 days), `unpaidSlowFactor`, full payroll settlement, unpaid wages (0 booked, mood drop), quitting after 3 consecutive unpaid days, v10 → v11 migration.
 - `node tools/finance-check.mjs [--days 6] [--business spaza|kota|both] [--price-share 1.1] [--shot out.png]` (headless Chrome): every day, each business's booked cost lines equal its own costs, wages equal its staff's salaries, net = takings − cost of goods − costs, the day is in history, the day's charge equals the sum of charged cost lines (excluding maintenance paid on the spot) and the cash moved equals the books; day 5 services the spaza's drinks fridge and reconciles cash and books; the Kota is closed on day 3 and takes nothing while still paying R195; since the start, cash and stock held reconcile; takings equal units sold × the business's own prices; history, cost lines, prices and equipment condition survive a save and reload; no console errors.

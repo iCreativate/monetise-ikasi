@@ -18,6 +18,9 @@ import {
   buyEquipment, checkEquipmentPurchase, hireStaff, checkHire, openBusiness, closeBusiness, upgradePremises,
 } from '../../ownership.js';
 import { equipmentList, checkService, serviceEquipment } from '../../equipment.js';
+import { lowCashWarning } from '../../payroll.js';
+import { calculateDailyCosts } from '../../economy.js';
+import { toCents } from '../../inventory.js';
 import { formatMoney } from '../../format.js';
 import { showToast } from '../toast.js';
 import {
@@ -122,6 +125,12 @@ function build(view, entry) {
   r.closedNote = el('div', 'mi-alert-row warn');
   r.closedNote.append(el('span', 'mi-alert-text', S.closedNote));
   r.tradeRoot.append(r.closedNote);
+
+  r.lowCashNote = el('div', 'mi-alert-row warn');
+  r.lowCashText = el('span', 'mi-alert-text');
+  r.lowCashNote.append(r.lowCashText);
+  r.lowCashNote.hidden = true;
+  r.tradeRoot.append(r.lowCashNote);
 
   const stats = statGrid([
     ['cash', B.cash, A.cashStack],
@@ -398,6 +407,14 @@ function refreshTrading(p) {
   }
   refreshHistory();
   refreshEquipment();
+  const daily = calculateDailyCosts();
+  const warn = lowCashWarning(toCents(G.money), toCents(daily));
+  r.lowCashNote.hidden = !warn.low;
+  if (warn.low) {
+    setText(r.lowCashText, fill(GAME_UI.strings.payroll.lowCashBanner, {
+      cash: formatMoney(G.money), daily: formatMoney(daily),
+    }));
+  }
 }
 
 const EQUIP_TONE = { good: 'good', worn: 'warn', broken: 'bad' };

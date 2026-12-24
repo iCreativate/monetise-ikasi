@@ -17,7 +17,7 @@ const isNum = (x) => typeof x === 'number' && Number.isFinite(x);
 const isStrArray = (x) => Array.isArray(x) && x.every(s => typeof s === 'string');
 
 export const SAVE_FORMAT = 'monetise-ikasi-save';
-export const SAVE_VERSION = 10;
+export const SAVE_VERSION = 11;
 
 // FNV-1a 32-bit. Detects damage, not tampering.
 export function checksum(text) {
@@ -125,6 +125,10 @@ export const MIGRATIONS = {
   },
   // v9 had no stock spoilage batches: normalisers seed fresh batches for held stock.
   9(d) {
+    return d;
+  },
+  // v10 had no unpaidDays on staff: defaults to 0 on load.
+  10(d) {
     return d;
   },
 };

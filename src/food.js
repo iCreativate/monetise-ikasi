@@ -16,6 +16,7 @@ import { toCents, fromCents } from './inventory.js';
 import { businessCostLines, todayCostLines, allCostLines, costTotalCents } from './finance.js';
 import { workingFittings, brokenEquipment, cookingSlow } from './equipment.js';
 import { spoilFoodLedger } from './spoilage.js';
+import { unpaidSlowFactor } from './payroll.js';
 import { trafficFactor, saleReputationFactor } from './pricing.js';
 import {
   createFoodLedger, buyIngredients, affordableIngredientQty, ingredientSpace, reservedUnits, portionsLeft,
@@ -301,7 +302,9 @@ function tickKitchen(id, def, L, room, dt) {
     const by = o.by === 'hand' ? 'hand' : 'cook';
     if (slots[by] <= 0) continue;
     slots[by]--;
-    o.prepLeft -= dt * speed / cookingSlow(id, def, o.items);
+    const worker = (by === 'hand' ? hands : cooks)[0];
+    const cookSlow = worker?.unpaidDays > 0 ? unpaidSlowFactor(worker.unpaidDays) : 1;
+    o.prepLeft -= dt * speed / (cookingSlow(id, def, o.items) * cookSlow);
     if (o.prepLeft <= 0) ready(o);
   }
   for (const o of orders) {

@@ -126,7 +126,7 @@ test('spaza cold drinks and Kota menu items declare equipment needs', () => {
 });
 
 test('save v8 migrates to v10 with condition maps and clamps invalid values', () => {
-  assert.equal(SAVE_VERSION, 10);
+  assert.equal(SAVE_VERSION, 11);
   const v8 = {
     version: 8,
     empire: {
