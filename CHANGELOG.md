@@ -327,8 +327,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 
 ### Decision scenarios
 - `tools/scenario-check.mjs` (helpers in `tools/scenario-lib.js`) plays ten decisions from fresh games in headless Chrome: overstaffing, understaffing, excessive pricing, underpricing, stock shortage, overstocking, premature expansion, poor investment, maintenance neglect and a successful recovery. Each checks the outcome and what the player is told before (estimates) and after (day report, toasts). Days use a seeded random stream, so a baseline and a decision see the same customers.
-- Findings in `docs/SCENARIOS.md`: dear prices pay only while reputation is ignored (over a week they lose reputation, customers and half the gross profit); stock estimates are too pessimistic after a stock-out.
+- Findings in `docs/SCENARIOS.md`: dear prices pay only while reputation is ignored (over a week they lose reputation, customers and half the gross profit); stock estimates were too pessimistic after a stock-out (fixed below).
 - `tools/township-measure.mjs --business barber` takes `--level`, `--staff` and `--verbose` (visitor states and room tiles). Service worker cache bumped to v0.36.
+
+### Stock estimates ignore days an item was sold out
+- "Lasts about N days", the spoilage warning and the order estimate now average sales over the open time the item had stock, so a stock-out no longer makes the estimate too pessimistic (a soft drink sold out for half a day: 3.5 a day instead of 2.5). Until an item has had stock for a quarter of a day (`FORECAST.minStockedDays`), the average since opening is used. Time away counts too.
+- Saves keep each product's and ingredient's in-stock time (optional `inStock`, no version change). `docs/DECISIONS.md`.
+- **Tests:** `tools/forecast-test.mjs` (13) and a stock-out step in `tools/decisions-check.mjs`. Service worker cache bumped to v0.42.
 
 ### Fixed
 - Spaza runs no longer fire the office game's random events (angel and VC offers, grants, floods, sweat-equity hires). They paused the game with an office dialog around day 13 and moved cash and staff outside the shop ledger. Set by `officeEvents: false` on the spaza; office runs keep them.

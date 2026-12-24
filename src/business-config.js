@@ -649,6 +649,10 @@ export const DISTRESS = {
   },
 };
 
+// Estimates before decisions (decisions.js). Average sales use only the
+// open time an item had stock once it has had at least minStockedDays.
+export const FORECAST = { minStockedDays: 0.25 };
+
 // Workforce (workforce.js, docs/WORKFORCE.md). When a role's own names are
 // taken, a new hire gets the first of these no one at the business has.
 export const WORKFORCE = {

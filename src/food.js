@@ -14,7 +14,7 @@
 import { G } from './game.js';
 import { ECONOMY } from './config.js';
 import { BUSINESSES, FINANCE } from './business-config.js';
-import { toCents, fromCents, countLostReason, countWork } from './inventory.js';
+import { toCents, fromCents, countLostReason, countWork, countInStock } from './inventory.js';
 import { businessCostLines, todayCostLines, allCostLines, costTotalCents } from './finance.js';
 import { workingFittings, brokenEquipment, cookingSlow } from './equipment.js';
 import { spoilFoodLedger } from './spoilage.js';
@@ -414,6 +414,10 @@ export function tickFood(dt) {
     const room = getPremisesRoom(id);
     tickKitchen(id, def, L, room, dt);
     if (!isOperational(id)) continue;
+    for (const g of def.ingredients) {
+      const s = L.ingredients[g.id];
+      if (s?.store > 0) countInStock(s, s.usedTotal, dt);
+    }
     tickWarnings(def, L);
     tickArrivals(id, def, L, room, dt);
   }

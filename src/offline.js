@@ -13,7 +13,7 @@
 // when every trader has shut or the cash runs out, and nothing more happens
 // until the player is back. Rules and worked numbers: docs/SAVE_SYSTEM.md.
 
-import { restockAll, newTxId, sellBasket, recordLostSale, closeDay } from './inventory.js';
+import { restockAll, newTxId, sellBasket, recordLostSale, closeDay, countInStock } from './inventory.js';
 import { trafficFactor } from './pricing.js';
 import { pickCustomerProfile, rollBudgetCents, chooseWants, decideAtShelf } from './customer.js';
 import {
@@ -67,6 +67,12 @@ export function shopTrader({ def, ledger, customersPerDay, dayTicks, rng = Math.
     perTick: customersPerDay / dayTicks,
     stats,
     canTrade: () => hasStock(ledger),
+    tick(step) {
+      for (const p of def.products) {
+        const s = ledger.products[p.id];
+        if (s && s.shelf + s.store > 0) countInStock(s, s.soldTotal, step);
+      }
+    },
     serve(wallet) {
       restockAll(def, ledger);
       const profile = pickCustomerProfile(def.customers.roster, new Map(), rng);
@@ -130,6 +136,12 @@ export function foodTrader({ def, ledger, customersPerDay, dayTicks, onMenu, lev
     perTick: customersPerDay / dayTicks,
     stats,
     canTrade: () => onMenu.some(id => portionsLeft(def, ledger, id) > 0),
+    tick(step) {
+      for (const g of def.ingredients) {
+        const s = ledger.ingredients[g.id];
+        if (s?.store > 0) countInStock(s, s.usedTotal, step);
+      }
+    },
     serve(wallet) {
       const profile = pickCustomerProfile(roster, new Map(), rng);
       stats.customers++;
@@ -197,6 +209,7 @@ export function runAway(opts) {
     tradedTicks += step;
     for (const t of traders) {
       if (t.stopped) continue;
+      t.tick?.(step);
       t.carry += step * t.perTick;
       if (t.carry >= 1 - 1e-9) {
         t.carry = 0;

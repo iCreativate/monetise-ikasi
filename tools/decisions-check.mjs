@@ -7,6 +7,7 @@
 //    - price: estimated gross against the market price, and footfall
 //    - hiring: wage, payroll, running costs and cash cover before and after
 //    - buying: cash left and how long cash then lasts
+//    - after a stock-out: the average sales leave out the time sold out
 //    node tools/decisions-check.mjs [--shot out.png]
 //  Needs Google Chrome and python3. Exits 1 if a check fails.
 // ═══════════════════════════════════════════════════════════════
@@ -251,6 +252,24 @@ const fit = await run(async () => {
   return { dialog, result: await done };
 });
 check(/running costs R.* a day/.test(fit.dialog) && fit.result === false, 'a purchase with upkeep counts the new running cost; cancel buys nothing');
+
+console.log('estimates after a stock-out');
+const out = await run(async () => {
+  const { G } = await import('/src/game.js');
+  const Dc = await import('/src/decisions.js');
+  const { simulationTick } = await import('/src/simulation.js');
+  const [id, s] = Object.entries(G.business.products).find(([k, x]) => k !== 'bread' && x.soldTotal > 0 && x.shelf + x.store > 0);
+  const kept = { shelf: s.shelf, store: s.store, batches: s.batches };
+  const before = s.inStock?.ticks || 0;
+  Object.assign(s, { shelf: 0, store: 0, batches: [] });
+  for (let i = 0; i < 300; i++) simulationTick(1);
+  const during = s.inStock?.ticks || 0;
+  Object.assign(s, kept);
+  const est = Dc.stockEstimate('spaza_shop', id);
+  return { id, before, during, rate: est.ratePerDay, naive: s.soldTotal / Dc.daysTraded('spaza_shop'), from: s.inStock?.from };
+});
+check(out.during === out.before, 'time sold out is not counted as time in stock', `${out.id}: ${out.before} → ${out.during} ticks`);
+check(out.rate > out.naive, 'the average leaves out the time it was sold out', `${out.rate.toFixed(2)} vs ${out.naive.toFixed(2)} a day over all days`);
 
 check(errors.length === 0, 'no console errors', errors.slice(0, 3).join(' | '));
 if (SHOT) {

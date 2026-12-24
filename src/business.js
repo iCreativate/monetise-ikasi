@@ -11,7 +11,7 @@ import { ECONOMY, CURRENCY_SYMBOL } from './config.js';
 import { SPAZA_BUSINESS, FINANCE, WORKFORCE } from './business-config.js';
 import {
   toCents, fromCents, createLedger, emptyCosts, purchaseStock, affordableQty, restockAll,
-  restockShelf, neediestShelf, newTxId, sellBasket, recordLostSale, countLostReason, countWork, closeDay,
+  restockShelf, neediestShelf, newTxId, sellBasket, recordLostSale, countLostReason, countWork, countInStock, closeDay,
   inventoryValueCents, stockStatus, lowStockProducts, storeroomSpace,
 } from './inventory.js';
 import { Agent } from './agent.js';
@@ -486,6 +486,10 @@ export function tickBusiness(dt) {
 
   // Staff time while open: busy serving a customer or moving stock.
   if (open) {
+    for (const p of def.products) {
+      const s = G.business.products[p.id];
+      if (s && s.shelf + s.store > 0) countInStock(s, s.soldTotal, dt);
+    }
     for (const a of staffOf(G.business.businessId)) {
       const stocking = a.workLeft > 0;
       if (stocking) a.workLeft = Math.max(0, a.workLeft - dt);

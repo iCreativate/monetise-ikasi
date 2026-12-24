@@ -289,6 +289,15 @@ export function countLostReason(ledger, reason) {
   by[reason] = (by[reason] || 0) + 1;
 }
 
+// Open time an item had stock (item.inStock { ticks, from }), so its
+// average sales leave out time it was sold out. `used` is its soldTotal
+// (shop) or usedTotal (kitchen); `from` is that count when counting began.
+export function countInStock(item, used, dt) {
+  if (!item || !(dt > 0)) return;
+  if (!item.inStock) item.inStock = { ticks: 0, from: used || 0 };
+  item.inStock.ticks += dt;
+}
+
 // Staff time while open, by role (today.work { roleKey: { staffTicks,
 // busyTicks } }): `busy` is the share of this tick the person was working,
 // 0 to 1.

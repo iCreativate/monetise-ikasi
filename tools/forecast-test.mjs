@@ -6,6 +6,10 @@ import {
   coverDays, averagePerDay, stockOutlook, orderOutlook, priceOutlook, hireOutlook, wearOutlook,
 } from '../src/forecast.js';
 import { SPAZA_BUSINESS, KOTA_BUSINESS, PRICING } from '../src/business-config.js';
+import { createLedger, purchaseStock, restockAll, countInStock, toCents } from '../src/inventory.js';
+import { normaliseBusiness } from '../src/save-format.js';
+import { tradeWhileAway } from '../src/offline.js';
+import { OFFLINE } from '../src/save-config.js';
 
 let passed = 0;
 function test(name, fn) {
@@ -112,6 +116,43 @@ test('equipment: trading days until it slows work and breaks', () => {
   assert.equal(wearOutlook(0, wear, 10, 50).daysToBroken, 0);
   assert.equal(wearOutlook(80, { perDay: 0, perSale: 0 }, 10, 50), null);
   assert.equal(wearOutlook(80, wear, 0, 50).daysToBroken, 80, 'no sales: daily wear only');
+});
+
+test('in-stock time: counted from the sales at the start, kept by a save, dropped when wrong', () => {
+  const item = { soldTotal: 12 };
+  countInStock(item, item.soldTotal, 0);
+  assert.equal(item.inStock, undefined, 'no time, nothing counted');
+  countInStock(item, item.soldTotal, 30);
+  countInStock(item, 15, 20);
+  assert.deepEqual(item.inStock, { ticks: 50, from: 12 });
+
+  const b = createLedger(SPAZA_BUSINESS);
+  const id = SPAZA_BUSINESS.products[0].id;
+  b.products[id].soldTotal = 9;
+  b.products[id].inStock = { ticks: 300.04, from: 4 };
+  const n = normaliseBusiness(SPAZA_BUSINESS, JSON.parse(JSON.stringify(b)));
+  assert.deepEqual(n.products[id].inStock, { ticks: 300, from: 4 });
+  b.products[id].inStock = { ticks: 300, from: 20 };
+  assert.equal(normaliseBusiness(SPAZA_BUSINESS, JSON.parse(JSON.stringify(b))).products[id].inStock, undefined, 'from above sales is dropped');
+});
+
+test('trading while away counts in-stock time with the sales', () => {
+  const b = createLedger(SPAZA_BUSINESS);
+  const w = { cents: toCents(100000) };
+  for (const p of SPAZA_BUSINESS.products) purchaseStock(SPAZA_BUSINESS, b, w, p.id, p.storeCap);
+  restockAll(SPAZA_BUSINESS, b);
+  let r = 1;
+  tradeWhileAway({
+    def: SPAZA_BUSINESS, ledger: b, walletCents: toCents(5000), countedMs: 2 * 3600 * 1000,
+    customersPerDay: 20, startDayTicks: 0, dayTicks: 600, endDay: () => 0, cfg: OFFLINE,
+    rng: () => { r = (r * 16807) % 2147483647; return r / 2147483647; },
+  });
+  const sold = SPAZA_BUSINESS.products.map(p => b.products[p.id]).filter(s => s.soldTotal > 0);
+  assert.ok(sold.length > 0, 'something sold');
+  for (const s of sold) {
+    assert.ok(s.inStock?.ticks > 0, 'time counted while it had stock');
+    assert.equal(s.inStock.from, 0);
+  }
 });
 
 console.log(`\n${passed} tests passed`);

@@ -228,6 +228,14 @@ function cleanLostBy(raw, reasons) {
   return out;
 }
 
+// Open time an item had stock (inStock); dropped when it cannot be right,
+// and counting starts again.
+function cleanInStock(raw, used) {
+  if (!isObj(raw) || !Number.isFinite(raw.ticks) || raw.ticks < 0) return null;
+  if (!Number.isInteger(raw.from) || raw.from < 0 || raw.from > used) return null;
+  return { ticks: Math.round(raw.ticks * 10) / 10, from: raw.from };
+}
+
 // Staff time while open by role (today.work); busy never above staff time.
 function cleanWork(raw) {
   if (!isObj(raw)) return null;
@@ -416,6 +424,8 @@ export function normaliseBusiness(def, b) {
       warned: typeof s?.warned === 'string' ? s.warned : '',
       batches: syncBatches(s?.batches, onShelf + store, p.shelfLifeDays, avgCostCents),
     };
+    const inStock = cleanInStock(s?.inStock, products[p.id].soldTotal);
+    if (inStock) products[p.id].inStock = inStock;
   }
   const yesterday = cleanClosedDay(b.yesterday, cleanDay);
   const lost = {};
@@ -472,6 +482,8 @@ export function normaliseFoodLedger(def, id, L) {
       warned: typeof s?.warned === 'string' ? s.warned : '',
       batches: syncBatches(s?.batches, store, g.shelfLifeDays, avgCostCents),
     };
+    const inStock = cleanInStock(s?.inStock, ingredients[g.id].usedTotal);
+    if (inStock) ingredients[g.id].inStock = inStock;
   }
   const menu = {};
   for (const m of def.allMenu || def.menu) menu[m.id] = { soldTotal: count(L.menu?.[m.id]?.soldTotal) };
