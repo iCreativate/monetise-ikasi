@@ -24,9 +24,9 @@ export function emptyFoodDay() {
 
 export function createFoodLedger(def, businessId = def.id) {
   const ingredients = {};
-  for (const g of def.ingredients) ingredients[g.id] = { store: 0, avgCostCents: toCents(g.unitCost), usedTotal: 0, warned: '', batches: [] };
+  for (const g of def.allIngredients || def.ingredients) ingredients[g.id] = { store: 0, avgCostCents: toCents(g.unitCost), usedTotal: 0, warned: '', batches: [] };
   const menu = {};
-  for (const m of def.menu) menu[m.id] = { soldTotal: 0 };
+  for (const m of def.allMenu || def.menu) menu[m.id] = { soldTotal: 0 };
   return {
     businessId,
     kind: 'food',
@@ -154,9 +154,11 @@ function weightedPick(options, weight, rng) {
 // as `budget`. reason: ok | out_of_stock (they wanted something the
 // storeroom cannot make) | budget | not_on_menu.
 export function chooseFoodOrder(def, ledger, { likes, budgetCents, count, available, reserved = {}, rng = Math.random }) {
-  const options = def.menu.filter(m => available.includes(m.id) && (likes[m.id] || 0) > 0);
+  // A dish the customer's likes do not name is weighted by its appeal.
+  const like = m => likes[m.id] ?? m.appeal ?? 0;
+  const options = def.menu.filter(m => available.includes(m.id) && like(m) > 0);
   const wanted = [];
-  for (let i = 0; i < count && options.length; i++) wanted.push(weightedPick(options, m => likes[m.id], rng).id);
+  for (let i = 0; i < count && options.length; i++) wanted.push(weightedPick(options, like, rng).id);
   const items = [];
   const missing = [];
   const held = { ...reserved };

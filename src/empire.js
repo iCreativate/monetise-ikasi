@@ -22,7 +22,7 @@ import {
   getCatalog, getCatalogEntry, applyUpgrades, upgradeUpkeepPerDay, upgradeCheck,
   opportunityState, plotPurchaseCheck, businessForPlot, hiringSlots, workstationUse, nextHire,
   setupSteps, businessStatus, equipmentCost, applyPremises, premisesLevel, premisesUpkeepPerDay,
-  premisesUpgradeCheck,
+  premisesUpgradeCheck, premisesLevels, growthPreview, growthEstimate, fittingFacts, checkRequirements,
 } from './business-registry.js';
 import { inventoryValueCents, recordCapital } from './inventory.js';
 import { ingredientValueCents } from './kitchen.js';
@@ -339,4 +339,59 @@ export function getPortfolio() {
       setupCostCents: equipmentCost(entry) * 100,
     };
   });
+}
+
+// ─── Growth ────────────────────────────────────────────────
+
+// Everything the Growth panel shows for one owned business: recent
+// performance, every premises level with what it changes and its
+// requirements, an estimate for the next level, and every fitting with what
+// it adds and why it is locked (docs/GROWTH.md).
+export function getGrowth(id) {
+  const entry = getCatalogEntry(id);
+  const rec = record(id);
+  if (!entry || !rec) return null;
+  const base = BUSINESSES[entry.playableDef] || null;
+  const level = rec.level || 1;
+  const owned = ownedFittings(id);
+  const facts = empireFacts();
+  const ledger = ledgerFor(id);
+  const history = ledger?.history || [];
+  const recent = history.slice(-7);
+  const avg = k => (recent.length ? Math.round(recent.reduce((t, d) => t + (d[k] || 0), 0) / recent.length) : 0);
+  const levels = growthPreview(entry, base, { level, owned });
+  const now = levels.find(l => l.state === 'current') || null;
+  const nextCheck = checkPremisesUpgrade(id);
+  const withStatus = levels.map(l => {
+    if (l.state === 'next') {
+      return { ...l, check: nextCheck, estimate: now ? growthEstimate(history, now, l) : { enough: false } };
+    }
+    if (l.state === 'later') return { ...l, requirements: checkRequirements(l.requires, facts) };
+    return l;
+  });
+  const fittings = (entry.upgrades || []).map(u => ({
+    upgrade: u,
+    owned: owned.includes(u.id),
+    check: checkUpgrade(id, u.id),
+    adds: fittingFacts(entry, u.id),
+  }));
+  return {
+    id,
+    entry,
+    level,
+    maxLevel: premisesLevels(entry).length,
+    premises: premisesLevel(entry, level),
+    performance: {
+      days: recent.length,
+      revenueCents: avg('revenueCents'),
+      grossCents: avg('grossCents'),
+      netCents: avg('netCents'),
+      sales: avg('sales'),
+      lostSales: avg('lostSales'),
+      employees: staffOf(id).length,
+      stations: getWorkstations(id),
+    },
+    levels: withStatus,
+    fittings,
+  };
 }

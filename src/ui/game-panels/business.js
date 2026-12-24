@@ -267,6 +267,9 @@ function build(view, entry) {
     r.premisesWhy = el('div', 'mi-note');
     r.premisesRoot.append(r.premisesNow.root, r.premisesAccess, r.premisesNext.root, r.premisesWhy);
   }
+  r.premisesRoot.append(button(GAME_UI.strings.growth.open, {
+    variant: 'blue', small: true, iconSrc: A.upgrade, onClick: () => openPanel('growth', r.id, { push: true }),
+  }));
   view.append(r.premisesRoot);
 
   // ── Figures ──

@@ -206,7 +206,9 @@ test('every premises layout exists and its theme matches the access', () => {
 
 test('premises effects replace, not stack, and never shrink the shop', () => {
   const base = SPAZA_BUSINESS;
-  assert.deepEqual(applyPremises(base, premisesLevel(SPAZA, 1)).products, base.products);
+  const first = applyPremises(base, premisesLevel(SPAZA, 1));
+  assert.deepEqual(first.products, base.products.filter(p => !p.minLevel), 'level 1 sells the level-1 range');
+  assert.deepEqual(first.allProducts, base.products);
   let prevCap = 0;
   for (const p of LEVELS) {
     const def = applyPremises(base, p);

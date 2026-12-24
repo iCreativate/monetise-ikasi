@@ -50,6 +50,19 @@ The hatch has two spots and seven waiting spots. A customer walks in from the st
 
 Kota upgrades are bought in Build → Upgrades, which lists every owned business's upgrades.
 
+## Menu by stage
+
+Each stage adds dishes (`minLevel` on `KOTA_BUSINESS.menu`). They are cooked from the same ingredient stock, so they only sell with the equipment, ingredients and cooks to make them. Customers whose likes don't name a new dish order it by its `appeal`.
+
+| Stage | New dish | Price | Needs |
+|---|---|---|---|
+| 2 food joint | Double russian kota | R65 | fryer, griddle |
+| 3 mini restaurant | Chicken wings and chips | R60 | fryer; new ingredient: chicken wings (stage 3+) |
+| 4 full restaurant | Family kota platter | R150 | fryer, griddle |
+| 5 franchise flagship | Kota combo with drink | R70 | fryer, griddle, drinks fridge |
+
+The Growth panel shows each stage's new dishes, workstation places, jobs, customers and running cost before you pay (`docs/GROWTH.md`).
+
 ## Stage 2: food joint
 
 Premises level 2 costs R18,000 once total takings reach R60,000 (Businesses → Kota → Premises). The room is rebuilt as a 9 × 10 room (`world-config.js` `premisesLayouts.kota_2`, theme `kota_2`) drawn from image 3 (renovation) and image 4 (open). Traffic is 1.8 times stage 1, up to 12 customers at once, rent R30 a day more.

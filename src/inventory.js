@@ -119,7 +119,7 @@ export function closeLedgerDay(ledger, costs, opts, fresh) {
 
 export function createLedger(def) {
   const products = {};
-  for (const p of def.products) {
+  for (const p of def.allProducts || def.products) {
     products[p.id] = { shelf: 0, store: 0, avgCostCents: toCents(p.wholesale), soldTotal: 0, warned: '', batches: [] };
   }
   return {

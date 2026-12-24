@@ -331,7 +331,7 @@ export function normaliseAutomation(a, businesses = {}) {
 // capacity spills into the storeroom, and missing counters start at zero.
 export function normaliseBusiness(def, b) {
   const products = {};
-  for (const p of def.products) {
+  for (const p of def.allProducts || def.products) {
     const s = b.products?.[p.id];
     const shelf = count(s?.shelf);
     const onShelf = Math.min(shelf, p.shelfCap);
@@ -386,7 +386,7 @@ function cleanFoodDay(d) {
 // missing counters start at zero.
 export function normaliseFoodLedger(def, id, L) {
   const ingredients = {};
-  for (const g of def.ingredients) {
+  for (const g of def.allIngredients || def.ingredients) {
     const s = L.ingredients?.[g.id];
     const store = count(s?.store);
     const avgCostCents = s?.avgCostCents > 0 ? Math.round(s.avgCostCents) : Math.round(g.unitCost * 100);
@@ -399,7 +399,7 @@ export function normaliseFoodLedger(def, id, L) {
     };
   }
   const menu = {};
-  for (const m of def.menu) menu[m.id] = { soldTotal: count(L.menu?.[m.id]?.soldTotal) };
+  for (const m of def.allMenu || def.menu) menu[m.id] = { soldTotal: count(L.menu?.[m.id]?.soldTotal) };
   const y = L.yesterday;
   const lost = {};
   for (const k of FOOD_LOST_REASONS) lost[k] = count(L.customerStats?.lost?.[k]);

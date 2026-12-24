@@ -7,10 +7,12 @@ The spaza grows in five premises levels. Each level is a real investment: it cos
 | Level | Title | Customers | Room on the lot | Cost | Needs total takings | Effects (replace the previous level's) | Picture |
 |---|---|---|---|---|---|---|---|
 | 1 | Small spaza | Buy at the window | 3×2 kiosk (`spaza_kiosk`) | comes with the purchase | – | – | Cut-away scene `spaza_small` |
-| 2 | Bigger spaza | Buy at the window | 3×2 kiosk | R5,000 | R8,000 | storeroom and shelves ×1.25, traffic ×1.2, R5 a day | Small spaza scene (level 2 stocked art carries brand marks) |
+| 2 | Improved spaza | Buy at the window | 3×2 kiosk | R5,000 | R8,000 | storeroom and shelves ×1.25, traffic ×1.2, R5 a day | Small spaza scene (level 2 stocked art carries brand marks) |
 | 3 | Mini supermarket | Walk in | 7×5 shop (`spaza`) | R20,000 | R25,000 | ×1.75, ×1.75, traffic ×1.6, 6 inside, R30 a day | Procedural room with prop sprites (mini-market art carries brand marks) |
 | 4 | Mini supermarket (improved) | Walk in | 7×5 shop | R15,000 | R50,000 | ×2.25, ×2.25, traffic ×2, 8 inside, 18 on the map, R40 a day | As level 3 |
 | 5 | Supermarket | Walk in | 8×7 market (`spaza_market`) | R50,000 | R100,000 | ×3.5, ×3.5, traffic ×3, 12 inside, 24 on the map, R90 a day | Procedural room (supermarket stocked art carries brand marks) |
+
+Bigger premises also sell more: products with a `minLevel` (`SPAZA_BUSINESS.products`) are stocked, ordered and bought only from that level. Level 2 adds maize meal and pilchards, level 3 adds toiletries and nappies, and level 5 adds fresh vegetables and frozen chicken (which needs the drinks fridge). Workstation places also grow with the level: places behind the counter go 2 → 3 at level 3 and 4 at level 5, and level 5 adds a second till (`docs/WORKFORCE.md`). The Growth panel compares levels before you pay (`docs/GROWTH.md`).
 
 Levels are defined in the catalogue (`premises[]` in `src/business-catalog.js`). The rules are pure functions in `src/business-registry.js` (`premisesLevel`, `applyPremises`, `premisesUpkeepPerDay`, `premisesUpgradeCheck`). `resolveBusinessDef` in `src/empire.js` applies the premises level first, then the owned upgrades, so the ledger, customers and costs all see the same capacities.
 

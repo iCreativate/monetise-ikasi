@@ -10,7 +10,7 @@ import { toCents } from '../src/inventory.js';
 import {
   createFoodLedger, buyIngredients, affordableIngredientQty, ingredientSpace, reservedUnits, portionsLeft,
   canMakeOrder, orderTotalCents, startCooking, newTxId, sellOrder, wasteOrder, recordLostSale, closeFoodDay,
-  ingredientValueCents, ingredientStatus, lowIngredients, chooseFoodOrder,
+  ingredientValueCents, ingredientStatus, lowIngredients, chooseFoodOrder, menuItem,
 } from '../src/kitchen.js';
 
 let passed = 0;
@@ -26,7 +26,8 @@ function seeded(seed) {
 }
 
 const ENTRY = BUSINESS_CATALOG.find(b => b.id === 'kota_takeaway');
-const ALL_ITEMS = DEF.menu.map(m => m.id);
+// The stage-1 menu; dishes of bigger stages are tested in growth-test.mjs.
+const ALL_ITEMS = DEF.menu.filter(m => !m.minLevel).map(m => m.id);
 
 // Every ingredient bought once, so the average cost is the unit cost.
 function stocked(qty = 20) {
@@ -227,7 +228,7 @@ test('a customer orders what they like, within budget and stock', () => {
       const c = chooseFoodOrder(DEF, L, { likes: profile.likes, budgetCents, count: profile.items[1], available: ALL_ITEMS, rng });
       assert.ok(c.totalCents <= budgetCents, profile.characterId);
       assert.equal(c.totalCents, orderTotalCents(DEF, c.items));
-      for (const it of c.items) assert.ok(profile.likes[it.id] > 0, `${profile.characterId} ordered ${it.id}`);
+      for (const it of c.items) assert.ok(profile.likes[it.id] > 0 || menuItem(DEF, it.id).appeal > 0, `${profile.characterId} ordered ${it.id}`);
       assert.ok(canMakeOrder(DEF, L, c.items));
       if (c.items.length) assert.equal(c.reason, 'ok');
     }

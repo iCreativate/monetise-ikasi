@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v0.33';
+const CACHE_VERSION = 'v0.34';
 
 const PRECACHE_URLS = [
   './',
@@ -102,6 +102,7 @@ const PRECACHE_URLS = [
   './src/ui/game-panels/build.js',
   './src/ui/game-panels/missions.js',
   './src/ui/game-panels/employees.js',
+  './src/ui/game-panels/growth.js',
   './src/ui/game-panels/more.js',
   './src/ui/game-panels/save.js',
   './src/ui/game-panels/achievements.js',

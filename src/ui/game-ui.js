@@ -28,6 +28,7 @@ import { kitchenPanel } from './game-panels/kitchen.js';
 import { buildPanel } from './game-panels/build.js';
 import { missionsPanel } from './game-panels/missions.js';
 import { employeesPanel } from './game-panels/employees.js';
+import { growthPanel } from './game-panels/growth.js';
 import { morePanel, settingsPanel, notificationsPanel, helpPanel, aboutPanel } from './game-panels/more.js';
 import { savePanel } from './game-panels/save.js';
 import { achievementsPanel } from './game-panels/achievements.js';
@@ -194,7 +195,7 @@ export function startGameUi() {
   started = true;
   buildHud();
   initSheet();
-  for (const p of [businessesPanel, businessPanel, opportunityPanel, inventoryPanel, orderPanel, kitchenPanel, buildPanel, missionsPanel, employeesPanel,
+  for (const p of [businessesPanel, businessPanel, opportunityPanel, inventoryPanel, orderPanel, kitchenPanel, growthPanel, buildPanel, missionsPanel, employeesPanel,
     morePanel, settingsPanel, notificationsPanel, helpPanel, aboutPanel, savePanel, achievementsPanel]) {
     registerPanel(p);
   }

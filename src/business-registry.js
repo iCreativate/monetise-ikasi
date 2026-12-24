@@ -108,8 +108,15 @@ export function premisesLevel(entry, level) {
   return levels.find(p => p.level === level) || levels[0] || null;
 }
 
+export function unlockedAt(item, level) {
+  return (item.minLevel || 1) <= level;
+}
+
 // The live definition for a premises level. Effects replace the previous
-// level's, so they are applied to the base definition only.
+// level's, so they are applied to the base definition only. Products, menu
+// items and ingredients with a higher `minLevel` are left out; the full
+// lists stay in allProducts / allMenu / allIngredients so a ledger keeps an
+// entry for every item and an item unlocked later has somewhere to go.
 export function applyPremises(baseDef, p) {
   if (!baseDef || !p) return baseDef;
   const e = p.effects || {};
@@ -118,16 +125,25 @@ export function applyPremises(baseDef, p) {
   if (e.maxInside) customers.maxInside = e.maxInside;
   if (e.maxVisitors) customers.maxVisitors = e.maxVisitors;
   if (e.staticShare) customers.staticShare = e.staticShare;
-  return {
-    ...baseDef,
-    customers,
-    products: baseDef.products?.map(prod => ({
+  const open = x => unlockedAt(x, p.level);
+  const def = { ...baseDef, customers, premises: { level: p.level, stage: p.stage, title: p.title, access: p.access, layout: p.layout } };
+  if (baseDef.products) {
+    def.allProducts = baseDef.products.map(prod => ({
       ...prod,
       storeCap: e.storeCapMult ? Math.round(prod.storeCap * e.storeCapMult) : prod.storeCap,
       shelfCap: e.shelfCapMult ? Math.round(prod.shelfCap * e.shelfCapMult) : prod.shelfCap,
-    })),
-    premises: { level: p.level, stage: p.stage, title: p.title, access: p.access, layout: p.layout },
-  };
+    }));
+    def.products = def.allProducts.filter(open);
+  }
+  if (baseDef.menu) {
+    def.allMenu = baseDef.menu;
+    def.menu = baseDef.menu.filter(open);
+  }
+  if (baseDef.ingredients) {
+    def.allIngredients = baseDef.ingredients;
+    def.ingredients = baseDef.ingredients.filter(open);
+  }
+  return def;
 }
 
 export function premisesUpkeepPerDay(entry, level) {
@@ -380,4 +396,99 @@ export function hiringSlots(entry, def, staff, { level = 1, owned = [] } = {}) {
     }
     return { role, filled, slots: filled + (reason === 'open' ? free : 0), free, canHire: reason === 'open', reason, missing, blockedBy };
   });
+}
+
+// ─── Growth preview ────────────────────────────────────────
+
+// What one premises level actually provides, from the catalogue and the
+// base definition: customers, room, stock space, the items on sale, the
+// workstation places (with the fittings in `owned`), the roles it opens and
+// its running cost. Used to compare levels before paying (docs/GROWTH.md).
+export function levelFacts(entry, baseDef, p, owned = []) {
+  const def = applyPremises(baseDef, p);
+  const food = !!def.menu;
+  const items = food ? def.menu : (def.products || []);
+  const stockList = food ? def.ingredients : def.products;
+  return {
+    level: p.level,
+    stage: p.stage,
+    title: p.title,
+    text: p.text || '',
+    access: p.access,
+    cost: p.cost || 0,
+    requires: p.requires || null,
+    perDay: def.customers?.perDay || 0,
+    maxInside: def.customers?.maxInside || 0,
+    maxVisitors: def.customers?.maxVisitors || 0,
+    stockCap: (stockList || []).reduce((t, x) => t + (x.storeCap || 0), 0),
+    shelfCap: food ? 0 : (def.products || []).reduce((t, x) => t + (x.shelfCap || 0), 0),
+    items: items.map(x => ({ id: x.id, name: x.name, minLevel: x.minLevel || 1 })),
+    stations: Object.entries(entry.workstations || {}).map(([key, w]) => ({
+      key, name: w.name, capacity: workstationCapacity(entry, key, { level: p.level, owned }),
+    })),
+    roles: staffRoles(entry).filter(r => (r.minLevel || 1) === p.level && !r.planned).map(r => r.title),
+    upkeepPerDay: p.effects?.upkeepPerDay || 0,
+  };
+}
+
+// Every premises level with its facts and the change from the current level.
+export function growthPreview(entry, baseDef, { level = 1, owned = [] } = {}) {
+  const levels = premisesLevels(entry);
+  if (!baseDef || !levels.length) return [];
+  const now = levelFacts(entry, baseDef, premisesLevel(entry, level), owned);
+  return levels.map(p => {
+    const f = levelFacts(entry, baseDef, p, owned);
+    const before = new Set(now.items.map(i => i.id));
+    return {
+      ...f,
+      state: p.level < level ? 'done' : p.level === level ? 'current' : p.level === level + 1 ? 'next' : 'later',
+      change: {
+        perDay: f.perDay - now.perDay,
+        maxInside: f.maxInside - now.maxInside,
+        maxVisitors: f.maxVisitors - now.maxVisitors,
+        stockCap: f.stockCap - now.stockCap,
+        shelfCap: f.shelfCap - now.shelfCap,
+        newItems: f.items.filter(i => !before.has(i.id)).map(i => i.name),
+        stations: f.stations
+          .map(st => ({ ...st, from: now.stations.find(x => x.key === st.key)?.capacity || 0 }))
+          .filter(st => st.capacity !== st.from),
+        upkeepPerDay: f.upkeepPerDay - now.upkeepPerDay,
+      },
+    };
+  });
+}
+
+// What one fitting (equipment upgrade) adds: workstation places and the
+// roles that need it.
+export function fittingFacts(entry, fittingId) {
+  const stations = Object.entries(entry.workstations || {})
+    .filter(([, w]) => w.from?.[fittingId])
+    .map(([key, w]) => ({ key, name: w.name, places: w.from[fittingId] }));
+  const roles = staffRoles(entry).filter(r => (r.needs || []).includes(fittingId)).map(r => r.title);
+  return { stations, roles };
+}
+
+// A rough expected gain from a premises level, from recent trading: gross
+// profit grows with the customer target, less the extra running cost. Only
+// an estimate: staff, stock and prices must keep up. Needs `minDays` closed
+// days. history: ledger.history rows (newest last).
+export function growthEstimate(history, now, next, { days = 7, minDays = 3 } = {}) {
+  const rows = (history || []).slice(-days);
+  if (rows.length < minDays || !(now.perDay > 0)) return { enough: false, days: rows.length, minDays };
+  const avgGrossCents = rows.reduce((t, d) => t + (d.grossCents || 0), 0) / rows.length;
+  const avgNetCents = rows.reduce((t, d) => t + (d.netCents || 0), 0) / rows.length;
+  const extraGrossCents = Math.round(avgGrossCents * (next.perDay / now.perDay - 1));
+  const extraCostCents = Math.round((next.upkeepPerDay - now.upkeepPerDay) * 100);
+  const extraNetCents = extraGrossCents - extraCostCents;
+  const costCents = Math.round((next.cost || 0) * 100);
+  return {
+    enough: true,
+    days: rows.length,
+    avgGrossCents: Math.round(avgGrossCents),
+    avgNetCents: Math.round(avgNetCents),
+    extraGrossCents,
+    extraCostCents,
+    extraNetCents,
+    paybackDays: extraNetCents > 0 ? Math.ceil(costCents / extraNetCents) : null,
+  };
 }

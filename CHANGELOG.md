@@ -260,6 +260,20 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
   - `docs/AUTOMATION.md`, `tools/automation-test.mjs` (12 tests) and `tools/automation-check.mjs` (headless Chrome live check);
   - service worker cache bumped to v0.33.
 
+### Business growth (phase 1: progression view and items by level)
+- **Items by premises level:**
+  - spaza products with a `minLevel`: maize meal and pilchards (level 2), toiletries and nappies (level 3), fresh vegetables and frozen chicken (level 5);
+  - Kota dishes by stage: double russian kota (2), wings and chips with a new chicken-wing ingredient (3), family platter (4), combo with drink (5).
+  - Locked items aren't stocked, ordered or bought. Ledgers keep an entry for every item, so no save migration is needed.
+- **New dishes** are ordered by their `appeal` when a customer's likes don't name them.
+- **Growth plan panel** (Business panel → Growth plan) shows:
+  - recent performance, and each premises level with its investment, requirements and real changes (customers, room, shelf and storeroom space, workstation places, new items, new jobs, running cost);
+  - an estimate and payback for the next level, labelled as an estimate;
+  - every fitting with the places and jobs it adds.
+- **Code:** `levelFacts`, `growthPreview`, `fittingFacts` and `growthEstimate` (`src/business-registry.js`), and `getGrowth` (`src/empire.js`).
+- Spaza level 2 is renamed "Improved spaza".
+- **Docs and tests:** `docs/GROWTH.md`, `tools/growth-test.mjs` and `tools/growth-check.mjs`. Service worker cache bumped to v0.34.
+
 ### Fixed
 - Spaza runs no longer fire the office game's random events (angel and VC offers, grants, floods, sweat-equity hires). They paused the game with an office dialog around day 13 and moved cash and staff outside the shop ledger. Set by `officeEvents: false` on the spaza; office runs keep them.
 - Spaza runs no longer show "Tech Tree: … unlocked!" toasts for office rooms that cannot be built there. The unlock bookkeeping itself still runs.

@@ -142,6 +142,14 @@ export const SPAZA_BUSINESS = {
     { id: 'sugar',       name: 'Sugar 1 kg',           icon: '🧂', wholesale: 20.00, price: 27.50, shelfCap: 6,  storeCap: 15, reorderQty: 5,  demand: 0.25, maxPerBasket: 1, openingQty: 5, display: 'spaza_wall_shelves', spoken: 'sugar' },
     { id: 'rice',        name: 'Rice 1 kg',            icon: '🍚', wholesale: 22.00, price: 31.00, shelfCap: 6,  storeCap: 15, reorderQty: 5,  demand: 0.25, maxPerBasket: 1, openingQty: 5, display: 'spaza_wall_shelves', spoken: 'rice' },
     { id: 'household',   name: 'Household essentials', icon: '🧼', wholesale: 12.00, price: 17.50, shelfCap: 10, storeCap: 24, reorderQty: 8,  demand: 0.35, maxPerBasket: 2, openingQty: 8, display: 'spaza_wall_shelves', spoken: 'soap' },
+    // Categories that need a bigger shop (minLevel: premises level). Until
+    // then they are not stocked, ordered or asked for.
+    { id: 'maize_meal',  name: 'Maize meal 2.5 kg',    icon: '🌽', minLevel: 2, wholesale: 32.00, price: 44.00, shelfCap: 6,  storeCap: 15, reorderQty: 5, openingQty: 5,  demand: 0.30, maxPerBasket: 1, display: 'spaza_wall_shelves', spoken: 'mielie meal' },
+    { id: 'canned_fish', name: 'Pilchards tin',        icon: '🐟', minLevel: 2, wholesale: 21.00, price: 29.50, shelfCap: 8,  storeCap: 24, reorderQty: 8, openingQty: 8,  demand: 0.25, maxPerBasket: 2, display: 'spaza_wall_shelves', spoken: 'pilchards' },
+    { id: 'toiletries',  name: 'Toiletries',           icon: '🪥', minLevel: 3, wholesale: 18.00, price: 27.00, shelfCap: 10, storeCap: 24, reorderQty: 8, openingQty: 8,  demand: 0.30, maxPerBasket: 2, display: 'spaza_display_rack', spoken: 'toothpaste' },
+    { id: 'nappies',     name: 'Nappies pack',         icon: '👶', minLevel: 3, wholesale: 85.00, price: 115.00, shelfCap: 4, storeCap: 10, reorderQty: 4, openingQty: 4,  demand: 0.12, maxPerBasket: 1, display: 'spaza_wall_shelves', spoken: 'nappies' },
+    { id: 'vegetables',  name: 'Fresh vegetables bag', icon: '🥬', minLevel: 5, wholesale: 20.00, price: 30.00, shelfLifeDays: 5, shelfCap: 10, storeCap: 20, reorderQty: 8, openingQty: 8, demand: 0.35, maxPerBasket: 1, display: 'spaza_display_rack', spoken: 'veggies' },
+    { id: 'frozen_chicken', name: 'Frozen chicken 2 kg', icon: '🍗', minLevel: 5, wholesale: 75.00, price: 99.00, needs: ['drinks_fridge'], shelfLifeDays: 8, shelfCap: 6, storeCap: 12, reorderQty: 4, openingQty: 4, demand: 0.20, maxPerBasket: 1, display: 'spaza_drinks_fridge', spoken: 'chicken' },
   ],
 
   strings: {
@@ -311,6 +319,16 @@ export const KOTA_BUSINESS = {
       recipe: { russian: 1, chips_portion: 1 } },
     { id: 'cold_drink',    name: 'Cold drink',        spoken: 'a cold drink',         price: 14, prepTicks: 0,  needs: ['drinks_fridge'],
       recipe: { canned_drink: 1 } },
+    // Dishes of bigger stages (minLevel: premises level). appeal: order
+    // weight for customers whose likes do not name the item.
+    { id: 'double_russian', name: 'Double russian kota', spoken: 'a double russian kota', price: 65, prepTicks: 32, needs: ['deep_fryer', 'griddle'], minLevel: 2, appeal: 1.2,
+      recipe: { bread_quarter: 1, chips_portion: 1, russian: 2, cheese_slice: 1, atchar: 1 } },
+    { id: 'wings_chips',   name: 'Chicken wings and chips', spoken: 'wings and chips', price: 60, prepTicks: 28, needs: ['deep_fryer'], minLevel: 3, appeal: 1.4,
+      recipe: { chicken_wing: 4, chips_portion: 1 } },
+    { id: 'family_platter', name: 'Family kota platter', spoken: 'the family platter', price: 150, prepTicks: 55, needs: ['deep_fryer', 'griddle'], minLevel: 4, appeal: 0.8,
+      recipe: { bread_quarter: 2, chips_portion: 3, polony_slice: 4, russian: 2, cheese_slice: 2, egg: 2, atchar: 2 } },
+    { id: 'delivery_combo', name: 'Kota combo with drink', spoken: 'a kota combo', price: 70, prepTicks: 30, needs: ['deep_fryer', 'griddle', 'drinks_fridge'], minLevel: 5, appeal: 1.5,
+      recipe: { bread_quarter: 1, chips_portion: 1, polony_slice: 2, atchar: 1, russian: 1, cheese_slice: 1, canned_drink: 1 } },
   ],
 
   ingredients: [
@@ -322,6 +340,7 @@ export const KOTA_BUSINESS = {
     { id: 'cheese_slice',  name: 'Cheese slice',    unitCost: 2.00, shelfLifeDays: 7,  storeCap: 100, reorderQty: 30 },
     { id: 'egg',           name: 'Egg',             unitCost: 2.60, shelfLifeDays: 10, storeCap: 60,  reorderQty: 24 },
     { id: 'canned_drink',  name: 'Canned drink',    unitCost: 9.50, storeCap: 48,  reorderQty: 24 },
+    { id: 'chicken_wing',  name: 'Chicken wing',    unitCost: 4.50, shelfLifeDays: 4, storeCap: 80, reorderQty: 40, minLevel: 3 },
   ],
   lowStockFraction: 0.2,
 

@@ -122,7 +122,7 @@ export const BUSINESS_CATALOG = [
       { level: 1, stage: 'small_spaza', title: 'Small spaza', access: 'counter', layout: 'kiosk', cost: 0,
         text: 'A small township shop. Customers buy at the window.',
         effects: {}, art: 'ready' },
-      { level: 2, stage: 'small_spaza', title: 'Bigger spaza', access: 'counter', layout: 'kiosk', cost: 5000,
+      { level: 2, stage: 'small_spaza', title: 'Improved spaza', access: 'counter', layout: 'kiosk', cost: 5000,
         requires: { totalRevenue: 8000 },
         text: 'Burglar-proofing, more shelving and a bigger storeroom. Still served at the window.',
         effects: { storeCapMult: 1.25, shelfCapMult: 1.25, trafficMult: 1.2, upkeepPerDay: 5 },
