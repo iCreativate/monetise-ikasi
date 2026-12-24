@@ -8,7 +8,7 @@ Switch: `TOWNSHIP_WORLD.enabled` in `src/world-config.js`. `false` restores the 
 
 | Part | Where (tiles, x / y) | Notes |
 |---|---|---|
-| Player's spaza lot (owned) | 24–38 / 22–32 | Prebuilt spaza (shopfront room with the spaza theme, 7×5 at 25,28), lobby at 33,30, yard path along x = 32. The rest of the lot is free for the normal Build flow. |
+| Player's spaza lot (owned) | 24–38 / 22–32 | Prebuilt spaza (shopfront room with the spaza theme, 7×5 at 25,28), lobby at 33,30 (kept for its tiles, where staff and the owner arrive, but not drawn: `plan.hiddenRooms`), yard path along x = 32. The rest of the lot is free for the normal Build flow. |
 | Back yard (expansion) | 24–38 / 15–21 | The existing land-purchase system (cost 2000). Buying it lays its own path (x = 32) to School Street. |
 | Main Road | y = 33–35, full width | Corridor tiles: staff and customers walk on it. Zebra crossing at the junction. |
 | Taxi Route | x = 21–23, full height | Crossroads with School Street at the north. |

@@ -9,6 +9,7 @@ import { isSceneRoom } from './scene.js';
 import { isOnFloor, getFloorMask, getAllExpansions, isExpansionAvailable, isExpansionPurchased } from '../floorplan.js';
 import { G } from '../game.js';
 import { isWorldGroundReady } from './world.js';
+import { isHiddenRoom } from '../world.js';
 
 // ─── Pattern-specific tile drawers ────────────────────────────
 
@@ -189,6 +190,9 @@ export function drawFloor() {
         const room = roomInstances[tileRoomId[y][x]];
         if (room && isSceneRoom(room)) {
           // The building art is the floor.
+        } else if (room && isHiddenRoom(room)) {
+          // The ground shows through, as on empty land.
+          if (!worldGround) drawCorridorTile(ctx, s, tw, th, x, y);
         } else if (room) {
           const pattern = room.type.floorPattern || 'carpet';
           const drawer = patternDrawers[pattern];

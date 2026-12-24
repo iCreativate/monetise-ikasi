@@ -59,6 +59,10 @@ export const TOWNSHIP_WORLD = {
     // Yard path from Main Road to the back of the lot.
     corridors: [[32, 22, 32, 32]],
     lobbyPos: { x: 33, y: 30 },
+    // Office rooms kept for their tiles (the lobby is where shop staff and
+    // the owner arrive, and the spawn fallback) but not drawn: they are not
+    // part of the township.
+    hiddenRooms: ['lobby'],
     // Where spaza customers appear and disappear: road tiles leading to the
     // shop. weight = share of arrivals; exits are picked the same way.
     customerEntries: [

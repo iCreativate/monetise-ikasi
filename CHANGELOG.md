@@ -351,6 +351,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - `tools/growth-check.mjs` now checks stock against the save itself and allows for sales that happen in the brief moment after a reload before the game is paused.
 - `tools/workforce-check.mjs` seeds its trading days (`tools/scenario-lib.js`) so a quiet random day no longer causes a false failure.
 
+### Office lobby no longer drawn in the township
+- The office game's lobby (a grey see-through room with a reception desk, labelled "Lobby", beside the spaza) is no longer drawn in a township run: not its floor, walls, label, furniture or minimap block. It stays on the map because shop staff and the owner arrive there and customers fall back to its door, so walking and spawning are unchanged. Rooms to hide are listed in `TOWNSHIP_WORLD.plan.hiddenRooms` (`isHiddenRoom` in `src/world.js`); office runs still draw it. `docs/TOWNSHIP_WORLD.md`. Service worker cache bumped to v0.45.
+
 ### Fixed
 - Spaza runs no longer fire the office game's random events (angel and VC offers, grants, floods, sweat-equity hires). They paused the game with an office dialog around day 13 and moved cash and staff outside the shop ledger. Set by `officeEvents: false` on the spaza; office runs keep them.
 - Spaza runs no longer show "Tech Tree: … unlocked!" toasts for office rooms that cannot be built there. The unlock bookkeeping itself still runs.

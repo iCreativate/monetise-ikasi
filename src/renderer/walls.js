@@ -6,6 +6,7 @@ import { TILE_W, TILE_H, WALL_H } from '../config.js';
 import { getCtx, toScreen, getZoom } from '../engine.js';
 import { getRoomInstances } from '../map.js';
 import { isSceneRoom } from './scene.js';
+import { isHiddenRoom } from '../world.js';
 import { allWallEdges } from '../rotation.js';
 
 function getRoomCorner(room, cornerName) {
@@ -262,7 +263,7 @@ export function drawWallShadows() {
   const shadowed = new Set();
 
   for (const room of getRoomInstances()) {
-    if ((room.constructionProgress ?? 1) < 0.3 || isSceneRoom(room)) continue;
+    if ((room.constructionProgress ?? 1) < 0.3 || isSceneRoom(room) || isHiddenRoom(room)) continue;
 
     const rot = room.rotation || 0;
     const edges = allWallEdges(rot);
@@ -308,7 +309,7 @@ export function drawBackWalls() {
   for (const room of getRoomInstances()) {
     // Construction fade-in: walls appear as construction progresses
     const cp = room.constructionProgress ?? 1;
-    if (cp < 0.3 || isSceneRoom(room)) continue; // No walls until 30% built; scene art has its own
+    if (cp < 0.3 || isSceneRoom(room) || isHiddenRoom(room)) continue; // No walls until 30% built; scene art has its own
     const wallAlpha = Math.min(1, (cp - 0.3) / 0.5); // Fade 0.3→0.8
 
     const wb = room.type.wallBase;
@@ -376,7 +377,7 @@ export function drawFrontWalls() {
 
   for (const room of getRoomInstances()) {
     const cp = room.constructionProgress ?? 1;
-    if (cp < 0.3 || isSceneRoom(room)) continue;
+    if (cp < 0.3 || isSceneRoom(room) || isHiddenRoom(room)) continue;
     const wallAlpha = Math.min(1, (cp - 0.3) / 0.5);
 
     const wb = room.type.wallBase;

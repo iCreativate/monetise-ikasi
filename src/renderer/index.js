@@ -22,6 +22,7 @@ import { drawRoomActivity, drawParticles, drawEntrance, drawConstruction } from 
 import { drawBuildGhost } from '../build-mode.js';
 import { drawWorldGround, drawWorldPlots, pushWorldRenderables, drawWorldItem, drawWorldBadges, worldHitTest } from './world.js';
 import { collectScenes, claimPerson, drawScene } from './scene.js';
+import { isHiddenRoom } from '../world.js';
 
 let gameOverOverlayShown = false;
 
@@ -43,6 +44,7 @@ export function updateHover() {
   // Check interactive furniture hover
   if (!found) {
     for (const room of getRoomInstances()) {
+      if (isHiddenRoom(room)) continue;
       for (const f of room.furnitureList) {
         if (!f.interactive) continue;
         const s = toScreen(f.x, f.y);
@@ -111,6 +113,7 @@ export function render() {
   const renderables = [];
   const scenes = collectScenes();
   for (const room of getRoomInstances()) {
+    if (isHiddenRoom(room)) continue;
     for (const f of room.furnitureList) {
       renderables.push({ type: 'f', data: f, depth: f.x + f.y, y: f.y });
     }

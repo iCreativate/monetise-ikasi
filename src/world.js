@@ -20,6 +20,11 @@ export function isTownshipEnabled() {
   return !!T.enabled;
 }
 
+// A room the township keeps on the map but does not draw (plan.hiddenRooms).
+export function isHiddenRoom(room) {
+  return !!room && isTownshipEnabled() && (T.plan.hiddenRooms || []).includes(room.typeKey);
+}
+
 function roadRect(r) {
   return r.axis === 'x'
     ? { x: 0, y: r.at, w: MAP_W, h: T.blockSize }
