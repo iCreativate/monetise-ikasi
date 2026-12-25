@@ -15,13 +15,14 @@ import { syncBatches } from './spoilage.js';
 import { emptyAutomation } from './automation-rules.js';
 import { normaliseProcurement } from './procurement-rules.js';
 import { normaliseMilestones } from './milestone-rules.js';
+import { PRODUCT_BOOK_FIELDS } from './inventory.js';
 
 const isObj = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
 const isNum = (x) => typeof x === 'number' && Number.isFinite(x);
 const isStrArray = (x) => Array.isArray(x) && x.every(s => typeof s === 'string');
 
 export const SAVE_FORMAT = 'monetise-ikasi-save';
-export const SAVE_VERSION = 14;
+export const SAVE_VERSION = 15;
 
 // FNV-1a 32-bit. Detects damage, not tampering.
 export function checksum(text) {
@@ -156,6 +157,23 @@ export const MIGRATIONS = {
     const loan = debtCents > 0 ? { ...newLoan(debtCents, isNum(d.day) ? d.day : 1), feeCents: 0 } : null;
     if (loan) loan.instalmentCents = Math.ceil(debtCents / DISTRESS.loan.instalments);
     return { ...d, debt: debtCents > 0 ? 0 : d.debt, empire: { ...d.empire, loan, distress: { bankruptDays: 0 } } };
+  },
+  // v14 auto-ordered stock only with Smart Operations automation, at the
+  // businesses it covered. Daily Auto-Stock is switched on per business:
+  // those businesses keep auto-ordering, every other one starts with it off.
+  14(d) {
+    if (!isObj(d.empire)) return d;
+    const auto = isObj(d.empire.automation) ? d.empire.automation : null;
+    const owned = Object.keys(isObj(d.empire.businesses) ? d.empire.businesses : {});
+    const enabled = {};
+    if (auto && auto.on !== false && (auto.tier || 0) >= 2) {
+      const ids = (auto.tier || 0) >= 4 ? owned
+        : typeof auto.branch === 'string' && owned.includes(auto.branch) ? [auto.branch] : owned.slice(0, 1);
+      for (const id of ids) enabled[id] = true;
+    }
+    if (!Object.keys(enabled).length) return d;
+    const proc = isObj(d.empire.procurement) ? d.empire.procurement : {};
+    return { ...d, empire: { ...d.empire, procurement: { ...proc, enabled: { ...enabled, ...(isObj(proc.enabled) ? proc.enabled : {}) } } } };
   },
 };
 
@@ -431,6 +449,7 @@ export function normaliseBusiness(def, b) {
       warned: typeof s?.warned === 'string' ? s.warned : '',
       batches: syncBatches(s?.batches, onShelf + store, p.shelfLifeDays, avgCostCents),
     };
+    for (const k of PRODUCT_BOOK_FIELDS) products[p.id][k] = count(s?.[k]);
     const inStock = cleanInStock(s?.inStock, products[p.id].soldTotal);
     if (inStock) products[p.id].inStock = inStock;
   }

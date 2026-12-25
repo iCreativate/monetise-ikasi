@@ -78,6 +78,36 @@ Barber walking limit (24 Dec 2026). Counting where chairs and the counter spent 
 
 Prices are tuned so the market (list) price is the best price for each item on its own (`docs/FINANCE.md`, table there). At list prices nothing changes: 20 days, both businesses, spaza +R40 and Kota +R65 a day (spaza 8.2 paid of 8.5; Kota 11.5 sales), within the spread above. `tools/finance-check.mjs --price-share 1.1` plays with every price 10 % over list and checks every sale is charged at the player's price.
 
+### Spaza profitability audit and Daily Auto-Stock (25 Dec 2026)
+
+`tools/spaza-audit.mjs` plays a fresh spaza and prints each closed day's books against the cash moved. Players reported the spaza losing money. The audit found **no accounting error**:
+- cash moved equals takings − running costs − stock bought on every day; a mismatch only shows when an order placed at the next morning's opening falls in the next day's books, and the days add up exactly;
+- stock bought is never booked as a cost, and cost of goods is never counted twice;
+- no product sells below its unit cost, delivery fees included.
+
+The losses came from three things:
+1. **Delivery fees from fragmented auto-ordering.** Smart Operations ordered hourly, per item, below the free-delivery amount. Fees averaged **R69 a day, about 45% of gross profit**, and net profit fell to +R32 a day.
+2. **Staff beyond demand.** At level 2 a cashier (R110 a day) costs about what the extra customers bring in, so the shop breaks even.
+3. **Cash against profit.** Cash falls on restock days while the books show a profit, which reads as losing money. The Manage panel now shows both and the difference.
+
+The correction changes how stock is bought; prices, costs and demand are unchanged, and no money is added. Daily Auto-Stock (`docs/PROCUREMENT.md`) batches a supplier's items into one delivery, drops the fee at free delivery, lifts every low product above its minimum before filling any to target, and spends within a daily budget, never touching tonight's running costs.
+
+10 days each, level 1, one shop assistant (R120 a day in running costs) unless noted. Runs of the same setup vary by about ±R15 a day.
+
+| Buying style | Net a day | Fees a day | Deliveries a day |
+|--------------|-----------|------------|------------------|
+| Instant Buy each morning (no fee) | +R56 to +R69 | R0 | 0 |
+| Deliveries panel each morning, one order per supplier | +R59 to +R62 | R31 | 1.2 |
+| Old Smart Operations auto-ordering | **+R32** | **R69** | many |
+| Daily Auto-Stock, R1,000 budget | **+R69 to +R74** | R7 to R15 | 0.8 to 1.1 |
+| Daily Auto-Stock, R300 budget | +R5 to +R7 | R52 | 1.9 |
+| Daily Auto-Stock, R1,000, level 2 | +R46 | R8 | 0.8 |
+| Daily Auto-Stock, R1,000, level 2 with a cashier | **−R1** | R8 | 1.1 |
+
+- At R1,000, auto-stock does as well as buying by hand with no fee.
+- A small budget still works and never overspends, but it buys in small amounts that pay the fee more often.
+- Level 2 with a cashier is a genuine loss at today's demand (gross R234 against R235 running costs); the auto-stock notices point this out ("gross profit but a net loss").
+
 ## Office game simulator
 
 ### Quick Start

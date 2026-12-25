@@ -401,6 +401,22 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - The setting is saved with the business ledger (`autoRestock` in `src/inventory.js` and `src/save-format.js`).
 - Service worker cache bumped to v0.56.
 
+### Spaza profitability audit and Daily Auto-Stock
+- **Audit** (`tools/spaza-audit.mjs`, `docs/balance.md`): the spaza's books are correct. Cash moved always equals takings − running costs − stock bought, and no product sells below cost. The losses came from delivery fees on fragmented Smart Operations orders (about R69 a day, 45% of gross profit), staff beyond demand, and cash falling on restock days while the books show a profit.
+- **Daily Auto-Stock** (`docs/PROCUREMENT.md`): free for every business from the start and switched on per business, with a daily stock budget (default R1,000) that is a cap, not a target.
+  - Product rules: auto, minimum, target, maximum, a daily cap per product, and priority.
+  - One delivery per supplier: a low product's order also tops up that supplier's other products below target. The fee is dropped once the order reaches free delivery.
+  - Every low product is lifted above its minimum before any is filled to target. Nothing is ordered twice, nothing arrives before the truck, and tonight's running costs are never spent.
+  - The budget starts again each morning. Changing it neither places nor cancels orders.
+  - Notices: what was ordered, what was deferred and why, the budget reached, a product short 3 days running, a gross profit but a net loss, and most of the budget spent on a slow seller.
+  - New **Auto Stock** panel (`src/ui/game-panels/auto-stock-ui.js`), opened from Inventory and Deliveries.
+  - Measured over 10 days: net +R69 to +R74 a day (was +R32 with Smart Operations ordering), fees R7 to R15 a day (was R69).
+- **Smart Operations Automation** now only services equipment. Stock ordering moved to Daily Auto-Stock; the old per-business limit becomes the auto-stock budget.
+- **Per-product books** (`docs/FINANCE.md`): units bought and sold, takings, cost of goods, gross profit and waste per product. Inventory shows price, profit each, margin and units sold, and warns when a price is at or below cost. Manage shows the top three products by gross profit, thin or loss-making margins, and **cash flow today** next to profit.
+- Save version 15: auto-stock is switched on where Smart Operations was ordering stock; per-product books start at zero (`docs/SAVE_SYSTEM.md`).
+- Tests: `tools/auto-stock-check.mjs` (31 live checks: one day's books from the transactions, budget, priority, cash, storeroom, daily cap, delivery, next day, budget changes, save and reload, panel); `procurement-test` (auto-stock plan), `save-test` (v14 → v15), `automation-check` and `distress-test` updated.
+- Service worker cache bumped to v0.57.
+
 ### Delivery trucks on the map
 - Every booked stock delivery now has a truck on the map:
   - it drives in along the business's road;

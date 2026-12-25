@@ -185,11 +185,11 @@ function build(view, entry) {
   // Money in and out today, then the day's profit and loss.
   r.tradeRoot.append(section(S.moneyToday), el('div', 'mi-note', S.moneyIntro));
   const money = keyValueList([
-    ['earned', S.earned], ['stock', S.stockSpent], ['capital', S.capitalSpent],
+    ['earned', S.earned], ['stock', S.stockSpent], ['capital', S.capitalSpent], ['flow', S.cashFlowToday],
     ['due', S.dueAtClose], ['cash', S.cashShared],
   ]);
   r.money = money.refs;
-  r.tradeRoot.append(money.root);
+  r.tradeRoot.append(money.root, el('div', 'mi-note', S.cashVsProfit));
 
   r.tradeRoot.append(section(S.profitToday));
   const today = keyValueList([
@@ -210,6 +210,14 @@ function build(view, entry) {
   r.y = y.refs;
   r.yList = y.root;
   r.tradeRoot.append(r.noYesterday, y.root);
+
+  // ── Products (shops) ──
+  r.products = null;
+  if (!r.food && !r.service) {
+    r.tradeRoot.append(section(S.productsHeading), el('div', 'mi-note', S.productsNote));
+    r.products = { top: el('div', 'mi-products'), thin: el('div', 'mi-products'), key: '' };
+    r.tradeRoot.append(r.products.top, el('div', 'mi-row-label', S.thinHeading), r.products.thin);
+  }
 
   // ── History ──
   r.histTitle = section(null);
@@ -368,6 +376,26 @@ function refreshHistory() {
   setText(r.hist.capital, formatCents(h.totals.capitalCents));
 }
 
+// Best earners by lifetime gross profit, and items whose price leaves
+// little or nothing over what the stock cost.
+function refreshProducts(products) {
+  const rows = products.map(x => ({ name: x.def.name, ...x.books }));
+  const top = rows.filter(x => x.soldUnits > 0).sort((a, b) => b.grossCents - a.grossCents).slice(0, PRODUCT_TOP);
+  const thin = rows.filter(x => x.marginPct < THIN_MARGIN_PCT).sort((a, b) => a.marginPct - b.marginPct);
+  const key = top.map(x => `${x.name}:${x.grossCents}`).join('|') + '/' + thin.map(x => `${x.name}:${Math.round(x.marginPct)}`).join('|');
+  if (key === r.products.key) return;
+  r.products.key = key;
+  r.products.top.replaceChildren(...(top.length ? top.map(x => el('div', 'mi-note', fill(S.productLine, {
+    name: x.name, sold: x.soldUnits, revenue: formatCents(x.revenueCents), gross: formatCents(x.grossCents), margin: x.marginPct.toFixed(0),
+  }))) : [el('div', 'mi-note', S.noProductSales)]));
+  r.products.thin.replaceChildren(...(thin.length ? thin.map(x => el('div', 'mi-note mi-note-warn', fill(x.lossPerSale ? S.lossLine : S.thinLine, {
+    name: x.name, price: formatCents(x.priceCents), cost: formatCents(x.unitCostCents), margin: x.marginPct.toFixed(0),
+  }))) : [el('div', 'mi-note', S.noThin)]));
+}
+
+const PRODUCT_TOP = 3;
+const THIN_MARGIN_PCT = 20;
+
 function mount(view) {
   r = { view, id: null };
 }
@@ -415,6 +443,8 @@ function refreshTrading(p) {
   setText(r.money.earned, formatCents(t.revenueCents));
   setText(r.money.stock, formatCents(t.purchasesCents));
   setText(r.money.capital, formatCents(t.capitalCents || 0));
+  signedMoney(r.money.flow, t.revenueCents - t.purchasesCents - (t.capitalCents || 0) - (t.costs.maintenanceCents || 0));
+  if (r.products && d.products) refreshProducts(d.products);
   setText(r.money.due, formatCents(t.dueCents));
   signedMoney(r.money.cash, d.cashCents);
 

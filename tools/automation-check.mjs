@@ -4,9 +4,10 @@
 //  automation tiers in the live game (docs/AUTOMATION.md):
 //    - tiers are bought in order with game Rand; requirements apply
 //    - Basic: a job left by a quit is filled at the next day close
-//    - Smart: worn equipment is serviced; low stock is ordered for
-//      delivery within the daily limit and never below the reserve, and
-//      arrives in a delivery window (a closed business misses it)
+//    - Smart: worn equipment is serviced. Daily Auto-Stock (free, per
+//      business): low stock is ordered for delivery within the daily
+//      budget, never from tonight's running costs, and arrives in a
+//      delivery window (a closed business misses it)
 //    - Advanced: an extra hire only with lost customers, profit and a
 //      free workstation
 //    - one business until Multi-Branch; closed businesses and a paused
@@ -213,8 +214,8 @@ const smart = await run(async (stepDt) => {
   out.serviced = EQ.conditionOf(id, item.id);
   out.serviceSpent = r1.spentCents;
   out.noInstantStock = B.getBusinessDef().products.every(p => G.business.products[p.id].store === 0);
-  // Auto-ordering: every low product is ordered for delivery, paid now.
-  P.setSpendLimit(id, 500000);
+  // Daily Auto-Stock: every low product is ordered for delivery, paid now.
+  P.setAutoStock(id, { on: true, budgetCents: 500000 });
   const cash0 = cents();
   const purchases0 = G.business.today.purchasesCents;
   const placed = P.runAutoOrders();
@@ -234,25 +235,27 @@ const smart = await run(async (stepDt) => {
   out.arrivedInWindow = hist.every(h => [8, 12, 16].some(f => h.hour >= f && h.hour < f + 2));
   out.stocked = B.getBusinessDef().products.filter(p => G.business.products[p.id].store + G.business.products[p.id].shelf > 1).length;
   out.products = B.getBusinessDef().products.length;
-  // A small daily limit caps auto-ordering.
+  // A small daily budget caps auto-stock.
   drain();
-  P.setSpendLimit(id, 25000);
+  P.setAutoStock(id, { budgetCents: 25000 });
   const r2 = P.runAutoOrders();
   out.spent2 = r2.reduce((s, o) => s + o.goodsCents + o.feeCents, 0);
   for (const o of r2) P.cancelDelivery(o.id);
-  // Cash just above the reserve: nothing below the reserve is spent.
+  // Cash just above tonight's running costs: none of it is spent on stock.
   drain();
-  P.setSpendLimit(id, 500000);
+  P.setAutoStock(id, { budgetCents: 500000 });
   const keep = G.money;
-  G.money = 1005;
+  const nightCosts = (await import('/src/finance.js')).townshipDailyCosts();
+  out.nightCosts = nightCosts;
+  G.money = nightCosts + 5;
   const r3 = P.runAutoOrders();
   out.spent3 = r3.reduce((s, o) => s + o.goodsCents + o.feeCents, 0);
   out.cash3 = G.money;
   G.money = keep;
-  // Paused: nothing is ordered.
-  A.setAutomation({ on: false });
+  // Auto-stock switched off: nothing is ordered.
+  P.setAutoStock(id, { on: false });
   out.paused = P.runAutoOrders().length;
-  A.setAutomation({ on: true });
+  P.setAutoStock(id, { on: true });
   // Manual delivery, cancelled before the truck leaves: full refund.
   const c0 = cents();
   const p0 = G.business.today.purchasesCents;
@@ -276,14 +279,14 @@ const smart = await run(async (stepDt) => {
 console.log('  ', JSON.stringify(smart));
 check(smart.serviced === 100 && smart.serviceSpent > 0, `worn ${smart.item} serviced at the day close`);
 check(smart.noInstantStock, 'the day close no longer buys stock instantly');
-check(smart.orders > 0 && smart.allOnOrder, 'every low product is auto-ordered for delivery', `${smart.orders} order(s), windows ${smart.windows.join(', ')}`);
+check(smart.orders > 0 && smart.allOnOrder, 'Daily Auto-Stock orders every low product for delivery', `${smart.orders} order(s), windows ${smart.windows.join(', ')}`);
 check(smart.paid === smart.cashDrop && smart.paid === smart.booked, 'goods and fees paid now and booked as stock purchases', rand(smart.paid));
 check(smart.storeStillEmpty && smart.etaFuture, 'nothing arrives at once; every delivery is later in the day or after');
 check(smart.delivered === smart.orders && smart.arrivedInWindow, 'every delivery arrives inside a delivery window');
 check(smart.stocked === smart.products, 'the delivered stock is in the shop', `${smart.stocked}/${smart.products}`);
-check(smart.spent2 > 0 && smart.spent2 <= 25000, 'a R250 daily limit caps auto-ordering', rand(smart.spent2));
-check(smart.spent3 === 0 && smart.cash3 >= 1000, 'never orders below the R1 000 reserve', `cash R${smart.cash3}`);
-check(smart.paused === 0, 'paused automation orders nothing');
+check(smart.spent2 > 0 && smart.spent2 <= 25000, 'a R250 daily budget caps auto-stock', rand(smart.spent2));
+check(smart.spent3 === 0 && smart.cash3 >= smart.nightCosts, 'never spends the cash needed for tonight\'s running costs', `cash R${smart.cash3}`);
+check(smart.paused === 0, 'auto-stock switched off orders nothing');
 check(smart.manualPaid > 0 && smart.refunded, 'a cancelled delivery is refunded in full and unbooked');
 check(smart.rolled === 1 && smart.movedTo !== smart.movedFrom && smart.lateDelivered, 'a closed business misses its window; it arrives in the next', `${smart.movedFrom} -> ${smart.movedTo}`);
 

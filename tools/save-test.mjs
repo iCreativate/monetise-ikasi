@@ -201,6 +201,20 @@ test('v2 save gains an ownership record for its business', () => {
   assert.deepEqual(d2.save.data.empire, { businesses: {}, log: [], automation: emptyAutomation(), ...EMPIRE_EXTRAS });
 });
 
+test('v14 save: Smart Operations owners keep auto-ordering as Daily Auto-Stock; others start with it off', () => {
+  const load = (automation) => {
+    const v14 = gameData();
+    v14.empire = { ...v14.empire, automation: { ...emptyAutomation(), ...automation } };
+    const body = JSON.stringify(v14);
+    const d = decodeSave(JSON.stringify({ format: SAVE_FORMAT, version: 14, savedAt: T0, lastActiveAt: T0, checksum: checksum(body), data: v14 }));
+    assert.ok(d.ok, d.reason);
+    return normaliseEmpire(d.save.data.empire).procurement.enabled;
+  };
+  assert.deepEqual(load({ tier: 2 }), { spaza_shop: true });
+  assert.deepEqual(load({ tier: 1 }), {});
+  assert.deepEqual(load({ tier: 2, on: false }), {}, 'paused automation was not ordering');
+});
+
 test('v3 spaza owner keeps the shop open, equipped and paid for', () => {
   const v3 = gameData({
     world: { plots: { kota_site: 'available' }, expansions: ['spaza_backyard'] },

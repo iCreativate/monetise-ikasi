@@ -73,8 +73,8 @@ export const PROCUREMENT = {
     barber_shop: { default: 'fade_pro', items: {} },
   },
 
-  // Auto-ordering (Smart Operations automation). Per business, per day.
-  defaultSpendLimitCents: 150000,
+  // Daily Auto-Stock: the default daily stock budget per business.
+  defaultSpendLimitCents: 100000,
   priorities: ['high', 'normal', 'low'],
 
   // Delivery trucks on the map (truck-rules.js, renderer/trucks.js). Drawn

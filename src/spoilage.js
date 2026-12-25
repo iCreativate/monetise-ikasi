@@ -108,6 +108,8 @@ export function spoilLedger(def, ledger) {
     s.shelf -= fromShelf;
     const fromStore = Math.min(s.store, expiredQty - fromShelf);
     s.store -= fromStore;
+    s.wasteUnits = (s.wasteUnits || 0) + expiredQty;
+    s.wasteCents = (s.wasteCents || 0) + expiredCostCents;
     units += expiredQty;
     costCents += expiredCostCents;
     items.push({ id: p.id, name: p.name, qty: expiredQty, costCents: expiredCostCents });

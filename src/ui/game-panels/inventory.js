@@ -109,6 +109,7 @@ function buildList() {
     button(S.restock, { variant: 'blue', iconSrc: A.upgrade, onClick: () => { restockShelvesNow(); refreshList(); } }),
     list.orderLow = button(S.orderLow, { variant: 'orange', iconSrc: A.truck, onClick: orderAllLow }),
     button(GAME_UI.strings.procurement.open, { variant: 'cream', iconSrc: A.truck, onClick: () => openPanel('deliveries', G.business?.businessId, { push: true }) }),
+    button(GAME_UI.strings.procurement.auto.open, { variant: 'cream', iconSrc: A.truck, onClick: () => openPanel('autostock', G.business?.businessId, { push: true }) }),
   );
   list.autoRestock = toggleRow(S.autoRestock, { get: isAutoRestockOn, set: (on) => { setAutoRestock(on); refreshList(); } });
   view.append(stats.root, actions, list.autoRestock.root);
@@ -156,7 +157,9 @@ function refreshList() {
     setText(ref.status, S.status[item.status] || '');
     ref.shelf.set(st.shelf / p.shelfCap, `${S.shelf} ${st.shelf}/${p.shelfCap}`);
     ref.shelf.tone(st.shelf === 0 ? 'red' : st.shelf / p.shelfCap < 0.34 ? 'orange' : 'green');
-    setText(ref.sub, `${S.store} ${st.store}/${p.storeCap} · ${fill(S.price, { price: formatCents(priceCents(p, G.business)) })} · ${fill(S.margin, { margin: marginPercent(p, G.business).toFixed(0) })}`);
+    const bk = item.books;
+    setText(ref.sub, `${S.store} ${st.store}/${p.storeCap} · ${fill(S.price, { price: formatCents(bk.priceCents) })} · ${fill(S.perUnit, { profit: formatCents(bk.profitPerUnitCents) })} · ${fill(S.margin, { margin: bk.marginPct.toFixed(0) })} · ${fill(S.soldCount, { n: bk.soldUnits })}`);
+    ref.sub.classList.toggle('mi-note-warn', bk.lossPerSale);
     setClass(ref.row, 'is-out', item.status === 'out');
     const o = stockEstimate(G.business.businessId, p.id);
     setText(ref.est, stockLine(o));
@@ -197,10 +200,12 @@ function mountOrder(view) {
   order.price = priceControl();
 
   const facts = keyValueList([
-    ['wholesale', S.wholesale], ['price', S.sellPrice], ['margin', S.marginLabel], ['demand', S.demand],
+    ['wholesale', S.wholesale], ['unitCost', S.unitCost], ['price', S.sellPrice], ['perUnit', S.profitPerUnit], ['margin', S.marginLabel],
+    ['demand', S.demand], ['sold', S.unitsSold], ['revenue', S.productRevenue], ['gross', S.productGross], ['waste', S.productWaste],
     ['shelf', S.inShop], ['store', S.inStore], ['space', S.space],
   ]);
   order.facts = facts.refs;
+  order.lossNote = el('div', 'mi-note mi-note-warn', S.lossNote);
 
   const qtyBox = el('div', 'mi-qty');
   const qtyHead = el('div', 'mi-qty-head');
@@ -219,7 +224,7 @@ function mountOrder(view) {
   order.buy = button('', { variant: 'green', cls: 'mi-btn-wide', iconSrc: A.cashStack, onClick: buyNow });
   qtyBox.append(qtyHead, quick, totals.root, order.lasts, order.spoil, order.reason, order.buy);
 
-  view.append(hero, order.price.root, qtyBox, facts.root);
+  view.append(hero, order.price.root, order.lossNote, qtyBox, facts.root);
 }
 
 async function buyNow() {
@@ -277,9 +282,18 @@ function refreshOrder() {
   setText(order.status, S.status[item.status] || '');
   const own = priceCents(p, G.business);
   setText(order.prices, `${fill(S.price, { price: formatCents(own) })} · ${fill(S.margin, { margin: marginPercent(p, G.business).toFixed(0) })}`);
+  const bk = item.books;
   setText(order.facts.wholesale, formatMoney(p.wholesale, { cents: true }));
+  setText(order.facts.unitCost, formatCents(bk.unitCostCents));
   setText(order.facts.price, formatCents(own));
-  setText(order.facts.margin, `${marginPercent(p, G.business).toFixed(0)}%`);
+  setText(order.facts.perUnit, formatCents(bk.profitPerUnitCents));
+  order.facts.perUnit.classList.toggle('neg', bk.lossPerSale);
+  setText(order.facts.margin, `${bk.marginPct.toFixed(0)}%`);
+  setText(order.facts.sold, bk.soldUnits);
+  setText(order.facts.revenue, formatCents(bk.revenueCents));
+  setText(order.facts.gross, formatCents(bk.grossCents));
+  setText(order.facts.waste, bk.wasteUnits ? `${bk.wasteUnits} · ${formatCents(bk.wasteCents)}` : '0');
+  order.lossNote.hidden = !bk.lossPerSale;
   order.price.refresh();
   setText(order.facts.demand, demandLabel(p.demand));
   setText(order.facts.shelf, `${st.shelf} / ${p.shelfCap}`);

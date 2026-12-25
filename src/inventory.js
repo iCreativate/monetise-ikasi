@@ -117,10 +117,21 @@ export function closeLedgerDay(ledger, costs, opts, fresh) {
   return ledger.yesterday;
 }
 
+// Per-product lifetime books: units received, takings and cost of the
+// units sold, and expired units and their cost. Detail only: the ledger's
+// day and lifetime totals stay the books of record.
+export const PRODUCT_BOOK_FIELDS = ['boughtUnits', 'revenueCents', 'cogsCents', 'wasteUnits', 'wasteCents'];
+
+export function emptyProductBooks() {
+  const out = {};
+  for (const k of PRODUCT_BOOK_FIELDS) out[k] = 0;
+  return out;
+}
+
 export function createLedger(def) {
   const products = {};
   for (const p of def.allProducts || def.products) {
-    products[p.id] = { shelf: 0, store: 0, avgCostCents: toCents(p.wholesale), soldTotal: 0, warned: '', batches: [] };
+    products[p.id] = { shelf: 0, store: 0, avgCostCents: toCents(p.wholesale), soldTotal: 0, warned: '', batches: [], ...emptyProductBooks() };
   }
   return {
     businessId: def.id,
@@ -188,6 +199,7 @@ export function receiveStock(def, ledger, id, qty, costCents) {
   const unitCents = Math.round(costCents / qty);
   s.avgCostCents = held > 0 ? Math.round((s.avgCostCents * held + costCents) / (held + qty)) : unitCents;
   s.store += qty;
+  s.boughtUnits = (s.boughtUnits || 0) + qty;
   const p = productDef(def, id);
   if (p?.shelfLifeDays) {
     if (!Array.isArray(s.batches)) s.batches = [];
@@ -268,13 +280,15 @@ export function sellBasket(def, ledger, wallet, txId, items) {
     revenueCents += priceCents * qty;
     cogsCents += s.avgCostCents * qty;
     units += qty;
-    lines.push({ id, qty, priceCents });
+    lines.push({ id, qty, priceCents, costCents: s.avgCostCents * qty });
   }
 
-  for (const { id, qty } of lines) {
+  for (const { id, qty, priceCents, costCents } of lines) {
     const s = ledger.products[id];
     s.shelf -= qty;
     s.soldTotal += qty;
+    s.revenueCents = (s.revenueCents || 0) + priceCents * qty;
+    s.cogsCents = (s.cogsCents || 0) + costCents;
     if (Array.isArray(s.batches) && s.batches.length > 0) consumeBatches(s.batches, qty, s.avgCostCents);
   }
   wallet.cents += revenueCents;

@@ -25,7 +25,7 @@ import { brokenEquipment, slowFor } from './equipment.js';
 import { spoilLedger } from './spoilage.js';
 import { unpaidSlowFactor } from './payroll.js';
 import { staffOf } from './empire.js';
-import { trafficFactor, saleReputationFactor } from './pricing.js';
+import { trafficFactor, saleReputationFactor, priceCents } from './pricing.js';
 import { characterLibrary } from './character-anim.js';
 import { requestSave } from './save-events.js';
 import { pendingUnits } from './procurement-rules.js';
@@ -586,6 +586,34 @@ export function getDashboard() {
       state: G.business.products[p.id],
       status: stockStatus(def, G.business, p.id),
       suggested: suggestedOrder(p.id),
+      books: productBooks(p, G.business),
     })),
+  };
+}
+
+// One product's money: price against what a unit actually cost (delivery
+// fees included), and its lifetime sales, cost of sales and waste.
+// lossPerSale: the price is at or below what the stock cost.
+export function productBooks(p, ledger) {
+  const s = ledger.products[p.id];
+  const priceC = priceCents(p, ledger);
+  const unitCostC = s?.avgCostCents || toCents(p.wholesale);
+  const revenueCents = s?.revenueCents || 0;
+  const cogsCents = s?.cogsCents || 0;
+  return {
+    priceCents: priceC,
+    wholesaleCents: toCents(p.wholesale),
+    unitCostCents: unitCostC,
+    profitPerUnitCents: priceC - unitCostC,
+    marginPct: priceC > 0 ? ((priceC - unitCostC) / priceC) * 100 : 0,
+    lossPerSale: priceC <= unitCostC,
+    boughtUnits: s?.boughtUnits || 0,
+    soldUnits: s?.soldTotal || 0,
+    held: (s?.shelf || 0) + (s?.store || 0),
+    revenueCents,
+    cogsCents,
+    grossCents: revenueCents - cogsCents,
+    wasteUnits: s?.wasteUnits || 0,
+    wasteCents: s?.wasteCents || 0,
   };
 }

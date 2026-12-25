@@ -44,32 +44,73 @@ Fictional names, set in `src/procurement-config.js`. The price of an item is its
 - **Cancelling:** the player can cancel until the truck is on its way, for a full refund. A refund (or a supplier cancellation) is booked as a purchase return, like selling stock back (`docs/FINANCE.md`).
 - **Storeroom space:** units on order count against the storeroom. A delivery can't be booked past it, and while a delivery is booked the instant Buy buttons respect it too, so a delivery always fits.
 
-## Auto-ordering (Smart Operations Automation)
+## Daily Auto-Stock
 
-Auto-ordering comes with **Smart Operations Automation** (`docs/AUTOMATION.md`). It replaces that tier's old instant day-close restock. It runs once every game hour at each business automation covers: open businesses only, the chosen branch before Multi-Branch, and nothing while automation is paused.
+Every business can order its own stock for delivery. It is free and available from the start. The player switches it on per business in the **Auto Stock** panel (from Inventory or Deliveries) and sets a **daily stock budget** (default R1,000). The budget is a cap, not a target: auto-stock only buys what the rules ask for. It used to come with Smart Operations Automation; that tier now only services equipment (`docs/AUTOMATION.md`).
 
-Each item has its own settings (Deliveries panel):
+It runs once every game hour at each owned business that is open and switched on (`runAutoOrders`, from `tickProcurement`).
 
-| Setting | Default |
-|---------|---------|
-| Auto-order on or off | on |
-| Minimum | half the item's usual order |
-| Target | two usual orders, at most what the business can hold |
+Each item has its own rules (Auto Stock panel):
+
+| Rule | Default |
+|------|---------|
+| Auto on or off | on |
+| Minimum (reorder point) | half the item's usual order |
+| Target (refill to) | two usual orders, at most what the business can hold |
+| Maximum (never hold more) | what the business can hold |
+| Daily cap for this item | none (R0 = no cap) |
 | Supplier | the item's first supplier |
 | Priority | normal (high, normal, low) |
 
-The rules:
-- An item is ordered when its stock is **at or below its minimum** and nothing for it is already on order.
-- The quantity takes it up to the target, within the free storeroom space.
-- One order is placed per supplier.
-- Each business has a **daily auto-order limit** (default R1,500), and automation's bank **reserve** is never spent.
-- When a limit binds, high-priority items are kept and low-priority ones are trimmed first, and the player is told once that day.
+`fitSetting` keeps 0 ≤ minimum < target ≤ maximum ≤ what the business can hold.
+
+### How a run buys (`planAutoStock`, pure)
+
+1. **Triggers:** an item is due when its stock is **at or below its minimum** and nothing for it is on order. An item already on order is never ordered again, so a rerun, a reload or a new hour can't duplicate an order.
+2. **Riders:** a due item's order also tops up that supplier's other auto items that are above their minimum but below target. Their stock then arrives in the same delivery and pays one fee, not several.
+3. **Order of buying:** due items first, then by priority.
+4. **Money available:** the smaller of what is left of today's budget and the cash above **tonight's running costs** (`townshipDailyCosts`). Auto-stock never spends the money needed for wages and rent.
+5. **Two passes:**
+   - First, every due item is lifted **just above its minimum**, so one product can't use the budget another needs to stay in stock.
+   - Then every line is filled toward its target with what is left, never past the maximum, the free storeroom space or the item's daily cap.
+6. **Fees:** each supplier's fee is reserved with its first line. It is dropped again once the goods reach that supplier's free-delivery amount.
+7. **One order per supplier,** placed through the same `placeOrder` as the player's: paid now, booked as stock bought, and delivered in a window. Nothing arrives before the truck.
+8. **Deferred:** a due item that gets nothing, or stays at or below its minimum, is deferred with a reason. It is tried again the next hour.
+
+| Reason | Meaning |
+|--------|---------|
+| `budget` | Today's budget is used up |
+| `cash` | Not enough cash above tonight's running costs |
+| `daily_cap` | The item's own daily cap is reached |
+| `space` | The storeroom has no room, or stock is at the maximum |
+| `supplier` | The supplier has no delivery free in the next days |
+
+**The day:** spending is recorded per business and per item for the day (`spent[id] = { day, cents, items }`). It starts again from zero each morning. Orders still on their way stay booked.
+
+**Changing the budget:** a change applies to what is left of today (budget minus today's spending). Raising it orders nothing by itself; the next hourly run uses it. Cutting it cancels nothing already booked.
+
+**Notices** (each shown once per day and business; `src/ui-config.js` `procurement.auto`):
+- what was ordered, from whom, for how much and when it arrives;
+- products deferred, and why;
+- the budget reached;
+- a product short for 3 days in a row;
+- after the day close: a gross profit but a net loss;
+- most of the budget spent on a slow seller that holds 5 or more days of stock.
+
+## Auto Stock panel
+
+`src/ui/game-panels/auto-stock-ui.js`, opened from **Auto Stock** in the spaza's Inventory or in any business's Deliveries panel. It shows:
+- the on/off switch and the daily budget (typed in rands);
+- today's spending, what is left, deliveries on their way, all stock bought today (manual too) and the cash auto-stock may use;
+- products deferred today with the reason, and products short for 3 days or more;
+- each product's rules: auto, minimum, target, maximum, daily cap and priority;
+- the auto-stock purchases, booked and delivered.
 
 ## Deliveries panel
 
 Opened from **Deliveries** in the spaza's Inventory or in a Kota's kitchen or barber's services screen. It shows:
-- **Clock and status:** the time now, how deliveries work, and whether auto-ordering is running (or why not).
-- **Daily limit:** the auto-order limit and today's auto spending.
+- **Clock and status:** the time now, how deliveries work, and whether Daily Auto-Stock is on (or why it is paused), with an **Auto Stock** button.
+- **Today's auto-stock:** spending against the daily budget.
 - **Deliveries booked:** supplier, items, goods and fee, status (booked or on the way), arrival time, misses, auto or manual, and **Cancel**.
 - **Each item:** stock against its minimum and target, units on order, supplier and unit price, and a quote for the next order (quantity, goods, fee, arrival) with an **Order** button. **Settings** opens the item's auto-order settings.
 - **Order history:** the last 30 delivered or cancelled orders (with the reason), from the saved orders only.
@@ -103,18 +144,20 @@ Trucks parked at the same business at once queue 3 tiles apart back along the ro
 
 ## Saves
 
-`empire.procurement` (no version bump; older saves load with nothing on order and default settings):
+`empire.procurement` (older saves load with nothing on order and default settings; save version 15 turns on auto-stock where Smart Operations used to order, see `docs/SAVE_SYSTEM.md`):
 
 ```
 { orders: [{ id, businessId, supplierId, lines: [{ itemId, qty, goodsCents }], goodsCents, feeCents, auto,
              placedDay, placedHour, day, window, hour, rolled, status: 'scheduled' | 'on_the_way' }],
   history: [{ id, businessId, supplierId, lines, goodsCents, feeCents, auto, placedDay, day, hour, rolled,
               outcome: 'delivered' | 'cancelled', reason }],
-  settings: { businessId: { itemId: { auto, min, target, supplier, priority } } },
-  limits: { businessId: cents }, spent: { businessId: { day, cents } }, nextId }
+  settings: { businessId: { itemId: { auto, min, target, max, dayCapCents, supplier, priority } } },
+  limits: { businessId: budgetCents }, spent: { businessId: { day, cents, items: { itemId: cents } } },
+  enabled: { businessId: true }, deferred: { businessId: { day, hour, items: [{ itemId, reason, qty, wanted }] } },
+  short: { businessId: { itemId: { day, days } } }, nextId }
 ```
 
-`normaliseProcurement` (`src/procurement-rules.js`) drops orders and settings for businesses no longer owned, unknown suppliers and bad lines, and never reuses an order id.
+`normaliseProcurement` (`src/procurement-rules.js`) drops orders, settings and switches for businesses no longer owned, unknown suppliers and bad lines, and never reuses an order id. Notices already shown are not saved, so a reload can show a day's notice again.
 
 **Time away:** deliveries due while the player was away arrive on return, after the away trading. Their stock was not sold while away, and no auto-orders are placed while away.
 
@@ -123,8 +166,9 @@ Trucks parked at the same business at once queue 3 tiles apart back along the ro
 | File | Role |
 |------|------|
 | `src/procurement-config.js` | Clock, windows, suppliers, which supplier stocks what, defaults |
-| `src/procurement-rules.js` | Pure: clock, `scheduleDelivery`, `rollDelivery`, `deliveryFeeCents`, `landedCosts`, `fitSetting`, `autoOrderQty`, `fitToLimit`, `pendingUnits`, `normaliseProcurement` |
-| `src/procurement.js` | Runtime: `placeOrder`, `quoteOrder`, `cancelDelivery`, `processDeliveries`, `runAutoOrders`, `tickProcurement` (every frame, from `simulation.js`), settings, `getProcurementView` |
+| `src/procurement-rules.js` | Pure: clock, `scheduleDelivery`, `rollDelivery`, `deliveryFeeCents`, `landedCosts`, `fitSetting`, `planAutoStock`, `autoOrderQty`, `fitToLimit`, `pendingUnits`, `normaliseProcurement` |
+| `src/procurement.js` | Runtime: `placeOrder`, `quoteOrder`, `cancelDelivery`, `processDeliveries`, `setAutoStock`, `autoOrderFor`, `runAutoOrders`, `autoStockDayClose`, `tickProcurement` (every frame, from `simulation.js`), settings, `getProcurementView` |
+| `src/ui/game-panels/auto-stock-ui.js` | Auto Stock panel |
 | `src/inventory.js` `receiveStock`, `src/kitchen.js` `receiveIngredients` | Put paid-for stock into the storeroom (also the last step of an instant purchase) |
 | `src/ui/game-panels/deliveries.js` | Deliveries panel |
 | `src/truck-rules.js` | Pure: a truck's timetable (`truckTimes`), when an order is on the way (`onTheWayFrom`), parking slots, position at a moment (`truckPose`, `trucksAt`) |
@@ -132,11 +176,18 @@ Trucks parked at the same business at once queue 3 tiles apart back along the ro
 
 ## Verification
 
-- `node tools/procurement-test.mjs`: clock, scheduling and spill-over, missed windows, fees, landed cost, receiving stock, auto-order sizing, settings, limits and priorities, save cleaning.
+- `node tools/procurement-test.mjs`: clock, scheduling and spill-over, missed windows, fees, landed cost, receiving stock, auto-order sizing, settings, limits and priorities, the auto-stock plan (budget, two passes, priority, cash, daily cap, maximum, storeroom, supplier, riders, free delivery), save cleaning.
+- `node tools/auto-stock-check.mjs [--shot out.png]`: in the live game:
+  - one day's books from the real transactions: takings = units × price, stock down by units sold, cost of sales, gross, running costs, net, and cash moved = takings − running costs − stock bought;
+  - at R1,000, every low product is ordered within the budget, one delivery per supplier, paid and booked once, nothing early, no duplicates;
+  - a small budget buys the high-priority product first; cash, budget used up, a full storeroom and a daily cap all hold and are reported;
+  - the delivery brings what was paid for; the next day starts a new allowance and keeps booked orders; budget changes neither order nor cancel;
+  - a save and reload keeps cash, stock, orders, the switch, the budget, today's spending and the rules, with no duplicate order;
+  - the panel's budget field and switch work, with no console errors.
 - `node tools/automation-check.mjs`: in the live game:
-  - auto-orders are paid and booked at once, but nothing arrives early;
+  - auto-stock orders are paid and booked at once, but nothing arrives early;
   - every delivery arrives inside a window and stocks the shop;
-  - the daily limit, the reserve and pausing all hold;
+  - the daily budget, tonight's running costs and the off switch all hold;
   - a cancelled order is refunded and unbooked;
   - a closed business misses its window and gets the delivery in the next one;
   - booked deliveries survive a save and reload.

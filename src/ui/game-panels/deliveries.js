@@ -11,10 +11,10 @@ import { GAME_UI } from '../../ui-config.js';
 import { getCatalogEntry } from '../../business-registry.js';
 import { supplierDef, clockText } from '../../procurement-rules.js';
 import {
-  getProcurementView, setItemSetting, setSpendLimit, placeOrder, quoteOrder, cancelDelivery, etaText,
+  getProcurementView, setItemSetting, placeOrder, quoteOrder, cancelDelivery, etaText,
 } from '../../procurement.js';
-import { automationState } from '../../automation.js';
 import { fromCents } from '../../inventory.js';
+import { openPanel } from '../sheet.js';
 import { formatMoney } from '../../format.js';
 import { showToast } from '../toast.js';
 import { sfxMoney, sfxError } from '../../sfx.js';
@@ -26,7 +26,6 @@ const S = GAME_UI.strings.procurement;
 const A = GAME_UI.art;
 const money = cents => formatMoney(fromCents(cents), { cents: true });
 const supplierName = id => supplierDef(id)?.name || id;
-const LIMIT_STEP = 10000;
 
 let d = null;
 
@@ -81,16 +80,10 @@ function build() {
   d.auto = el('div', 'mi-note');
   view.append(d.clock, el('div', 'mi-note', S.windowsNote), d.auto);
 
-  const limitRow = el('div', 'mi-row');
-  limitRow.append(el('span', 'mi-row-label', S.limit));
-  d.limit = stepper({
-    min: 0, max: 100, value: Math.round(v.limitCents / LIMIT_STEP),
-    format: n => money(n * LIMIT_STEP),
-    onChange: n => { setSpendLimit(d.id, n * LIMIT_STEP); refresh(); },
-  });
-  limitRow.append(d.limit.root);
   d.spent = el('div', 'mi-note');
-  view.append(limitRow, d.spent);
+  const autoActions = el('div', 'mi-actions');
+  autoActions.append(button(S.auto.open, { variant: 'blue', small: true, iconSrc: A.truck, onClick: () => openPanel('autostock', d.id, { push: true }) }));
+  view.append(d.spent, autoActions);
 
   view.append(section(S.booked));
   d.orders = el('div', 'mi-products');
@@ -198,9 +191,9 @@ function refresh() {
   if (!v.items.length) return;
 
   setText(d.clock, fill(S.now, { day: G.day, time: v.clock }));
-  setText(d.auto, v.autoRunning ? S.autoOn : v.smartOwned ? S.autoPaused : S.autoNeedsTier);
-  setClass(d.auto, 'mi-note-warn', v.smartOwned && !v.autoRunning);
-  setText(d.spent, fill(S.spent, { spent: money(v.spentCents), limit: money(v.limitCents), reserve: money(automationState().reserveCents || 0) }));
+  setText(d.auto, v.autoRunning ? S.autoOn : v.autoOn ? S.autoPaused : S.autoOff);
+  setClass(d.auto, 'mi-note-warn', v.autoOn && !v.autoRunning);
+  setText(d.spent, fill(S.spent, { spent: money(v.spentCents), limit: money(v.limitCents) }));
 
   const ordersKey = v.orders.map(o => `${o.id}:${o.status}:${o.day}:${o.hour}:${o.rolled}`).join('|');
   if (ordersKey !== d.ordersKey) {

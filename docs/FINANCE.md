@@ -35,11 +35,32 @@ With no loans or events, for any period:
     net profit  = takings − cost of goods − running costs
     stock held at the end = stock held at the start + stock bought − cost of goods
 
-`tools/finance-check.mjs` checks all three in the real game.
+`tools/finance-check.mjs` checks all three in the real game, and `tools/auto-stock-check.mjs` checks one spaza day product by product.
+
+**Cash is not profit.** A day that restocks can show cash falling while the books show a profit: the stock bought is still on the shelves and only becomes a cost when it sells. The Manage panel shows both, and the cash flow line explains the difference.
+
+## Per-product books (spaza)
+
+Each product in `G.business.products` keeps lifetime totals since it was first stocked (`PRODUCT_BOOK_FIELDS` in `src/inventory.js`):
+
+| Field | Added by |
+|-------|----------|
+| `boughtUnits` | `receiveStock` (instant buy and delivery) |
+| `revenueCents`, `cogsCents` | `sellBasket`: price × units, and units × average unit cost |
+| `wasteUnits`, `wasteCents` | `spoilLedger`: expired units at their cost |
+
+Across all products, `revenueCents` adds up to the ledger's takings, and `cogsCents` plus `wasteCents` to its cost of goods (the ledger books waste inside cost of goods). `productBooks()` (`src/business.js`) gives, for one product: price, wholesale and average unit cost (delivery fees included), profit and margin per unit, whether each sale loses money, units bought, sold and held, takings, cost of goods, gross profit, and waste.
+
+Saves from before version 15 start these totals at zero; nothing else changes.
+
+**Where the player sees it:**
+- **Inventory:** each row shows the price, profit each, margin and units sold. A price at or below cost is shown as a warning. The order sheet adds unit cost, profit per unit, units sold, takings, gross profit and expired units.
+- **Manage:** the three products earning the most gross profit, and any product with a margin under 20% or selling at a loss.
 
 ## Dashboard (Businesses → Manage)
 
-- **Money today:** takings, stock bought, capital spent, running costs due at close, shared cash.
+- **Money today:** takings, stock bought, capital spent, running costs due at close, shared cash, and **cash flow today** (takings − stock bought − capital − maintenance), with a note that stock bought is not a cost until sold.
+- **Products** (spaza): top three by gross profit, and thin or loss-making margins.
 - **Profit and loss today:** takings, cost of goods, gross profit, wages, rent, utilities, upkeep (today's rate, charged at close), net, sales, customers lost, food wasted.
 - **Yesterday:** takings, cost of goods, running costs, net profit, sales.
 - **Last 30 days:** a bar per closed day (profit up, loss down); trend chip (improving / steady / falling: the average net of the last 7 days against the 7 before, or against the day before with fewer days; within 10 % or R1 is steady, `FINANCE.trendDays`, `FINANCE.flatTrendShare`); net profit over the last 7 days, profitable days, best and worst day, takings, running costs, stock bought and capital over the period.
@@ -143,6 +164,7 @@ Runtime wiring for service businesses (barber, hair salon, car wash) and the shi
 - `node tools/spoilage-test.mjs` (8 tests): FIFO batch merging and consumption, aging and expiry, spaza and Kota spoilage booking to `wasteCents`/`cogsCents` and stock reconciliation, non-perishables, v9 → v11 migration and clamping.
 - `node tools/payroll-test.mjs` (6 tests): low-cash warning threshold (< 2 days), `unpaidSlowFactor`, full payroll settlement, unpaid wages (0 booked, mood drop), quitting after 3 consecutive unpaid days, v10 → v11 migration.
 - `node tools/distress-test.mjs` (13 tests): everything paid with enough cash; bills paid as far as cash goes with the rest owed and cash never below zero; earlier arrears collected first and booked when paid; negative cash treated as none; `payLines` order; landlord closure after 3 closes with warnings first; bankruptcy only with nothing trading; loan offer cap; fixed-fee terms; instalments; a missed instalment's late fee; early repayment; v13 → v14 migration.
+- `node tools/spaza-audit.mjs [--days 8] [--mode instant|deliveries|auto] [--level 1] [--staff shop_assistant,...] [--budget 1000]` (headless Chrome): prints each closed spaza day's real books and the cash moved against them, under one buying style (`docs/balance.md`).
 - `node tools/distress-check.mjs [--shot out.png]` (headless Chrome): cash never goes negative; arrears warnings each day; landlord closure on the third close; reopening blocked until paid; paying clears and reopens; arrears paid are booked that day; borrowing, instalment collection and a missed instalment with a late fee; arrears and loan survive a save and reload; bankruptcy exactly when the countdown reaches 7; no console errors.
 - `node tools/resale-test.mjs` (6 tests): stock and equipment resale amounts, storeroom before shelf and never more than held, the purchase-return booking, stock held = bought − cost of goods after selling back, equipment as a capital return.
 - `node tools/resale-check.mjs [--shot out.png]` (headless Chrome, Kota takeaway): only non-perishables listed; cash rises by exactly the amount shown; stock and capital booked as returns and stock held still reconciles; selling equipment from an open business closes it and it reopens only once bought again; the Manage panel shows the sold item, the reopen reason and the Sell buttons; the stock dialog lists every item, shows the total first and keeps an item tapped out; a save and reload keeps it all; no console errors.

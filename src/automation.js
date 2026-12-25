@@ -6,8 +6,8 @@
 // the empire. runAutomation() runs once after every day close and only uses
 // the normal hire and service actions, so workstation capacity,
 // equipment, premises level and cash checks all still apply on top of the
-// player's daily limit and reserve (docs/AUTOMATION.md). Smart Operations'
-// stock reordering is supplier deliveries, run hourly by procurement.js.
+// player's daily limit and reserve (docs/AUTOMATION.md). Stock reordering
+// is Daily Auto-Stock in procurement.js, switched on per business.
 
 import { G } from './game.js';
 import { AUTOMATION } from './business-config.js';

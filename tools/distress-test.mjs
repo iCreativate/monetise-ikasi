@@ -148,7 +148,7 @@ test('repaying early costs no more than what is owed', () => {
 });
 
 test('save v14: arrears and loan are cleaned; office debt becomes a township loan', () => {
-  assert.equal(SAVE_VERSION, 14);
+  assert.equal(SAVE_VERSION, 15);
   const d = migrate({ debt: 3000, day: 12, empire: { businesses: {}, log: [] }, staff: [] }, 13);
   assert.equal(d.debt, 0);
   assert.equal(d.empire.loan.principalCents, 300000);

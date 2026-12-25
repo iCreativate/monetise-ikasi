@@ -14,8 +14,13 @@ const isInt = x => Number.isInteger(x);
 const ORDER_STATUSES = ['scheduled', 'on_the_way'];
 const OUTCOMES = ['delivered', 'cancelled'];
 
+// enabled: { businessId: true } where Daily Auto-Stock is on. limits: each
+// business's daily auto-stock budget. spent: { businessId: { day, cents,
+// items: { itemId: cents } } }, so a new day starts a fresh allowance.
+// deferred: the last run's needs that could not be ordered. short: per
+// item, how many days running it could not be restocked.
 export function emptyProcurement() {
-  return { orders: [], history: [], settings: {}, limits: {}, spent: {}, nextId: 1 };
+  return { orders: [], history: [], settings: {}, limits: {}, spent: {}, enabled: {}, deferred: {}, short: {}, nextId: 1 };
 }
 
 // ─── Clock ─────────────────────────────────────────────────
@@ -106,25 +111,31 @@ export function landedCosts(lines, feeCents) {
 // ─── Auto-ordering ─────────────────────────────────────────
 
 // item: { reorderQty, cap } where cap is the most the business can hold.
-// By default an item is reordered at half its usual order, up to two orders.
+// By default an item is reordered at half its usual order, up to two
+// orders; max is the most auto-stock will ever hold (cap by default);
+// dayCapCents 0 means no per-item daily spending cap.
 export function defaultSetting(item) {
   const cap = Math.max(1, item.cap);
   const min = Math.max(0, Math.min(cap - 1, Math.ceil(item.reorderQty / 2)));
-  return { auto: true, min, target: Math.min(cap, Math.max(min + 1, item.reorderQty * 2)), supplier: null, priority: 'normal' };
+  const target = Math.min(cap, Math.max(min + 1, item.reorderQty * 2));
+  return { auto: true, min, target, max: cap, dayCapCents: 0, supplier: null, priority: 'normal' };
 }
 
-// The saved setting fitted to the item: 0 <= min < target <= cap, and a
-// supplier that stocks the item.
+// The saved setting fitted to the item: 0 <= min < target <= max <= cap,
+// and a supplier that stocks the item.
 export function fitSetting(saved, item, suppliers) {
   const base = defaultSetting(item);
   if (!isObj(saved)) return { ...base, supplier: suppliers[0] || null };
   const cap = Math.max(1, item.cap);
-  const target = isInt(saved.target) ? Math.max(1, Math.min(cap, saved.target)) : base.target;
+  const max = isInt(saved.max) ? Math.max(1, Math.min(cap, saved.max)) : cap;
+  const target = isInt(saved.target) ? Math.max(1, Math.min(max, saved.target)) : Math.min(max, base.target);
   const min = isInt(saved.min) ? Math.max(0, Math.min(target - 1, saved.min)) : Math.min(base.min, target - 1);
   return {
     auto: typeof saved.auto === 'boolean' ? saved.auto : base.auto,
     min,
     target,
+    max,
+    dayCapCents: Number.isFinite(saved.dayCapCents) && saved.dayCapCents > 0 ? Math.round(saved.dayCapCents) : 0,
     supplier: suppliers.includes(saved.supplier) ? saved.supplier : suppliers[0] || null,
     priority: P.priorities.includes(saved.priority) ? saved.priority : base.priority,
   };
@@ -156,6 +167,99 @@ export function fitToLimit(lines, supplier, limitCents) {
     goods += qty * l.unitCents;
   }
   return { lines: out, goodsCents: goods, feeCents: out.length ? deliveryFeeCents(supplier, goods) : 0, trimmed };
+}
+
+// ─── Daily Auto-Stock plan ─────────────────────────────────
+
+const rankOf = p => Math.max(0, P.priorities.indexOf(p));
+
+// Units auto-stock wants for an item now (pending is already 0 when asked):
+// up to its target, never past its maximum or the storeroom space.
+function wantedQty(item, s) {
+  return Math.max(0, Math.min(s.target - item.held, s.max - item.held, item.space));
+}
+
+// One business's auto-stock run. An item at or below its minimum with
+// nothing on order triggers an order from its supplier; that order also
+// tops up the supplier's other auto items below their target, so stock
+// arrives in one delivery instead of several that each pay a fee.
+// Triggered items go first, then by priority. Within what is left of the
+// budget and the cash available, every triggered item is first lifted just
+// above its minimum, then all lines are filled toward their target; the
+// supplier's fee is reserved with its first line (dropped again when the
+// goods reach free delivery).
+//   items: [{ id, held, pending, space, unitCents, setting }]
+//   ctx: { budgetLeftCents, cashLeftCents, spentByItem: { id: cents },
+//          supplier(id) -> def, available(supplierId) -> bool }
+// Returns { orders: [{ supplierId, lines: [{ itemId, qty, goodsCents }],
+// goodsCents, feeCents }], deferred: [{ itemId, reason, qty, wanted }] }.
+// reason: budget | cash | daily_cap | space | supplier
+export function planAutoStock(items, ctx) {
+  const deferred = [];
+  const lines = [];
+  const triggered = new Set();
+  for (const item of items) {
+    const s = item.setting;
+    if (!s?.auto || item.pending > 0 || !s.supplier || item.held > s.min) continue;
+    if (!ctx.available(s.supplier)) { deferred.push({ itemId: item.id, reason: 'supplier', qty: 0, wanted: s.target - item.held }); continue; }
+    if (item.space < 1 || s.max <= item.held) { deferred.push({ itemId: item.id, reason: 'space', qty: 0, wanted: s.target - item.held }); continue; }
+    triggered.add(s.supplier);
+    lines.push({ item, trigger: true });
+  }
+  for (const item of items) {
+    const s = item.setting;
+    if (!s?.auto || item.pending > 0 || !triggered.has(s.supplier) || item.held <= s.min || item.held >= s.target) continue;
+    lines.push({ item, trigger: false });
+  }
+  lines.sort((a, b) => (b.trigger - a.trigger) || (rankOf(a.item.setting.priority) - rankOf(b.item.setting.priority)));
+
+  const budgetLeft = Math.max(0, ctx.budgetLeftCents);
+  const cashLeft = Math.max(0, ctx.cashLeftCents);
+  let room = Math.min(budgetLeft, cashLeft);
+  const bySupplier = {};
+  const got = new Map();
+  const capped = new Set();
+  // Adds up to `units` more of an item, within what is left and its cap.
+  const allot = (item, units) => {
+    const s = item.setting;
+    const sup = ctx.supplier(s.supplier);
+    if (units <= 0 || !sup || item.unitCents <= 0) return;
+    const has = got.get(item.id) || 0;
+    const feeNeeded = bySupplier[s.supplier] ? 0 : sup.feeCents;
+    let qty = Math.min(units, Math.floor((room - feeNeeded) / item.unitCents));
+    if (s.dayCapCents > 0) {
+      const capLeft = s.dayCapCents - (ctx.spentByItem?.[item.id] || 0) - has * item.unitCents;
+      const byCap = Math.floor(Math.max(0, capLeft) / item.unitCents);
+      if (byCap < qty) { qty = byCap; capped.add(item.id); }
+    }
+    if (qty <= 0) return;
+    const o = bySupplier[s.supplier] || (bySupplier[s.supplier] = { supplierId: s.supplier, lines: [], goodsCents: 0, feeCents: 0 });
+    o.goodsCents += qty * item.unitCents;
+    room -= qty * item.unitCents + feeNeeded;
+    got.set(item.id, has + qty);
+  };
+  // Every low item is lifted just above its minimum before any is filled
+  // to target, so one product cannot use the budget another needs.
+  for (const { item, trigger } of lines) {
+    if (trigger) allot(item, Math.min(wantedQty(item, item.setting), item.setting.min + 1 - item.held));
+  }
+  for (const { item } of lines) allot(item, wantedQty(item, item.setting) - (got.get(item.id) || 0));
+
+  const reason = budgetLeft <= cashLeft ? 'budget' : 'cash';
+  for (const { item, trigger } of lines) {
+    const qty = got.get(item.id) || 0;
+    const wanted = wantedQty(item, item.setting);
+    if (trigger && qty < wanted && (qty === 0 || capped.has(item.id) || item.held + qty <= item.setting.min)) {
+      deferred.push({ itemId: item.id, reason: capped.has(item.id) ? 'daily_cap' : reason, qty, wanted });
+    }
+  }
+  const orders = Object.values(bySupplier).map(o => {
+    const sup = ctx.supplier(o.supplierId);
+    const own = lines.filter(l => l.item.setting.supplier === o.supplierId && got.get(l.item.id) > 0);
+    const out = own.map(({ item }) => ({ itemId: item.id, qty: got.get(item.id), goodsCents: got.get(item.id) * item.unitCents }));
+    return { supplierId: o.supplierId, lines: out, goodsCents: o.goodsCents, feeCents: deliveryFeeCents(sup, o.goodsCents) };
+  });
+  return { orders, deferred };
 }
 
 // ─── Orders ────────────────────────────────────────────────
@@ -227,7 +331,8 @@ function cleanHistory(h, businesses) {
   };
 }
 
-const SETTING_KEYS = ['auto', 'min', 'target', 'supplier', 'priority'];
+const SETTING_KEYS = ['auto', 'min', 'target', 'max', 'dayCapCents', 'supplier', 'priority'];
+const DEFER_REASONS = ['budget', 'cash', 'daily_cap', 'space', 'supplier'];
 
 // Orders and settings only for owned businesses; unknown suppliers dropped.
 export function normaliseProcurement(raw, businesses = {}) {
@@ -251,8 +356,29 @@ export function normaliseProcurement(raw, businesses = {}) {
   for (const [id, c] of Object.entries(isObj(raw.limits) ? raw.limits : {})) if (businesses[id] && Number.isFinite(c)) limits[id] = cents(c);
   const spent = {};
   for (const [id, s] of Object.entries(isObj(raw.spent) ? raw.spent : {})) {
-    if (businesses[id] && isObj(s) && posInt(s.day)) spent[id] = { day: s.day, cents: cents(s.cents) };
+    if (!businesses[id] || !isObj(s) || !posInt(s.day)) continue;
+    const items = {};
+    for (const [itemId, c] of Object.entries(isObj(s.items) ? s.items : {})) if (Number.isFinite(c) && c > 0) items[itemId] = cents(c);
+    spent[id] = { day: s.day, cents: cents(s.cents), items };
+  }
+  const enabled = {};
+  for (const [id, on] of Object.entries(isObj(raw.enabled) ? raw.enabled : {})) if (businesses[id] && on === true) enabled[id] = true;
+  const deferred = {};
+  for (const [id, d] of Object.entries(isObj(raw.deferred) ? raw.deferred : {})) {
+    if (!businesses[id] || !isObj(d) || !posInt(d.day)) continue;
+    const list = (Array.isArray(d.items) ? d.items : [])
+      .filter(x => isObj(x) && typeof x.itemId === 'string' && DEFER_REASONS.includes(x.reason))
+      .map(x => ({ itemId: x.itemId, reason: x.reason, qty: isInt(x.qty) && x.qty > 0 ? x.qty : 0, wanted: isInt(x.wanted) && x.wanted > 0 ? x.wanted : 0 }));
+    deferred[id] = { day: d.day, hour: Number.isFinite(d.hour) ? d.hour : P.clock.openHour, items: list };
+  }
+  const short = {};
+  for (const [id, items] of Object.entries(isObj(raw.short) ? raw.short : {})) {
+    if (!businesses[id] || !isObj(items)) continue;
+    short[id] = {};
+    for (const [itemId, s] of Object.entries(items)) {
+      if (isObj(s) && posInt(s.day) && posInt(s.days)) short[id][itemId] = { day: s.day, days: s.days };
+    }
   }
   const maxId = Math.max(0, ...orders.map(o => o.id), ...history.map(h => h.id));
-  return { orders, history, settings, limits, spent, nextId: Math.max(maxId + 1, posInt(raw.nextId) || 1) };
+  return { orders, history, settings, limits, spent, enabled, deferred, short, nextId: Math.max(maxId + 1, posInt(raw.nextId) || 1) };
 }

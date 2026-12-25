@@ -683,7 +683,7 @@ export const AUTOMATION = {
     },
     {
       id: 'smart_operations', title: 'Smart Operations Automation', cost: 12000, requires: { level: 4 },
-      text: 'Orders stock and supplies for delivery when they fall to your minimum, and services equipment before it breaks.',
+      text: 'Services equipment before it breaks. (Stock ordering is Daily Auto-Stock, free for every business in Auto Stock.)',
     },
     {
       id: 'advanced_business', title: 'Advanced Business Automation', cost: 35000, requires: { level: 6 },

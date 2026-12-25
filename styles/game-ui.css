@@ -497,6 +497,13 @@ body.mi-sheet-open .mi-nav {
   background: var(--mi-pill); color: #fff; border-radius: 0.5em; padding: 0.15em 0.3em;
 }
 
+/* A rand amount typed in (Auto Stock daily budget). */
+.mi-money-input {
+  width: 6.5em; font: inherit; font-weight: 900; font-size: 1.1em; text-align: right; font-variant-numeric: tabular-nums;
+  background: #fff; color: var(--mi-ink, #3a2a1a); border: 0.14em solid var(--mi-line); border-radius: 0.5em; padding: 0.2em 0.4em;
+}
+.mi-money-field { display: flex; align-items: center; gap: 0.3em; font-weight: 900; }
+
 /* Price the player sets for one item (price-control.js). */
 .mi-price {
   display: flex; flex-direction: column; gap: 0.4em; padding: 0.6em 0.65em;
