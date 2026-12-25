@@ -6,6 +6,7 @@ import { getCtx, toScreen, getZoom } from '../engine.js';
 import { drawBox } from './primitives.js';
 import { G } from '../game.js';
 import { getRoomInstances } from '../map.js';
+import { isPropType, drawPropSprite, getPropFallback } from './props.js';
 
 function getMonitorAnchor(f, cx, cy, z) {
   // If a monitor is near a desk, anchor it to the desk top plane.
@@ -73,7 +74,10 @@ export function drawFurniture(f) {
     ctx.fillText('⚙', cx, cy - 40*z);
   }
 
-  switch (f.type) {
+  let kind = f.type;
+  if (isPropType(kind)) kind = drawPropSprite(f, z) ? null : getPropFallback(kind);
+
+  switch (kind) {
     case 'desk':
       drawBox(cx, cy, 50*z, 24*z, 14*z, '#8B7355', '#6B5335', '#7B6345');
       break;

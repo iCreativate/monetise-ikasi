@@ -2,7 +2,7 @@
 //  BUSINESS TYCOON — Render Orchestrator (depth sorting, frame)
 // ═══════════════════════════════════════════════════════════════
 
-import { getCtx, getSize, getZoom, toScreen, toTile, getMouse } from '../engine.js';
+import { getCtx, getSize, getZoom, toScreen, toTile, getMouse, isHoverPointer } from '../engine.js';
 import { getCanvas } from '../engine.js';
 import { getRoomInstances } from '../map.js';
 import { getAllExpansions, isExpansionAvailable, isExpansionPurchased } from '../floorplan.js';
@@ -10,12 +10,20 @@ import { G } from '../game.js';
 import { COMPANY_TYPES, GROWTH_MODELS } from '../config.js';
 import { calculateValuation, calculateMRR } from '../economy.js';
 import { getCeoNetWorth } from '../events.js';
+import { isBusinessActive, getBusinessDef } from '../business.js';
+import { GAME_UI } from '../ui-config.js';
+import { totalArrearsCents, getLoan } from '../distress.js';
+import { formatMoney } from '../format.js';
 import { drawFloor, drawBuildGrid, drawExpansionZones } from './floor.js';
 import { drawBackWalls, drawFrontWalls, drawWallShadows } from './walls.js';
 import { drawFurniture } from './furniture.js';
-import { drawAgent, drawVisitor, hoveredAgent, setHoveredAgent } from './agents.js';
+import { drawAgent, drawVisitor, drawSceneSpeech, hoveredAgent, setHoveredAgent } from './agents.js';
 import { drawRoomActivity, drawParticles, drawEntrance, drawConstruction } from './effects.js';
 import { drawBuildGhost } from '../build-mode.js';
+import { drawWorldGround, drawWorldPlots, pushWorldRenderables, drawWorldItem, drawWorldBadges, worldHitTest } from './world.js';
+import { collectScenes, claimPerson, drawScene } from './scene.js';
+import { pushTruckRenderables, drawTruck } from './trucks.js';
+import { isHiddenRoom, isHiddenAgent } from '../world.js';
 
 let gameOverOverlayShown = false;
 
@@ -26,6 +34,7 @@ export function updateHover() {
   let foundFurniture = null;
 
   for (const agent of G.agents) {
+    if (isHiddenAgent(agent)) continue;
     const s = toScreen(agent.x, agent.y);
     const dx = mouseX - s.x, dy = mouseY - (s.y - 10 * zoom);
     if (Math.abs(dx) < 14 * zoom && Math.abs(dy) < 20 * zoom) {
@@ -37,6 +46,7 @@ export function updateHover() {
   // Check interactive furniture hover
   if (!found) {
     for (const room of getRoomInstances()) {
+      if (isHiddenRoom(room)) continue;
       for (const f of room.furnitureList) {
         if (!f.interactive) continue;
         const s = toScreen(f.x, f.y);
@@ -63,10 +73,15 @@ export function updateHover() {
     }
   }
 
+  // Township buildings, plots and landmarks
+  const hoveredWorld = (!found && !foundFurniture && !hoveredExpansion && !G.buildMode && isHoverPointer())
+    ? worldHitTest(mouseX, mouseY) : null;
+
   setHoveredAgent(found);
   G._hoveredFurniture = foundFurniture;
   G._hoveredExpansion = hoveredExpansion;
-  getCanvas().classList.toggle('pointer', !!found || !!foundFurniture || !!hoveredExpansion || G.buildMode);
+  G._hoveredWorld = hoveredWorld;
+  getCanvas().classList.toggle('pointer', !!found || !!foundFurniture || !!hoveredExpansion || !!hoveredWorld || G.buildMode);
 }
 
 export function render() {
@@ -82,8 +97,10 @@ export function render() {
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
 
-  // Floor tiles + expansion zones + build grid overlay
+  // Township ground, floor tiles, plots + expansion zones + build grid overlay
+  drawWorldGround();
   drawFloor();
+  drawWorldPlots();
   drawExpansionZones();
   drawBuildGrid();
 
@@ -93,25 +110,35 @@ export function render() {
   // Back walls (behind furniture/agents — NW-facing, full height)
   drawBackWalls();
 
-  // Depth-sorted renderables (furniture + agents)
+  // Depth-sorted renderables (furniture + agents). A scene room (cut-away
+  // building art) is one renderable that draws the people inside it.
   const renderables = [];
+  const scenes = collectScenes();
   for (const room of getRoomInstances()) {
+    if (isHiddenRoom(room)) continue;
     for (const f of room.furnitureList) {
       renderables.push({ type: 'f', data: f, depth: f.x + f.y, y: f.y });
     }
   }
   for (const agent of G.agents) {
+    if (isHiddenAgent(agent) || claimPerson(scenes, 'a', agent)) continue;
     renderables.push({ type: 'a', data: agent, depth: agent.x + agent.y, y: agent.y });
   }
   for (const v of G.visitors) {
-    if (v.state !== 'gone') {
+    if (v.state !== 'gone' && !claimPerson(scenes, 'v', v)) {
       renderables.push({ type: 'v', data: v, depth: v.x + v.y, y: v.y });
     }
   }
+  for (const sc of scenes) renderables.push({ type: 's', data: sc, depth: sc.depth, y: sc.room.y + sc.room.h });
+  pushWorldRenderables(renderables);
+  pushTruckRenderables(renderables);
   renderables.sort((a, b) => a.depth - b.depth || a.y - b.y);
 
   for (const r of renderables) {
     if (r.type === 'f') drawFurniture(r.data);
+    else if (r.type === 'w') drawWorldItem(r.data);
+    else if (r.type === 't') drawTruck(r.data);
+    else if (r.type === 's') drawScene(r.data, drawPerson, p => drawSceneSpeech(p.type, p.data));
     else if (r.type === 'v') drawVisitor(r.data);
     else drawAgent(r.data);
   }
@@ -124,6 +151,7 @@ export function render() {
   drawRoomActivity();
   drawParticles();
   drawEntrance();
+  drawWorldBadges();
   drawBuildGhost();
 
   // Expansion hover tooltip
@@ -135,6 +163,11 @@ export function render() {
   if (G.gameOver) {
     drawGameOverOverlay(ctx, W, H);
   }
+}
+
+function drawPerson(p) {
+  if (p.type === 'v') drawVisitor(p.data);
+  else drawAgent(p.data);
 }
 
 function drawExpansionTooltip(ctx) {
@@ -186,6 +219,7 @@ function showGameOverOverlay() {
   if (existing) existing.remove();
 
   const isWin = G.gameWon;
+  const spaza = !isWin && isBusinessActive() ? getSpazaBankruptView() : null;
   const companyDef = COMPANY_TYPES[G.companyType] || { name: 'Company', icon: '🏢' };
   const growthModel = GROWTH_MODELS[G.companyType] || { model: 'linear', label: 'Linear' };
   const valuation = calculateValuation();
@@ -347,7 +381,7 @@ function showGameOverOverlay() {
         ${isWin ? 'YOU WIN!' : 'BANKRUPT'}
       </h2>
       <p class="go-subtitle">
-        ${companyDef.icon} ${companyDef.name} · ${growthModel.label} · ${G.week} weeks
+        ${spaza ? spaza.subtitle : `${companyDef.icon} ${companyDef.name} · ${growthModel.label} · ${G.week} weeks`}
       </p>
 
       ${isWin ? `
@@ -407,23 +441,20 @@ function showGameOverOverlay() {
 
       <!-- Stats -->
       <div class="go-stats">
+        ${(spaza ? spaza.stats : [
+          [G.day, 'Days'],
+          [G.completedLog.length, 'Projects'],
+          [G.agents.length, 'Team Size'],
+        ]).map(([val, lbl]) => `
         <div class="go-stat">
-          <div class="go-stat-val">${G.day}</div>
-          <div class="go-stat-lbl">Days</div>
-        </div>
-        <div class="go-stat">
-          <div class="go-stat-val">${G.completedLog.length}</div>
-          <div class="go-stat-lbl">Projects</div>
-        </div>
-        <div class="go-stat">
-          <div class="go-stat-val">${G.agents.length}</div>
-          <div class="go-stat-lbl">Team Size</div>
-        </div>
+          <div class="go-stat-val">${val}</div>
+          <div class="go-stat-lbl">${lbl}</div>
+        </div>`).join('')}
       </div>
 
       <!-- Lesson -->
       <div class="go-lesson">
-        ${isWin ? getValuationLesson(growthModel.model, ceoStake, roiMultiple) : getBankruptLesson()}
+        ${isWin ? getValuationLesson(growthModel.model, ceoStake, roiMultiple) : spaza ? spaza.lesson : getBankruptLesson()}
       </div>
 
       ${isWin ? `<button class="go-restart" id="keep-playing-btn" style="background:linear-gradient(135deg,#2a6b3a,#1a4a2a);margin-bottom:8px">Keep Playing</button>` : ''}
@@ -469,6 +500,32 @@ function getValuationLesson(model, ceoStake, roiMultiple) {
     tips.push(`<strong>${roiMultiple}x return</strong> from $10k starting capital — that\'s venture-grade performance.`);
   }
   return tips.join(' ');
+}
+
+// The office summary counts projects and team size; a spaza run is judged on
+// its shop ledger instead.
+function getSpazaBankruptView() {
+  const S = GAME_UI.strings.bankrupt;
+  const def = getBusinessDef();
+  const life = G.business?.lifetime || {};
+  const lost = (life.failedSales || 0) + (life.lostSales || 0);
+  const tips = [S.lessonIntro];
+  if (totalArrearsCents() > 0) tips.push(S.lessonArrears.replace('{amount}', formatMoney(totalArrearsCents() / 100)));
+  if (getLoan()) tips.push(S.lessonLoan);
+  if (lost > (life.sales || 0)) tips.push(S.lessonEmpty.replace('{lost}', lost));
+  else tips.push(S.lessonCosts);
+  return {
+    subtitle: S.subtitle
+      .replace('{icon}', '🏪')
+      .replace('{name}', def?.name || '')
+      .replace('{weeks}', G.week),
+    stats: [
+      [G.day, S.days],
+      [life.sales || 0, S.served],
+      [G.agents.length, S.staff],
+    ],
+    lesson: tips.join(' '),
+  };
 }
 
 function getBankruptLesson() {

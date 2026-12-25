@@ -10,6 +10,7 @@ import { Project } from '../project.js';
 import { rollCandidatesForRole, getCandidatesForRole } from '../recruitment.js';
 import { startTeamBuilding } from '../simulation.js';
 import { showToast } from './toast.js';
+import { formatMoney } from '../format.js';
 
 function getNoProjectsDiagnosis() {
   if (G.agents.length === 0) {
@@ -190,7 +191,7 @@ export function updateAgentPanel() {
       const currentSalary = a.salary ?? AGENT_SALARY[a.roleKey] ?? 70;
       const daysLeft = Math.max(0, a.raiseDeadline - G.day);
       if (raiseInfo) {
-        raiseInfo.textContent = `Current: $${currentSalary}/day → Wants: $${a.expectedSalary}/day (${daysLeft} days left)`;
+        raiseInfo.textContent = `Current: ${formatMoney(currentSalary)}/day → Wants: ${formatMoney(a.expectedSalary)}/day (${daysLeft} days left)`;
       }
       // Bind raise buttons (only once per render)
       const giveBtn = document.getElementById('ap-raise-give');
@@ -201,7 +202,7 @@ export function updateAgentPanel() {
           if (!G.selectedAgent || !G.selectedAgent.wantsRaise) return;
           const ag = G.selectedAgent;
           ag.giveRaise();
-          showToast(`💰 ${ag.name} got a raise to $${ag.salary}/day`);
+          showToast(`💰 ${ag.name} got a raise to ${formatMoney(ag.salary)}/day`);
           updateAgentPanel();
         });
       }
@@ -302,7 +303,7 @@ export function updateUI() {
   // HUD stats
   const moneyEl = document.getElementById('hud-money');
   const prevMoney = moneyEl.dataset.prev ? parseInt(moneyEl.dataset.prev) : G.money;
-  moneyEl.textContent = '$' + G.money.toLocaleString();
+  moneyEl.textContent = formatMoney(G.money, { cents: true });
   moneyEl.style.color = G.money < 0 ? '#e05050' : G.money < 500 ? '#e0a030' : '';
   if (G.money > prevMoney + 50) {
     moneyEl.classList.remove('flash-green');
@@ -310,7 +311,7 @@ export function updateUI() {
     moneyEl.classList.add('flash-green');
   }
   moneyEl.dataset.prev = G.money;
-  document.getElementById('hud-revenue').textContent = '$' + G.totalRevenue.toLocaleString();
+  document.getElementById('hud-revenue').textContent = formatMoney(G.totalRevenue, { cents: true });
   document.getElementById('hud-day').textContent = `D${G.day}`;
   document.getElementById('hud-rep').textContent = Math.round(G.reputation);
 
@@ -333,7 +334,7 @@ export function updateUI() {
   if (debtStat) {
     if (G.debt > 0) {
       debtStat.style.display = '';
-      document.getElementById('hud-debt').textContent = '$' + G.debt.toLocaleString();
+      document.getElementById('hud-debt').textContent = formatMoney(G.debt);
     } else {
       debtStat.style.display = 'none';
     }
@@ -434,7 +435,7 @@ export function updateUI() {
         <span>${r.type.icon} <strong>${r.type.name}</strong>
           <span style="color:var(--text-dim);font-size:11px"> · ${agentCount} agent${agentCount!==1?'s':''}</span>
         </span>
-        ${officeRev > 0 ? `<span style="font-size:11px;font-weight:700;color:var(--success);font-variant-numeric:tabular-nums">$${Math.round(officeRev).toLocaleString()}</span>` : ''}
+        ${officeRev > 0 ? `<span style="font-size:11px;font-weight:700;color:var(--success);font-variant-numeric:tabular-nums">${formatMoney(Math.round(officeRev))}</span>` : ''}
       </div>
       ${guide ? `<div style="font-size:10px;color:var(--text-faint);margin-top:2px">${guide.role} · ${guide.impact}</div>` : ''}
       ${active ? `<div style="color:${active.template.color};font-size:11px;margin-top:2px">● ${active.name}</div>` : ''}
@@ -487,7 +488,7 @@ export function updateUI() {
       catBreakdownHtml += `
         <div style="display:flex;justify-content:space-between;padding:2px 0;font-size:11px">
           <span style="color:var(--text-dim)">${cat.icon} ${cat.label}</span>
-          <span style="color:var(--text-dim)">$${Math.round(catCosts[catKey]).toLocaleString()}/day</span>
+          <span style="color:var(--text-dim)">${formatMoney(Math.round(catCosts[catKey]))}/day</span>
         </div>`;
     }
 
@@ -497,20 +498,20 @@ export function updateUI() {
         <div style="display:flex;justify-content:space-between;align-items:baseline;padding:4px 0">
           <span style="color:var(--text-dim)">Revenue</span>
           <span style="color:var(--success);font-weight:700;font-size:14px;font-variant-numeric:tabular-nums">
-            $${Math.round(rev).toLocaleString()}
+            ${formatMoney(Math.round(rev))}
           </span>
         </div>
         <div style="display:flex;justify-content:space-between;align-items:baseline;padding:4px 0">
           <span style="color:var(--text-dim)">Costs</span>
           <span style="color:#e05050;font-weight:600;font-variant-numeric:tabular-nums">
-            -$${Math.round(costs).toLocaleString()}
+            -${formatMoney(Math.round(costs))}
           </span>
         </div>
         ${catBreakdownHtml ? `<div style="padding:4px 0 2px 8px;border-left:2px solid var(--border)">${catBreakdownHtml}</div>` : ''}
         <div style="display:flex;justify-content:space-between;align-items:baseline;padding:6px 0;border-top:1px solid var(--border);margin-top:6px">
           <span style="font-weight:700;font-size:13px">Net Profit</span>
           <span style="color:${profit >= 0 ? 'var(--success)' : '#e05050'};font-weight:800;font-size:15px;font-variant-numeric:tabular-nums">
-            ${profit >= 0 ? '+' : ''}$${Math.round(profit).toLocaleString()}<span style="font-size:11px;font-weight:500;opacity:0.7">/day</span>
+            ${profit >= 0 ? '+' : ''}${formatMoney(Math.round(profit))}<span style="font-size:11px;font-weight:500;opacity:0.7">/day</span>
           </span>
         </div>
         <div style="display:flex;gap:12px;padding:6px 0;color:var(--text-faint);font-size:11px;justify-content:flex-end">
@@ -521,11 +522,11 @@ export function updateUI() {
         <div style="border-top:1px solid rgba(224,80,80,0.2);margin-top:4px;padding-top:6px">
           <div style="display:flex;justify-content:space-between;align-items:baseline;padding:3px 0">
             <span style="color:#e05050;font-weight:600">🏦 Debt</span>
-            <span style="color:#e05050;font-weight:800;font-size:14px;font-variant-numeric:tabular-nums">$${G.debt.toLocaleString()}</span>
+            <span style="color:#e05050;font-weight:800;font-size:14px;font-variant-numeric:tabular-nums">${formatMoney(G.debt)}</span>
           </div>
           <div style="display:flex;justify-content:space-between;padding:3px 0;color:var(--text-faint);font-size:10px">
             <span>Weekly interest (${Math.round(G.loanInterestRate * 100)}%)</span>
-            <span style="color:#e0a030;font-weight:600">+$${Math.round(G.debt * G.loanInterestRate).toLocaleString()}</span>
+            <span style="color:#e0a030;font-weight:600">+${formatMoney(Math.round(G.debt * G.loanInterestRate))}</span>
           </div>
         </div>` : ''}
       </div>

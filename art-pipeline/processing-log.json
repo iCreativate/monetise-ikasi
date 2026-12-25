@@ -1,0 +1,1241 @@
+[
+ {
+  "op": "baseline",
+  "result": "286 master files checksummed, 286 made read-only",
+  "step": "setup",
+  "time": "2026-12-17T02:44:35"
+ },
+ {
+  "op": "matte+slice",
+  "inputs": [
+   "monetise-ikasi-artwork/ui/achievements/Create_illustrated_business_achi\u2026_7e0b733a_2K.jpg"
+  ],
+  "outputs": [
+   "art-pipeline/ui/achievements/bronze.png",
+   "assets/ui/achievements/bronze.png"
+  ],
+  "params": {
+   "bg_rgb": [
+    62,
+    67,
+    73
+   ],
+   "badge": "bronze"
+  },
+  "result": {
+   "size": [
+    602,
+    659
+   ],
+   "transparent_pct": 33.8,
+   "semi_pct": 1.3,
+   "corners_clear": true
+  },
+  "note": "",
+  "step": "transparency",
+  "time": "2026-12-17T02:45:36"
+ },
+ {
+  "op": "matte+slice",
+  "inputs": [
+   "monetise-ikasi-artwork/ui/achievements/Create_illustrated_business_achi\u2026_7e0b733a_2K.jpg"
+  ],
+  "outputs": [
+   "art-pipeline/ui/achievements/silver.png",
+   "assets/ui/achievements/silver.png"
+  ],
+  "params": {
+   "bg_rgb": [
+    62,
+    67,
+    73
+   ],
+   "badge": "silver"
+  },
+  "result": {
+   "size": [
+    603,
+    659
+   ],
+   "transparent_pct": 33.0,
+   "semi_pct": 1.3,
+   "corners_clear": true
+  },
+  "note": "",
+  "step": "transparency",
+  "time": "2026-12-17T02:45:36"
+ },
+ {
+  "op": "matte+slice",
+  "inputs": [
+   "monetise-ikasi-artwork/ui/achievements/Create_illustrated_business_achi\u2026_7e0b733a_2K.jpg"
+  ],
+  "outputs": [
+   "art-pipeline/ui/achievements/gold.png",
+   "assets/ui/achievements/gold.png"
+  ],
+  "params": {
+   "bg_rgb": [
+    62,
+    67,
+    73
+   ],
+   "badge": "gold"
+  },
+  "result": {
+   "size": [
+    605,
+    722
+   ],
+   "transparent_pct": 32.9,
+   "semi_pct": 2.0,
+   "corners_clear": true
+  },
+  "note": "",
+  "step": "transparency",
+  "time": "2026-12-17T02:45:36"
+ },
+ {
+  "op": "matte+slice",
+  "inputs": [
+   "monetise-ikasi-artwork/ui/achievements/Create_illustrated_business_achi\u2026_7e0b733a_2K.jpg"
+  ],
+  "outputs": [
+   "art-pipeline/ui/achievements/platinum.png",
+   "assets/ui/achievements/platinum.png"
+  ],
+  "params": {
+   "bg_rgb": [
+    62,
+    67,
+    73
+   ],
+   "badge": "platinum"
+  },
+  "result": {
+   "size": [
+    672,
+    760
+   ],
+   "transparent_pct": 27.9,
+   "semi_pct": 2.4,
+   "corners_clear": true
+  },
+  "note": "baked glow; use on dark/mid backgrounds",
+  "step": "transparency",
+  "time": "2026-12-17T02:45:36"
+ },
+ {
+  "op": "matte+slice",
+  "inputs": [
+   "monetise-ikasi-artwork/ui/achievements/Create_illustrated_business_achi\u2026_7e0b733a_2K.jpg"
+  ],
+  "outputs": [
+   "art-pipeline/ui/achievements/growth.png",
+   "assets/ui/achievements/growth.png"
+  ],
+  "params": {
+   "bg_rgb": [
+    62,
+    67,
+    73
+   ],
+   "badge": "growth"
+  },
+  "result": {
+   "size": [
+    605,
+    698
+   ],
+   "transparent_pct": 36.7,
+   "semi_pct": 1.2,
+   "corners_clear": true
+  },
+  "note": "",
+  "step": "transparency",
+  "time": "2026-12-17T02:45:36"
+ },
+ {
+  "op": "matte+slice",
+  "inputs": [
+   "monetise-ikasi-artwork/ui/achievements/Create_illustrated_business_achi\u2026_7e0b733a_2K.jpg"
+  ],
+  "outputs": [
+   "art-pipeline/ui/achievements/premium.png",
+   "assets/ui/achievements/premium.png"
+  ],
+  "params": {
+   "bg_rgb": [
+    62,
+    67,
+    73
+   ],
+   "badge": "premium"
+  },
+  "result": {
+   "size": [
+    652,
+    739
+   ],
+   "transparent_pct": 30.5,
+   "semi_pct": 2.6,
+   "corners_clear": true
+  },
+  "note": "",
+  "step": "transparency",
+  "time": "2026-12-17T02:45:36"
+ },
+ {
+  "op": "matte+slice",
+  "inputs": [
+   "monetise-ikasi-artwork/ui/achievements/Create_illustrated_business_achi\u2026_7e0b733a_2K.jpg"
+  ],
+  "outputs": [
+   "art-pipeline/ui/achievements/popularity.png",
+   "assets/ui/achievements/popularity.png"
+  ],
+  "params": {
+   "bg_rgb": [
+    62,
+    67,
+    73
+   ],
+   "badge": "popularity"
+  },
+  "result": {
+   "size": [
+    614,
+    691
+   ],
+   "transparent_pct": 31.9,
+   "semi_pct": 1.7,
+   "corners_clear": true
+  },
+  "note": "",
+  "step": "transparency",
+  "time": "2026-12-17T02:45:36"
+ },
+ {
+  "op": "matte+slice",
+  "inputs": [
+   "monetise-ikasi-artwork/ui/achievements/Create_illustrated_business_achi\u2026_7e0b733a_2K.jpg"
+  ],
+  "outputs": [
+   "art-pipeline/ui/achievements/profit.png",
+   "assets/ui/achievements/profit.png"
+  ],
+  "params": {
+   "bg_rgb": [
+    62,
+    67,
+    73
+   ],
+   "badge": "profit"
+  },
+  "result": {
+   "size": [
+    610,
+    686
+   ],
+   "transparent_pct": 30.2,
+   "semi_pct": 1.4,
+   "corners_clear": true
+  },
+  "note": "baked glow; use on dark/mid backgrounds",
+  "step": "transparency",
+  "time": "2026-12-17T02:45:36"
+ },
+ {
+  "op": "verify",
+  "result": "44 outputs checked, 0 failures",
+  "step": "transparency",
+  "time": "2026-12-17T02:45:36"
+ },
+ {
+  "op": "slice+normalise",
+  "inputs": [
+   "monetise-ikasi-artwork/characters/animations/employees/Barber_walking_animation_sprite___84f03e28_2K.png"
+  ],
+  "outputs": [
+   "art-pipeline/spritesheets/Barber_walking_animation_sprite___84f03e28_2K__walk.png",
+   "art-pipeline/frames/Barber_walking_animation_sprite___84f03e28_2K/S/"
+  ],
+  "params": {
+   "grid": "4x10",
+   "scale_factor": 0.827
+  },
+  "result": "40 frames, figure 393 px, baseline feet bottom (no baked shadow)",
+  "step": "characters-walk",
+  "time": "2026-12-17T02:52:14"
+ },
+ {
+  "op": "slice+normalise",
+  "inputs": [
+   "monetise-ikasi-artwork/characters/animations/customers/Character_walking_animation_spri__4586d613_2K.png"
+  ],
+  "outputs": [
+   "art-pipeline/spritesheets/Character_walking_animation_spri__4586d613_2K__walk.png",
+   "art-pipeline/frames/Character_walking_animation_spri__4586d613_2K/S/"
+  ],
+  "params": {
+   "grid": "4x12",
+   "scale_factor": 1.0054
+  },
+  "result": "48 frames, figure 323 px, baseline shadow-ellipse centre",
+  "step": "characters-walk",
+  "time": "2026-12-17T02:52:14"
+ },
+ {
+  "op": "slice+normalise",
+  "inputs": [
+   "monetise-ikasi-artwork/characters/animations/customers/Character_walking_animation_spri__72cd4996_2K.png"
+  ],
+  "outputs": [
+   "art-pipeline/spritesheets/Character_walking_animation_spri__72cd4996_2K__walk.png",
+   "art-pipeline/frames/Character_walking_animation_spri__72cd4996_2K/S/"
+  ],
+  "params": {
+   "grid": "4x10",
+   "scale_factor": 0.9924
+  },
+  "result": "40 frames, figure 328 px, baseline shadow-ellipse centre",
+  "step": "characters-walk",
+  "time": "2026-12-17T02:52:14"
+ },
+ {
+  "op": "slice+normalise",
+  "inputs": [
+   "monetise-ikasi-artwork/characters/animations/customers/Character_walking_animation_spri__8595d254_2K.png"
+  ],
+  "outputs": [
+   "art-pipeline/spritesheets/Character_walking_animation_spri__8595d254_2K__walk.png",
+   "art-pipeline/frames/Character_walking_animation_spri__8595d254_2K/S/"
+  ],
+  "params": {
+   "grid": "4x8",
+   "scale_factor": 0.9272
+  },
+  "result": "32 frames, figure 350 px, baseline shadow-ellipse centre",
+  "step": "characters-walk",
+  "time": "2026-12-17T02:52:14"
+ },
+ {
+  "op": "slice+normalise",
+  "inputs": [
+   "monetise-ikasi-artwork/characters/animations/customers/Create_walking_animation_sprite___08ee53f4_2K.png"
+  ],
+  "outputs": [
+   "art-pipeline/spritesheets/Create_walking_animation_sprite___08ee53f4_2K__walk.png",
+   "art-pipeline/frames/Create_walking_animation_sprite___08ee53f4_2K/S/"
+  ],
+  "params": {
+   "grid": "4x12",
+   "scale_factor": 0.9559
+  },
+  "result": "48 frames, figure 340 px, baseline feet bottom (no baked shadow)",
+  "step": "characters-walk",
+  "time": "2026-12-17T02:52:14"
+ },
+ {
+  "op": "slice+normalise",
+  "inputs": [
+   "monetise-ikasi-artwork/characters/animations/customers/Create_walking_animation_sprite___0b602ed8_2K.png"
+  ],
+  "outputs": [
+   "art-pipeline/spritesheets/Create_walking_animation_sprite___0b602ed8_2K__walk.png",
+   "art-pipeline/frames/Create_walking_animation_sprite___0b602ed8_2K/S/"
+  ],
+  "params": {
+   "grid": "4x12",
+   "scale_factor": 1.0109
+  },
+  "result": "48 frames, figure 322 px, baseline shadow-ellipse centre",
+  "step": "characters-walk",
+  "time": "2026-12-17T02:52:14"
+ },
+ {
+  "op": "slice+normalise",
+  "inputs": [
+   "monetise-ikasi-artwork/characters/animations/customers/Create_walking_animation_sprite___0c077635_2K.png"
+  ],
+  "outputs": [
+   "art-pipeline/spritesheets/Create_walking_animation_sprite___0c077635_2K__walk.png",
+   "art-pipeline/frames/Create_walking_animation_sprite___0c077635_2K/S/"
+  ],
+  "params": {
+   "grid": "4x12",
+   "scale_factor": 0.9319
+  },
+  "result": "48 frames, figure 349 px, baseline shadow-ellipse centre",
+  "step": "characters-walk",
+  "time": "2026-12-17T02:52:14"
+ },
+ {
+  "op": "slice+normalise",
+  "inputs": [
+   "monetise-ikasi-artwork/characters/animations/customers/Create_walking_animation_sprite___23bfa90c_2K.png"
+  ],
+  "outputs": [
+   "art-pipeline/spritesheets/Create_walking_animation_sprite___23bfa90c_2K__walk.png",
+   "art-pipeline/frames/Create_walking_animation_sprite___23bfa90c_2K/S/"
+  ],
+  "params": {
+   "grid": "4x10",
+   "scale_factor": 0.8464
+  },
+  "result": "40 frames, figure 384 px, baseline feet bottom (no baked shadow)",
+  "step": "characters-walk",
+  "time": "2026-12-17T02:52:14"
+ },
+ {
+  "op": "slice+normalise",
+  "inputs": [
+   "monetise-ikasi-artwork/characters/animations/customers/Create_walking_animation_sprite___4a7b5fb8_2K.png"
+  ],
+  "outputs": [
+   "art-pipeline/spritesheets/Create_walking_animation_sprite___4a7b5fb8_2K__walk.png",
+   "art-pipeline/frames/Create_walking_animation_sprite___4a7b5fb8_2K/S/"
+  ],
+  "params": {
+   "grid": "4x10",
+   "scale_factor": 0.8784
+  },
+  "result": "40 frames, figure 370 px, baseline shadow-ellipse centre",
+  "step": "characters-walk",
+  "time": "2026-12-17T02:52:14"
+ },
+ {
+  "op": "slice+normalise",
+  "inputs": [
+   "monetise-ikasi-artwork/characters/animations/customers/Create_walking_animation_sprite___518710ec_2K.png"
+  ],
+  "outputs": [
+   "art-pipeline/spritesheets/Create_walking_animation_sprite___518710ec_2K__walk.png",
+   "art-pipeline/frames/Create_walking_animation_sprite___518710ec_2K/S/"
+  ],
+  "params": {
+   "grid": "4x10",
+   "scale_factor": 0.8587
+  },
+  "result": "40 frames, figure 378 px, baseline feet bottom (no baked shadow)",
+  "step": "characters-walk",
+  "time": "2026-12-17T02:52:14"
+ },
+ {
+  "op": "slice+normalise",
+  "inputs": [
+   "monetise-ikasi-artwork/characters/animations/customers/Create_walking_animation_sprite___618408d6_2K.png"
+  ],
+  "outputs": [
+   "art-pipeline/spritesheets/Create_walking_animation_sprite___618408d6_2K__walk.png",
+   "art-pipeline/frames/Create_walking_animation_sprite___618408d6_2K/S/"
+  ],
+  "params": {
+   "grid": "4x12",
+   "scale_factor": 0.942
+  },
+  "result": "48 frames, figure 345 px, baseline shadow-ellipse centre",
+  "step": "characters-walk",
+  "time": "2026-12-17T02:52:14"
+ },
+ {
+  "op": "slice+normalise",
+  "inputs": [
+   "monetise-ikasi-artwork/characters/animations/employees/Stylist_walking_animation_sprite__c2e43c17_2K.png"
+  ],
+  "outputs": [
+   "art-pipeline/spritesheets/Stylist_walking_animation_sprite__c2e43c17_2K__walk.png",
+   "art-pipeline/frames/Stylist_walking_animation_sprite__c2e43c17_2K/S/"
+  ],
+  "params": {
+   "grid": "4x10",
+   "scale_factor": 0.785
+  },
+  "result": "40 frames, figure 414 px, baseline feet bottom (no baked shadow)",
+  "step": "characters-walk",
+  "time": "2026-12-17T02:52:14"
+ },
+ {
+  "op": "slice+normalise",
+  "inputs": [
+   "monetise-ikasi-artwork/characters/animations/employees/Create_employee_walking_animatio__f8b16ff9_2K.png"
+  ],
+  "outputs": [
+   "art-pipeline/spritesheets/Create_employee_walking_animatio__f8b16ff9_2K__walk.png",
+   "art-pipeline/frames/Create_employee_walking_animatio__f8b16ff9_2K/S/"
+  ],
+  "params": {
+   "grid": "3x8",
+   "scale_factor": 0.6729
+  },
+  "result": "24 frames, figure 483 px, baseline feet bottom (no baked shadow)",
+  "step": "characters-walk",
+  "time": "2026-12-17T02:52:14"
+ },
+ {
+  "op": "slice+normalise",
+  "inputs": [
+   "monetise-ikasi-artwork/characters/animations/Walking_animation_sprite.png"
+  ],
+  "outputs": [
+   "art-pipeline/spritesheets/Walking_animation_sprite__walk.png",
+   "art-pipeline/frames/Walking_animation_sprite/S/"
+  ],
+  "params": {
+   "grid": "4x4",
+   "scale_factor": 0.9573
+  },
+  "result": "16 frames, figure 340 px, baseline feet bottom (no baked shadow)",
+  "step": "characters-walk",
+  "time": "2026-12-17T02:52:14"
+ },
+ {
+  "op": "cut+normalise",
+  "inputs": [
+   "batch-1/2 character sheets and singles"
+  ],
+  "outputs": [
+   "art-pipeline/processed/characters/"
+  ],
+  "result": "21 static figures; idle 5 roles; actions 5 roles; sitting flagged manual",
+  "step": "characters-static",
+  "time": "2026-12-17T02:54:31"
+ },
+ {
+  "op": "write-manifest",
+  "inputs": [
+   "art-pipeline/character-measurements.json",
+   "art-pipeline/character-measurements-static.json"
+  ],
+  "outputs": [
+   "art-pipeline/character-manifest.json"
+  ],
+  "result": "35 characters",
+  "step": "character-manifest",
+  "time": "2026-12-17T02:56:04"
+ },
+ {
+  "op": "register+export",
+  "inputs": [
+   "monetise-ikasi-artwork/buildings/spaza/level-2/Spaza Shop 2.png",
+   "monetise-ikasi-artwork/buildings/spaza/level-1/Spaza Shop 1.png"
+  ],
+  "outputs": [
+   "art-pipeline/buildings/spaza/level-2/Spaza Shop 2.png"
+  ],
+  "params": {
+   "scale_to_base": 1.0,
+   "iou": 0.923
+  },
+  "result": "high",
+  "step": "buildings",
+  "time": "2026-12-17T02:58:26"
+ },
+ {
+  "op": "register+export",
+  "inputs": [
+   "monetise-ikasi-artwork/buildings/spaza/level-3/Spaza Shop 3.png",
+   "monetise-ikasi-artwork/buildings/spaza/level-1/Spaza Shop 1.png"
+  ],
+  "outputs": [
+   "art-pipeline/buildings/spaza/level-3/Spaza Shop 3.png"
+  ],
+  "params": {
+   "scale_to_base": 1.0,
+   "iou": 0.908
+  },
+  "result": "high",
+  "step": "buildings",
+  "time": "2026-12-17T02:58:26"
+ },
+ {
+  "op": "register+export",
+  "inputs": [
+   "monetise-ikasi-artwork/buildings/spaza/level-4/Spaza Shop 4.png",
+   "monetise-ikasi-artwork/buildings/spaza/level-1/Spaza Shop 1.png"
+  ],
+  "outputs": [
+   "art-pipeline/buildings/spaza/level-4/Spaza Shop 4.png"
+  ],
+  "params": {
+   "scale_to_base": 0.96,
+   "iou": 0.906
+  },
+  "result": "high",
+  "step": "buildings",
+  "time": "2026-12-17T02:58:26"
+ },
+ {
+  "op": "register+export",
+  "inputs": [
+   "monetise-ikasi-artwork/buildings/spaza/night/Create_building_night_state_9c3d514c_2K.png",
+   "monetise-ikasi-artwork/buildings/spaza/level-1/Spaza Shop 1.png"
+  ],
+  "outputs": [
+   "art-pipeline/buildings/spaza/night/Create_building_night_state_9c3d514c_2K.png"
+  ],
+  "params": {
+   "scale_to_base": 0.808,
+   "iou": 0.989
+  },
+  "result": "high",
+  "step": "buildings",
+  "time": "2026-12-17T02:58:26"
+ },
+ {
+  "op": "register+export",
+  "inputs": [
+   "monetise-ikasi-artwork/buildings/spaza/damaged/Creating_damaged_building_state_d07421f3_2K.png",
+   "monetise-ikasi-artwork/buildings/spaza/level-1/Spaza Shop 1.png"
+  ],
+  "outputs": [
+   "art-pipeline/buildings/spaza/damaged/Creating_damaged_building_state_d07421f3_2K.png"
+  ],
+  "params": {
+   "scale_to_base": 0.772,
+   "iou": 0.982
+  },
+  "result": "high",
+  "step": "buildings",
+  "time": "2026-12-17T02:58:26"
+ },
+ {
+  "op": "register+export",
+  "inputs": [
+   "monetise-ikasi-artwork/buildings/spaza/construction/Building_under_construction_with__b223c34c_2K.png",
+   "monetise-ikasi-artwork/buildings/spaza/level-1/Spaza Shop 1.png"
+  ],
+  "outputs": [
+   "art-pipeline/buildings/spaza/construction/Building_under_construction_with__b223c34c_2K.png"
+  ],
+  "params": {
+   "scale_to_base": 0.836,
+   "iou": 0.811
+  },
+  "result": "medium",
+  "step": "buildings",
+  "time": "2026-12-17T02:58:26"
+ },
+ {
+  "op": "register+export",
+  "inputs": [
+   "monetise-ikasi-artwork/buildings/spaza/variants/Spaza_shop_game_asset_aba0ccd4_2K.png",
+   "monetise-ikasi-artwork/buildings/spaza/level-1/Spaza Shop 1.png"
+  ],
+  "outputs": [
+   "art-pipeline/buildings/spaza/variant-dark/Spaza_shop_game_asset_aba0ccd4_2K.png"
+  ],
+  "params": {
+   "scale_to_base": 0.764,
+   "iou": 0.846
+  },
+  "result": "medium",
+  "step": "buildings",
+  "time": "2026-12-17T02:58:26"
+ },
+ {
+  "op": "register+export",
+  "inputs": [
+   "monetise-ikasi-artwork/buildings/barber-shop/night/Create_night_building_state_6af00f6a_2K.png",
+   "monetise-ikasi-artwork/buildings/barber-shop/Barber Shop.png"
+  ],
+  "outputs": [
+   "art-pipeline/buildings/barber-brick/night/Create_night_building_state_6af00f6a_2K.png"
+  ],
+  "params": {
+   "scale_to_base": 0.868,
+   "iou": 0.89
+  },
+  "result": "medium",
+  "step": "buildings",
+  "time": "2026-12-17T02:58:26"
+ },
+ {
+  "op": "register+export",
+  "inputs": [
+   "monetise-ikasi-artwork/buildings/barber-shop/damaged/Create_damaged_building_state_bcd6f2f2_2K.png",
+   "monetise-ikasi-artwork/buildings/barber-shop/Barber Shop.png"
+  ],
+  "outputs": [
+   "art-pipeline/buildings/barber-brick/damaged/Create_damaged_building_state_bcd6f2f2_2K.png"
+  ],
+  "params": {
+   "scale_to_base": 0.868,
+   "iou": 0.893
+  },
+  "result": "medium",
+  "step": "buildings",
+  "time": "2026-12-17T02:58:26"
+ },
+ {
+  "op": "register+export",
+  "inputs": [
+   "monetise-ikasi-artwork/buildings/barber-shop/construction/Building_under_construction_scaf__8d1e2e97_2K.png",
+   "monetise-ikasi-artwork/buildings/barber-shop/Barber Shop.png"
+  ],
+  "outputs": [
+   "art-pipeline/buildings/barber-brick/construction/Building_under_construction_scaf__8d1e2e97_2K.png"
+  ],
+  "params": {
+   "scale_to_base": 0.848,
+   "iou": 0.856
+  },
+  "result": "medium",
+  "step": "buildings",
+  "time": "2026-12-17T02:58:26"
+ },
+ {
+  "op": "register+export",
+  "inputs": [
+   "monetise-ikasi-artwork/buildings/barber-shop/fresh-cuts-container/night/Create_building_night_state_19f4efa2_2K.png",
+   "monetise-ikasi-artwork/buildings/barber-shop/fresh-cuts-container/Create_container_barber_shop_bui__f076beb8_2K.png"
+  ],
+  "outputs": [
+   "art-pipeline/buildings/barber-fresh-cuts/night/Create_building_night_state_19f4efa2_2K.png"
+  ],
+  "params": {
+   "scale_to_base": 1.036,
+   "iou": 0.872
+  },
+  "result": "medium",
+  "step": "buildings",
+  "time": "2026-12-17T02:58:26"
+ },
+ {
+  "op": "register+export",
+  "inputs": [
+   "monetise-ikasi-artwork/buildings/barber-shop/fresh-cuts-container/damaged/Create_damaged_building_state_f8bba40f_2K.png",
+   "monetise-ikasi-artwork/buildings/barber-shop/fresh-cuts-container/Create_container_barber_shop_bui__f076beb8_2K.png"
+  ],
+  "outputs": [
+   "art-pipeline/buildings/barber-fresh-cuts/damaged/Create_damaged_building_state_f8bba40f_2K.png"
+  ],
+  "params": {
+   "scale_to_base": 1.036,
+   "iou": 0.875
+  },
+  "result": "medium",
+  "step": "buildings",
+  "time": "2026-12-17T02:58:26"
+ },
+ {
+  "op": "register+export",
+  "inputs": [
+   "monetise-ikasi-artwork/buildings/barber-shop/fresh-cuts-container/construction/Creating_building_under_construc__9c9b3a5f_2K.png",
+   "monetise-ikasi-artwork/buildings/barber-shop/fresh-cuts-container/Create_container_barber_shop_bui__f076beb8_2K.png"
+  ],
+  "outputs": [
+   "art-pipeline/buildings/barber-fresh-cuts/construction/Creating_building_under_construc__9c9b3a5f_2K.png"
+  ],
+  "params": {
+   "scale_to_base": 0.972,
+   "iou": 0.882
+  },
+  "result": "medium",
+  "step": "buildings",
+  "time": "2026-12-17T02:58:26"
+ },
+ {
+  "op": "register+export",
+  "inputs": [
+   "monetise-ikasi-artwork/buildings/car-wash/night/Create_building_night_state_fb6f6bc1_2K.png",
+   "monetise-ikasi-artwork/buildings/car-wash/Car Wash.png"
+  ],
+  "outputs": [
+   "art-pipeline/buildings/car-wash/night/Create_building_night_state_fb6f6bc1_2K.png"
+  ],
+  "params": {
+   "scale_to_base": 1.132,
+   "iou": 0.91
+  },
+  "result": "high",
+  "step": "buildings",
+  "time": "2026-12-17T02:58:26"
+ },
+ {
+  "op": "register+export",
+  "inputs": [
+   "monetise-ikasi-artwork/buildings/car-wash/damaged/Create_damaged_building_state_3d7594c8_2K.png",
+   "monetise-ikasi-artwork/buildings/car-wash/Car Wash.png"
+  ],
+  "outputs": [
+   "art-pipeline/buildings/car-wash/damaged/Create_damaged_building_state_3d7594c8_2K.png"
+  ],
+  "params": {
+   "scale_to_base": 0.868,
+   "iou": 0.787
+  },
+  "result": "low",
+  "step": "buildings",
+  "time": "2026-12-17T02:58:26"
+ },
+ {
+  "op": "register+export",
+  "inputs": [
+   "monetise-ikasi-artwork/buildings/car-wash/construction/Building_under_construction_1983a96e_2K.png",
+   "monetise-ikasi-artwork/buildings/car-wash/Car Wash.png"
+  ],
+  "outputs": [
+   "art-pipeline/buildings/car-wash/construction/Building_under_construction_1983a96e_2K.png"
+  ],
+  "params": {
+   "scale_to_base": 1.012,
+   "iou": 0.797
+  },
+  "result": "low",
+  "step": "buildings",
+  "time": "2026-12-17T02:58:26"
+ },
+ {
+  "op": "register+export",
+  "inputs": [
+   "monetise-ikasi-artwork/buildings/kota-shop/night/Create_building_night_state_79da1c36_2K.png",
+   "monetise-ikasi-artwork/buildings/kota-shop/Kota Shop.png"
+  ],
+  "outputs": [
+   "art-pipeline/buildings/kota-shop/night/Create_building_night_state_79da1c36_2K.png"
+  ],
+  "params": {
+   "scale_to_base": 0.964,
+   "iou": 0.938
+  },
+  "result": "high",
+  "step": "buildings",
+  "time": "2026-12-17T02:58:26"
+ },
+ {
+  "op": "register+export",
+  "inputs": [
+   "monetise-ikasi-artwork/buildings/kota-shop/damaged/Create_damaged_building_state_9fdd3afd_2K.png",
+   "monetise-ikasi-artwork/buildings/kota-shop/Kota Shop.png"
+  ],
+  "outputs": [
+   "art-pipeline/buildings/kota-shop/damaged/Create_damaged_building_state_9fdd3afd_2K.png"
+  ],
+  "params": {
+   "scale_to_base": 1.016,
+   "iou": 0.978
+  },
+  "result": "high",
+  "step": "buildings",
+  "time": "2026-12-17T02:58:26"
+ },
+ {
+  "op": "register+export",
+  "inputs": [
+   "monetise-ikasi-artwork/buildings/kota-shop/construction/Building_under_construction_scaf__f5ca8ae5_2K.png",
+   "monetise-ikasi-artwork/buildings/kota-shop/Kota Shop.png"
+  ],
+  "outputs": [
+   "art-pipeline/buildings/kota-shop/construction/Building_under_construction_scaf__f5ca8ae5_2K.png"
+  ],
+  "params": {
+   "scale_to_base": 0.852,
+   "iou": 0.793
+  },
+  "result": "low",
+  "step": "buildings",
+  "time": "2026-12-17T02:58:26"
+ },
+ {
+  "op": "register+export",
+  "inputs": [
+   "monetise-ikasi-artwork/buildings/salon/night/Create_building_night_state_c629e40b_2K.png",
+   "monetise-ikasi-artwork/buildings/salon/Hair_salon_storefront.png"
+  ],
+  "outputs": [
+   "art-pipeline/buildings/salon/night/Create_building_night_state_c629e40b_2K.png"
+  ],
+  "params": {
+   "scale_to_base": 0.836,
+   "iou": 0.849
+  },
+  "result": "medium",
+  "step": "buildings",
+  "time": "2026-12-17T02:58:26"
+ },
+ {
+  "op": "register+export",
+  "inputs": [
+   "monetise-ikasi-artwork/buildings/salon/damaged/Create_damaged_building_state_4153f6ba_2K.png",
+   "monetise-ikasi-artwork/buildings/salon/Hair_salon_storefront.png"
+  ],
+  "outputs": [
+   "art-pipeline/buildings/salon/damaged/Create_damaged_building_state_4153f6ba_2K.png"
+  ],
+  "params": {
+   "scale_to_base": 0.848,
+   "iou": 0.848
+  },
+  "result": "medium",
+  "step": "buildings",
+  "time": "2026-12-17T02:58:26"
+ },
+ {
+  "op": "register+export",
+  "inputs": [
+   "monetise-ikasi-artwork/buildings/salon/construction/Building_under_construction_with__f1d418ce_2K.png",
+   "monetise-ikasi-artwork/buildings/salon/Hair_salon_storefront.png"
+  ],
+  "outputs": [
+   "art-pipeline/buildings/salon/construction/Building_under_construction_with__f1d418ce_2K.png"
+  ],
+  "params": {
+   "scale_to_base": 0.844,
+   "iou": 0.823
+  },
+  "result": "medium",
+  "step": "buildings",
+  "time": "2026-12-17T02:58:26"
+ },
+ {
+  "op": "register+export",
+  "inputs": [
+   "monetise-ikasi-artwork/buildings/repairs-kiosk/night/Create_building_night_state_ae9d8810_2K.png",
+   "monetise-ikasi-artwork/buildings/repairs-kiosk/Create_a_standalone_township_REPAIRS_749d194a_2K.png"
+  ],
+  "outputs": [
+   "art-pipeline/buildings/repairs-kiosk/night/Create_building_night_state_ae9d8810_2K.png"
+  ],
+  "params": {
+   "scale_to_base": 0.992,
+   "iou": 0.958
+  },
+  "result": "high",
+  "step": "buildings",
+  "time": "2026-12-17T02:58:26"
+ },
+ {
+  "op": "register+export",
+  "inputs": [
+   "monetise-ikasi-artwork/buildings/repairs-kiosk/damaged/Create_damaged_building_state_310dc4e2_2K.png",
+   "monetise-ikasi-artwork/buildings/repairs-kiosk/Create_a_standalone_township_REPAIRS_749d194a_2K.png"
+  ],
+  "outputs": [
+   "art-pipeline/buildings/repairs-kiosk/damaged/Create_damaged_building_state_310dc4e2_2K.png"
+  ],
+  "params": {
+   "scale_to_base": 1.0,
+   "iou": 0.977
+  },
+  "result": "high",
+  "step": "buildings",
+  "time": "2026-12-17T02:58:26"
+ },
+ {
+  "op": "register+export",
+  "inputs": [
+   "monetise-ikasi-artwork/buildings/repairs-kiosk/construction/Building_under_construction_scaf__a6a8bcc0_2K.png",
+   "monetise-ikasi-artwork/buildings/repairs-kiosk/Create_a_standalone_township_REPAIRS_749d194a_2K.png"
+  ],
+  "outputs": [
+   "art-pipeline/buildings/repairs-kiosk/construction/Building_under_construction_scaf__a6a8bcc0_2K.png"
+  ],
+  "params": {
+   "scale_to_base": 0.968,
+   "iou": 0.823
+  },
+  "result": "medium",
+  "step": "buildings",
+  "time": "2026-12-17T02:58:26"
+ },
+ {
+  "op": "register+export",
+  "inputs": [
+   "monetise-ikasi-artwork/buildings/shisha-nyama/night/Building_night_lighting_design_9207fc7c_2K.png",
+   "monetise-ikasi-artwork/buildings/shisha-nyama/Create_South_African_township_bu__7d34f671_2K.png"
+  ],
+  "outputs": [
+   "art-pipeline/buildings/shisha-nyama/night/Building_night_lighting_design_9207fc7c_2K.png"
+  ],
+  "params": {
+   "scale_to_base": 1.0,
+   "iou": 0.993
+  },
+  "result": "high",
+  "step": "buildings",
+  "time": "2026-12-17T02:58:26"
+ },
+ {
+  "op": "register+export",
+  "inputs": [
+   "monetise-ikasi-artwork/buildings/shisha-nyama/damaged/Create_damaged_building_state_44b9b630_2K.png",
+   "monetise-ikasi-artwork/buildings/shisha-nyama/Create_South_African_township_bu__7d34f671_2K.png"
+  ],
+  "outputs": [
+   "art-pipeline/buildings/shisha-nyama/damaged/Create_damaged_building_state_44b9b630_2K.png"
+  ],
+  "params": {
+   "scale_to_base": 1.0,
+   "iou": 0.987
+  },
+  "result": "high",
+  "step": "buildings",
+  "time": "2026-12-17T02:58:26"
+ },
+ {
+  "op": "register+export",
+  "inputs": [
+   "monetise-ikasi-artwork/buildings/shisha-nyama/construction/Building_under_construction_with__04f4bc19_2K.png",
+   "monetise-ikasi-artwork/buildings/shisha-nyama/Create_South_African_township_bu__7d34f671_2K.png"
+  ],
+  "outputs": [
+   "art-pipeline/buildings/shisha-nyama/construction/Building_under_construction_with__04f4bc19_2K.png"
+  ],
+  "params": {
+   "scale_to_base": 1.0,
+   "iou": 0.937
+  },
+  "result": "high",
+  "step": "buildings",
+  "time": "2026-12-17T02:58:26"
+ },
+ {
+  "op": "export",
+  "inputs": [
+   "monetise-ikasi-artwork/buildings/taxi-rank/Create_modular_taxi_rank_asset_4604aab2_2K.png"
+  ],
+  "outputs": [
+   "art-pipeline/buildings/taxi-rank/day/Create_modular_taxi_rank_asset_4604aab2_2K.png"
+  ],
+  "result": "standalone; scale provisional",
+  "step": "buildings",
+  "time": "2026-12-17T02:58:26"
+ },
+ {
+  "op": "export",
+  "inputs": [
+   "monetise-ikasi-artwork/buildings/houses/2D_illustrated_house_building_asset_55e6f567_2K.png"
+  ],
+  "outputs": [
+   "art-pipeline/buildings/house-1/day/2D_illustrated_house_building_asset_55e6f567_2K.png"
+  ],
+  "result": "standalone; scale provisional",
+  "step": "buildings",
+  "time": "2026-12-17T02:58:26"
+ },
+ {
+  "op": "export",
+  "inputs": [
+   "monetise-ikasi-artwork/buildings/houses/Corrugated_iron_house_asset_e0750488_2K.png"
+  ],
+  "outputs": [
+   "art-pipeline/buildings/house-2/day/Corrugated_iron_house_asset_e0750488_2K.png"
+  ],
+  "result": "standalone; scale provisional",
+  "step": "buildings",
+  "time": "2026-12-17T02:58:26"
+ },
+ {
+  "op": "export",
+  "inputs": [
+   "monetise-ikasi-artwork/buildings/houses/Create_township_rental_property___c6939942_2K.png"
+  ],
+  "outputs": [
+   "art-pipeline/buildings/house-3/day/Create_township_rental_property___c6939942_2K.png"
+  ],
+  "result": "standalone; scale provisional",
+  "step": "buildings",
+  "time": "2026-12-17T02:58:26"
+ },
+ {
+  "op": "export",
+  "inputs": [
+   "monetise-ikasi-artwork/buildings/houses/House_building_asset_for_game_39b474c8_2K.png"
+  ],
+  "outputs": [
+   "art-pipeline/buildings/house-4/day/House_building_asset_for_game_39b474c8_2K.png"
+  ],
+  "result": "standalone; scale provisional",
+  "step": "buildings",
+  "time": "2026-12-17T02:58:26"
+ },
+ {
+  "op": "export",
+  "inputs": [
+   "monetise-ikasi-artwork/buildings/houses/House_illustration_design_asset_2d76d391_2K.png"
+  ],
+  "outputs": [
+   "art-pipeline/buildings/house-5/day/House_illustration_design_asset_2d76d391_2K.png"
+  ],
+  "result": "standalone; scale provisional",
+  "step": "buildings",
+  "time": "2026-12-17T02:58:26"
+ },
+ {
+  "op": "export",
+  "inputs": [
+   "monetise-ikasi-artwork/buildings/houses/Illustrated_South_African_townsh__51e1128a_2K.png"
+  ],
+  "outputs": [
+   "art-pipeline/buildings/house-6/day/Illustrated_South_African_townsh__51e1128a_2K.png"
+  ],
+  "result": "standalone; scale provisional",
+  "step": "buildings",
+  "time": "2026-12-17T02:58:26"
+ },
+ {
+  "op": "export",
+  "inputs": [
+   "monetise-ikasi-artwork/buildings/houses/Illustrated_South_African_townsh__e95cc14a_2K.png"
+  ],
+  "outputs": [
+   "art-pipeline/buildings/house-7/day/Illustrated_South_African_townsh__e95cc14a_2K.png"
+  ],
+  "result": "standalone; scale provisional",
+  "step": "buildings",
+  "time": "2026-12-17T02:58:26"
+ },
+ {
+  "op": "export",
+  "inputs": [
+   "monetise-ikasi-artwork/buildings/houses/Township_house_game_asset_8022e2ca_2K.png"
+  ],
+  "outputs": [
+   "art-pipeline/buildings/house-8/day/Township_house_game_asset_8022e2ca_2K.png"
+  ],
+  "result": "standalone; scale provisional",
+  "step": "buildings",
+  "time": "2026-12-17T02:58:26"
+ },
+ {
+  "op": "overlay+residuals",
+  "inputs": [
+   "art-pipeline/building-manifest.json"
+  ],
+  "outputs": [
+   "art-pipeline/buildings/*/_alignment/"
+  ],
+  "result": "28 overlays",
+  "step": "building-overlays",
+  "time": "2026-12-17T02:58:47"
+ },
+ {
+  "op": "build",
+  "inputs": [
+   "monetise-ikasi-artwork/branding/logo/Monetise_iKasi_logo.png"
+  ],
+  "outputs": [
+   "assets/icons/icon-192.png"
+  ],
+  "params": {
+   "size": 192,
+   "purpose": "any",
+   "content_radius": 0.43
+  },
+  "result": "opaque RGBA PNG: logo badge on code-drawn palette background",
+  "step": "pwa-icons",
+  "time": "2026-12-17T03:02:42"
+ },
+ {
+  "op": "build",
+  "inputs": [
+   "monetise-ikasi-artwork/branding/logo/Monetise_iKasi_logo.png"
+  ],
+  "outputs": [
+   "assets/icons/icon-512.png"
+  ],
+  "params": {
+   "size": 512,
+   "purpose": "any",
+   "content_radius": 0.43
+  },
+  "result": "opaque RGBA PNG: logo badge on code-drawn palette background",
+  "step": "pwa-icons",
+  "time": "2026-12-17T03:02:42"
+ },
+ {
+  "op": "build-layers",
+  "inputs": [
+   "monetise-ikasi-artwork/branding/logo/Monetise_iKasi_logo.png"
+  ],
+  "outputs": [
+   "art-pipeline/processed/icons/maskable-foreground-432.png",
+   "art-pipeline/processed/icons/maskable-background-432.png"
+  ],
+  "params": {
+   "content_radius": 0.33,
+   "palette": {
+    "top": [
+     58,
+     116,
+     82
+    ],
+    "mid": [
+     36,
+     78,
+     62
+    ],
+    "bottom": [
+     23,
+     45,
+     47
+    ],
+    "glow": [
+     236,
+     159,
+     67
+    ]
+   }
+  },
+  "result": "foreground = existing logo badge; background drawn in code",
+  "step": "pwa-icons",
+  "time": "2026-12-17T03:02:42"
+ },
+ {
+  "op": "composite",
+  "inputs": [
+   "art-pipeline/processed/icons/"
+  ],
+  "outputs": [
+   "assets/icons/icon-maskable-512.png",
+   "assets/icons/icon-maskable-192.png"
+  ],
+  "result": "maskable 512 and 192",
+  "step": "pwa-icons",
+  "time": "2026-12-17T03:02:42"
+ },
+ {
+  "op": "register",
+  "inputs": [
+   "art-pipeline/ocr-scan.jsonl",
+   "art-pipeline/ocr-scan-x2.jsonl"
+  ],
+  "outputs": [
+   "art-pipeline/trademark-manifest.json"
+  ],
+  "result": "18 blocked, 16 review, 16 clear",
+  "step": "trademarks",
+  "time": "2026-12-17T03:11:15"
+ },
+ {
+  "op": "validate",
+  "result": "13 PASS, 1 WARN, 0 FAIL",
+  "step": "validate",
+  "time": "2026-12-17T03:17:04"
+ },
+ {
+  "op": "cut",
+  "inputs": [
+   "monetise-ikasi-artwork/characters/animations/employees/Character_sprite_sheet_for_game_93f8a63c.png",
+   "monetise-ikasi-artwork/characters/animations/employees/Restaurant_employee_game_sprite_\u2026_d5ab6cb8.png",
+   "monetise-ikasi-artwork/characters/animations/employees/Create_restaurant_employee_sprit__b261120f.png",
+   "monetise-ikasi-artwork/characters/animations/employees/Character_sprite_sheet_creation_f5453d17.png",
+   "monetise-ikasi-artwork/characters/animations/customers/Creating_game_character_sprite_s\u2026_a1495990.png",
+   "monetise-ikasi-artwork/characters/animations/customers/Creating_video_game_customer_spr\u2026_dc5327a1.png",
+   "monetise-ikasi-artwork/characters/animations/customers/Create_restaurant_customer_sprit__aad80ecc.png"
+  ],
+  "outputs": [
+   "art-pipeline/processed/characters/kota/"
+  ],
+  "result": "56 figures, 0 problems",
+  "step": "p8-kota-cast",
+  "time": "2026-12-19T21:54:48"
+ },
+ {
+  "file": "assets/characters/characters.json",
+  "note": "91 characters",
+  "step": "p3-export",
+  "time": "2026-12-19T21:55:00"
+ }
+]

@@ -12,6 +12,7 @@ import { showToast } from './ui/toast.js';
 import { getRoomUnlockState } from './progression.js';
 import { sfxBuild, sfxHire, sfxError } from './sfx.js';
 import { rotatedSize } from './rotation.js';
+import { formatMoney } from './format.js';
 
 let selectedRoomType = null;
 let ghostValid = false;
@@ -79,7 +80,7 @@ export function handleBuildClick(sx, sy) {
 
   if (G.money < cost) {
     sfxError();
-    showToast(`Not enough funds! Need $${cost.toLocaleString()}`);
+    showToast(`Not enough funds! Need ${formatMoney(cost)}`);
     return true;
   }
 
@@ -88,7 +89,7 @@ export function handleBuildClick(sx, sy) {
   if (room) {
     connectRoomToCorridor(room);
     sfxBuild();
-    showToast(`🔨 Building ${def.name}... -$${cost.toLocaleString()}`);
+    showToast(`🔨 Building ${def.name}... -${formatMoney(cost)}`);
     G.uiDirty = true;
 
     // Tutorial progression
@@ -293,7 +294,7 @@ export function hireAgent(roleKey, candidate = null) {
 
   sfxHire();
   const salaryInfo = ` ($${(agent.salary ?? AGENT_SALARY[roleKey] ?? 70)}/day)`;
-  showToast(`Hired ${agent.name} as ${role.title}${salaryInfo}! -$${signingCost}`);
+  showToast(`Hired ${agent.name} as ${role.title}${salaryInfo}! -${formatMoney(signingCost)}`);
   G.uiDirty = true;
 
   if (!G.completedTriggers.has('first_hire')) {

@@ -1,0 +1,711 @@
+{
+ "characters": {
+  "emp_shop_assistant": {
+   "facing": {
+    "side_row3": {
+     "facing": "R",
+     "uniform": true,
+     "status": "corrected",
+     "note": "1 of 10 frames drawn facing the other way were flipped about the anchor"
+    },
+    "side_row4": {
+     "facing": "R",
+     "uniform": true,
+     "status": "corrected",
+     "note": "4 of 10 frames drawn facing the other way were flipped about the anchor"
+    },
+    "_frame_facing": {
+     "classes": {
+      "side_row3": "bAAAAAAAAA",
+      "side_row4": "bbbAAbAAAA"
+     },
+     "flipped": {
+      "side_row3": [
+       0
+      ],
+      "side_row4": [
+       0,
+       1,
+       2,
+       5
+      ]
+     },
+     "min_margin": 5.5,
+     "class_A_faces": "R"
+    }
+   },
+   "work_registration": {
+    "scores": [
+     0.95,
+     0.97,
+     0.93,
+     0.97
+    ],
+    "scale_vs_runtime_sheet": 0.97,
+    "scale_spread": 0.02,
+    "frames_used_for_scale": 4,
+    "per_frame_scale": [
+     0.96,
+     0.98,
+     0.98,
+     0.96
+    ],
+    "placement_scores": [
+     0.97,
+     0.94,
+     0.92,
+     0.96
+    ]
+   },
+   "sit": {
+    "standing_height_source_px": 493,
+    "runtime_factor": 0.3296,
+    "head_width_vs_standing": [
+     1.0,
+     1.07,
+     1.07,
+     1.07,
+     1.07
+    ],
+    "cell": [
+     108,
+     166
+    ]
+   }
+  },
+  "emp_kota_cook": {
+   "facing": {
+    "side_row3_cols1-4": {
+     "facing": "L",
+     "uniform": true,
+     "status": "corrected",
+     "note": "1 of 4 frames drawn facing the other way were flipped about the anchor"
+    },
+    "side_row3_cols5-8": {
+     "facing": "R",
+     "uniform": true,
+     "status": "corrected",
+     "note": "1 of 4 frames drawn facing the other way were flipped about the anchor"
+    },
+    "_frame_facing": {
+     "classes": {
+      "side_row3_cols1-4": "AAAb",
+      "side_row3_cols5-8": "Abbb"
+     },
+     "flipped": {
+      "side_row3_cols1-4": [
+       3
+      ],
+      "side_row3_cols5-8": [
+       0
+      ]
+     },
+     "min_margin": 8.0,
+     "class_A_faces": "L"
+    }
+   },
+   "work_registration": {
+    "scores": [
+     0.98,
+     0.69,
+     0.71,
+     0.93
+    ],
+    "scale_vs_runtime_sheet": 0.98,
+    "scale_spread": 0.04,
+    "frames_used_for_scale": 2,
+    "per_frame_scale": [
+     1.0,
+     1.18,
+     1.02,
+     0.96
+    ],
+    "placement_scores": [
+     0.92,
+     0.61,
+     0.68,
+     0.92
+    ]
+   },
+   "sit": {
+    "standing_height_source_px": 440,
+    "runtime_factor": 0.3693,
+    "head_width_vs_standing": [
+     1.0,
+     1.09,
+     1.14,
+     1.14,
+     1.09,
+     1.18,
+     1.14
+    ],
+    "cell": [
+     134,
+     186
+    ]
+   }
+  },
+  "emp_barber": {
+   "facing": {
+    "side_row3": {
+     "facing": "R",
+     "uniform": true,
+     "status": "corrected",
+     "note": "3 of 10 frames drawn facing the other way were flipped about the anchor"
+    },
+    "side_row4": {
+     "facing": "R",
+     "uniform": true,
+     "status": "corrected",
+     "note": "5 of 10 frames drawn facing the other way were flipped about the anchor"
+    },
+    "_frame_facing": {
+     "classes": {
+      "side_row3": "bbbAAAAAAA",
+      "side_row4": "bbbAAbbAAA"
+     },
+     "flipped": {
+      "side_row3": [
+       0,
+       1,
+       2
+      ],
+      "side_row4": [
+       0,
+       1,
+       2,
+       5,
+       6
+      ]
+     },
+     "min_margin": 6.1,
+     "class_A_faces": "R"
+    }
+   },
+   "work_registration": {
+    "scores": [
+     0.95,
+     0.87,
+     0.92,
+     0.95
+    ],
+    "scale_vs_runtime_sheet": 1.05,
+    "scale_spread": 0.04,
+    "frames_used_for_scale": 4,
+    "per_frame_scale": [
+     1.06,
+     1.02,
+     1.04,
+     1.06
+    ],
+    "placement_scores": [
+     0.93,
+     0.85,
+     0.92,
+     0.93
+    ]
+   },
+   "sit": {
+    "standing_height_source_px": 455,
+    "runtime_factor": 0.3571,
+    "head_width_vs_standing": [
+     1.0,
+     1.19,
+     1.1,
+     1.05
+    ],
+    "cell": [
+     122,
+     166
+    ]
+   }
+  },
+  "emp_car_wash_attendant": {
+   "facing": {
+    "side_row3": {
+     "facing": "L",
+     "uniform": true,
+     "status": "visual",
+     "note": "all frames face the same way"
+    },
+    "side_row4": {
+     "facing": "R",
+     "uniform": true,
+     "status": "corrected",
+     "note": "3 of 10 frames drawn facing the other way were flipped about the anchor"
+    },
+    "_frame_facing": {
+     "classes": {
+      "side_row3": "AAAAAAAAAA",
+      "side_row4": "AAbbbAbbbb"
+     },
+     "flipped": {
+      "side_row3": [],
+      "side_row4": [
+       0,
+       1,
+       5
+      ]
+     },
+     "min_margin": 4.7,
+     "class_A_faces": "L"
+    }
+   },
+   "work_registration": {
+    "scores": [
+     0.86,
+     0.64,
+     0.6,
+     0.85
+    ],
+    "scale_vs_runtime_sheet": 1.22,
+    "scale_spread": 0.04,
+    "frames_used_for_scale": 2,
+    "per_frame_scale": [
+     1.24,
+     1.02,
+     1.8,
+     1.2
+    ],
+    "placement_scores": [
+     0.84,
+     0.55,
+     0.5,
+     0.81
+    ]
+   },
+   "sit": {
+    "standing_height_source_px": 495,
+    "runtime_factor": 0.3283,
+    "head_width_vs_standing": [
+     1.0,
+     1.0,
+     1.08
+    ],
+    "cell": [
+     114,
+     166
+    ]
+   }
+  },
+  "emp_hair_stylist": {
+   "facing": {
+    "side_row3": {
+     "facing": "R",
+     "uniform": true,
+     "status": "visual",
+     "note": "all frames face the same way"
+    },
+    "side_row4": {
+     "facing": "L",
+     "uniform": true,
+     "status": "corrected",
+     "note": "3 of 10 frames drawn facing the other way were flipped about the anchor"
+    },
+    "_frame_facing": {
+     "classes": {
+      "side_row3": "AAAAAAAAAA",
+      "side_row4": "bbbbAbbbAA"
+     },
+     "flipped": {
+      "side_row3": [],
+      "side_row4": [
+       4,
+       8,
+       9
+      ]
+     },
+     "min_margin": 2.7,
+     "class_A_faces": "R"
+    }
+   },
+   "work_registration": {
+    "scores": [
+     0.86,
+     0.6,
+     0.58,
+     0.95
+    ],
+    "scale_vs_runtime_sheet": 1.07,
+    "scale_spread": 0.06,
+    "frames_used_for_scale": 2,
+    "per_frame_scale": [
+     1.1,
+     1.38,
+     1.12,
+     1.04
+    ],
+    "placement_scores": [
+     0.85,
+     0.46,
+     0.55,
+     0.93
+    ]
+   },
+   "sit": {
+    "standing_height_source_px": 487,
+    "runtime_factor": 0.3337,
+    "head_width_vs_standing": [
+     1.0,
+     0.93,
+     1.0,
+     1.04
+    ],
+    "cell": [
+     118,
+     166
+    ]
+   }
+  },
+  "emp_static_shop_attendant": {},
+  "emp_static_kota_cook": {},
+  "emp_static_barber": {},
+  "emp_static_car_wash_attendant": {},
+  "emp_static_hair_stylist": {},
+  "emp_kota_cook_2": {},
+  "cus_bucket_hat_rainbow": {
+   "facing": {
+    "side_row3": {
+     "facing": "R",
+     "uniform": true,
+     "status": "corrected",
+     "note": "5 of 12 frames drawn facing the other way were flipped about the anchor"
+    },
+    "side_row4": {
+     "facing": "R",
+     "uniform": true,
+     "status": "corrected",
+     "note": "6 of 12 frames drawn facing the other way were flipped about the anchor"
+    },
+    "_frame_facing": {
+     "classes": {
+      "side_row3": "bbbbbAAAAAAA",
+      "side_row4": "bbbbbbAAAAAA"
+     },
+     "flipped": {
+      "side_row3": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "side_row4": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     },
+     "min_margin": 7.6,
+     "class_A_faces": "R"
+    }
+   }
+  },
+  "cus_gogo_brown_shawl": {
+   "facing": {
+    "side_row3": {
+     "facing": "R",
+     "uniform": true,
+     "status": "corrected",
+     "note": "2 of 10 frames drawn facing the other way were flipped about the anchor"
+    },
+    "side_row4": {
+     "facing": "R",
+     "uniform": true,
+     "status": "visual",
+     "note": "all frames face the same way"
+    },
+    "_frame_facing": {
+     "classes": {
+      "side_row3": "bbAAAAAAAA",
+      "side_row4": "AAAAAAAAAA"
+     },
+     "flipped": {
+      "side_row3": [
+       0,
+       1
+      ],
+      "side_row4": []
+     },
+     "min_margin": 6.8,
+     "class_A_faces": "R"
+    }
+   }
+  },
+  "cus_mother_child": {
+   "facing": {
+    "side_row3": {
+     "facing": "R",
+     "uniform": true,
+     "status": "visual",
+     "note": "both figures face right"
+    },
+    "side_row4": {
+     "facing": "R",
+     "uniform": true,
+     "status": "visual",
+     "note": "both figures face right"
+    }
+   }
+  },
+  "cus_schoolgirl": {
+   "facing": {
+    "side_row3": {
+     "facing": "R",
+     "uniform": true,
+     "status": "visual",
+     "note": "all frames face the same way"
+    },
+    "side_row4": {
+     "facing": "L",
+     "uniform": true,
+     "status": "visual",
+     "note": "all frames face the same way"
+    },
+    "_frame_facing": {
+     "classes": {
+      "side_row3": "AAAAAAAAAAAA",
+      "side_row4": "bbbbbbbbbbbb"
+     },
+     "flipped": {
+      "side_row3": [],
+      "side_row4": []
+     },
+     "min_margin": 12.6,
+     "class_A_faces": "R"
+    }
+   }
+  },
+  "cus_courier": {
+   "facing": {
+    "side_row3": {
+     "facing": "R",
+     "uniform": true,
+     "status": "visual",
+     "note": "all frames face the same way"
+    },
+    "side_row4": {
+     "facing": "L",
+     "uniform": true,
+     "status": "corrected",
+     "note": "5 of 12 frames drawn facing the other way were flipped about the anchor"
+    },
+    "_frame_facing": {
+     "classes": {
+      "side_row3": "AAAAAAAAAAAA",
+      "side_row4": "bAAAAAbbbbbb"
+     },
+     "flipped": {
+      "side_row3": [],
+      "side_row4": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     },
+     "min_margin": 2.5,
+     "class_A_faces": "R"
+    }
+   }
+  },
+  "cus_khaki_hat_floral": {
+   "facing": {
+    "side_row3": {
+     "facing": "R",
+     "uniform": true,
+     "status": "visual",
+     "note": "all frames face the same way"
+    },
+    "side_row4": {
+     "facing": "L",
+     "uniform": true,
+     "status": "visual",
+     "note": "all frames face the same way"
+    },
+    "_frame_facing": {
+     "classes": {
+      "side_row3": "AAAAAAAAAAAA",
+      "side_row4": "bbbbbbbbbbbb"
+     },
+     "flipped": {
+      "side_row3": [],
+      "side_row4": []
+     },
+     "min_margin": 8.5,
+     "class_A_faces": "R"
+    }
+   }
+  },
+  "cus_businesswoman": {
+   "facing": {
+    "side_row3": {
+     "facing": "R",
+     "uniform": true,
+     "status": "corrected",
+     "note": "4 of 10 frames drawn facing the other way were flipped about the anchor"
+    },
+    "side_row4": {
+     "facing": "R",
+     "uniform": true,
+     "status": "corrected",
+     "note": "4 of 10 frames drawn facing the other way were flipped about the anchor"
+    },
+    "_frame_facing": {
+     "classes": {
+      "side_row3": "bAAAAbAbbA",
+      "side_row4": "bAAAAbAbbA"
+     },
+     "flipped": {
+      "side_row3": [
+       0,
+       5,
+       7,
+       8
+      ],
+      "side_row4": [
+       0,
+       5,
+       7,
+       8
+      ]
+     },
+     "min_margin": 5.5,
+     "class_A_faces": "R"
+    }
+   }
+  },
+  "cus_construction_worker": {
+   "facing": {
+    "side_row3": {
+     "facing": "R",
+     "uniform": true,
+     "status": "visual",
+     "note": "all frames face the same way"
+    },
+    "side_row4": {
+     "facing": "R",
+     "uniform": true,
+     "status": "visual",
+     "note": "all frames face the same way"
+    },
+    "_frame_facing": {
+     "classes": {
+      "side_row3": "AAAAAAAAAAAA",
+      "side_row4": "AAAAAAAAAAAA"
+     },
+     "flipped": {
+      "side_row3": [],
+      "side_row4": []
+     },
+     "min_margin": 7.8,
+     "class_A_faces": "R"
+    }
+   }
+  },
+  "cus_varsity_bucket_hat": {
+   "facing": {
+    "side_row3": {
+     "facing": "R",
+     "uniform": true,
+     "status": "visual",
+     "note": "all frames face the same way"
+    },
+    "side_row4": {
+     "facing": "L",
+     "uniform": true,
+     "status": "visual",
+     "note": "all frames face the same way"
+    },
+    "_frame_facing": {
+     "classes": {
+      "side_row3": "AAAA",
+      "side_row4": "bbbb"
+     },
+     "flipped": {
+      "side_row3": [],
+      "side_row4": []
+     },
+     "min_margin": 9.6,
+     "class_A_faces": "R"
+    }
+   }
+  },
+  "cus_static_delivery_collector": {},
+  "cus_static_driver_lunch": {},
+  "cus_static_kota_buyer_hat": {},
+  "cus_static_parent_food": {},
+  "cus_static_student_kota": {},
+  "cus_static_worker_food": {},
+  "cus_static_professional_kota": {},
+  "cus_static_b1_student": {},
+  "cus_static_b1_businesswoman": {},
+  "cus_static_b1_mother_and_child": {},
+  "cus_static_b1_man_bucket_hat": {},
+  "cus_static_b1_young_man_cap_tablet": {},
+  "cus_static_b1_construction_worker": {},
+  "cus_static_b1_gogo_elder": {},
+  "cus_static_b1_teen_shopper": {},
+  "emp_kota_fj_cook_cap": {},
+  "emp_kota_fj_cook_headwrap": {},
+  "emp_kota_fj_prep_gloves": {},
+  "emp_kota_fj_prep_braids": {},
+  "emp_kota_fj_cashier_m": {},
+  "emp_kota_fj_cashier_f": {},
+  "emp_kota_fj_kitchen_beanie": {},
+  "emp_kota_fj_kitchen_scarf": {},
+  "emp_kota_mr_head_cook_m": {},
+  "emp_kota_mr_head_cook_f": {},
+  "emp_kota_mr_kitchen_green": {},
+  "emp_kota_mr_kitchen_hairnet": {},
+  "emp_kota_mr_waiter": {},
+  "emp_kota_mr_waitress": {},
+  "emp_kota_mr_cashier_m": {},
+  "emp_kota_mr_cashier_f": {},
+  "emp_kota_fr_manager_m": {},
+  "emp_kota_fr_manager_f": {},
+  "emp_kota_fr_chef_m": {},
+  "emp_kota_fr_chef_f": {},
+  "emp_kota_fr_host_m": {},
+  "emp_kota_fr_host_f": {},
+  "emp_kota_fr_server_m": {},
+  "emp_kota_fr_server_f": {},
+  "emp_kota_fc_manager_m": {},
+  "emp_kota_fc_manager_f": {},
+  "emp_kota_fc_chef_m": {},
+  "emp_kota_fc_chef_f": {},
+  "emp_kota_fc_delivery_m": {},
+  "emp_kota_fc_delivery_f": {},
+  "cus_kota_fc_blazer_bag": {},
+  "cus_kota_fc_teen": {},
+  "cus_kota_fj_hoodie": {},
+  "cus_kota_fj_teal_jacket": {},
+  "cus_kota_fj_hard_hat": {},
+  "cus_kota_fj_office": {},
+  "cus_kota_fj_student": {},
+  "cus_kota_fj_uncle": {},
+  "cus_kota_fj_mama": {},
+  "cus_kota_fj_elder": {},
+  "cus_kota_mr_bucket_hat": {},
+  "cus_kota_mr_bright_jacket": {},
+  "cus_kota_mr_headphones": {},
+  "cus_kota_mr_businesswoman": {},
+  "cus_kota_mr_glasses": {},
+  "cus_kota_mr_mother": {},
+  "cus_kota_mr_child": {},
+  "cus_kota_mr_gogo": {},
+  "cus_kota_fr_father": {},
+  "cus_kota_fr_mother": {},
+  "cus_kota_fr_child": {},
+  "cus_kota_fr_teen_girl": {},
+  "cus_kota_fr_bucket_hat": {},
+  "cus_kota_fr_tracksuit": {},
+  "cus_kota_fr_grandpa": {},
+  "cus_kota_fr_grandma": {}
+ },
+ "flags": []
+}

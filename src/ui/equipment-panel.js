@@ -19,8 +19,8 @@ if (closeBtn) {
   closeBtn.addEventListener('click', hideEquipmentPanel);
 }
 
-// Close on click outside
-document.addEventListener('mousedown', (e) => {
+// Close on click or tap outside
+document.addEventListener('pointerdown', (e) => {
   if (panel && panel.style.display !== 'none' && !panel.contains(e.target)) {
     // Small delay to avoid conflict with furniture click
     setTimeout(() => hideEquipmentPanel(), 50);

@@ -1,1 +1,5 @@
 .DS_Store
+
+# Phase 2 build workspace: derived images are regenerable (and some derive from trademark-blocked art); manifests, logs and reports stay tracked
+art-pipeline/**/*.png
+art-pipeline/**/*.jpg

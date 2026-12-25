@@ -1,0 +1,50 @@
+{
+ "_about": "Hand-maintained input to p3-export.py. The generated side-walk rows do not keep one facing direction (single frames or runs of frames look the other way), so p3-export.py sorts every side frame into look 'A' or 'b' by comparing upper bodies with and without mirroring, then flips the frames that disagree with their clip's majority about the anchor. 'classA' records, per character, which way look A faces on screen (R = screen right), read from enlarged head crops (python3 tools/asset-audit/p3-export.py prints the class strings; tools/character-viewer.html shows the result). 'manual' is used where the detector cannot work (mother_child: the child-only frames confuse it). 'dropNarrowFrames' lists characters whose side clips contain frames with a figure missing; those frames are dropped. Edit this file, then re-run p3-export.py. 'keepFrames' then keeps only the listed frames (after the narrow-frame drop): in the mother_child side rows the child jumps from behind the mother to in front of her on the last frame, so only the consistent frames are kept.",
+ "classA": {
+  "emp_shop_assistant": "R",
+  "emp_kota_cook": "L",
+  "emp_barber": "R",
+  "emp_car_wash_attendant": "L",
+  "emp_hair_stylist": "R",
+  "cus_bucket_hat_rainbow": "R",
+  "cus_gogo_brown_shawl": "R",
+  "cus_schoolgirl": "R",
+  "cus_courier": "R",
+  "cus_khaki_hat_floral": "R",
+  "cus_businesswoman": "R",
+  "cus_construction_worker": "R",
+  "cus_varsity_bucket_hat": "R"
+ },
+ "manual": {
+  "cus_mother_child": {
+   "side_row3": [
+    "R",
+    true,
+    "visual",
+    "both figures face right"
+   ],
+   "side_row4": [
+    "R",
+    true,
+    "visual",
+    "both figures face right"
+   ]
+  }
+ },
+ "dropNarrowFrames": [
+  "cus_mother_child"
+ ],
+ "keepFrames": {
+  "cus_mother_child": {
+   "side_row3": [
+    0,
+    1,
+    2
+   ],
+   "side_row4": [
+    0,
+    2
+   ]
+  }
+ }
+}

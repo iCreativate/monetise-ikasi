@@ -16,6 +16,19 @@ import { getWalkable, getRoomInstances } from './map.js';
 import { G } from './game.js';
 import { getTechEfficiencyBonus } from './events.js';
 import { showToast } from './ui/toast.js';
+import { characterLibrary } from './character-anim.js';
+import { WORKFORCE } from './business-config.js';
+
+function insideRoom(r, p) {
+  const x = Math.round(p.x), y = Math.round(p.y);
+  return !!r && x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h;
+}
+
+// Only someone with their own walk cycle is moved on foot to a post; static-only
+// characters (or any, while the character data is not loaded) are placed.
+function walksInOwnArt(characterId) {
+  return !!characterId && characterLibrary.ready && !!characterLibrary.info(characterId)?.states?.walk;
+}
 
 /** Build a Set of "x,y" keys for tiles occupied by other agents (rounded positions). */
 function getOccupiedTiles(excludeAgent) {
@@ -23,6 +36,9 @@ function getOccupiedTiles(excludeAgent) {
   for (const a of G.agents) {
     if (a === excludeAgent) continue;
     occupied.add(`${Math.round(a.x)},${Math.round(a.y)}`);
+    // Reserve where a walking colleague is headed so two hires do not claim the same work tile.
+    const dest = a.state === 'walking' && a.path?.length ? a.path[a.path.length - 1] : null;
+    if (dest) occupied.add(`${Math.round(dest.x)},${Math.round(dest.y)}`);
   }
   if (G.ceo && G.ceo !== excludeAgent) {
     occupied.add(`${Math.round(G.ceo.x)},${Math.round(G.ceo.y)}`);
@@ -163,6 +179,42 @@ export class Agent {
     return false;
   }
 
+  // stationRoom is a room type key; true when the agent is at (or heading to) one of its work positions.
+  returnToStation() {
+    // A fixed post in their own premises' layout. Posts stand inside the shop
+    // art, off the walkable grid: staff who can walk come to the door on foot
+    // and take the post from there; everyone else is placed straight on it.
+    const own = this.businessId && getRoomInstances().find(r => r.typeKey === this.stationRoom && r.premisesOf === this.businessId);
+    const post = this.station && own?.stations?.[this.station];
+    const door = own?.doors?.[0];
+    if (post && door && !insideRoom(own, this) && walksInOwnArt(this.characterId) && this.moveTo(door.x, door.y)) {
+      this.posted = false;
+      this.toPost = true;
+      return true;
+    }
+    this.toPost = false;
+    this.posted = !!post;
+    if (post) {
+      // Colleagues sharing the post stand beside each other, not on top.
+      const i = G.agents.filter(a => a.businessId === this.businessId && a.station === this.station).indexOf(this);
+      const spread = WORKFORCE.postSpread;
+      const [dx, dy] = spread[Math.max(0, i) % spread.length];
+      this.x = post.x + dx;
+      this.y = post.y + dy;
+      this.path = [];
+      this.pathIdx = 0;
+      this.state = 'idle';
+      return true;
+    }
+    // Their own business's premises when there are several of the type.
+    const rooms = getRoomInstances().filter(r => r.typeKey === this.stationRoom && r.constructionProgress >= 1);
+    const room = rooms.find(r => this.businessId && r.premisesOf === this.businessId) || rooms[0];
+    if (!room) return false;
+    const tx = Math.round(this.x), ty = Math.round(this.y);
+    if (room.workPositions.some(p => p.x === tx && p.y === ty)) return true;
+    return this.moveToRoom(room.id);
+  }
+
   moveToRoom(roomId) {
     const rooms = getRoomInstances();
     const room = rooms[roomId];
@@ -233,6 +285,14 @@ export class Agent {
       if (this.speechTimer <= 0) this.speech = null;
     }
 
+    // At a fixed post: no walking, wandering or breaks. busy is set by the
+    // business that employs them (food.js) while they have an order.
+    if (this.posted) {
+      this.bobY = 0;
+      this.state = this.busy ? 'working' : 'idle';
+      return;
+    }
+
     // Workspace quality modifiers
     const wsq = G.equipmentConfig?.workspace_quality || 'basic';
     const energyDrainMult = wsq === 'premium' ? 0.85 : wsq === 'ergonomic' ? 0.90 : 1.0;
@@ -297,7 +357,10 @@ export class Agent {
           this.bobY = Math.sin(this.frame * 0.4) * 2;
         } else {
           this.bobY = 0;
-          if (this.task) {
+          if (this.toPost) {
+            // at the premises door: take the post
+            this.returnToStation();
+          } else if (this.task) {
             // Arrived at work — nudge to adjacent tile if someone is already here
             const occupied = getOccupiedTiles(this);
             if (occupied.has(`${Math.round(this.x)},${Math.round(this.y)}`)) {
@@ -398,8 +461,8 @@ export class Agent {
         this.idleTimer += dt;
         this.bobY = 0;
 
-        // Nudge away if sharing a tile with another agent
-        if (this.idleTimer > 10) {
+        // Nudge away if sharing a tile with another agent (not while serving a customer).
+        if (!this._servingVisitor && this.idleTimer > 10) {
           const myTile = `${Math.round(this.x)},${Math.round(this.y)}`;
           const occupied = getOccupiedTiles(this);
           if (occupied.has(myTile)) {
@@ -423,6 +486,8 @@ export class Agent {
           const needsEnergyBreak = this.energy < 0.4 && Math.random() < 0.7;
           if (needsEnergyBreak || (this.mood < 0.5 && Math.random() < 0.5)) {
             this.startBreak();
+          } else if (this.stationRoom && this.returnToStation()) {
+            // Posted staff (e.g. the counter) wait at their station instead of wandering.
           } else if (Math.random() < 0.3) {
             const rooms = getRoomInstances();
             const br = rooms.find(r => r.typeKey === 'breakroom');

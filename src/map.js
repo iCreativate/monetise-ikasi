@@ -3,6 +3,7 @@
 // ═══════════════════════════════════════════════════════════════
 
 import { MAP_W, MAP_H, OFFICE_TYPES, COMMON_ROOMS } from './config.js';
+import { INTERIOR_THEMES, ACTIVE_INTERIOR_THEMES } from './interior-config.js';
 import { isOnFloor } from './floorplan.js';
 import { rotateOffset, allWallEdges, detectDoors } from './rotation.js';
 
@@ -28,12 +29,43 @@ let nextRoomId = 0;
 
 export function getRoomInstances() { return roomInstances; }
 
-export function getRoomDef(typeKey) {
-  return OFFICE_TYPES[typeKey] || COMMON_ROOMS[typeKey];
+const themedDefs = {};
+
+// A theme swaps only the look and layout; size, cost and the room key stay,
+// so every rule keyed on the room type keeps working. themeKey picks a
+// specific theme (e.g. the spaza's premises level); by default the room
+// type's active theme is used.
+export function getRoomDef(typeKey, themeKey = ACTIVE_INTERIOR_THEMES[typeKey]) {
+  const base = OFFICE_TYPES[typeKey] || COMMON_ROOMS[typeKey];
+  const theme = themeKey && INTERIOR_THEMES[themeKey];
+  if (!base || !theme || theme.room !== typeKey) return base;
+  const cacheKey = `${typeKey}:${themeKey}`;
+  if (!themedDefs[cacheKey]) {
+    themedDefs[cacheKey] = {
+      ...base,
+      floorPattern: theme.floorPattern || base.floorPattern,
+      floorBase: theme.floorBase || base.floorBase,
+      wallBase: theme.wallBase || base.wallBase,
+      furniture: theme.furniture,
+      workTiles: theme.workTiles || base.workTiles,
+      customerTiles: theme.customerTiles,
+      browseTiles: theme.browseTiles,
+      waitTiles: theme.waitTiles || null,
+      seatTiles: theme.seatTiles || null,
+      staticCustomerTiles: theme.staticCustomerTiles || null,
+      stations: theme.stations || null,
+      walkableTiles: theme.walkableTiles || null,
+      doors: theme.doors || null,
+      scene: theme.scene || null,
+      interiorTheme: themeKey,
+    };
+  }
+  return themedDefs[cacheKey];
 }
 
-export function placeRoom(typeKey, tx, ty, w, h, rot = 0) {
-  const typeDef = getRoomDef(typeKey);
+// opts.theme: interior theme key (see getRoomDef).
+export function placeRoom(typeKey, tx, ty, w, h, rot = 0, opts = {}) {
+  const typeDef = getRoomDef(typeKey, opts.theme);
   if (!typeDef) return null;
 
   // Construction time scales with room area (bigger rooms take longer)
@@ -44,11 +76,53 @@ export function placeRoom(typeKey, tx, ty, w, h, rot = 0) {
 
   const room = {
     id: nextRoomId++, typeKey, type: typeDef, x: tx, y: ty, w, h,
-    rotation: rot, furnitureList: [], workPositions: [],
+    rotation: rot, furnitureList: [], workPositions: [], customerPositions: [], browsePositions: [], waitPositions: [], seatPositions: [],
     constructionProgress: instant ? 1 : 0,
     constructionTime: buildTicks,
     constructionTick: instant ? buildTicks : 0,
   };
+  layoutRoom(room);
+  roomInstances.push(room);
+  return room;
+}
+
+// How long builders take to rebuild a room of this footprint, in ticks.
+export function rebuildTicks(w, h) {
+  return Math.round(80 + w * h * 3);
+}
+
+// Rebuilds a room in place with a new footprint and theme, keeping its id
+// (agents and visitors refer to rooms by id and by object). The old tiles
+// go back to empty land. renovate: the room is closed while it is rebuilt.
+export function rebuildRoom(room, { x, y, w, h, rot = 0, theme, renovate = false }) {
+  for (let dy = 0; dy < room.h; dy++) {
+    for (let dx = 0; dx < room.w; dx++) {
+      const mx = room.x + dx, my = room.y + dy;
+      if (mx >= 0 && mx < MAP_W && my >= 0 && my < MAP_H && tileRoomId[my][mx] === room.id) {
+        tileMap[my][mx] = 0;
+        tileRoomId[my][mx] = -1;
+        walkable[my][mx] = false;
+      }
+    }
+  }
+  const typeDef = getRoomDef(room.typeKey, theme);
+  Object.assign(room, {
+    type: typeDef, x, y, w, h, rotation: rot,
+    furnitureList: [], workPositions: [], customerPositions: [], browsePositions: [], waitPositions: [], seatPositions: [],
+  });
+  const buildTicks = rebuildTicks(w, h);
+  room.constructionTime = buildTicks;
+  room.constructionTick = renovate ? 0 : buildTicks;
+  room.constructionProgress = renovate ? 0 : 1;
+  layoutRoom(room);
+  return room;
+}
+
+// Tiles, walls, doors, furniture and the work / customer / browse spots.
+function layoutRoom(room) {
+  const typeDef = room.type;
+  const { x: tx, y: ty, w, h } = room;
+  const rot = room.rotation || 0;
 
   // Fill tiles
   for (let dy = 0; dy < h; dy++) {
@@ -57,19 +131,31 @@ export function placeRoom(typeKey, tx, ty, w, h, rot = 0) {
       if (mx >= 0 && mx < MAP_W && my >= 0 && my < MAP_H) {
         tileMap[my][mx] = 2;
         tileRoomId[my][mx] = room.id;
-        walkable[my][mx] = true;
+        walkable[my][mx] = !typeDef.walkableTiles;
       }
     }
   }
 
-  // Mark ALL 4 edges non-walkable (fully enclosed room)
-  const edges = allWallEdges(rot);
-  for (const edge of [...edges.back, ...edges.front]) {
-    markEdgeNonWalkable(tx, ty, w, h, edge);
+  // For rotated rooms, we need the original definition's w/h (before rotation swap)
+  const origW = (rot === 1 || rot === 3) ? h : w;
+  const origH = (rot === 1 || rot === 3) ? w : h;
+
+  if (typeDef.walkableTiles) {
+    // Scene rooms: the walls are part of the art; only the listed floor is walkable.
+    for (const [lx, ly] of typeDef.walkableTiles) {
+      const r = rotateOffset(lx, ly, origW, origH, rot);
+      const mx = tx + r.lx, my = ty + r.ly;
+      if (mx >= 0 && mx < MAP_W && my >= 0 && my < MAP_H) walkable[my][mx] = true;
+    }
+  } else {
+    // Mark ALL 4 edges non-walkable (fully enclosed room)
+    const edges = allWallEdges(rot);
+    for (const edge of [...edges.back, ...edges.front]) {
+      markEdgeNonWalkable(tx, ty, w, h, edge);
+    }
   }
 
-  // Smart door placement — detect corridor adjacency
-  room.doors = detectDoors(tx, ty, w, h, tileMap, MAP_W, MAP_H);
+  room.doors = roomDoors(room);
   for (const door of room.doors) {
     if (door.x >= 0 && door.x < MAP_W && door.y >= 0 && door.y < MAP_H) {
       walkable[door.y][door.x] = true;
@@ -77,9 +163,6 @@ export function placeRoom(typeKey, tx, ty, w, h, rot = 0) {
   }
 
   // Place furniture (rotate local offsets)
-  // For rotated rooms, we need the original definition's w/h (before rotation swap)
-  const origW = (rot === 1 || rot === 3) ? h : w;
-  const origH = (rot === 1 || rot === 3) ? w : h;
   if (typeDef.furniture) {
     for (const f of typeDef.furniture) {
       const r = rotateOffset(f.lx, f.ly, origW, origH, rot);
@@ -93,19 +176,44 @@ export function placeRoom(typeKey, tx, ty, w, h, rot = 0) {
     }
   }
 
-  // Work positions (rotate local offsets → absolute coords)
-  if (typeDef.workTiles) {
-    for (const [lx, ly] of typeDef.workTiles) {
+  // Work, customer, browse, wait and seat positions (rotate local offsets → absolute coords)
+  for (const [tiles, out] of [[typeDef.workTiles, room.workPositions], [typeDef.customerTiles, room.customerPositions],
+    [typeDef.browseTiles, room.browsePositions], [typeDef.waitTiles, room.waitPositions],
+    [typeDef.seatTiles, room.seatPositions]]) {
+    if (!tiles) continue;
+    for (const [lx, ly] of tiles) {
       const r = rotateOffset(lx, ly, origW, origH, rot);
       const wx = tx + r.lx, wy = ty + r.ly;
       if (wx >= 0 && wx < MAP_W && wy >= 0 && wy < MAP_H && walkable[wy][wx]) {
-        room.workPositions.push({ x: wx, y: wy });
+        out.push({ x: wx, y: wy });
       }
     }
   }
 
-  roomInstances.push(room);
-  return room;
+  // Posts and appearance spots: nobody walks to them, so they need no floor.
+  room.staticPositions = (typeDef.staticCustomerTiles || []).map(([lx, ly]) => {
+    const r = rotateOffset(lx, ly, origW, origH, rot);
+    return { x: tx + r.lx, y: ty + r.ly };
+  });
+  room.stations = {};
+  for (const [key, [lx, ly]] of Object.entries(typeDef.stations || {})) {
+    const r = rotateOffset(lx, ly, origW, origH, rot);
+    room.stations[key] = { x: tx + r.lx, y: ty + r.ly };
+  }
+}
+
+// Fixed doors from the theme, otherwise a door wherever a corridor runs
+// along an edge.
+function roomDoors(room) {
+  const fixed = room.type.doors;
+  if (!fixed) return detectDoors(room.x, room.y, room.w, room.h, tileMap, MAP_W, MAP_H);
+  const rot = room.rotation || 0;
+  const origW = (rot === 1 || rot === 3) ? room.h : room.w;
+  const origH = (rot === 1 || rot === 3) ? room.w : room.h;
+  return fixed.map(([lx, ly, edge]) => {
+    const r = rotateOffset(lx, ly, origW, origH, rot);
+    return { x: room.x + r.lx, y: room.y + r.ly, edge };
+  });
 }
 
 function markEdgeNonWalkable(tx, ty, w, h, edge) {
@@ -140,7 +248,7 @@ function markEdgeNonWalkable(tx, ty, w, h, edge) {
 // Re-scan a room's edges for corridor adjacency and update doors
 export function refreshDoors(roomId) {
   const room = roomInstances.find(r => r.id === roomId);
-  if (!room) return;
+  if (!room || room.type.doors) return;
 
   // First, re-wall all edges (remove old door walkability)
   const edges = allWallEdges(room.rotation || 0);

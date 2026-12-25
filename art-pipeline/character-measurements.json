@@ -1,0 +1,1819 @@
+{
+ "reference_height_px": 325,
+ "runtime_scale": 0.5,
+ "sheets": [
+  {
+   "sheet_id": "anim.barber_walk",
+   "source": "monetise-ikasi-artwork/characters/animations/employees/Barber_walking_animation_sprite___84f03e28_2K.png",
+   "stem": "Barber_walking_animation_sprite___84f03e28_2K",
+   "anim": "walk",
+   "source_size": [
+    2752,
+    1536
+   ],
+   "grid": {
+    "rows": 4,
+    "cols": 10
+   },
+   "frames_total": 40,
+   "figure_height_px": 393.0,
+   "height_range": [
+    298,
+    393
+   ],
+   "baseline": "feet bottom (no baked shadow)",
+   "shadow_frames": "0/40",
+   "scale_factor": 0.827,
+   "runtime_scale": 0.5,
+   "runtime_factor": 0.4135,
+   "cell": [
+    86,
+    169
+   ],
+   "anchor": [
+    43,
+    165
+   ],
+   "spritesheet": "art-pipeline/spritesheets/Barber_walking_animation_sprite___84f03e28_2K__walk.png",
+   "clips": [
+    {
+     "name": "S",
+     "source_row": 1,
+     "source_cols": [
+      1,
+      10
+     ],
+     "frames": 10,
+     "dir": "art-pipeline/frames/Barber_walking_animation_sprite___84f03e28_2K/S/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png",
+      "08.png",
+      "09.png"
+     ]
+    },
+    {
+     "name": "N",
+     "source_row": 2,
+     "source_cols": [
+      1,
+      10
+     ],
+     "frames": 10,
+     "dir": "art-pipeline/frames/Barber_walking_animation_sprite___84f03e28_2K/N/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png",
+      "08.png",
+      "09.png"
+     ]
+    },
+    {
+     "name": "side_row3",
+     "source_row": 3,
+     "source_cols": [
+      1,
+      10
+     ],
+     "frames": 10,
+     "dir": "art-pipeline/frames/Barber_walking_animation_sprite___84f03e28_2K/side_row3/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png",
+      "08.png",
+      "09.png"
+     ]
+    },
+    {
+     "name": "side_row4",
+     "source_row": 4,
+     "source_cols": [
+      1,
+      10
+     ],
+     "frames": 10,
+     "dir": "art-pipeline/frames/Barber_walking_animation_sprite___84f03e28_2K/side_row4/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png",
+      "08.png",
+      "09.png"
+     ]
+    }
+   ],
+   "clip_order": [
+    "S",
+    "N",
+    "side_row3",
+    "side_row4"
+   ]
+  },
+  {
+   "sheet_id": "anim.customer_walk_a",
+   "source": "monetise-ikasi-artwork/characters/animations/customers/Character_walking_animation_spri__4586d613_2K.png",
+   "stem": "Character_walking_animation_spri__4586d613_2K",
+   "anim": "walk",
+   "source_size": [
+    2752,
+    1536
+   ],
+   "grid": {
+    "rows": 4,
+    "cols": 12
+   },
+   "frames_total": 48,
+   "figure_height_px": 323.2,
+   "height_range": [
+    313.5,
+    325.0
+   ],
+   "baseline": "shadow-ellipse centre",
+   "shadow_frames": "48/48",
+   "scale_factor": 1.0054,
+   "runtime_scale": 0.5,
+   "runtime_factor": 0.5027,
+   "cell": [
+    103,
+    180
+   ],
+   "anchor": [
+    51,
+    166
+   ],
+   "spritesheet": "art-pipeline/spritesheets/Character_walking_animation_spri__4586d613_2K__walk.png",
+   "clips": [
+    {
+     "name": "S",
+     "source_row": 1,
+     "source_cols": [
+      1,
+      12
+     ],
+     "frames": 12,
+     "dir": "art-pipeline/frames/Character_walking_animation_spri__4586d613_2K/S/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png",
+      "08.png",
+      "09.png",
+      "10.png",
+      "11.png"
+     ]
+    },
+    {
+     "name": "N",
+     "source_row": 2,
+     "source_cols": [
+      1,
+      12
+     ],
+     "frames": 12,
+     "dir": "art-pipeline/frames/Character_walking_animation_spri__4586d613_2K/N/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png",
+      "08.png",
+      "09.png",
+      "10.png",
+      "11.png"
+     ]
+    },
+    {
+     "name": "side_row3",
+     "source_row": 3,
+     "source_cols": [
+      1,
+      12
+     ],
+     "frames": 12,
+     "dir": "art-pipeline/frames/Character_walking_animation_spri__4586d613_2K/side_row3/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png",
+      "08.png",
+      "09.png",
+      "10.png",
+      "11.png"
+     ]
+    },
+    {
+     "name": "side_row4",
+     "source_row": 4,
+     "source_cols": [
+      1,
+      12
+     ],
+     "frames": 12,
+     "dir": "art-pipeline/frames/Character_walking_animation_spri__4586d613_2K/side_row4/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png",
+      "08.png",
+      "09.png",
+      "10.png",
+      "11.png"
+     ]
+    }
+   ],
+   "clip_order": [
+    "S",
+    "N",
+    "side_row3",
+    "side_row4"
+   ]
+  },
+  {
+   "sheet_id": "anim.customer_walk_b",
+   "source": "monetise-ikasi-artwork/characters/animations/customers/Character_walking_animation_spri__72cd4996_2K.png",
+   "stem": "Character_walking_animation_spri__72cd4996_2K",
+   "anim": "walk",
+   "source_size": [
+    2752,
+    1536
+   ],
+   "grid": {
+    "rows": 4,
+    "cols": 10
+   },
+   "frames_total": 40,
+   "figure_height_px": 327.5,
+   "height_range": [
+    321.5,
+    328.5
+   ],
+   "baseline": "shadow-ellipse centre",
+   "shadow_frames": "40/40",
+   "scale_factor": 0.9924,
+   "runtime_scale": 0.5,
+   "runtime_factor": 0.4962,
+   "cell": [
+    107,
+    179
+   ],
+   "anchor": [
+    52,
+    166
+   ],
+   "spritesheet": "art-pipeline/spritesheets/Character_walking_animation_spri__72cd4996_2K__walk.png",
+   "clips": [
+    {
+     "name": "S",
+     "source_row": 1,
+     "source_cols": [
+      1,
+      10
+     ],
+     "frames": 10,
+     "dir": "art-pipeline/frames/Character_walking_animation_spri__72cd4996_2K/S/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png",
+      "08.png",
+      "09.png"
+     ]
+    },
+    {
+     "name": "N",
+     "source_row": 2,
+     "source_cols": [
+      1,
+      10
+     ],
+     "frames": 10,
+     "dir": "art-pipeline/frames/Character_walking_animation_spri__72cd4996_2K/N/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png",
+      "08.png",
+      "09.png"
+     ]
+    },
+    {
+     "name": "side_row3",
+     "source_row": 3,
+     "source_cols": [
+      1,
+      10
+     ],
+     "frames": 10,
+     "dir": "art-pipeline/frames/Character_walking_animation_spri__72cd4996_2K/side_row3/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png",
+      "08.png",
+      "09.png"
+     ]
+    },
+    {
+     "name": "side_row4",
+     "source_row": 4,
+     "source_cols": [
+      1,
+      10
+     ],
+     "frames": 10,
+     "dir": "art-pipeline/frames/Character_walking_animation_spri__72cd4996_2K/side_row4/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png",
+      "08.png",
+      "09.png"
+     ]
+    }
+   ],
+   "clip_order": [
+    "S",
+    "N",
+    "side_row3",
+    "side_row4"
+   ]
+  },
+  {
+   "sheet_id": "anim.customer_walk_c",
+   "source": "monetise-ikasi-artwork/characters/animations/customers/Character_walking_animation_spri__8595d254_2K.png",
+   "stem": "Character_walking_animation_spri__8595d254_2K",
+   "anim": "walk",
+   "source_size": [
+    2752,
+    1536
+   ],
+   "grid": {
+    "rows": 4,
+    "cols": 8
+   },
+   "frames_total": 32,
+   "figure_height_px": 350.5,
+   "height_range": [
+    230.0,
+    354.5
+   ],
+   "baseline": "shadow-ellipse centre",
+   "shadow_frames": "32/32",
+   "scale_factor": 0.9272,
+   "runtime_scale": 0.5,
+   "runtime_factor": 0.4636,
+   "cell": [
+    258,
+    182
+   ],
+   "anchor": [
+    127,
+    167
+   ],
+   "spritesheet": "art-pipeline/spritesheets/Character_walking_animation_spri__8595d254_2K__walk.png",
+   "clips": [
+    {
+     "name": "S",
+     "source_row": 1,
+     "source_cols": [
+      1,
+      8
+     ],
+     "frames": 8,
+     "dir": "art-pipeline/frames/Character_walking_animation_spri__8595d254_2K/S/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png"
+     ]
+    },
+    {
+     "name": "N",
+     "source_row": 2,
+     "source_cols": [
+      1,
+      8
+     ],
+     "frames": 8,
+     "dir": "art-pipeline/frames/Character_walking_animation_spri__8595d254_2K/N/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png"
+     ]
+    },
+    {
+     "name": "side_row3",
+     "source_row": 3,
+     "source_cols": [
+      1,
+      8
+     ],
+     "frames": 8,
+     "dir": "art-pipeline/frames/Character_walking_animation_spri__8595d254_2K/side_row3/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png"
+     ]
+    },
+    {
+     "name": "side_row4",
+     "source_row": 4,
+     "source_cols": [
+      1,
+      8
+     ],
+     "frames": 8,
+     "dir": "art-pipeline/frames/Character_walking_animation_spri__8595d254_2K/side_row4/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png"
+     ]
+    }
+   ],
+   "clip_order": [
+    "S",
+    "N",
+    "side_row3",
+    "side_row4"
+   ]
+  },
+  {
+   "sheet_id": "anim.customer_walk_d",
+   "source": "monetise-ikasi-artwork/characters/animations/customers/Create_walking_animation_sprite___08ee53f4_2K.png",
+   "stem": "Create_walking_animation_sprite___08ee53f4_2K",
+   "anim": "walk",
+   "source_size": [
+    2752,
+    1536
+   ],
+   "grid": {
+    "rows": 4,
+    "cols": 12
+   },
+   "frames_total": 48,
+   "figure_height_px": 340.0,
+   "height_range": [
+    323,
+    340
+   ],
+   "baseline": "feet bottom (no baked shadow)",
+   "shadow_frames": "0/48",
+   "scale_factor": 0.9559,
+   "runtime_scale": 0.5,
+   "runtime_factor": 0.4779,
+   "cell": [
+    86,
+    170
+   ],
+   "anchor": [
+    43,
+    165
+   ],
+   "spritesheet": "art-pipeline/spritesheets/Create_walking_animation_sprite___08ee53f4_2K__walk.png",
+   "clips": [
+    {
+     "name": "S",
+     "source_row": 1,
+     "source_cols": [
+      1,
+      12
+     ],
+     "frames": 12,
+     "dir": "art-pipeline/frames/Create_walking_animation_sprite___08ee53f4_2K/S/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png",
+      "08.png",
+      "09.png",
+      "10.png",
+      "11.png"
+     ]
+    },
+    {
+     "name": "N",
+     "source_row": 2,
+     "source_cols": [
+      1,
+      12
+     ],
+     "frames": 12,
+     "dir": "art-pipeline/frames/Create_walking_animation_sprite___08ee53f4_2K/N/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png",
+      "08.png",
+      "09.png",
+      "10.png",
+      "11.png"
+     ]
+    },
+    {
+     "name": "side_row3",
+     "source_row": 3,
+     "source_cols": [
+      1,
+      12
+     ],
+     "frames": 12,
+     "dir": "art-pipeline/frames/Create_walking_animation_sprite___08ee53f4_2K/side_row3/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png",
+      "08.png",
+      "09.png",
+      "10.png",
+      "11.png"
+     ]
+    },
+    {
+     "name": "side_row4",
+     "source_row": 4,
+     "source_cols": [
+      1,
+      12
+     ],
+     "frames": 12,
+     "dir": "art-pipeline/frames/Create_walking_animation_sprite___08ee53f4_2K/side_row4/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png",
+      "08.png",
+      "09.png",
+      "10.png",
+      "11.png"
+     ]
+    }
+   ],
+   "clip_order": [
+    "S",
+    "N",
+    "side_row3",
+    "side_row4"
+   ]
+  },
+  {
+   "sheet_id": "anim.customer_walk_e",
+   "source": "monetise-ikasi-artwork/characters/animations/customers/Create_walking_animation_sprite___0b602ed8_2K.png",
+   "stem": "Create_walking_animation_sprite___0b602ed8_2K",
+   "anim": "walk",
+   "source_size": [
+    2752,
+    1536
+   ],
+   "grid": {
+    "rows": 4,
+    "cols": 12
+   },
+   "frames_total": 48,
+   "figure_height_px": 321.5,
+   "height_range": [
+    321.0,
+    327.5
+   ],
+   "baseline": "shadow-ellipse centre",
+   "shadow_frames": "48/48",
+   "scale_factor": 1.0109,
+   "runtime_scale": 0.5,
+   "runtime_factor": 0.5054,
+   "cell": [
+    100,
+    181
+   ],
+   "anchor": [
+    52,
+    169
+   ],
+   "spritesheet": "art-pipeline/spritesheets/Create_walking_animation_sprite___0b602ed8_2K__walk.png",
+   "clips": [
+    {
+     "name": "S",
+     "source_row": 1,
+     "source_cols": [
+      1,
+      12
+     ],
+     "frames": 12,
+     "dir": "art-pipeline/frames/Create_walking_animation_sprite___0b602ed8_2K/S/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png",
+      "08.png",
+      "09.png",
+      "10.png",
+      "11.png"
+     ]
+    },
+    {
+     "name": "N",
+     "source_row": 2,
+     "source_cols": [
+      1,
+      12
+     ],
+     "frames": 12,
+     "dir": "art-pipeline/frames/Create_walking_animation_sprite___0b602ed8_2K/N/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png",
+      "08.png",
+      "09.png",
+      "10.png",
+      "11.png"
+     ]
+    },
+    {
+     "name": "side_row3",
+     "source_row": 3,
+     "source_cols": [
+      1,
+      12
+     ],
+     "frames": 12,
+     "dir": "art-pipeline/frames/Create_walking_animation_sprite___0b602ed8_2K/side_row3/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png",
+      "08.png",
+      "09.png",
+      "10.png",
+      "11.png"
+     ]
+    },
+    {
+     "name": "side_row4",
+     "source_row": 4,
+     "source_cols": [
+      1,
+      12
+     ],
+     "frames": 12,
+     "dir": "art-pipeline/frames/Create_walking_animation_sprite___0b602ed8_2K/side_row4/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png",
+      "08.png",
+      "09.png",
+      "10.png",
+      "11.png"
+     ]
+    }
+   ],
+   "clip_order": [
+    "S",
+    "N",
+    "side_row3",
+    "side_row4"
+   ]
+  },
+  {
+   "sheet_id": "anim.customer_walk_f",
+   "source": "monetise-ikasi-artwork/characters/animations/customers/Create_walking_animation_sprite___0c077635_2K.png",
+   "stem": "Create_walking_animation_sprite___0c077635_2K",
+   "anim": "walk",
+   "source_size": [
+    2752,
+    1536
+   ],
+   "grid": {
+    "rows": 4,
+    "cols": 12
+   },
+   "frames_total": 48,
+   "figure_height_px": 348.8,
+   "height_range": [
+    324.0,
+    349.5
+   ],
+   "baseline": "shadow-ellipse centre",
+   "shadow_frames": "48/48",
+   "scale_factor": 0.9319,
+   "runtime_scale": 0.5,
+   "runtime_factor": 0.4659,
+   "cell": [
+    94,
+    179
+   ],
+   "anchor": [
+    47,
+    166
+   ],
+   "spritesheet": "art-pipeline/spritesheets/Create_walking_animation_sprite___0c077635_2K__walk.png",
+   "clips": [
+    {
+     "name": "S",
+     "source_row": 1,
+     "source_cols": [
+      1,
+      12
+     ],
+     "frames": 12,
+     "dir": "art-pipeline/frames/Create_walking_animation_sprite___0c077635_2K/S/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png",
+      "08.png",
+      "09.png",
+      "10.png",
+      "11.png"
+     ]
+    },
+    {
+     "name": "N",
+     "source_row": 2,
+     "source_cols": [
+      1,
+      12
+     ],
+     "frames": 12,
+     "dir": "art-pipeline/frames/Create_walking_animation_sprite___0c077635_2K/N/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png",
+      "08.png",
+      "09.png",
+      "10.png",
+      "11.png"
+     ]
+    },
+    {
+     "name": "side_row3",
+     "source_row": 3,
+     "source_cols": [
+      1,
+      12
+     ],
+     "frames": 12,
+     "dir": "art-pipeline/frames/Create_walking_animation_sprite___0c077635_2K/side_row3/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png",
+      "08.png",
+      "09.png",
+      "10.png",
+      "11.png"
+     ]
+    },
+    {
+     "name": "side_row4",
+     "source_row": 4,
+     "source_cols": [
+      1,
+      12
+     ],
+     "frames": 12,
+     "dir": "art-pipeline/frames/Create_walking_animation_sprite___0c077635_2K/side_row4/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png",
+      "08.png",
+      "09.png",
+      "10.png",
+      "11.png"
+     ]
+    }
+   ],
+   "clip_order": [
+    "S",
+    "N",
+    "side_row3",
+    "side_row4"
+   ]
+  },
+  {
+   "sheet_id": "anim.customer_walk_g",
+   "source": "monetise-ikasi-artwork/characters/animations/customers/Create_walking_animation_sprite___23bfa90c_2K.png",
+   "stem": "Create_walking_animation_sprite___23bfa90c_2K",
+   "anim": "walk",
+   "source_size": [
+    2752,
+    1536
+   ],
+   "grid": {
+    "rows": 4,
+    "cols": 10
+   },
+   "frames_total": 40,
+   "figure_height_px": 384.0,
+   "height_range": [
+    299,
+    384
+   ],
+   "baseline": "feet bottom (no baked shadow)",
+   "shadow_frames": "0/40",
+   "scale_factor": 0.8464,
+   "runtime_scale": 0.5,
+   "runtime_factor": 0.4232,
+   "cell": [
+    68,
+    169
+   ],
+   "anchor": [
+    34,
+    165
+   ],
+   "spritesheet": "art-pipeline/spritesheets/Create_walking_animation_sprite___23bfa90c_2K__walk.png",
+   "clips": [
+    {
+     "name": "S",
+     "source_row": 1,
+     "source_cols": [
+      1,
+      10
+     ],
+     "frames": 10,
+     "dir": "art-pipeline/frames/Create_walking_animation_sprite___23bfa90c_2K/S/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png",
+      "08.png",
+      "09.png"
+     ]
+    },
+    {
+     "name": "N",
+     "source_row": 2,
+     "source_cols": [
+      1,
+      10
+     ],
+     "frames": 10,
+     "dir": "art-pipeline/frames/Create_walking_animation_sprite___23bfa90c_2K/N/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png",
+      "08.png",
+      "09.png"
+     ]
+    },
+    {
+     "name": "side_row3",
+     "source_row": 3,
+     "source_cols": [
+      1,
+      10
+     ],
+     "frames": 10,
+     "dir": "art-pipeline/frames/Create_walking_animation_sprite___23bfa90c_2K/side_row3/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png",
+      "08.png",
+      "09.png"
+     ]
+    },
+    {
+     "name": "side_row4",
+     "source_row": 4,
+     "source_cols": [
+      1,
+      10
+     ],
+     "frames": 10,
+     "dir": "art-pipeline/frames/Create_walking_animation_sprite___23bfa90c_2K/side_row4/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png",
+      "08.png",
+      "09.png"
+     ]
+    }
+   ],
+   "clip_order": [
+    "S",
+    "N",
+    "side_row3",
+    "side_row4"
+   ]
+  },
+  {
+   "sheet_id": "anim.customer_walk_h",
+   "source": "monetise-ikasi-artwork/characters/animations/customers/Create_walking_animation_sprite___4a7b5fb8_2K.png",
+   "stem": "Create_walking_animation_sprite___4a7b5fb8_2K",
+   "anim": "walk",
+   "source_size": [
+    2752,
+    1536
+   ],
+   "grid": {
+    "rows": 4,
+    "cols": 10
+   },
+   "frames_total": 40,
+   "figure_height_px": 370.0,
+   "height_range": [
+    317.5,
+    373.0
+   ],
+   "baseline": "shadow-ellipse centre",
+   "shadow_frames": "40/40",
+   "scale_factor": 0.8784,
+   "runtime_scale": 0.5,
+   "runtime_factor": 0.4392,
+   "cell": [
+    92,
+    180
+   ],
+   "anchor": [
+    47,
+    166
+   ],
+   "spritesheet": "art-pipeline/spritesheets/Create_walking_animation_sprite___4a7b5fb8_2K__walk.png",
+   "clips": [
+    {
+     "name": "S",
+     "source_row": 1,
+     "source_cols": [
+      1,
+      10
+     ],
+     "frames": 10,
+     "dir": "art-pipeline/frames/Create_walking_animation_sprite___4a7b5fb8_2K/S/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png",
+      "08.png",
+      "09.png"
+     ]
+    },
+    {
+     "name": "N",
+     "source_row": 2,
+     "source_cols": [
+      1,
+      10
+     ],
+     "frames": 10,
+     "dir": "art-pipeline/frames/Create_walking_animation_sprite___4a7b5fb8_2K/N/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png",
+      "08.png",
+      "09.png"
+     ]
+    },
+    {
+     "name": "side_row3",
+     "source_row": 3,
+     "source_cols": [
+      1,
+      10
+     ],
+     "frames": 10,
+     "dir": "art-pipeline/frames/Create_walking_animation_sprite___4a7b5fb8_2K/side_row3/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png",
+      "08.png",
+      "09.png"
+     ]
+    },
+    {
+     "name": "side_row4",
+     "source_row": 4,
+     "source_cols": [
+      1,
+      10
+     ],
+     "frames": 10,
+     "dir": "art-pipeline/frames/Create_walking_animation_sprite___4a7b5fb8_2K/side_row4/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png",
+      "08.png",
+      "09.png"
+     ]
+    }
+   ],
+   "clip_order": [
+    "S",
+    "N",
+    "side_row3",
+    "side_row4"
+   ]
+  },
+  {
+   "sheet_id": "anim.customer_walk_i",
+   "source": "monetise-ikasi-artwork/characters/animations/customers/Create_walking_animation_sprite___518710ec_2K.png",
+   "stem": "Create_walking_animation_sprite___518710ec_2K",
+   "anim": "walk",
+   "source_size": [
+    2752,
+    1536
+   ],
+   "grid": {
+    "rows": 4,
+    "cols": 10
+   },
+   "frames_total": 40,
+   "figure_height_px": 378.5,
+   "height_range": [
+    334,
+    380
+   ],
+   "baseline": "feet bottom (no baked shadow)",
+   "shadow_frames": "0/40",
+   "scale_factor": 0.8587,
+   "runtime_scale": 0.5,
+   "runtime_factor": 0.4293,
+   "cell": [
+    82,
+    170
+   ],
+   "anchor": [
+    41,
+    166
+   ],
+   "spritesheet": "art-pipeline/spritesheets/Create_walking_animation_sprite___518710ec_2K__walk.png",
+   "clips": [
+    {
+     "name": "S",
+     "source_row": 1,
+     "source_cols": [
+      1,
+      10
+     ],
+     "frames": 10,
+     "dir": "art-pipeline/frames/Create_walking_animation_sprite___518710ec_2K/S/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png",
+      "08.png",
+      "09.png"
+     ]
+    },
+    {
+     "name": "N",
+     "source_row": 2,
+     "source_cols": [
+      1,
+      10
+     ],
+     "frames": 10,
+     "dir": "art-pipeline/frames/Create_walking_animation_sprite___518710ec_2K/N/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png",
+      "08.png",
+      "09.png"
+     ]
+    },
+    {
+     "name": "side_row3",
+     "source_row": 3,
+     "source_cols": [
+      1,
+      10
+     ],
+     "frames": 10,
+     "dir": "art-pipeline/frames/Create_walking_animation_sprite___518710ec_2K/side_row3/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png",
+      "08.png",
+      "09.png"
+     ]
+    },
+    {
+     "name": "side_row4",
+     "source_row": 4,
+     "source_cols": [
+      1,
+      10
+     ],
+     "frames": 10,
+     "dir": "art-pipeline/frames/Create_walking_animation_sprite___518710ec_2K/side_row4/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png",
+      "08.png",
+      "09.png"
+     ]
+    }
+   ],
+   "clip_order": [
+    "S",
+    "N",
+    "side_row3",
+    "side_row4"
+   ]
+  },
+  {
+   "sheet_id": "anim.customer_walk_j",
+   "source": "monetise-ikasi-artwork/characters/animations/customers/Create_walking_animation_sprite___618408d6_2K.png",
+   "stem": "Create_walking_animation_sprite___618408d6_2K",
+   "anim": "walk",
+   "source_size": [
+    2752,
+    1536
+   ],
+   "grid": {
+    "rows": 4,
+    "cols": 12
+   },
+   "frames_total": 48,
+   "figure_height_px": 345.0,
+   "height_range": [
+    339.5,
+    345.5
+   ],
+   "baseline": "shadow-ellipse centre",
+   "shadow_frames": "48/48",
+   "scale_factor": 0.942,
+   "runtime_scale": 0.5,
+   "runtime_factor": 0.471,
+   "cell": [
+    104,
+    177
+   ],
+   "anchor": [
+    52,
+    166
+   ],
+   "spritesheet": "art-pipeline/spritesheets/Create_walking_animation_sprite___618408d6_2K__walk.png",
+   "clips": [
+    {
+     "name": "S",
+     "source_row": 1,
+     "source_cols": [
+      1,
+      12
+     ],
+     "frames": 12,
+     "dir": "art-pipeline/frames/Create_walking_animation_sprite___618408d6_2K/S/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png",
+      "08.png",
+      "09.png",
+      "10.png",
+      "11.png"
+     ]
+    },
+    {
+     "name": "N",
+     "source_row": 2,
+     "source_cols": [
+      1,
+      12
+     ],
+     "frames": 12,
+     "dir": "art-pipeline/frames/Create_walking_animation_sprite___618408d6_2K/N/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png",
+      "08.png",
+      "09.png",
+      "10.png",
+      "11.png"
+     ]
+    },
+    {
+     "name": "side_row3",
+     "source_row": 3,
+     "source_cols": [
+      1,
+      12
+     ],
+     "frames": 12,
+     "dir": "art-pipeline/frames/Create_walking_animation_sprite___618408d6_2K/side_row3/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png",
+      "08.png",
+      "09.png",
+      "10.png",
+      "11.png"
+     ]
+    },
+    {
+     "name": "side_row4",
+     "source_row": 4,
+     "source_cols": [
+      1,
+      12
+     ],
+     "frames": 12,
+     "dir": "art-pipeline/frames/Create_walking_animation_sprite___618408d6_2K/side_row4/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png",
+      "08.png",
+      "09.png",
+      "10.png",
+      "11.png"
+     ]
+    }
+   ],
+   "clip_order": [
+    "S",
+    "N",
+    "side_row3",
+    "side_row4"
+   ]
+  },
+  {
+   "sheet_id": "anim.stylist_walk",
+   "source": "monetise-ikasi-artwork/characters/animations/employees/Stylist_walking_animation_sprite__c2e43c17_2K.png",
+   "stem": "Stylist_walking_animation_sprite__c2e43c17_2K",
+   "anim": "walk",
+   "source_size": [
+    2752,
+    1536
+   ],
+   "grid": {
+    "rows": 4,
+    "cols": 10
+   },
+   "frames_total": 40,
+   "figure_height_px": 414.0,
+   "height_range": [
+    284,
+    414
+   ],
+   "baseline": "feet bottom (no baked shadow)",
+   "shadow_frames": "0/40",
+   "scale_factor": 0.785,
+   "runtime_scale": 0.5,
+   "runtime_factor": 0.3925,
+   "cell": [
+    67,
+    168
+   ],
+   "anchor": [
+    34,
+    165
+   ],
+   "spritesheet": "art-pipeline/spritesheets/Stylist_walking_animation_sprite__c2e43c17_2K__walk.png",
+   "clips": [
+    {
+     "name": "S",
+     "source_row": 1,
+     "source_cols": [
+      1,
+      10
+     ],
+     "frames": 10,
+     "dir": "art-pipeline/frames/Stylist_walking_animation_sprite__c2e43c17_2K/S/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png",
+      "08.png",
+      "09.png"
+     ]
+    },
+    {
+     "name": "N",
+     "source_row": 2,
+     "source_cols": [
+      1,
+      10
+     ],
+     "frames": 10,
+     "dir": "art-pipeline/frames/Stylist_walking_animation_sprite__c2e43c17_2K/N/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png",
+      "08.png",
+      "09.png"
+     ]
+    },
+    {
+     "name": "side_row3",
+     "source_row": 3,
+     "source_cols": [
+      1,
+      10
+     ],
+     "frames": 10,
+     "dir": "art-pipeline/frames/Stylist_walking_animation_sprite__c2e43c17_2K/side_row3/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png",
+      "08.png",
+      "09.png"
+     ]
+    },
+    {
+     "name": "side_row4",
+     "source_row": 4,
+     "source_cols": [
+      1,
+      10
+     ],
+     "frames": 10,
+     "dir": "art-pipeline/frames/Stylist_walking_animation_sprite__c2e43c17_2K/side_row4/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png",
+      "08.png",
+      "09.png"
+     ]
+    }
+   ],
+   "clip_order": [
+    "S",
+    "N",
+    "side_row3",
+    "side_row4"
+   ]
+  },
+  {
+   "sheet_id": "anim.employee_walk",
+   "source": "monetise-ikasi-artwork/characters/animations/employees/Create_employee_walking_animatio__f8b16ff9_2K.png",
+   "stem": "Create_employee_walking_animatio__f8b16ff9_2K",
+   "anim": "walk",
+   "source_size": [
+    2752,
+    1536
+   ],
+   "grid": {
+    "rows": 3,
+    "cols": 8
+   },
+   "frames_total": 24,
+   "figure_height_px": 483.0,
+   "height_range": [
+    431,
+    483
+   ],
+   "baseline": "feet bottom (no baked shadow)",
+   "shadow_frames": "0/24",
+   "scale_factor": 0.6729,
+   "runtime_scale": 0.5,
+   "runtime_factor": 0.3364,
+   "cell": [
+    87,
+    168
+   ],
+   "anchor": [
+    43,
+    165
+   ],
+   "spritesheet": "art-pipeline/spritesheets/Create_employee_walking_animatio__f8b16ff9_2K__walk.png",
+   "clips": [
+    {
+     "name": "S",
+     "source_row": 1,
+     "source_cols": [
+      1,
+      8
+     ],
+     "frames": 8,
+     "dir": "art-pipeline/frames/Create_employee_walking_animatio__f8b16ff9_2K/S/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png"
+     ]
+    },
+    {
+     "name": "N",
+     "source_row": 2,
+     "source_cols": [
+      1,
+      8
+     ],
+     "frames": 8,
+     "dir": "art-pipeline/frames/Create_employee_walking_animatio__f8b16ff9_2K/N/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.png",
+      "07.png"
+     ]
+    },
+    {
+     "name": "side_row3_cols1-4",
+     "source_row": 3,
+     "source_cols": [
+      1,
+      4
+     ],
+     "frames": 4,
+     "dir": "art-pipeline/frames/Create_employee_walking_animatio__f8b16ff9_2K/side_row3_cols1-4/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png"
+     ]
+    },
+    {
+     "name": "side_row3_cols5-8",
+     "source_row": 3,
+     "source_cols": [
+      5,
+      8
+     ],
+     "frames": 4,
+     "dir": "art-pipeline/frames/Create_employee_walking_animatio__f8b16ff9_2K/side_row3_cols5-8/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png"
+     ]
+    }
+   ],
+   "clip_order": [
+    "S",
+    "N",
+    "side_row3_cols1-4",
+    "side_row3_cols5-8"
+   ]
+  },
+  {
+   "sheet_id": "char.walk_a",
+   "source": "monetise-ikasi-artwork/characters/animations/Walking_animation_sprite.png",
+   "stem": "Walking_animation_sprite",
+   "anim": "walk",
+   "source_size": [
+    2720,
+    1530
+   ],
+   "grid": {
+    "rows": 4,
+    "cols": 4
+   },
+   "frames_total": 16,
+   "figure_height_px": 339.5,
+   "height_range": [
+    336,
+    343
+   ],
+   "baseline": "feet bottom (no baked shadow)",
+   "shadow_frames": "0/16",
+   "scale_factor": 0.9573,
+   "runtime_scale": 0.5,
+   "runtime_factor": 0.4786,
+   "cell": [
+    105,
+    171
+   ],
+   "anchor": [
+    53,
+    167
+   ],
+   "spritesheet": "art-pipeline/spritesheets/Walking_animation_sprite__walk.png",
+   "clips": [
+    {
+     "name": "S",
+     "source_row": 1,
+     "source_cols": [
+      1,
+      4
+     ],
+     "frames": 4,
+     "dir": "art-pipeline/frames/Walking_animation_sprite/S/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png"
+     ]
+    },
+    {
+     "name": "N",
+     "source_row": 2,
+     "source_cols": [
+      1,
+      4
+     ],
+     "frames": 4,
+     "dir": "art-pipeline/frames/Walking_animation_sprite/N/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png"
+     ]
+    },
+    {
+     "name": "side_row3",
+     "source_row": 3,
+     "source_cols": [
+      1,
+      4
+     ],
+     "frames": 4,
+     "dir": "art-pipeline/frames/Walking_animation_sprite/side_row3/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png"
+     ]
+    },
+    {
+     "name": "side_row4",
+     "source_row": 4,
+     "source_cols": [
+      1,
+      4
+     ],
+     "frames": 4,
+     "dir": "art-pipeline/frames/Walking_animation_sprite/side_row4/",
+     "files": [
+      "00.png",
+      "01.png",
+      "02.png",
+      "03.png"
+     ]
+    }
+   ],
+   "clip_order": [
+    "S",
+    "N",
+    "side_row3",
+    "side_row4"
+   ]
+  }
+ ],
+ "flagged": []
+}

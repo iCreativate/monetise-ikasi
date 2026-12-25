@@ -2,7 +2,7 @@
 //  BUSINESS TYCOON — Simulation Tick Orchestrator
 // ═══════════════════════════════════════════════════════════════
 
-import { ECONOMY, PROJECT_TEMPLATES, TUTORIAL_HINTS, COMPANY_TYPES, OFFICE_TYPES, AGENT_ROLES, AGENT_SALARY, SPEECH_RAISE, SPEECH_QUIT, ALIGNMENT, SPEECH_QUIT_MISALIGNED, SPEECH_ALIGNED, SPEECH_TEAM_BUILDING, GROWTH_MODELS } from './config.js';
+import { ECONOMY, CURRENCY_SYMBOL, PROJECT_TEMPLATES, TUTORIAL_HINTS, COMPANY_TYPES, OFFICE_TYPES, AGENT_ROLES, AGENT_SALARY, SPEECH_RAISE, SPEECH_QUIT, ALIGNMENT, SPEECH_QUIT_MISALIGNED, SPEECH_ALIGNED, SPEECH_TEAM_BUILDING, GROWTH_MODELS, WIN_REVENUE } from './config.js';
 import { getRoomInstances, findRoomByType, findAllRoomsByType, countRoomsByType, updateConstruction } from './map.js';
 import { G, trackEvent } from './game.js';
 import { Project } from './project.js';
@@ -33,6 +33,22 @@ import { showLoanModal } from './ui/loan.js';
 import { rollCandidatesForRole, getCandidatesForRole, hasHRStaff } from './recruitment.js';
 import { tryFireEvent, tickEventBuffs, tickDailyEventBuffs, isOfficeFlooded } from './events.js';
 import { Visitor, isRoomOccupiedByVisitor } from './visitor.js';
+import {
+  isBusinessActive, isBusinessOperational, getBusinessDef, tickBusiness, closeBusinessDay,
+  customerArrivalChance, finishCustomerVisit, prepareCustomer, spazaRole,
+} from './business.js';
+import { tickFood, closeFoodDays } from './food.js';
+import { isHiddenAgent } from './world.js';
+import { wearAllEquipment } from './equipment.js';
+import { emptyCosts, toCents, fromCents } from './inventory.js';
+import { lowCashWarning } from './payroll.js';
+import { runAutomation } from './automation.js';
+import { tickProcurement, autoStockDayClose } from './procurement.js';
+import { tickMilestones } from './milestones.js';
+import { closeTownshipDay } from './distress.js';
+import { announceDayReport } from './day-report.js';
+import { GAME_UI } from './ui-config.js';
+import { formatMoney } from './format.js';
 
 // ─── Task Assignment ───────────────────────────────────────
 function assignTasks() {
@@ -231,13 +247,13 @@ function updateProjects(dt) {
           sfxProjectComplete();
           if (isCostProject) {
             showToast(
-              `✅ ${p.name}${qualityStars}<span class="toast-money" style="color:#e06050">-$${Math.abs(finalPay).toLocaleString()}</span>`,
+              `✅ ${p.name}${qualityStars}<span class="toast-money" style="color:#e06050">-${formatMoney(Math.abs(finalPay))}</span>`,
               { html: true }
             );
           } else {
             sfxMoney();
             showToast(
-              `✅ ${p.name}${qualityStars}<span class="toast-money">+$${finalPay.toLocaleString()}</span>`,
+              `✅ ${p.name}${qualityStars}<span class="toast-money">+${formatMoney(finalPay)}</span>`,
               { html: true }
             );
           }
@@ -252,7 +268,7 @@ function updateProjects(dt) {
             sfxDeal();
             const { commissionRate } = getSalesCommission();
             showToast(
-              `💵 Sales deal closed <span class="toast-money" style="color:#e0a030">-$${commissionCost.toLocaleString()}</span> <span style="font-size:10px;color:var(--text-dim)">(${Math.round(commissionRate * 100)}% commission)</span>`,
+              `💵 Sales deal closed <span class="toast-money" style="color:#e0a030">-${formatMoney(commissionCost)}</span> <span style="font-size:10px;color:var(--text-dim)">(${Math.round(commissionRate * 100)}% commission)</span>`,
               { html: true }
             );
           }
@@ -302,9 +318,21 @@ function processDayCycle(dt) {
       trackEvent(`game-day-${G.day}`, { company: G.companyType, money: Math.round(G.money), agents: G.agents.length, revenue: Math.round(G.totalRevenue) });
     }
 
-    // Daily costs
-    const costs = calculateDailyCosts();
-    G.money -= costs;
+    // Daily costs. A township run settles each owned business's own lines
+    // (distress.js: arrears first, then today's bills, then wages, as far as
+    // cash allows) and books exactly what was paid.
+    let costs = calculateDailyCosts();
+    let bookedLines = null;
+    let charge = costs;
+    if (G.businessRun) {
+      const close = closeTownshipDay(toCents(G.money), G.day);
+      bookedLines = close.bookedLines;
+      costs = fromCents(close.costsCents);
+      charge = fromCents(close.chargeCents);
+      for (const n of close.notices) showToast(n.text, { kind: n.kind });
+      if (close.bankrupt) G.townshipBankrupt = true;
+    }
+    G.money -= charge;
     G.metrics.dailyCosts = costs;
 
     // MRR income (SaaS/AI Lab) — passive revenue from product level
@@ -318,9 +346,28 @@ function processDayCycle(dt) {
       if (G.mrrHistory.length > 30) G.mrrHistory.shift();
     }
 
-    // Revenue/profit metrics
+    // Revenue/profit metrics. Every business books its own costs.
     const dayRevenue = G.dayRevenueAcc;
-    const dayProfit = dayRevenue - costs;
+    let dayCogs = 0;
+    if (bookedLines) {
+      // Equipment wears by the day's sales before the books close.
+      wearAllEquipment();
+      dayCogs = closeFoodDays(bookedLines, G.day - 1).cogs
+        + closeBusinessDay(G.business ? bookedLines[G.business.businessId] || emptyCosts() : 0, G.day - 1);
+      announceDayReport();
+      autoStockDayClose(G.day - 1);
+      const nextDaily = calculateDailyCosts();
+      const warn = lowCashWarning(toCents(G.money), toCents(nextDaily));
+      if (warn.low) {
+        const P = GAME_UI.strings.payroll;
+        showToast(P.lowCashToast
+          .replace('{days}', String(Math.max(1, Math.ceil(warn.daysCover))))
+          .replace('{cash}', formatMoney(G.money))
+          .replace('{daily}', formatMoney(nextDaily)), { kind: 'warning' });
+      }
+      runAutomation();
+    }
+    const dayProfit = dayRevenue - dayCogs - costs;
     G.metrics.dailyRevenue = dayRevenue;
     G.dailyProfitHistory.push(dayProfit);
     if (G.dailyProfitHistory.length > 60) G.dailyProfitHistory.shift();
@@ -395,7 +442,7 @@ function processDayCycle(dt) {
         a.wantsRaise = true;
         a.raiseDeadline = G.day + 7 + (hrStaffed ? 5 : 0);
         a.say(SPEECH_RAISE[Math.floor(Math.random() * SPEECH_RAISE.length)], 250);
-        showToast(`💬 ${a.name} wants a raise! ($${currentSalary} → $${a.expectedSalary}/day)`);
+        showToast(`💬 ${a.name} wants a raise! (${formatMoney(currentSalary)} → ${formatMoney(a.expectedSalary)}/day)`);
       }
 
       // Check for quitting — salary-based
@@ -442,12 +489,16 @@ function processDayCycle(dt) {
       G.uiDirty = true;
     }
 
-    // Reputation maintenance: Support office stabilizes reputation
+    // Reputation maintenance: Support office stabilizes reputation. Township
+    // sales move reputation by fractions, so business runs keep the fraction
+    // and the owner alone does not count as a hire.
+    const roundRep = G.businessRun ? (x => x) : Math.round;
+    const hasHires = G.businessRun ? G.agents.some(a => !a.isCEO) : G.agents.length > 0;
     if (hasSupportStaffed()) {
-      G.reputation = Math.round(Math.min(100, G.reputation + ECONOMY.support_rep_gain));
-    } else if (G.agents.length > 0) {
+      G.reputation = roundRep(Math.min(100, G.reputation + ECONOMY.support_rep_gain));
+    } else if (hasHires) {
       // Only decay if the player has hired anyone (don't punish empty studios)
-      G.reputation = Math.round(Math.max(0, G.reputation - ECONOMY.support_rep_decay));
+      G.reputation = roundRep(Math.max(0, G.reputation - ECONOMY.support_rep_decay));
     }
 
     // Update Data Lab efficiency bonus for agents
@@ -473,7 +524,7 @@ function processDayCycle(dt) {
     tickDailyEventBuffs();
     G.eventTimer++;
     // Fire events roughly every 10-20 days (random spread)
-    if (G.eventTimer >= 10 && Math.random() < 0.12) {
+    if (officeEventsEnabled() && G.eventTimer >= 10 && Math.random() < 0.12) {
       G.eventTimer = 0;
       tryFireEvent();
     }
@@ -488,14 +539,15 @@ function processDayCycle(dt) {
     }
 
     // Check for level-up (driven by revenue/team/offices, not time)
-    showLevelIntro({ week: G.week, day: G.day });
+    if (officeTutorialEnabled()) showLevelIntro({ week: G.week, day: G.day });
 
     // Update analytics
     updateAnalyticsLevel();
 
     // Unlock progression
     const newlyUnlocked = syncRoomUnlocks();
-    for (const roomKey of newlyUnlocked) {
+    // Office rooms are not buildable in the spaza, so their unlocks stay silent.
+    for (const roomKey of isBusinessActive() ? [] : newlyUnlocked) {
       sfxUnlock();
       showToast(`🧪 Tech Tree: ${getRoomLabel(roomKey)} unlocked!`);
     }
@@ -505,13 +557,13 @@ function processDayCycle(dt) {
     if (result === 'win') {
       sfxWin();
       const companyName = COMPANY_TYPES[G.companyType]?.name || 'company';
-      showToast(`🎉 $1M REVENUE! You built a thriving ${companyName.toLowerCase()}!`);
+      showToast(`🎉 ${formatMoney(WIN_REVENUE)} REVENUE! You built a thriving ${companyName.toLowerCase()}!`);
     } else if (result === 'need_loan') {
       G.gameSpeed = 0;
       showLoanModal();
     } else if (result === 'bankrupt') {
       sfxGameOver();
-      showToast('💀 BANKRUPT! Your company ran out of money.');
+      showToast('💀 BANKRUPT! Your business ran out of money.');
     }
 
     G.uiDirty = true;
@@ -530,7 +582,7 @@ function processWeek() {
   // Loan interest compounds weekly
   const interest = G.applyWeeklyInterest();
   if (interest > 0) {
-    showToast(`🏦 Loan interest: +$${interest.toLocaleString()} added to debt`);
+    showToast(`🏦 Loan interest: +${formatMoney(interest)} added to debt`);
   }
 
   // Auto-repay debt from positive cash balance
@@ -539,7 +591,7 @@ function processWeek() {
     if (repayAmount > 0) {
       const paid = G.repayDebt(repayAmount);
       if (paid > 0) {
-        showToast(`🏦 Auto-repaid $${paid.toLocaleString()} debt`);
+        showToast(`🏦 Auto-repaid ${formatMoney(paid)} debt`);
       }
     }
   }
@@ -594,6 +646,7 @@ function getCompanyAvailableOffices() {
 // ─── Project Spawning (from client funnel) ─────────────────
 function spawnProjects(dt) {
   if (G.gameOver) return;
+  if (isBusinessActive() && !getBusinessDef()?.clientProjects) return;
 
   // Starter projects: 2 founding client projects after first office + first hire
   if (!G.starterProjectsGiven && G.agents.length > 0 && getRoomInstances().length > 1) {
@@ -818,7 +871,21 @@ const FIRST_HIRE_HINTS = {
 };
 const FIRST_HIRE_DEFAULT = 'Your agent needs projects! Build a Marketing HQ for paid traffic or Sales Office to close deals.';
 
+// In a business run with nothing owned yet, office systems stay off.
+function officeEventsEnabled() {
+  if (!isBusinessActive()) return true;
+  const def = getBusinessDef();
+  return !!def && def.officeEvents !== false;
+}
+
+function officeTutorialEnabled() {
+  if (!isBusinessActive()) return true;
+  const def = getBusinessDef();
+  return !!def && def.officeTutorial !== false;
+}
+
 function showTutorialHint(trigger) {
+  if (!officeTutorialEnabled()) return false;
   let text = HINT_BY_TRIGGER[trigger];
   if (trigger === 'first_hire') text = FIRST_HIRE_HINTS[G.companyType] || FIRST_HIRE_DEFAULT;
   if (!text || G.shownHints.has(trigger)) return false;
@@ -886,7 +953,7 @@ export function createParticle(x, y, type) {
     x, y, type, life: 1,
     vx: (Math.random() - 0.5) * 2,
     vy: -2 - Math.random() * 1.5,
-    text: type === 'money' ? '+$' : '★',
+    text: type === 'money' ? '+' + CURRENCY_SYMBOL : '★',
     color: type === 'money' ? '#50c878' : '#f0d050',
   };
 }
@@ -897,6 +964,21 @@ function updateParticles(dt) {
     p.x += p.vx; p.y += p.vy; p.vy += 0.04; p.life -= dt * 0.015;
     if (p.life <= 0) G.particles.splice(i, 1);
   }
+}
+
+// Staff of another business (a Kota cook) stay at their own premises. In a
+// business run the owner is not shop staff: serving is what wages pay for.
+// Staff whose role does not serve (a stock assistant) stay off the counter.
+function servesSpaza(a) {
+  if (G.businessRun && a.isCEO) return false;
+  if (a.businessId && a.businessId !== G.business?.businessId) return false;
+  const role = spazaRole(a);
+  return !role || !!role.serves;
+}
+
+// A free cashier serves first: they are quicker at the till.
+function pickServer(candidates) {
+  return candidates.find(a => spazaRole(a)?.linePauseMult) || candidates[0] || null;
 }
 
 // ─── Weekly Standup Meeting ──────────────────────────────
@@ -1179,6 +1261,7 @@ export function startTeamBuilding() {
 const PATIENCE_DRAIN = { client: 0.0003, candidate: 0.0002, walkin: 0.0004, customer: 0.0003 };
 const BASE_MAX_VISITORS = 6;
 function getMaxVisitors() {
+  if (isBusinessActive()) return getBusinessDef()?.customers.maxVisitors || 0;
   const shopfronts = countRoomsByType('shopfront');
   return shopfronts > 0 ? BASE_MAX_VISITORS + shopfronts * 3 : BASE_MAX_VISITORS;
 }
@@ -1191,14 +1274,26 @@ function spawnVisitor(type, targetRoom) {
   return v;
 }
 
+// Business customer: a roster character arriving from the street. None when
+// every roster character is already on the map.
+function spawnShopper() {
+  const v = new Visitor('customer', 'shopfront');
+  v.shopper = true;
+  if (!v.spawnAtStreet() || !prepareCustomer(v)) return null;
+  v.alpha = 0;
+  G.visitors.push(v);
+  return v;
+}
+
 function tickVisitors(dt) {
   // 1. Update all visitors — pass visitors array for queuing checks
   for (const v of G.visitors) {
     // Patience drain in waiting-like states
-    const waitState = v.state === 'seated_waiting' || v.state === 'agent_arriving' || v.state === 'queuing_outside';
+    const waitState = v.state === 'seated_waiting' || v.state === 'agent_arriving' || v.state === 'queuing_outside'
+      || v.state === 'waiting_for_counter';
     if (waitState) {
       const rate = v.state === 'queuing_outside' ? 0.5 : 1.0;
-      v.patience -= (PATIENCE_DRAIN[v.type] || 0.0003) * dt * rate;
+      v.patience -= (v.patienceDrain || PATIENCE_DRAIN[v.type] || 0.0003) * dt * rate;
     }
     v.update(dt, G.visitors);
   }
@@ -1213,15 +1308,15 @@ function tickVisitors(dt) {
 
     if (role) {
       // Find idle agent of the right role anywhere in the office
-      matchingAgent = G.agents.find(a =>
-        a.role.office === role && a.state === 'idle' && !a.task && !a.inMeeting && !a._servingVisitor
-      );
+      matchingAgent = pickServer(G.agents.filter(a =>
+        a.role?.office === role && a.state === 'idle' && !a.task && !a.inMeeting && !a._servingVisitor && servesSpaza(a)
+      ));
     }
     if (!matchingAgent) {
       // Fallback: any idle agent, or CEO
-      matchingAgent = G.agents.find(a =>
-        a.state === 'idle' && !a.task && !a.inMeeting && !a._servingVisitor
-      );
+      matchingAgent = pickServer(G.agents.filter(a =>
+        a.state === 'idle' && !a.task && !a.inMeeting && !a._servingVisitor && servesSpaza(a)
+      ));
     }
 
     if (matchingAgent) {
@@ -1233,7 +1328,11 @@ function tickVisitors(dt) {
       v.stateTimer = 0;
 
       // Send agent walking to visitor's room or position
-      if (v.targetRoom) {
+      const atPost = v.targetRoom?.workPositions.some(p =>
+        p.x === Math.round(matchingAgent.x) && p.y === Math.round(matchingAgent.y));
+      if (atPost) {
+        // Already behind this room's counter: serve from here.
+      } else if (v.targetRoom) {
         matchingAgent.moveToRoom(v.targetRoom.id);
       } else {
         matchingAgent.moveTo(Math.round(v.x), Math.round(v.y));
@@ -1261,6 +1360,16 @@ function tickVisitors(dt) {
   G.visitors = G.visitors.filter(v => v.state !== 'gone');
 
   // 6. Spawn new visitors from events
+  if (isBusinessActive()) {
+    // Customers come only to an open business.
+    // The spaza's own customers count against its cap; food customers have theirs (food.js).
+    const shoppers = G.visitors.reduce((n, v) => n + (v.businessId ? 0 : 1), 0);
+    if (isBusinessOperational() && shoppers < getMaxVisitors() && findRoomByType('shopfront')
+        && Math.random() < customerArrivalChance() * dt) {
+      spawnShopper();
+    }
+    return;
+  }
   const walkinThreshold = findRoomByType('shopfront') ? 15 : 30;
   if (G.reputation > walkinThreshold && G.visitors.length < getMaxVisitors()) {
     const companyDef = COMPANY_TYPES[G.companyType] || {};
@@ -1278,9 +1387,17 @@ function tickVisitors(dt) {
 }
 
 function applyVisitorOutcome(v) {
+  // Food customers pay and are counted by food.js.
+  if (v.businessId) return;
   const satisfied = v.satisfaction > 0.6;
   const verySatisfied = v.satisfaction > 0.8;
   const angry = v.satisfaction <= 0.35;
+
+  if (v.type === 'customer' && isBusinessActive()) {
+    // Paid at the counter (business.checkoutCustomer); only no-sale bookkeeping is left.
+    finishCustomerVisit(v);
+    return;
+  }
 
   if (v.type === 'client' || v.type === 'customer') {
     // Customer purchase — direct sale revenue with money particles
@@ -1295,7 +1412,7 @@ function applyVisitorOutcome(v) {
       const s = toScreen(v.x, v.y);
       for (let i = 0; i < 5; i++) {
         const p = createParticle(s.x, s.y, 'money');
-        p.text = i === 0 ? `+$${saleAmount}` : '+$';
+        p.text = i === 0 ? `+${formatMoney(saleAmount)}` : '+' + CURRENCY_SYMBOL;
         G.particles.push(p);
       }
     } else {
@@ -1368,7 +1485,7 @@ export function simulationTick(dt) {
   updateStandup(dt);
 
   // Update agents
-  for (const agent of G.agents) agent.update(dt);
+  for (const agent of G.agents) if (!isHiddenAgent(agent)) agent.update(dt);
 
   // Project management (skip task assignment during meetings)
   updateProjects(dt);
@@ -1380,9 +1497,13 @@ export function simulationTick(dt) {
 
   // Visitors
   tickVisitors(dt);
+  tickBusiness(dt);
+  tickFood(dt);
 
   // Day/week cycle
   processDayCycle(dt);
+  tickProcurement();
+  tickMilestones();
   updateTutorialHints();
 
   // Particles

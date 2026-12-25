@@ -5,6 +5,8 @@
 import { getCtx, toScreen, getZoom } from '../engine.js';
 import { shadeColor } from './primitives.js';
 import { G } from '../game.js';
+import { characterLibrary, CharacterAnimator } from '../character-anim.js';
+import { CHARACTER_HEIGHT_PX } from '../character-config.js';
 
 export let hoveredAgent = null;
 
@@ -40,6 +42,59 @@ export function drawAgent(agent) {
   ctx.fillStyle = 'rgba(0,0,0,0.25)';
   ctx.beginPath(); ctx.ellipse(cx, cy + 2*z, 7*z, 3.5*z, 0, 0, Math.PI*2); ctx.fill();
 
+  const sprite = agent.characterId ? drawCharacterSprite(ctx, agent, cx, cy, z, isWalking) : false;
+  if (!sprite) drawProceduralBody(ctx, agent, cx, cy, z, color, isWalking);
+  // Sprites stand taller than the procedural figure; lift what sits above the head.
+  const headY = sprite ? cy - SPRITE_LIFT * z : cy;
+
+  // State indicator
+  drawStateIndicator(ctx, agent, cx, headY, z);
+
+  // Energy bar (below feet, above name)
+  drawEnergyBar(ctx, agent, cx, cy, z);
+
+  // Speech bubble
+  if (agent.speech && agent.speechTimer > 0) {
+    drawSpeechBubble(ctx, cx, headY - 40*z, agent.speech, z, agent.speechTimer);
+  }
+
+  // Name tag
+  ctx.fillStyle = isSelected ? '#fff' : 'rgba(255,255,255,0.5)';
+  ctx.font = `${Math.max(8, 9*z)}px system-ui`;
+  ctx.textAlign = 'center';
+  ctx.fillText(agent.name, cx, cy + 12*z);
+}
+
+// Animators are presentation state, kept beside the agent or visitor rather than in G.
+const animators = new WeakMap();
+const SPRITE_LIFT = CHARACTER_HEIGHT_PX - 32;
+// Walk playback scales with movement speed so feet keep pace with the ground.
+const REFERENCE_WALK_SPEED = 0.028;
+
+// Work clips can be waist-up busts that only read correctly behind a counter,
+// so anyone standing uses idle (the assistant's idle already serves with a card
+// machine; walk-only customers stand on their own neutral walk frame).
+function drawCharacterSprite(ctx, who, cx, cy, z, walking) {
+  if (!characterLibrary.ready || !characterLibrary.has(who.characterId)) return false;
+  let a = animators.get(who);
+  const now = performance.now();
+  if (!a) {
+    a = { anim: new CharacterAnimator(who.characterId), x: who.x, y: who.y, t: now };
+    animators.set(who, a);
+  }
+  const dt = Math.min(0.1, (now - a.t) / 1000) * (G.gameSpeed || 0);
+  const dx = who.x - a.x, dy = who.y - a.y;
+  if (Math.abs(dx) + Math.abs(dy) > 0.001) a.anim.face(dx, dy);
+  else if (!walking && who.faceTile) a.anim.face(who.faceTile.x - who.x, who.faceTile.y - who.y);
+  a.x = who.x; a.y = who.y; a.t = now;
+
+  a.anim.setSpeed((who.speed || REFERENCE_WALK_SPEED) / REFERENCE_WALK_SPEED);
+  a.anim.setState(walking ? 'walking' : 'idle');
+  a.anim.update(dt);
+  return a.anim.draw(ctx, cx, cy, z, { shadow: false });
+}
+
+function drawProceduralBody(ctx, agent, cx, cy, z, color, isWalking) {
   const legAnim = isWalking ? Math.sin(agent.frame * 0.5) * 3 * z : 0;
   const armAnim = isWalking ? Math.sin(agent.frame * 0.5 + Math.PI) * 2 * z : 0;
 
@@ -93,23 +148,6 @@ export function drawAgent(agent) {
 
   // Accessory
   drawAccessory(ctx, agent, cx, cy, z);
-
-  // State indicator
-  drawStateIndicator(ctx, agent, cx, cy, z);
-
-  // Energy bar (below feet, above name)
-  drawEnergyBar(ctx, agent, cx, cy, z);
-
-  // Speech bubble
-  if (agent.speech && agent.speechTimer > 0) {
-    drawSpeechBubble(ctx, cx, cy - 40*z, agent.speech, z, agent.speechTimer);
-  }
-
-  // Name tag
-  ctx.fillStyle = isSelected ? '#fff' : 'rgba(255,255,255,0.5)';
-  ctx.font = `${Math.max(8, 9*z)}px system-ui`;
-  ctx.textAlign = 'center';
-  ctx.fillText(agent.name, cx, cy + 12*z);
 }
 
 function drawAccessory(ctx, agent, cx, cy, z) {
@@ -225,11 +263,47 @@ function drawStateIndicator(ctx, agent, cx, cy, z) {
   }
 }
 
+// Speech of someone inside a scene building, drawn again over its front
+// walls so a cook behind the hatch can still be heard.
+export function drawSceneSpeech(type, p) {
+  if (!p.speech || !(p.speechTimer > 0)) return;
+  const s = toScreen(p.x, p.y);
+  const z = getZoom();
+  const cy = s.y + (type === 'a' ? (p.bobY || 0) * z : 0);
+  const lift = p.characterId ? SPRITE_LIFT * z : 0;
+  drawSpeechBubble(getCtx(), s.x, cy - lift - 40 * z, p.speech, z, p.speechTimer);
+}
+
 // ─── Visitor Drawing ────────────────────────────────────────
 const VISITOR_COLORS = { client: '#8090a0', candidate: '#90a080', walkin: '#a09080', customer: '#c080a0' };
 const VISITOR_ICONS = { client: '💼', candidate: '📋', walkin: '👀', customer: '🛍️' };
 
 export function drawVisitor(v) {
+  const alpha = v.alpha ?? 1;
+  if (alpha <= 0) return;
+  const ctx = getCtx();
+  if (alpha < 1) { ctx.save(); ctx.globalAlpha = alpha; }
+  if (!(v.characterId && drawVisitorSprite(ctx, v))) drawProceduralVisitor(v);
+  if (alpha < 1) ctx.restore();
+}
+
+// Customers drawn in their own art. Only walk and the neutral walk frame are
+// used, so no customer ever borrows another character's frames.
+function drawVisitorSprite(ctx, v) {
+  const s = toScreen(v.x, v.y);
+  const z = getZoom();
+  const walking = v.pathIdx < v.path.length && v.state !== 'fading_out';
+  ctx.fillStyle = 'rgba(0,0,0,0.2)';
+  ctx.beginPath(); ctx.ellipse(s.x, s.y + 2*z, 6*z, 3*z, 0, 0, Math.PI*2); ctx.fill();
+  if (!drawCharacterSprite(ctx, v, s.x, s.y, z, walking)) return false;
+  drawPatienceBar(ctx, v, s.x, s.y, z);
+  if (v.speech && v.speechTimer > 0) {
+    drawSpeechBubble(ctx, s.x, s.y - SPRITE_LIFT * z - 40*z, v.speech, z, v.speechTimer);
+  }
+  return true;
+}
+
+function drawProceduralVisitor(v) {
   const ctx = getCtx();
   const s = toScreen(v.x, v.y);
   const zoom = getZoom();
@@ -318,8 +392,18 @@ export function drawVisitor(v) {
   ctx.textAlign = 'center';
   ctx.fillText(VISITOR_ICONS[v.type] || '?', cx, cy - 33*z + seatOffset);
 
-  // Patience bar (visible during waiting-like states)
-  const showPatience = v.state === 'seated_waiting' || v.state === 'queuing_outside' || v.state === 'agent_arriving';
+  drawPatienceBar(ctx, v, cx, cy, z);
+
+  // Speech bubble
+  if (v.speech && v.speechTimer > 0) {
+    drawSpeechBubble(ctx, cx, cy - 40*z + seatOffset, v.speech, z, v.speechTimer);
+  }
+}
+
+// Patience bar (visible during waiting-like states)
+function drawPatienceBar(ctx, v, cx, cy, z) {
+  const showPatience = v.state === 'seated_waiting' || v.state === 'queuing_outside' || v.state === 'agent_arriving'
+    || v.state === 'waiting_for_counter' || v.patienceVisible;
   if (showPatience && v.patience < 0.95) {
     const barW = 16 * z;
     const barH = 2.5 * z;
@@ -342,17 +426,12 @@ export function drawVisitor(v) {
     ctx.roundRect(bx, by, barW * v.patience, barH, 1*z);
     ctx.fill();
   }
-
-  // Speech bubble
-  if (v.speech && v.speechTimer > 0) {
-    drawSpeechBubble(ctx, cx, cy - 40*z + seatOffset, v.speech, z, v.speechTimer);
-  }
 }
 
 function drawSpeechBubble(ctx, x, y, text, z, timer) {
   const alpha = Math.min(1, timer / 20);
   ctx.save();
-  ctx.globalAlpha = alpha;
+  ctx.globalAlpha *= alpha;   // keeps a fading customer's bubble fading with them
 
   const fontSize = Math.max(9, 10 * z);
   ctx.font = `${fontSize}px system-ui`;

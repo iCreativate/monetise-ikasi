@@ -1,0 +1,345 @@
+{
+ "source_folder": "new assets",
+ "sources": {
+  "splash": "Township_transforming_into_busin…_db1c957d.jpg",
+  "township": "Illustrated_township_environment…_1add7e3c.jpg",
+  "journey": "Entrepreneur_business_journey_il…_173242ce.jpg",
+  "spaza_shop": "Colourful_township_business_buil…_682c0cf1.jpg",
+  "kota_shop": "Illustrated_township_takeaway_bu…_24fa76ac.jpg",
+  "barber_shop": "Illustrated_township_barber_shop…_0d376752.jpg",
+  "car_wash": "Illustrated_township_car_wash_bu…_7224d9d8.jpg",
+  "hair_salon": "Illustrated_township_hair_salon_…_15d11973.jpg",
+  "icon": "game icon 2.png",
+  "icon_tall": "game icon 1.png"
+ },
+ "outputs": [
+  {
+   "file": "assets/brand/splash-1920.jpg",
+   "size": [
+    1376,
+    768
+   ],
+   "bytes": 313682
+  },
+  {
+   "file": "assets/brand/splash-1280.jpg",
+   "size": [
+    1280,
+    714
+   ],
+   "bytes": 273508
+  },
+  {
+   "file": "assets/brand/township-1280.jpg",
+   "size": [
+    1280,
+    720
+   ],
+   "bytes": 258669
+  },
+  {
+   "file": "assets/brand/og-image-1200x630.jpg",
+   "size": [
+    1200,
+    630
+   ],
+   "bytes": 252342
+  },
+  {
+   "file": "assets/brand/journey-1280.jpg",
+   "size": [
+    1280,
+    720
+   ],
+   "bytes": 209001
+  },
+  {
+   "file": "assets/brand/businesses/spaza_shop.jpg",
+   "size": [
+    960,
+    540
+   ],
+   "bytes": 75078
+  },
+  {
+   "file": "assets/brand/businesses/kota_shop.jpg",
+   "size": [
+    960,
+    540
+   ],
+   "bytes": 64920
+  },
+  {
+   "file": "assets/brand/businesses/barber_shop.jpg",
+   "size": [
+    960,
+    540
+   ],
+   "bytes": 67160
+  },
+  {
+   "file": "assets/brand/businesses/car_wash.jpg",
+   "size": [
+    960,
+    540
+   ],
+   "bytes": 69803
+  },
+  {
+   "file": "assets/brand/businesses/hair_salon.jpg",
+   "size": [
+    960,
+    540
+   ],
+   "bytes": 69710
+  },
+  {
+   "file": "assets/icons/app/icon-16.png",
+   "size": [
+    16,
+    16
+   ],
+   "bytes": 871
+  },
+  {
+   "file": "assets/icons/app/icon-32.png",
+   "size": [
+    32,
+    32
+   ],
+   "bytes": 2979
+  },
+  {
+   "file": "assets/icons/app/icon-48.png",
+   "size": [
+    48,
+    48
+   ],
+   "bytes": 6185
+  },
+  {
+   "file": "assets/icons/app/icon-96.png",
+   "size": [
+    96,
+    96
+   ],
+   "bytes": 21582
+  },
+  {
+   "file": "assets/icons/app/icon-144.png",
+   "size": [
+    144,
+    144
+   ],
+   "bytes": 44207
+  },
+  {
+   "file": "assets/icons/app/icon-192.png",
+   "size": [
+    192,
+    192
+   ],
+   "bytes": 72940
+  },
+  {
+   "file": "assets/icons/app/icon-256.png",
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 121904
+  },
+  {
+   "file": "assets/icons/app/icon-512.png",
+   "size": [
+    512,
+    512
+   ],
+   "bytes": 423501
+  },
+  {
+   "file": "assets/icons/app/icon-maskable-192.png",
+   "size": [
+    192,
+    192
+   ],
+   "bytes": 53660
+  },
+  {
+   "file": "assets/icons/app/icon-maskable-512.png",
+   "size": [
+    512,
+    512
+   ],
+   "bytes": 289519
+  },
+  {
+   "file": "assets/icons/app/apple-touch-icon-180.png",
+   "size": [
+    180,
+    180
+   ],
+   "bytes": 54704
+  },
+  {
+   "file": "assets/brand/game-icon-256.png",
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 121904
+  },
+  {
+   "file": "assets/brand/logo-badge-560.webp",
+   "size": [
+    509,
+    560
+   ],
+   "bytes": 71676
+  },
+  {
+   "file": "assets/icons/android/mipmap-mdpi/ic_launcher.png",
+   "size": [
+    48,
+    48
+   ],
+   "bytes": 6185
+  },
+  {
+   "file": "assets/icons/android/mipmap-mdpi/ic_launcher_foreground.png",
+   "size": [
+    108,
+    108
+   ],
+   "bytes": 11423
+  },
+  {
+   "file": "assets/icons/android/mipmap-mdpi/ic_launcher_background.png",
+   "size": [
+    108,
+    108
+   ],
+   "bytes": 9977
+  },
+  {
+   "file": "assets/icons/android/mipmap-hdpi/ic_launcher.png",
+   "size": [
+    72,
+    72
+   ],
+   "bytes": 12902
+  },
+  {
+   "file": "assets/icons/android/mipmap-hdpi/ic_launcher_foreground.png",
+   "size": [
+    162,
+    162
+   ],
+   "bytes": 23429
+  },
+  {
+   "file": "assets/icons/android/mipmap-hdpi/ic_launcher_background.png",
+   "size": [
+    162,
+    162
+   ],
+   "bytes": 18447
+  },
+  {
+   "file": "assets/icons/android/mipmap-xhdpi/ic_launcher.png",
+   "size": [
+    96,
+    96
+   ],
+   "bytes": 21582
+  },
+  {
+   "file": "assets/icons/android/mipmap-xhdpi/ic_launcher_foreground.png",
+   "size": [
+    216,
+    216
+   ],
+   "bytes": 39049
+  },
+  {
+   "file": "assets/icons/android/mipmap-xhdpi/ic_launcher_background.png",
+   "size": [
+    216,
+    216
+   ],
+   "bytes": 27643
+  },
+  {
+   "file": "assets/icons/android/mipmap-xxhdpi/ic_launcher.png",
+   "size": [
+    144,
+    144
+   ],
+   "bytes": 44207
+  },
+  {
+   "file": "assets/icons/android/mipmap-xxhdpi/ic_launcher_foreground.png",
+   "size": [
+    324,
+    324
+   ],
+   "bytes": 79610
+  },
+  {
+   "file": "assets/icons/android/mipmap-xxhdpi/ic_launcher_background.png",
+   "size": [
+    324,
+    324
+   ],
+   "bytes": 49766
+  },
+  {
+   "file": "assets/icons/android/mipmap-xxxhdpi/ic_launcher.png",
+   "size": [
+    192,
+    192
+   ],
+   "bytes": 72940
+  },
+  {
+   "file": "assets/icons/android/mipmap-xxxhdpi/ic_launcher_foreground.png",
+   "size": [
+    432,
+    432
+   ],
+   "bytes": 132873
+  },
+  {
+   "file": "assets/icons/android/mipmap-xxxhdpi/ic_launcher_background.png",
+   "size": [
+    432,
+    432
+   ],
+   "bytes": 74894
+  },
+  {
+   "file": "assets/icons/android/play-store-icon-512.png",
+   "size": [
+    512,
+    512
+   ],
+   "bytes": 373257
+  },
+  {
+   "file": "assets/icons/android/play-feature-graphic-1024x500.jpg",
+   "size": [
+    1024,
+    500
+   ],
+   "bytes": 224433
+  },
+  {
+   "file": "assets/icons/android/splash-icon-1152.png",
+   "size": [
+    1152,
+    1152
+   ],
+   "bytes": 820477
+  }
+ ]
+}

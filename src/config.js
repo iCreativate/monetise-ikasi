@@ -13,6 +13,10 @@ export const START_MONEY = 10000;
 export const WIN_REVENUE = 1000000;
 export const BANKRUPTCY_THRESHOLD = -5000;
 
+// Shown before money amounts by formatMoney (src/format.js). Older UI code
+// still writes '$' directly and is being moved to the helper.
+export const CURRENCY_SYMBOL = 'R';
+
 // ─── Room costs (per day rent) ─────────────────────────────
 export const ROOM_COSTS = {
   seo:        25,
@@ -33,6 +37,8 @@ export const ROOM_COSTS = {
   rd:         45,
   warehouse:  10,
   shopfront:  20,
+  kota_kitchen: 30,   // township kota shop: premises rent (business-catalog.js operating.rentPerDay)
+  barber_room: 25,    // township barber shop: premises rent (business-catalog.js operating.rentPerDay)
   breakroom:  10,
   meeting:    15,
   lobby:       0,
@@ -59,6 +65,29 @@ export const AGENT_SALARY = {
   researcher:     95,
   warehouse_mgr:  55,
   shop_assistant: 65,
+  spaza_cashier: 110,
+  spaza_stock_assistant: 90,
+  spaza_supervisor: 150,
+  kota_cook:     130,
+  kota_line_cook: 130,
+  kota_prep:      95,
+  kota_cashier:  100,
+  kota_kitchen_hand: 90,
+  kota_head_cook: 160,
+  kota_server: 105,
+  kota_dining_cashier: 100,
+  kota_fry_cook: 90,
+  kota_manager: 200,
+  kota_senior_chef: 185,
+  kota_host: 120,
+  kota_senior_server: 125,
+  kota_branch_manager: 240,
+  kota_franchise_chef: 210,
+  kota_delivery: 140,
+  barber: 140,
+  barber_assistant: 80,
+  barber_receptionist: 90,
+  senior_barber: 190,
 };
 
 export const HIRE_COST = 800;
@@ -470,6 +499,29 @@ export const OFFICE_TYPES = {
     ],
     workTiles: [[2, 2], [5, 2], [3, 3]],
   },
+  // Township kota shop. Its layout per premises stage is an interior theme
+  // (interior-config.js); this is the procedural fallback.
+  kota_kitchen: {
+    name: 'Kota Shop', icon: '🍟', accent: '#e0a040',
+    accentRGB: [224,160,64], floorBase: [80,70,60], wallBase: [110,96,80], floorPattern: 'tile',
+    size: { w: 7, h: 6 }, cost: 0,
+    furniture: [
+      { type: 'register', lx: 3, ly: 4 },
+    ],
+    workTiles: [[3, 3], [4, 3]],
+  },
+  // Township barber shop. Its layout per premises stage is an interior
+  // theme (interior-config.js barber_*); drawn procedurally until barber
+  // interior art is supplied.
+  barber_room: {
+    name: 'Barber Shop', icon: '💈', accent: '#3a6ea5',
+    accentRGB: [58,110,165], floorBase: [86,82,78], wallBase: [96,110,124], floorPattern: 'tile',
+    size: { w: 6, h: 5 }, cost: 0,
+    furniture: [
+      { type: 'chair', lx: 2, ly: 1 },
+    ],
+    workTiles: [[3, 1]],
+  },
 };
 
 export const COMMON_ROOMS = {
@@ -537,6 +589,29 @@ export const AGENT_ROLES = {
   researcher:     { title: 'Researcher',       office: 'rd',          color: '#a060c0', emoji: '🔬', accessory: 'glasses' },
   warehouse_mgr:  { title: 'Warehouse Mgr',   office: 'warehouse',   color: '#8a7a60', emoji: '📦', accessory: 'cap' },
   shop_assistant: { title: 'Shop Assistant',  office: 'shopfront',   color: '#e068a0', emoji: '👗', accessory: 'pen' },
+  spaza_cashier:  { title: 'Cashier',         office: 'shopfront',   color: '#e0c040', emoji: '💳', accessory: 'pen' },
+  spaza_stock_assistant: { title: 'Stock Assistant', office: 'shopfront', color: '#8a7a60', emoji: '📦', accessory: 'cap' },
+  spaza_supervisor: { title: 'Supervisor',    office: 'shopfront',   color: '#2f3e46', emoji: '📋', accessory: 'glasses' },
+  kota_cook:      { title: 'Kota Cook',       office: 'kota_kitchen', color: '#e0a040', emoji: '🍟', accessory: 'cap' },
+  kota_line_cook: { title: 'Cook',            office: 'kota_kitchen', color: '#e0a040', emoji: '🍳', accessory: 'cap' },
+  kota_prep:      { title: 'Prep Assistant',  office: 'kota_kitchen', color: '#c89050', emoji: '🔪', accessory: 'pen' },
+  kota_cashier:   { title: 'Cashier',         office: 'kota_kitchen', color: '#e0c040', emoji: '💳', accessory: 'pen' },
+  kota_kitchen_hand: { title: 'Kitchen Assistant', office: 'kota_kitchen', color: '#d08040', emoji: '🍟', accessory: 'cap' },
+  kota_head_cook: { title: 'Head Cook', office: 'kota_kitchen', color: '#c84b31', emoji: '👨‍🍳', accessory: 'cap' },
+  kota_server: { title: 'Server', office: 'kota_kitchen', color: '#e08e36', emoji: '🍽️', accessory: 'none' },
+  kota_dining_cashier: { title: 'Counter Cashier', office: 'kota_kitchen', color: '#9a3b4f', emoji: '💳', accessory: 'none' },
+  kota_fry_cook: { title: 'Pass Assistant', office: 'kota_kitchen', color: '#5b8a5a', emoji: '🍟', accessory: 'cap' },
+  kota_manager: { title: 'Restaurant Manager', office: 'kota_kitchen', color: '#2f3e46', emoji: '💼', accessory: 'none' },
+  kota_senior_chef: { title: 'Senior Chef', office: 'kota_kitchen', color: '#a8382b', emoji: '👨‍🍳', accessory: 'cap' },
+  kota_host: { title: 'Host', office: 'kota_kitchen', color: '#6b4e71', emoji: '📋', accessory: 'none' },
+  kota_senior_server: { title: 'Senior Server', office: 'kota_kitchen', color: '#3b6e8c', emoji: '🍽️', accessory: 'none' },
+  kota_branch_manager: { title: 'Branch Manager', office: 'kota_kitchen', color: '#d96b27', emoji: '📱', accessory: 'none' },
+  kota_franchise_chef: { title: 'Franchise Chef', office: 'kota_kitchen', color: '#b83b2a', emoji: '👨‍🍳', accessory: 'cap' },
+  kota_delivery: { title: 'Delivery Rider', office: 'kota_kitchen', color: '#2b5876', emoji: '🛵', accessory: 'cap' },
+  barber: { title: 'Barber', office: 'barber_room', color: '#3a6ea5', emoji: '💈', accessory: 'none' },
+  barber_assistant: { title: 'Barber Assistant', office: 'barber_room', color: '#5f8fb8', emoji: '🧽', accessory: 'none' },
+  barber_receptionist: { title: 'Receptionist', office: 'barber_room', color: '#8a5a9e', emoji: '📋', accessory: 'pen' },
+  senior_barber: { title: 'Senior Barber', office: 'barber_room', color: '#1f4e79', emoji: '💈', accessory: 'none' },
 };
 
 // ─── Office guide (business identity, money drivers) ───────
@@ -984,6 +1059,9 @@ export const ENERGY_DRAIN = {
   researcher:     0.00014,
   warehouse_mgr:  0.00009,
   shop_assistant: 0.00009,
+  spaza_cashier:  0.00009,
+  spaza_stock_assistant: 0.00011,
+  spaza_supervisor: 0.00007,
 };
 
 // Energy recovery rate per ms during break (in break room)

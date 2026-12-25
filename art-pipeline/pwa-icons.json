@@ -1,0 +1,64 @@
+{
+ "source_logo": "monetise-ikasi-artwork/branding/logo/Monetise_iKasi_logo.png",
+ "rejected_icon_masters": [
+  ".gitkeep",
+  "Create_app_icon_39ece19a_2K.jpg",
+  "Design_mobile_game_app_icon_742e2193_2K.jpg",
+  "Design_mobile_game_app_icon_990d0dfc_2K.jpg",
+  "Monetise_iKasi_mobile_game_icon.jpg"
+ ],
+ "files": {
+  "any_192": "assets/icons/icon-192.png",
+  "any_512": "assets/icons/icon-512.png",
+  "maskable_512": "assets/icons/icon-maskable-512.png"
+ },
+ "checks": {
+  "icon-192": {
+   "size": [
+    192,
+    192
+   ],
+   "mode": "RGBA",
+   "fully_opaque": true,
+   "bytes": 45734
+  },
+  "icon-512": {
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "fully_opaque": true,
+   "bytes": 225802
+  },
+  "icon-maskable-192": {
+   "size": [
+    192,
+    192
+   ],
+   "mode": "RGBA",
+   "fully_opaque": true,
+   "bytes": 32064
+  },
+  "icon-maskable-512": {
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA",
+   "fully_opaque": true,
+   "bytes": 162811
+  },
+  "maskable_foreground_432": {
+   "size": [
+    432,
+    432
+   ],
+   "max_content_radius_fraction": 0.3292,
+   "safe_limit_web": 0.4,
+   "safe_limit_android": 0.333
+  },
+  "maskable_512_foreground_radius": 0.3305,
+  "maskable_inside_safe_zone": true
+ }
+}

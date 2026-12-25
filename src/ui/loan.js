@@ -6,6 +6,8 @@ import { G } from '../game.js';
 import { showToast } from './toast.js';
 import { sfxGameOver } from '../sfx.js';
 import { isAiCeoEnabled } from '../ai-ceo.js';
+import { formatMoney } from '../format.js';
+import { BANKRUPTCY_THRESHOLD } from '../config.js';
 
 let initialized = false;
 
@@ -20,8 +22,8 @@ function ensureListeners() {
   if (slider) {
     slider.addEventListener('input', () => {
       const amount = parseInt(slider.value, 10);
-      amountDisplay.textContent = '$' + amount.toLocaleString();
-      interestPreview.textContent = '$' + Math.round(amount * G.loanInterestRate).toLocaleString();
+      amountDisplay.textContent = formatMoney(amount);
+      interestPreview.textContent = formatMoney(amount * G.loanInterestRate);
     });
   }
 
@@ -30,7 +32,7 @@ function ensureListeners() {
     G.takeLoan(amount);
     hideLoanModal();
     G.gameSpeed = 1;
-    showToast(`🏦 Loan of $${amount.toLocaleString()} received! Repay before interest piles up.`);
+    showToast(`🏦 Loan of ${formatMoney(amount)} received! Repay before interest piles up.`);
   });
 
   document.getElementById('loan-decline-btn')?.addEventListener('click', () => {
@@ -38,7 +40,7 @@ function ensureListeners() {
     G.loanModalOpen = false;
     G.gameOver = true;
     sfxGameOver();
-    showToast('💀 BANKRUPT! Your agency ran out of money.');
+    showToast('💀 BANKRUPT! Your business ran out of money.');
   });
 }
 
@@ -49,8 +51,10 @@ export function showLoanModal() {
   if (!modal) return;
 
   // Update display values
-  document.getElementById('loan-cash').textContent = '$' + G.money.toLocaleString();
-  document.getElementById('loan-existing-debt').textContent = '$' + G.debt.toLocaleString();
+  document.getElementById('loan-cash').textContent = formatMoney(G.money);
+  document.getElementById('loan-existing-debt').textContent = formatMoney(G.debt);
+  const note = document.getElementById('loan-bankrupt-note');
+  if (note) note.textContent = `Interest compounds weekly. Repay from profits or go bankrupt at ${formatMoney(BANKRUPTCY_THRESHOLD)}.`;
 
   const slider = document.getElementById('loan-amount-slider');
   const amountDisplay = document.getElementById('loan-amount-display');
@@ -63,8 +67,8 @@ export function showLoanModal() {
   // Scale loan options based on current costs
   const defaultAmount = Math.max(2000, Math.ceil(G.metrics.dailyCosts * 5 / 1000) * 1000);
   slider.value = defaultAmount;
-  amountDisplay.textContent = '$' + defaultAmount.toLocaleString();
-  interestPreview.textContent = '$' + Math.round(defaultAmount * G.loanInterestRate).toLocaleString();
+  amountDisplay.textContent = formatMoney(defaultAmount);
+  interestPreview.textContent = formatMoney(defaultAmount * G.loanInterestRate);
 
   modal.style.display = 'flex';
 
@@ -74,7 +78,7 @@ export function showLoanModal() {
     G.takeLoan(amount);
     hideLoanModal();
     G.gameSpeed = 2;
-    showToast(`🤖 AI CEO took a $${amount.toLocaleString()} emergency loan.`);
+    showToast(`🤖 AI CEO took a ${formatMoney(amount)} emergency loan.`);
   }
 }
 

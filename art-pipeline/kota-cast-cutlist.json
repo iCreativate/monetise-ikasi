@@ -1,0 +1,2101 @@
+{
+ "sheets": [
+  {
+   "id": "kota.staff.food_joint",
+   "file": "monetise-ikasi-artwork/characters/animations/employees/Character_sprite_sheet_for_game_93f8a63c.png",
+   "size": [
+    2720,
+    1530
+   ],
+   "rows": 2,
+   "cols": 4,
+   "kind": "employee",
+   "stage": "food_joint",
+   "figures_found": 8,
+   "adult_median_height_px": 692.0,
+   "scale_to_reference": 0.4697,
+   "runtime_factor": 0.2348,
+   "figures": [
+    {
+     "index": 1,
+     "row": 1,
+     "col": 1,
+     "id": "emp_kota_fj_cook_cap",
+     "name": "Cook (navy cap, striped shirt, tongs)",
+     "kind": "employee",
+     "jobRole": "cook",
+     "stage": "food_joint",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      205,
+      43,
+      473,
+      747
+     ],
+     "figure_height_px": 703.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      68,
+      170
+     ],
+     "runtime_anchor": [
+      37,
+      167
+     ],
+     "runtime_height_px": 165.1,
+     "output": "kota/staff/food_joint/emp_kota_fj_cook_cap.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 6276
+     }
+    },
+    {
+     "index": 2,
+     "row": 1,
+     "col": 2,
+     "id": "emp_kota_fj_cook_headwrap",
+     "name": "Cook (print head wrap, green apron)",
+     "kind": "employee",
+     "jobRole": "cook",
+     "stage": "food_joint",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      874,
+      63,
+      1159,
+      747
+     ],
+     "figure_height_px": 683.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      72,
+      166
+     ],
+     "runtime_anchor": [
+      39,
+      162
+     ],
+     "runtime_height_px": 160.4,
+     "output": "kota/staff/food_joint/emp_kota_fj_cook_headwrap.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 6139
+     }
+    },
+    {
+     "index": 3,
+     "row": 1,
+     "col": 3,
+     "id": "emp_kota_fj_prep_gloves",
+     "name": "Prep assistant (blue apron, gloves)",
+     "kind": "employee",
+     "jobRole": "prep_assistant",
+     "stage": "food_joint",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      1584,
+      45,
+      1816,
+      747
+     ],
+     "figure_height_px": 701.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      58,
+      170
+     ],
+     "runtime_anchor": [
+      31,
+      167
+     ],
+     "runtime_height_px": 164.6,
+     "output": "kota/staff/food_joint/emp_kota_fj_prep_gloves.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 5584
+     }
+    },
+    {
+     "index": 4,
+     "row": 1,
+     "col": 4,
+     "id": "emp_kota_fj_prep_braids",
+     "name": "Prep assistant (braids, maroon apron)",
+     "kind": "employee",
+     "jobRole": "prep_assistant",
+     "stage": "food_joint",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      2262,
+      76,
+      2504,
+      747
+     ],
+     "figure_height_px": 670.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      62,
+      162
+     ],
+     "runtime_anchor": [
+      29,
+      159
+     ],
+     "runtime_height_px": 157.3,
+     "output": "kota/staff/food_joint/emp_kota_fj_prep_braids.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 4880
+     }
+    },
+    {
+     "index": 5,
+     "row": 2,
+     "col": 1,
+     "id": "emp_kota_fj_cashier_m",
+     "name": "Cashier (yellow polo)",
+     "kind": "employee",
+     "jobRole": "cashier",
+     "stage": "food_joint",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      231,
+      799,
+      454,
+      1503
+     ],
+     "figure_height_px": 703.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      56,
+      170
+     ],
+     "runtime_anchor": [
+      30,
+      167
+     ],
+     "runtime_height_px": 165.1,
+     "output": "kota/staff/food_joint/emp_kota_fj_cashier_m.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 5286
+     }
+    },
+    {
+     "index": 6,
+     "row": 2,
+     "col": 2,
+     "id": "emp_kota_fj_cashier_f",
+     "name": "Cashier (yellow polo, locs, lanyard)",
+     "kind": "employee",
+     "jobRole": "cashier",
+     "stage": "food_joint",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      876,
+      822,
+      1168,
+      1501
+     ],
+     "figure_height_px": 678.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      74,
+      164
+     ],
+     "runtime_anchor": [
+      45,
+      161
+     ],
+     "runtime_height_px": 159.2,
+     "output": "kota/staff/food_joint/emp_kota_fj_cashier_f.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 5080
+     }
+    },
+    {
+     "index": 7,
+     "row": 2,
+     "col": 3,
+     "id": "emp_kota_fj_kitchen_beanie",
+     "name": "Kitchen assistant (beanie, cloth on shoulder)",
+     "kind": "employee",
+     "jobRole": "kitchen_assistant",
+     "stage": "food_joint",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      1581,
+      798,
+      1818,
+      1503
+     ],
+     "figure_height_px": 704.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      60,
+      170
+     ],
+     "runtime_anchor": [
+      29,
+      167
+     ],
+     "runtime_height_px": 165.3,
+     "output": "kota/staff/food_joint/emp_kota_fj_kitchen_beanie.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 5600
+     }
+    },
+    {
+     "index": 8,
+     "row": 2,
+     "col": 4,
+     "id": "emp_kota_fj_kitchen_scarf",
+     "name": "Kitchen assistant (head scarf, grey apron)",
+     "kind": "employee",
+     "jobRole": "kitchen_assistant",
+     "stage": "food_joint",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      2264,
+      822,
+      2483,
+      1502
+     ],
+     "figure_height_px": 679.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      56,
+      164
+     ],
+     "runtime_anchor": [
+      30,
+      161
+     ],
+     "runtime_height_px": 159.4,
+     "output": "kota/staff/food_joint/emp_kota_fj_kitchen_scarf.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 5458
+     }
+    }
+   ]
+  },
+  {
+   "id": "kota.staff.mini_restaurant",
+   "file": "monetise-ikasi-artwork/characters/animations/employees/Restaurant_employee_game_sprite_\u2026_d5ab6cb8.png",
+   "size": [
+    2720,
+    1530
+   ],
+   "rows": 2,
+   "cols": 4,
+   "kind": "employee",
+   "stage": "mini_restaurant",
+   "figures_found": 8,
+   "adult_median_height_px": 678.5,
+   "scale_to_reference": 0.479,
+   "runtime_factor": 0.2395,
+   "figures": [
+    {
+     "index": 1,
+     "row": 1,
+     "col": 1,
+     "id": "emp_kota_mr_head_cook_m",
+     "name": "Head cook (chef hat, navy apron)",
+     "kind": "employee",
+     "jobRole": "head_cook",
+     "stage": "mini_restaurant",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      173,
+      29,
+      477,
+      740
+     ],
+     "figure_height_px": 710.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      78,
+      174
+     ],
+     "runtime_anchor": [
+      45,
+      172
+     ],
+     "runtime_height_px": 170.0,
+     "output": "kota/staff/mini_restaurant/emp_kota_mr_head_cook_m.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 6904
+     }
+    },
+    {
+     "index": 2,
+     "row": 1,
+     "col": 2,
+     "id": "emp_kota_mr_head_cook_f",
+     "name": "Head cook (chef hat, striped apron)",
+     "kind": "employee",
+     "jobRole": "head_cook",
+     "stage": "mini_restaurant",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      893,
+      65,
+      1163,
+      740
+     ],
+     "figure_height_px": 674.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      70,
+      166
+     ],
+     "runtime_anchor": [
+      33,
+      163
+     ],
+     "runtime_height_px": 161.4,
+     "output": "kota/staff/mini_restaurant/emp_kota_mr_head_cook_f.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 6040
+     }
+    },
+    {
+     "index": 3,
+     "row": 1,
+     "col": 3,
+     "id": "emp_kota_mr_kitchen_green",
+     "name": "Kitchen assistant (green shirt, tan apron)",
+     "kind": "employee",
+     "jobRole": "kitchen_assistant",
+     "stage": "mini_restaurant",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      1584,
+      61,
+      1819,
+      740
+     ],
+     "figure_height_px": 678.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      60,
+      168
+     ],
+     "runtime_anchor": [
+      28,
+      164
+     ],
+     "runtime_height_px": 162.4,
+     "output": "kota/staff/mini_restaurant/emp_kota_mr_kitchen_green.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 5439
+     }
+    },
+    {
+     "index": 4,
+     "row": 1,
+     "col": 4,
+     "id": "emp_kota_mr_kitchen_hairnet",
+     "name": "Kitchen assistant (hair net, yellow shirt)",
+     "kind": "employee",
+     "jobRole": "kitchen_assistant",
+     "stage": "mini_restaurant",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      2234,
+      80,
+      2508,
+      740
+     ],
+     "figure_height_px": 659.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      70,
+      162
+     ],
+     "runtime_anchor": [
+      36,
+      160
+     ],
+     "runtime_height_px": 157.8,
+     "output": "kota/staff/mini_restaurant/emp_kota_mr_kitchen_hairnet.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 6648
+     }
+    },
+    {
+     "index": 5,
+     "row": 2,
+     "col": 1,
+     "id": "emp_kota_mr_waiter",
+     "name": "Waiter (orange shirt, locs)",
+     "kind": "employee",
+     "jobRole": "server",
+     "stage": "mini_restaurant",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      222,
+      791,
+      560,
+      1502
+     ],
+     "figure_height_px": 710.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      86,
+      174
+     ],
+     "runtime_anchor": [
+      31,
+      172
+     ],
+     "runtime_height_px": 170.0,
+     "output": "kota/staff/mini_restaurant/emp_kota_mr_waiter.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 5876
+     }
+    },
+    {
+     "index": 6,
+     "row": 2,
+     "col": 2,
+     "id": "emp_kota_mr_waitress",
+     "name": "Waitress (orange shirt, headband)",
+     "kind": "employee",
+     "jobRole": "server",
+     "stage": "mini_restaurant",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      830,
+      822,
+      1136,
+      1501
+     ],
+     "figure_height_px": 678.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      78,
+      168
+     ],
+     "runtime_anchor": [
+      55,
+      164
+     ],
+     "runtime_height_px": 162.4,
+     "output": "kota/staff/mini_restaurant/emp_kota_mr_waitress.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 4886
+     }
+    },
+    {
+     "index": 7,
+     "row": 2,
+     "col": 3,
+     "id": "emp_kota_mr_cashier_m",
+     "name": "Cashier (maroon polo, glasses)",
+     "kind": "employee",
+     "jobRole": "cashier",
+     "stage": "mini_restaurant",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      1594,
+      809,
+      1807,
+      1502
+     ],
+     "figure_height_px": 692.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      56,
+      170
+     ],
+     "runtime_anchor": [
+      26,
+      168
+     ],
+     "runtime_height_px": 165.7,
+     "output": "kota/staff/mini_restaurant/emp_kota_mr_cashier_m.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 5214
+     }
+    },
+    {
+     "index": 8,
+     "row": 2,
+     "col": 4,
+     "id": "emp_kota_mr_cashier_f",
+     "name": "Cashier (maroon polo, hair bun)",
+     "kind": "employee",
+     "jobRole": "cashier",
+     "stage": "mini_restaurant",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      2255,
+      821,
+      2497,
+      1501
+     ],
+     "figure_height_px": 679.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      62,
+      168
+     ],
+     "runtime_anchor": [
+      28,
+      165
+     ],
+     "runtime_height_px": 162.6,
+     "output": "kota/staff/mini_restaurant/emp_kota_mr_cashier_f.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 5316
+     }
+    }
+   ]
+  },
+  {
+   "id": "kota.staff.full_restaurant",
+   "file": "monetise-ikasi-artwork/characters/animations/employees/Create_restaurant_employee_sprit__b261120f.png",
+   "size": [
+    1376,
+    768
+   ],
+   "rows": 2,
+   "cols": 4,
+   "kind": "employee",
+   "stage": "full_restaurant",
+   "figures_found": 8,
+   "adult_median_height_px": 349.5,
+   "scale_to_reference": 0.9299,
+   "runtime_factor": 0.4649,
+   "figures": [
+    {
+     "index": 1,
+     "row": 1,
+     "col": 1,
+     "id": "emp_kota_fr_manager_m",
+     "name": "Restaurant manager (dark blazer)",
+     "kind": "employee",
+     "jobRole": "manager",
+     "stage": "full_restaurant",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      247,
+      28,
+      436,
+      379
+     ],
+     "figure_height_px": 350.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      92,
+      168
+     ],
+     "runtime_anchor": [
+      37,
+      165
+     ],
+     "runtime_height_px": 162.7,
+     "output": "kota/staff/full_restaurant/emp_kota_fr_manager_m.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 6011
+     }
+    },
+    {
+     "index": 2,
+     "row": 1,
+     "col": 2,
+     "id": "emp_kota_fr_manager_f",
+     "name": "Restaurant manager (print blazer, braids)",
+     "kind": "employee",
+     "jobRole": "manager",
+     "stage": "full_restaurant",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      529,
+      38,
+      633,
+      379
+     ],
+     "figure_height_px": 340.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      52,
+      164
+     ],
+     "runtime_anchor": [
+      32,
+      160
+     ],
+     "runtime_height_px": 158.1,
+     "output": "kota/staff/full_restaurant/emp_kota_fr_manager_f.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 4942
+     }
+    },
+    {
+     "index": 3,
+     "row": 1,
+     "col": 3,
+     "id": "emp_kota_fr_chef_m",
+     "name": "Senior chef (grey beard, check trousers)",
+     "kind": "employee",
+     "jobRole": "senior_chef",
+     "stage": "full_restaurant",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      771,
+      27,
+      882,
+      379
+     ],
+     "figure_height_px": 351.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      56,
+      168
+     ],
+     "runtime_anchor": [
+      29,
+      165
+     ],
+     "runtime_height_px": 163.2,
+     "output": "kota/staff/full_restaurant/emp_kota_fr_chef_m.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 5729
+     }
+    },
+    {
+     "index": 4,
+     "row": 1,
+     "col": 4,
+     "id": "emp_kota_fr_chef_f",
+     "name": "Senior chef (head wrap, arms folded)",
+     "kind": "employee",
+     "jobRole": "senior_chef",
+     "stage": "full_restaurant",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      1022,
+      33,
+      1130,
+      378
+     ],
+     "figure_height_px": 344.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      54,
+      164
+     ],
+     "runtime_anchor": [
+      30,
+      162
+     ],
+     "runtime_height_px": 159.9,
+     "output": "kota/staff/full_restaurant/emp_kota_fr_chef_f.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 5289
+     }
+    },
+    {
+     "index": 5,
+     "row": 2,
+     "col": 1,
+     "id": "emp_kota_fr_host_m",
+     "name": "Host (waistcoat)",
+     "kind": "employee",
+     "jobRole": "host",
+     "stage": "full_restaurant",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      253,
+      399,
+      434,
+      749
+     ],
+     "figure_height_px": 349.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      88,
+      168
+     ],
+     "runtime_anchor": [
+      34,
+      164
+     ],
+     "runtime_height_px": 162.3,
+     "output": "kota/staff/full_restaurant/emp_kota_fr_host_m.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 5531
+     }
+    },
+    {
+     "index": 6,
+     "row": 2,
+     "col": 2,
+     "id": "emp_kota_fr_host_f",
+     "name": "Host (waistcoat, clipboard)",
+     "kind": "employee",
+     "jobRole": "host",
+     "stage": "full_restaurant",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      534,
+      395,
+      667,
+      749
+     ],
+     "figure_height_px": 353.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      66,
+      170
+     ],
+     "runtime_anchor": [
+      29,
+      166
+     ],
+     "runtime_height_px": 164.1,
+     "output": "kota/staff/full_restaurant/emp_kota_fr_host_f.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 4916
+     }
+    },
+    {
+     "index": 7,
+     "row": 2,
+     "col": 3,
+     "id": "emp_kota_fr_server_m",
+     "name": "Senior server (dark polo, notepad)",
+     "kind": "employee",
+     "jobRole": "senior_server",
+     "stage": "full_restaurant",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      766,
+      394,
+      883,
+      749
+     ],
+     "figure_height_px": 354.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      58,
+      170
+     ],
+     "runtime_anchor": [
+      32,
+      167
+     ],
+     "runtime_height_px": 164.6,
+     "output": "kota/staff/full_restaurant/emp_kota_fr_server_m.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 5366
+     }
+    },
+    {
+     "index": 8,
+     "row": 2,
+     "col": 4,
+     "id": "emp_kota_fr_server_f",
+     "name": "Senior server (dark polo, braids)",
+     "kind": "employee",
+     "jobRole": "senior_server",
+     "stage": "full_restaurant",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      1011,
+      409,
+      1166,
+      749
+     ],
+     "figure_height_px": 339.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      76,
+      162
+     ],
+     "runtime_anchor": [
+      25,
+      160
+     ],
+     "runtime_height_px": 157.6,
+     "output": "kota/staff/full_restaurant/emp_kota_fr_server_f.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 5035
+     }
+    }
+   ]
+  },
+  {
+   "id": "kota.staff.franchise",
+   "file": "monetise-ikasi-artwork/characters/animations/employees/Character_sprite_sheet_creation_f5453d17.png",
+   "size": [
+    1376,
+    768
+   ],
+   "rows": 2,
+   "cols": 4,
+   "kind": "employee",
+   "stage": "franchise",
+   "figures_found": 8,
+   "adult_median_height_px": 328.0,
+   "scale_to_reference": 0.9909,
+   "runtime_factor": 0.4954,
+   "figures": [
+    {
+     "index": 1,
+     "row": 1,
+     "col": 1,
+     "id": "emp_kota_fc_manager_m",
+     "name": "Branch manager (orange and navy shirt, tablet)",
+     "kind": "employee",
+     "jobRole": "branch_manager",
+     "stage": "franchise",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      173,
+      32,
+      319,
+      377
+     ],
+     "figure_height_px": 328.5,
+     "baseline": "shadow-ellipse centre",
+     "runtime_size": [
+      76,
+      176
+     ],
+     "runtime_anchor": [
+      36,
+      165
+     ],
+     "runtime_height_px": 162.7,
+     "output": "kota/staff/franchise/emp_kota_fc_manager_m.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 6517
+     }
+    },
+    {
+     "index": 2,
+     "row": 1,
+     "col": 2,
+     "id": "emp_kota_fc_manager_f",
+     "name": "Branch manager (orange and navy blouse, lanyard)",
+     "kind": "employee",
+     "jobRole": "branch_manager",
+     "stage": "franchise",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      446,
+      47,
+      599,
+      377
+     ],
+     "figure_height_px": 313.5,
+     "baseline": "shadow-ellipse centre",
+     "runtime_size": [
+      80,
+      168
+     ],
+     "runtime_anchor": [
+      43,
+      157
+     ],
+     "runtime_height_px": 155.3,
+     "output": "kota/staff/franchise/emp_kota_fc_manager_f.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 6225
+     }
+    },
+    {
+     "index": 3,
+     "row": 1,
+     "col": 3,
+     "id": "emp_kota_fc_chef_m",
+     "name": "Franchise chef (orange-trim jacket, spatula)",
+     "kind": "employee",
+     "jobRole": "franchise_chef",
+     "stage": "franchise",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      739,
+      34,
+      879,
+      377
+     ],
+     "figure_height_px": 327.5,
+     "baseline": "shadow-ellipse centre",
+     "runtime_size": [
+      74,
+      174
+     ],
+     "runtime_anchor": [
+      37,
+      164
+     ],
+     "runtime_height_px": 162.3,
+     "output": "kota/staff/franchise/emp_kota_fc_chef_m.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 6884
+     }
+    },
+    {
+     "index": 4,
+     "row": 1,
+     "col": 4,
+     "id": "emp_kota_fc_chef_f",
+     "name": "Franchise chef (orange-trim jacket, tray)",
+     "kind": "employee",
+     "jobRole": "franchise_chef",
+     "stage": "franchise",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      1023,
+      45,
+      1168,
+      377
+     ],
+     "figure_height_px": 315.5,
+     "baseline": "shadow-ellipse centre",
+     "runtime_size": [
+      76,
+      168
+     ],
+     "runtime_anchor": [
+      36,
+      158
+     ],
+     "runtime_height_px": 156.3,
+     "output": "kota/staff/franchise/emp_kota_fc_chef_f.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 5984
+     }
+    },
+    {
+     "index": 5,
+     "row": 2,
+     "col": 1,
+     "id": "emp_kota_fc_delivery_m",
+     "name": "Delivery rider (helmet, food box, phone)",
+     "kind": "employee",
+     "jobRole": "delivery",
+     "stage": "franchise",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      138,
+      397,
+      319,
+      749
+     ],
+     "figure_height_px": 335.0,
+     "baseline": "shadow-ellipse centre",
+     "runtime_size": [
+      94,
+      178
+     ],
+     "runtime_anchor": [
+      46,
+      168
+     ],
+     "runtime_height_px": 166.0,
+     "output": "kota/staff/franchise/emp_kota_fc_delivery_m.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 7881
+     }
+    },
+    {
+     "index": 6,
+     "row": 2,
+     "col": 2,
+     "id": "emp_kota_fc_delivery_f",
+     "name": "Delivery rider (helmet, food box)",
+     "kind": "employee",
+     "jobRole": "delivery",
+     "stage": "franchise",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      424,
+      408,
+      608,
+      749
+     ],
+     "figure_height_px": 324.0,
+     "baseline": "shadow-ellipse centre",
+     "runtime_size": [
+      96,
+      174
+     ],
+     "runtime_anchor": [
+      45,
+      163
+     ],
+     "runtime_height_px": 160.5,
+     "output": "kota/staff/franchise/emp_kota_fc_delivery_f.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 7302
+     }
+    },
+    {
+     "index": 7,
+     "row": 2,
+     "col": 3,
+     "id": "cus_kota_fc_blazer_bag",
+     "name": "Customer (blazer, takeaway bag)",
+     "kind": "customer",
+     "jobRole": null,
+     "stage": "franchise",
+     "child": false,
+     "confirm": "On the franchise employee sheet but dressed as a customer and carrying a takeaway bag.",
+     "source_box": [
+      721,
+      396,
+      866,
+      749
+     ],
+     "figure_height_px": 336.0,
+     "baseline": "shadow-ellipse centre",
+     "runtime_size": [
+      76,
+      180
+     ],
+     "runtime_anchor": [
+      38,
+      168
+     ],
+     "runtime_height_px": 166.5,
+     "output": "kota/customers/franchise/cus_kota_fc_blazer_bag.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 7183
+     }
+    },
+    {
+     "index": 8,
+     "row": 2,
+     "col": 4,
+     "id": "cus_kota_fc_teen",
+     "name": "Teen (purple bucket hat, varsity jacket)",
+     "kind": "customer",
+     "jobRole": null,
+     "stage": "franchise",
+     "child": false,
+     "confirm": "On the franchise employee sheet but dressed as a customer.",
+     "source_box": [
+      1016,
+      403,
+      1164,
+      749
+     ],
+     "figure_height_px": 329.0,
+     "baseline": "shadow-ellipse centre",
+     "runtime_size": [
+      78,
+      176
+     ],
+     "runtime_anchor": [
+      30,
+      165
+     ],
+     "runtime_height_px": 163.0,
+     "output": "kota/customers/franchise/cus_kota_fc_teen.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 6848
+     }
+    }
+   ]
+  },
+  {
+   "id": "kota.customers.food_joint",
+   "file": "monetise-ikasi-artwork/characters/animations/customers/Creating_game_character_sprite_s\u2026_a1495990.png",
+   "size": [
+    2720,
+    1530
+   ],
+   "rows": 2,
+   "cols": 4,
+   "kind": "customer",
+   "stage": "food_joint",
+   "figures_found": 8,
+   "adult_median_height_px": 700.5,
+   "scale_to_reference": 0.464,
+   "runtime_factor": 0.232,
+   "figures": [
+    {
+     "index": 1,
+     "row": 1,
+     "col": 1,
+     "id": "cus_kota_fj_hoodie",
+     "name": "Young man (mustard hoodie, waist bag)",
+     "kind": "customer",
+     "jobRole": null,
+     "stage": "food_joint",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      226,
+      38,
+      457,
+      741
+     ],
+     "figure_height_px": 702.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      58,
+      168
+     ],
+     "runtime_anchor": [
+      31,
+      165
+     ],
+     "runtime_height_px": 162.8,
+     "output": "kota/customers/food_joint/cus_kota_fj_hoodie.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 5406
+     }
+    },
+    {
+     "index": 2,
+     "row": 1,
+     "col": 2,
+     "id": "cus_kota_fj_teal_jacket",
+     "name": "Young woman (teal jacket, braids)",
+     "kind": "customer",
+     "jobRole": null,
+     "stage": "food_joint",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      880,
+      56,
+      1171,
+      739
+     ],
+     "figure_height_px": 682.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      72,
+      162
+     ],
+     "runtime_anchor": [
+      45,
+      160
+     ],
+     "runtime_height_px": 158.2,
+     "output": "kota/customers/food_joint/cus_kota_fj_teal_jacket.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 5159
+     }
+    },
+    {
+     "index": 3,
+     "row": 1,
+     "col": 3,
+     "id": "cus_kota_fj_hard_hat",
+     "name": "Construction worker (hard hat, hi-vis jacket)",
+     "kind": "customer",
+     "jobRole": null,
+     "stage": "food_joint",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      1574,
+      32,
+      1830,
+      741
+     ],
+     "figure_height_px": 708.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      64,
+      168
+     ],
+     "runtime_anchor": [
+      30,
+      166
+     ],
+     "runtime_height_px": 164.2,
+     "output": "kota/customers/food_joint/cus_kota_fj_hard_hat.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 6173
+     }
+    },
+    {
+     "index": 4,
+     "row": 1,
+     "col": 4,
+     "id": "cus_kota_fj_office",
+     "name": "Office worker (blue shirt, lanyard, satchel)",
+     "kind": "customer",
+     "jobRole": null,
+     "stage": "food_joint",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      2262,
+      39,
+      2500,
+      740
+     ],
+     "figure_height_px": 700.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      60,
+      168
+     ],
+     "runtime_anchor": [
+      28,
+      164
+     ],
+     "runtime_height_px": 162.4,
+     "output": "kota/customers/food_joint/cus_kota_fj_office.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 5136
+     }
+    },
+    {
+     "index": 5,
+     "row": 2,
+     "col": 1,
+     "id": "cus_kota_fj_student",
+     "name": "Student (maroon varsity jacket, backpack)",
+     "kind": "customer",
+     "jobRole": null,
+     "stage": "food_joint",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      211,
+      801,
+      461,
+      1503
+     ],
+     "figure_height_px": 701.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      62,
+      168
+     ],
+     "runtime_anchor": [
+      34,
+      165
+     ],
+     "runtime_height_px": 162.6,
+     "output": "kota/customers/food_joint/cus_kota_fj_student.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 5395
+     }
+    },
+    {
+     "index": 6,
+     "row": 2,
+     "col": 2,
+     "id": "cus_kota_fj_uncle",
+     "name": "Older man (print shirt)",
+     "kind": "customer",
+     "jobRole": null,
+     "stage": "food_joint",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      893,
+      800,
+      1139,
+      1503
+     ],
+     "figure_height_px": 702.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      62,
+      168
+     ],
+     "runtime_anchor": [
+      35,
+      165
+     ],
+     "runtime_height_px": 162.8,
+     "output": "kota/customers/food_joint/cus_kota_fj_uncle.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 5746
+     }
+    },
+    {
+     "index": 7,
+     "row": 2,
+     "col": 3,
+     "id": "cus_kota_fj_mama",
+     "name": "Woman (head wrap, print dress, bag)",
+     "kind": "customer",
+     "jobRole": null,
+     "stage": "food_joint",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      1569,
+      809,
+      1810,
+      1500
+     ],
+     "figure_height_px": 690.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      60,
+      164
+     ],
+     "runtime_anchor": [
+      35,
+      162
+     ],
+     "runtime_height_px": 160.1,
+     "output": "kota/customers/food_joint/cus_kota_fj_mama.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 5934
+     }
+    },
+    {
+     "index": 8,
+     "row": 2,
+     "col": 4,
+     "id": "cus_kota_fj_elder",
+     "name": "Elder (hat, cardigan)",
+     "kind": "customer",
+     "jobRole": null,
+     "stage": "food_joint",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      2268,
+      814,
+      2493,
+      1502
+     ],
+     "figure_height_px": 687.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      56,
+      164
+     ],
+     "runtime_anchor": [
+      27,
+      161
+     ],
+     "runtime_height_px": 159.4,
+     "output": "kota/customers/food_joint/cus_kota_fj_elder.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 5446
+     }
+    }
+   ]
+  },
+  {
+   "id": "kota.customers.mini_restaurant",
+   "file": "monetise-ikasi-artwork/characters/animations/customers/Creating_video_game_customer_spr\u2026_dc5327a1.png",
+   "size": [
+    2720,
+    1530
+   ],
+   "rows": 2,
+   "cols": 4,
+   "kind": "customer",
+   "stage": "mini_restaurant",
+   "figures_found": 8,
+   "adult_median_height_px": 680.0,
+   "scale_to_reference": 0.4779,
+   "runtime_factor": 0.239,
+   "figures": [
+    {
+     "index": 1,
+     "row": 1,
+     "col": 1,
+     "id": "cus_kota_mr_bucket_hat",
+     "name": "Young man (print bucket hat, denim jacket)",
+     "kind": "customer",
+     "jobRole": null,
+     "stage": "mini_restaurant",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      222,
+      39,
+      457,
+      744
+     ],
+     "figure_height_px": 704.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      60,
+      172
+     ],
+     "runtime_anchor": [
+      33,
+      170
+     ],
+     "runtime_height_px": 168.2,
+     "output": "kota/customers/mini_restaurant/cus_kota_mr_bucket_hat.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 5624
+     }
+    },
+    {
+     "index": 2,
+     "row": 1,
+     "col": 2,
+     "id": "cus_kota_mr_bright_jacket",
+     "name": "Young woman (bright jacket, braids)",
+     "kind": "customer",
+     "jobRole": null,
+     "stage": "mini_restaurant",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      901,
+      72,
+      1146,
+      742
+     ],
+     "figure_height_px": 669.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      64,
+      164
+     ],
+     "runtime_anchor": [
+      29,
+      162
+     ],
+     "runtime_height_px": 159.9,
+     "output": "kota/customers/mini_restaurant/cus_kota_mr_bright_jacket.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 5607
+     }
+    },
+    {
+     "index": 3,
+     "row": 1,
+     "col": 3,
+     "id": "cus_kota_mr_headphones",
+     "name": "Student (locs, headphones, varsity jacket)",
+     "kind": "customer",
+     "jobRole": null,
+     "stage": "mini_restaurant",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      1567,
+      43,
+      1839,
+      744
+     ],
+     "figure_height_px": 700.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      70,
+      172
+     ],
+     "runtime_anchor": [
+      37,
+      169
+     ],
+     "runtime_height_px": 167.3,
+     "output": "kota/customers/mini_restaurant/cus_kota_mr_headphones.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 5733
+     }
+    },
+    {
+     "index": 4,
+     "row": 1,
+     "col": 4,
+     "id": "cus_kota_mr_businesswoman",
+     "name": "Businesswoman (navy suit, brown bag)",
+     "kind": "customer",
+     "jobRole": null,
+     "stage": "mini_restaurant",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      2250,
+      62,
+      2512,
+      743
+     ],
+     "figure_height_px": 680.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      68,
+      168
+     ],
+     "runtime_anchor": [
+      32,
+      164
+     ],
+     "runtime_height_px": 162.5,
+     "output": "kota/customers/mini_restaurant/cus_kota_mr_businesswoman.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 5301
+     }
+    },
+    {
+     "index": 5,
+     "row": 2,
+     "col": 1,
+     "id": "cus_kota_mr_glasses",
+     "name": "Man (glasses, patterned shirt)",
+     "kind": "customer",
+     "jobRole": null,
+     "stage": "mini_restaurant",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      208,
+      796,
+      455,
+      1509
+     ],
+     "figure_height_px": 712.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      64,
+      174
+     ],
+     "runtime_anchor": [
+      37,
+      172
+     ],
+     "runtime_height_px": 170.1,
+     "output": "kota/customers/mini_restaurant/cus_kota_mr_glasses.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 5864
+     }
+    },
+    {
+     "index": 6,
+     "row": 2,
+     "col": 2,
+     "id": "cus_kota_mr_mother",
+     "name": "Woman (head scarf, basket bag)",
+     "kind": "customer",
+     "jobRole": null,
+     "stage": "mini_restaurant",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      901,
+      827,
+      1170,
+      1503
+     ],
+     "figure_height_px": 675.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      68,
+      166
+     ],
+     "runtime_anchor": [
+      31,
+      163
+     ],
+     "runtime_height_px": 161.3,
+     "output": "kota/customers/mini_restaurant/cus_kota_mr_mother.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 6297
+     }
+    },
+    {
+     "index": 7,
+     "row": 2,
+     "col": 3,
+     "id": "cus_kota_mr_child",
+     "name": "Child (cap, yellow T-shirt)",
+     "kind": "customer",
+     "jobRole": null,
+     "stage": "mini_restaurant",
+     "child": true,
+     "confirm": null,
+     "source_box": [
+      1618,
+      943,
+      1790,
+      1503
+     ],
+     "figure_height_px": 559.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      46,
+      138
+     ],
+     "runtime_anchor": [
+      23,
+      136
+     ],
+     "runtime_height_px": 133.6,
+     "output": "kota/customers/mini_restaurant/cus_kota_mr_child.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 3601
+     }
+    },
+    {
+     "index": 8,
+     "row": 2,
+     "col": 4,
+     "id": "cus_kota_mr_gogo",
+     "name": "Gogo (head wrap, orange dress)",
+     "kind": "customer",
+     "jobRole": null,
+     "stage": "mini_restaurant",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      2265,
+      829,
+      2493,
+      1503
+     ],
+     "figure_height_px": 673.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      58,
+      166
+     ],
+     "runtime_anchor": [
+      32,
+      163
+     ],
+     "runtime_height_px": 160.8,
+     "output": "kota/customers/mini_restaurant/cus_kota_mr_gogo.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 6072
+     }
+    }
+   ]
+  },
+  {
+   "id": "kota.customers.full_restaurant",
+   "file": "monetise-ikasi-artwork/characters/animations/customers/Create_restaurant_customer_sprit__aad80ecc.png",
+   "size": [
+    1376,
+    768
+   ],
+   "rows": 2,
+   "cols": 4,
+   "kind": "customer",
+   "stage": "full_restaurant",
+   "figures_found": 8,
+   "adult_median_height_px": 359.0,
+   "scale_to_reference": 0.9053,
+   "runtime_factor": 0.4526,
+   "figures": [
+    {
+     "index": 1,
+     "row": 1,
+     "col": 1,
+     "id": "cus_kota_fr_father",
+     "name": "Man (print shirt)",
+     "kind": "customer",
+     "jobRole": null,
+     "stage": "full_restaurant",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      173,
+      21,
+      312,
+      378
+     ],
+     "figure_height_px": 356.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      68,
+      166
+     ],
+     "runtime_anchor": [
+      35,
+      163
+     ],
+     "runtime_height_px": 161.1,
+     "output": "kota/customers/full_restaurant/cus_kota_fr_father.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 6186
+     }
+    },
+    {
+     "index": 2,
+     "row": 1,
+     "col": 2,
+     "id": "cus_kota_fr_mother",
+     "name": "Woman (denim jacket, print dress)",
+     "kind": "customer",
+     "jobRole": null,
+     "stage": "full_restaurant",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      471,
+      22,
+      621,
+      378
+     ],
+     "figure_height_px": 355.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      72,
+      166
+     ],
+     "runtime_anchor": [
+      39,
+      163
+     ],
+     "runtime_height_px": 160.7,
+     "output": "kota/customers/full_restaurant/cus_kota_fr_mother.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 6460
+     }
+    },
+    {
+     "index": 3,
+     "row": 1,
+     "col": 3,
+     "id": "cus_kota_fr_child",
+     "name": "Child (yellow hoodie)",
+     "kind": "customer",
+     "jobRole": null,
+     "stage": "full_restaurant",
+     "child": true,
+     "confirm": null,
+     "source_box": [
+      764,
+      68,
+      927,
+      378
+     ],
+     "figure_height_px": 309.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      78,
+      144
+     ],
+     "runtime_anchor": [
+      40,
+      142
+     ],
+     "runtime_height_px": 139.9,
+     "output": "kota/customers/full_restaurant/cus_kota_fr_child.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 4952
+     }
+    },
+    {
+     "index": 4,
+     "row": 1,
+     "col": 4,
+     "id": "cus_kota_fr_teen_girl",
+     "name": "Teen (denim jacket, braids, backpack)",
+     "kind": "customer",
+     "jobRole": null,
+     "stage": "full_restaurant",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      1057,
+      46,
+      1208,
+      378
+     ],
+     "figure_height_px": 331.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      72,
+      154
+     ],
+     "runtime_anchor": [
+      45,
+      152
+     ],
+     "runtime_height_px": 149.8,
+     "output": "kota/customers/full_restaurant/cus_kota_fr_teen_girl.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 5044
+     }
+    },
+    {
+     "index": 5,
+     "row": 2,
+     "col": 1,
+     "id": "cus_kota_fr_bucket_hat",
+     "name": "Young man (bucket hat, colour-block jacket)",
+     "kind": "customer",
+     "jobRole": null,
+     "stage": "full_restaurant",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      171,
+      390,
+      307,
+      758
+     ],
+     "figure_height_px": 367.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      66,
+      172
+     ],
+     "runtime_anchor": [
+      35,
+      168
+     ],
+     "runtime_height_px": 166.1,
+     "output": "kota/customers/full_restaurant/cus_kota_fr_bucket_hat.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 6444
+     }
+    },
+    {
+     "index": 6,
+     "row": 2,
+     "col": 2,
+     "id": "cus_kota_fr_tracksuit",
+     "name": "Young woman (bright tracksuit, braids)",
+     "kind": "customer",
+     "jobRole": null,
+     "stage": "full_restaurant",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      492,
+      391,
+      615,
+      757
+     ],
+     "figure_height_px": 365.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      60,
+      170
+     ],
+     "runtime_anchor": [
+      30,
+      167
+     ],
+     "runtime_height_px": 165.2,
+     "output": "kota/customers/full_restaurant/cus_kota_fr_tracksuit.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 5860
+     }
+    },
+    {
+     "index": 7,
+     "row": 2,
+     "col": 3,
+     "id": "cus_kota_fr_grandpa",
+     "name": "Grandfather (flat cap, glasses)",
+     "kind": "customer",
+     "jobRole": null,
+     "stage": "full_restaurant",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      779,
+      391,
+      908,
+      757
+     ],
+     "figure_height_px": 365.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      62,
+      170
+     ],
+     "runtime_anchor": [
+      36,
+      167
+     ],
+     "runtime_height_px": 165.2,
+     "output": "kota/customers/full_restaurant/cus_kota_fr_grandpa.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 6079
+     }
+    },
+    {
+     "index": 8,
+     "row": 2,
+     "col": 4,
+     "id": "cus_kota_fr_grandma",
+     "name": "Grandmother (head wrap, blue dress)",
+     "kind": "customer",
+     "jobRole": null,
+     "stage": "full_restaurant",
+     "child": false,
+     "confirm": null,
+     "source_box": [
+      1070,
+      394,
+      1216,
+      754
+     ],
+     "figure_height_px": 359.0,
+     "baseline": "feet bottom (no baked shadow)",
+     "runtime_size": [
+      70,
+      168
+     ],
+     "runtime_anchor": [
+      38,
+      164
+     ],
+     "runtime_height_px": 162.5,
+     "output": "kota/customers/full_restaurant/cus_kota_fr_grandma.png",
+     "checks": {
+      "border_clear": true,
+      "off_sheet_edge": true,
+      "opaque_px": 6744
+     }
+    }
+   ]
+  }
+ ],
+ "masters_sha256": {
+  "monetise-ikasi-artwork/characters/animations/employees/Character_sprite_sheet_for_game_93f8a63c.png": "f718596496ddeae6dbb87dea1034246b6295e1eb57df029d7623cb83fefb5600",
+  "monetise-ikasi-artwork/characters/animations/employees/Restaurant_employee_game_sprite_\u2026_d5ab6cb8.png": "a76712783c3849f93a431f71366e8b2395970a3274757f57ec78cd530953cad8",
+  "monetise-ikasi-artwork/characters/animations/employees/Create_restaurant_employee_sprit__b261120f.png": "694f7de5658f7bd12915a6473963ab1bebc649164120ccdab473baa822e673ea",
+  "monetise-ikasi-artwork/characters/animations/employees/Character_sprite_sheet_creation_f5453d17.png": "4f822833a636432ea6e6a714c39fd769fd781d1305f2224d490b4c49968a3f06",
+  "monetise-ikasi-artwork/characters/animations/customers/Creating_game_character_sprite_s\u2026_a1495990.png": "9889f62284aa47a6ca044c11416b01b411df63acf9369394234d7c8e1f5d6761",
+  "monetise-ikasi-artwork/characters/animations/customers/Creating_video_game_customer_spr\u2026_dc5327a1.png": "8748ab9ea01b437fc9f7d7d115fff7f7a754331a30b7d483dde3641abd40ab83",
+  "monetise-ikasi-artwork/characters/animations/customers/Create_restaurant_customer_sprit__aad80ecc.png": "0fce92e7939704c02bc47307bcf5932fac2e328d03996b7b7eb5453e698f42e1"
+ },
+ "masters_unchanged": true,
+ "problems": []
+}

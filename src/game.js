@@ -4,7 +4,7 @@
 
 import { START_MONEY, WIN_REVENUE, BANKRUPTCY_THRESHOLD, ECONOMY } from './config.js';
 
-// ─── Analytics helper (Umami custom events) ────────────────
+// ─── Analytics helper (Umami custom events; no-op until an analytics script is added) ──
 export function trackEvent(name, data) {
   try { if (typeof umami !== 'undefined') umami.track(name, data); } catch(e) {}
 }
@@ -78,6 +78,25 @@ export const G = {
   // UI state
   selectedAgent: null,
   uiDirty: true,
+
+  // Township world: plot statuses by plot id, and the selected building/plot/landmark
+  world: { plots: {}, selected: null },
+  // Township business run: office systems stay off even before a business is owned
+  businessRun: false,
+  // Ledger of the owned playable business (inventory.js createLedger); null until one is bought
+  business: null,
+  // Ledgers of the other owned businesses, by business id (a food business:
+  // kitchen.js createFoodLedger). The spaza's stays in `business`.
+  ledgers: {},
+  // Food orders being taken, cooked or collected (food.js). Not saved:
+  // like customers on the map, they end when the game closes.
+  orders: [],
+  // Player progression (src/progress.js): mission ids by state, achievement id -> day earned, reward XP
+  progress: { level: 1, bonusXp: 0, completed: [], claimed: [], achievements: {} },
+  // Owned businesses and the purchase log (src/empire.js documents the shape)
+  empire: { businesses: {}, log: [] },
+  // Notification log, newest last: { id, text, kind, day }; `seen` = highest id read
+  notices: { items: [], nextId: 1, seen: 0 },
   buildMode: false,
 
   // Tutorial
@@ -114,6 +133,7 @@ export const G = {
   // Win/loss
   gameOver: false,
   gameWon: false,
+  townshipBankrupt: false,     // set by the day close when the bankruptcy countdown ends
 
   // Loans
   debt: 0,
@@ -195,11 +215,21 @@ export const G = {
   },
 
   checkWinCondition() {
-    if (this.totalRevenue >= WIN_REVENUE && !this.gameWon) {
+    // The office game ends at WIN_REVENUE; township runs keep growing (missions and premises levels).
+    if (!this.businessRun && this.totalRevenue >= WIN_REVENUE && !this.gameWon) {
       this.gameWon = true;
       this.gameOver = true;
       trackEvent('game-win', { day: this.day, company: this.companyType, revenue: this.totalRevenue, ceo_stake: this.capTable.ceo });
       return 'win';
+    }
+    // A township run never borrows by dialog or goes bankrupt on a cash
+    // figure: unpaid bills become arrears (distress.js), and bankruptcy
+    // comes only after the countdown with nothing trading.
+    if (this.businessRun) {
+      if (!this.townshipBankrupt || this.gameOver) return null;
+      this.gameOver = true;
+      trackEvent('game-bankrupt', { day: this.day, company: this.companyType, revenue: this.totalRevenue, agents: this.agents.length });
+      return 'bankrupt';
     }
     if (this.money <= 0 && !this.gameOver && !this.loanModalOpen) {
       this.loanModalOpen = true;
@@ -259,6 +289,13 @@ export const G = {
     this.dayTicks = 0;
     this.selectedAgent = null;
     this.uiDirty = true;
+    this.world = { plots: {}, selected: null };
+    this.business = null;
+    this.ledgers = {};
+    this.orders = [];
+    this.progress = { level: 1, bonusXp: 0, completed: [], claimed: [], achievements: {} };
+    this.empire = { businesses: {} };
+    this.notices = { items: [], nextId: 1, seen: 0 };
     this.buildMode = false;
     this.tutorialStep = 0;
     this.completedTriggers = new Set();
@@ -274,6 +311,7 @@ export const G = {
     this.teamBuildingTimer = 0;
     this.gameOver = false;
     this.gameWon = false;
+    this.townshipBankrupt = false;
     this.debt = 0;
     this.loanCount = 0;
     this.loanModalOpen = false;

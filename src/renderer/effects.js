@@ -6,6 +6,7 @@ import { TILE_W, TILE_H } from '../config.js';
 import { getCtx, toScreen, getZoom } from '../engine.js';
 import { getRoomInstances } from '../map.js';
 import { G } from '../game.js';
+import { isTownshipEnabled } from '../world.js';
 
 // ─── Construction Animation ────────────────────────────────
 export function drawConstruction() {
@@ -143,6 +144,8 @@ export function drawParticles() {
 }
 
 export function drawEntrance() {
+  // The office marker sits at a fixed tile; the township's entrance is the road.
+  if (isTownshipEnabled()) return;
   const ctx = getCtx();
   const zoom = getZoom();
   const es = toScreen(12, 21);
