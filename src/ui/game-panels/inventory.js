@@ -147,7 +147,7 @@ function refreshList() {
   setText(list.stats.stock, formatCents(d.inventoryCents));
   setText(list.stats.low, d.lowStock.length);
   list.orderLow.disabled = d.lowStock.length === 0;
-  list.autoRestock?.refresh();
+  list.autoRestock?.sync();
   for (const item of d.products) {
     const p = item.def, st = item.state;
     const ref = list.rows[p.id];
