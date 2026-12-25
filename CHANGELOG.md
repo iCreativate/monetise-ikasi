@@ -395,6 +395,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
   - Docs: `docs/PROCUREMENT.md`, `docs/AUTOMATION.md`, `docs/SAVE_SYSTEM.md`.
   - Service worker cache bumped to v0.51.
 
+### Auto-restock option for shelves
+- Added an **Auto-restock shelves** toggle in the Inventory panel (`src/ui/game-panels/inventory.js`).
+- When turned on, shelves are topped up immediately from the storeroom and kept filled automatically on each restock tick (`src/business.js`).
+- The setting is saved with the business ledger (`autoRestock` in `src/inventory.js` and `src/save-format.js`).
+- Service worker cache bumped to v0.56.
+
 ### Delivery trucks on the map
 - Every booked stock delivery now has a truck on the map:
   - it drives in along the business's road;

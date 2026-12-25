@@ -665,6 +665,7 @@ export const GAME_UI = {
       subtitle: 'Shelves, storeroom and ordering',
       noBusiness: 'You have no stock to manage yet. Buy a business in the Businesses marketplace first.',
       restock: 'Restock shelves',
+      autoRestock: 'Auto-restock shelves',
       orderLow: 'Order low stock',
       stockValue: 'Stock value',
       cash: 'Cash',

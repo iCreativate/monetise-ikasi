@@ -8,7 +8,7 @@
 import { G } from '../../game.js';
 import { GAME_UI } from '../../ui-config.js';
 import {
-  getDashboard, getBusinessDef, orderProduct, orderLimits, restockShelvesNow, suggestedOrder, formatCents,
+  getDashboard, getBusinessDef, orderProduct, orderLimits, restockShelvesNow, isAutoRestockOn, setAutoRestock, suggestedOrder, formatCents,
 } from '../../business.js';
 import { toCents, marginPercent } from '../../inventory.js';
 import { priceCents } from '../../pricing.js';
@@ -17,7 +17,7 @@ import { formatMoney } from '../../format.js';
 import { showToast } from '../toast.js';
 import { sfxMoney, sfxError } from '../../sfx.js';
 import {
-  el, icon, button, chip, statGrid, keyValueList, progressBar, stepper, setText, setClass, fill, confirmDialog,
+  el, icon, button, chip, statGrid, keyValueList, progressBar, stepper, toggleRow, setText, setClass, fill, confirmDialog,
 } from '../ui-kit.js';
 import { openPanel } from '../sheet.js';
 import { stockEstimate } from '../../decisions.js';
@@ -110,7 +110,8 @@ function buildList() {
     list.orderLow = button(S.orderLow, { variant: 'orange', iconSrc: A.truck, onClick: orderAllLow }),
     button(GAME_UI.strings.procurement.open, { variant: 'cream', iconSrc: A.truck, onClick: () => openPanel('deliveries', G.business?.businessId, { push: true }) }),
   );
-  view.append(stats.root, actions);
+  list.autoRestock = toggleRow(S.autoRestock, { get: isAutoRestockOn, set: (on) => { setAutoRestock(on); refreshList(); } });
+  view.append(stats.root, actions, list.autoRestock.root);
 
   const grid = el('div', 'mi-products');
   for (const p of def.products) {
@@ -146,6 +147,7 @@ function refreshList() {
   setText(list.stats.stock, formatCents(d.inventoryCents));
   setText(list.stats.low, d.lowStock.length);
   list.orderLow.disabled = d.lowStock.length === 0;
+  list.autoRestock?.refresh();
   for (const item of d.products) {
     const p = item.def, st = item.state;
     const ref = list.rows[p.id];

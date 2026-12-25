@@ -265,6 +265,22 @@ export function restockShelvesNow() {
   return units;
 }
 
+export function isAutoRestockOn() {
+  return !!G.business?.autoRestock;
+}
+
+export function setAutoRestock(on) {
+  if (!G.business) return false;
+  G.business.autoRestock = !!on;
+  if (G.business.autoRestock) {
+    const def = getBusinessDef();
+    if (def) restockAll(def, G.business);
+  }
+  G.uiDirty = true;
+  requestSave('auto_restock');
+  return G.business.autoRestock;
+}
+
 // ─── Customers ─────────────────────────────────────────────
 
 // Customers inside the shop at once: browsing plus at the counter.
@@ -477,18 +493,22 @@ export function tickBusiness(dt) {
   restockTimer += dt;
   if (restockTimer >= def.restock.intervalTicks) {
     restockTimer = 0;
-    // Restocking is abstracted as small top-ups between customers, so a busy
-    // counter still gets its shelves filled. Each restocker on shift tops up
-    // one shelf.
-    for (const a of staffOf(G.business.businessId)) {
-      const role = def.staff?.[a.roleKey];
-      if (!role?.restocks || !onShift(a)) continue;
-      const id = neediestShelf(def, G.business);
-      if (!id) break;
-      const moved = restockShelf(def, G.business, id, role.restockUnits || def.restock.unitsPerAction);
-      if (moved > 0) {
-        G.uiDirty = true;
-        a.workLeft = (a.workLeft || 0) + moved * WORKFORCE.utilisation.restockTicksPerUnit;
+    if (G.business.autoRestock) {
+      if (restockAll(def, G.business) > 0) G.uiDirty = true;
+    } else {
+      // Restocking is abstracted as small top-ups between customers, so a busy
+      // counter still gets its shelves filled. Each restocker on shift tops up
+      // one shelf.
+      for (const a of staffOf(G.business.businessId)) {
+        const role = def.staff?.[a.roleKey];
+        if (!role?.restocks || !onShift(a)) continue;
+        const id = neediestShelf(def, G.business);
+        if (!id) break;
+        const moved = restockShelf(def, G.business, id, role.restockUnits || def.restock.unitsPerAction);
+        if (moved > 0) {
+          G.uiDirty = true;
+          a.workLeft = (a.workLeft || 0) + moved * WORKFORCE.utilisation.restockTicksPerUnit;
+        }
       }
     }
   }

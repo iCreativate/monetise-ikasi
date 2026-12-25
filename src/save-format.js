@@ -445,6 +445,7 @@ export function normaliseBusiness(def, b) {
     lifetime: cleanDay(b.lifetime),
     history: cleanHistory(b.history),
     prices: cleanPrices(def, b.prices),
+    autoRestock: !!b.autoRestock,
     recentTx: Array.isArray(b.recentTx) ? b.recentTx.filter(t => typeof t === 'string').slice(-200) : [],
     nextTxId: Math.max(1, count(b.nextTxId)),
     openingStockCents: cents(b.openingStockCents),

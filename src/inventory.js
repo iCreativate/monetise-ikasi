@@ -131,6 +131,7 @@ export function createLedger(def) {
     recentTx: [],
     nextTxId: 1,
     prices: {},
+    autoRestock: false,
   };
 }
 
