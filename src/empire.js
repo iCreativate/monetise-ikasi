@@ -17,7 +17,8 @@
 //     arrearsPaidToday: arrears lines paid since the last close } },
 //   log: [{ day, businessId, kind, amountCents, label }],  // newest last
 //   loan: null | distress-rules.js newLoan(),
-//   distress: { bankruptDays }   // closes in a row at risk of bankruptcy
+//   distress: { bankruptDays },  // closes in a row at risk of bankruptcy
+//   milestones: { reached: [...] }  // premises upgrade milestones (milestone-rules.js)
 // }
 
 import { G } from './game.js';
@@ -36,6 +37,8 @@ import { requestSave } from './save-events.js';
 import { emptyAutomation } from './automation-rules.js';
 import { emptyProcurement } from './procurement-rules.js';
 import { emptyArrears } from './distress-rules.js';
+import { emptyMilestones, hasReached } from './milestone-rules.js';
+import { rebuildTicks } from './map.js';
 
 const LOG_MAX = 100;
 
@@ -66,7 +69,10 @@ export function ownedUpgrades(id) {
 }
 
 export function emptyEmpire() {
-  return { businesses: {}, log: [], automation: emptyAutomation(), loan: null, distress: { bankruptDays: 0 }, procurement: emptyProcurement() };
+  return {
+    businesses: {}, log: [], automation: emptyAutomation(), loan: null, distress: { bankruptDays: 0 },
+    procurement: emptyProcurement(), milestones: emptyMilestones(),
+  };
 }
 
 export function newBusinessRecord(plotId, purchaseCents) {
@@ -185,8 +191,15 @@ export function empireUpkeepPerDay() {
   return total;
 }
 
+export function milestoneReached(id, level) {
+  return hasReached(G.empire?.milestones, id, level);
+}
+
 export function checkPremisesUpgrade(id) {
-  return premisesUpgradeCheck(getCatalogEntry(id), { record: record(id), money: G.money, facts: empireFacts() });
+  return premisesUpgradeCheck(getCatalogEntry(id), {
+    record: record(id), money: G.money, facts: businessFacts(id),
+    reached: milestoneReached(id, premisesLevelOf(id) + 1),
+  });
 }
 
 // ─── Facts for the registry ────────────────────────────────
@@ -209,6 +222,30 @@ export function empireFacts() {
     plotStatus,
     plot: plotDef,
     money: G.money,
+  };
+}
+
+// Empire facts plus one business's own record, for its premises
+// milestones (checkRequirements): takings and customers from its ledger,
+// closed and profitable trading days, its staff and fittings.
+export function businessFacts(id) {
+  const ledger = ledgerFor(id);
+  const history = ledger?.history || [];
+  return {
+    ...empireFacts(),
+    business: {
+      revenue: (ledger?.lifetime?.revenueCents || 0) / 100,
+      served: ledger?.lifetime?.sales || 0,
+      daysTrading: ledger?.stats?.daysClosed || 0,
+      profitableDays: ledger?.stats?.profitableDays || 0,
+      staff: staffOf(id).length,
+      fittings: ownedFittings(id),
+      recentNetCents: (n) => {
+        const rows = history.slice(-n);
+        const avgCents = rows.length ? Math.round(rows.reduce((t, d) => t + (d.netCents || 0), 0) / rows.length) : 0;
+        return { days: rows.length, avgCents };
+      },
+    },
   };
 }
 
@@ -354,6 +391,16 @@ export function getPortfolio() {
 
 // ─── Growth ────────────────────────────────────────────────
 
+// Ticks the premises are closed while builders work when going from one
+// level to another: none when the building keeps its layout.
+export function premisesDowntimeTicks(entry, fromLevel, toLevel) {
+  const from = premisesLevel(entry, fromLevel)?.layout;
+  const to = premisesLevel(entry, toLevel)?.layout;
+  const L = to && TOWNSHIP_WORLD.plan.premisesLayouts[to];
+  if (!L || from === to) return 0;
+  return rebuildTicks(L.w, L.h);
+}
+
 // Everything the Growth panel shows for one owned business: recent
 // performance, every premises level with what it changes and its
 // requirements, an estimate for the next level, and every fitting with what
@@ -365,7 +412,7 @@ export function getGrowth(id) {
   const base = BUSINESSES[entry.playableDef] || null;
   const level = rec.level || 1;
   const owned = ownedFittings(id);
-  const facts = empireFacts();
+  const facts = businessFacts(id);
   const ledger = ledgerFor(id);
   const history = ledger?.history || [];
   const recent = history.slice(-7);
@@ -375,7 +422,11 @@ export function getGrowth(id) {
   const nextCheck = checkPremisesUpgrade(id);
   const withStatus = levels.map(l => {
     if (l.state === 'next') {
-      return { ...l, check: nextCheck, estimate: now ? growthEstimate(history, now, l) : { enough: false } };
+      return {
+        ...l, check: nextCheck, estimate: now ? growthEstimate(history, now, l) : { enough: false },
+        downtimeTicks: premisesDowntimeTicks(entry, level, l.level),
+        newFittings: (entry.upgrades || []).filter(u => u.minLevel === l.level),
+      };
     }
     if (l.state === 'later') return { ...l, requirements: checkRequirements(l.requires, facts) };
     return l;
@@ -392,6 +443,7 @@ export function getGrowth(id) {
     level,
     maxLevel: premisesLevels(entry).length,
     premises: premisesLevel(entry, level),
+    milestoneReached: milestoneReached(id, level + 1),
     performance: {
       days: recent.length,
       revenueCents: avg('revenueCents'),

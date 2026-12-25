@@ -15,7 +15,7 @@ import { getPortfolio, checkPremisesUpgrade } from '../../empire.js';
 import { businessHistory, COST_LINES } from '../../finance.js';
 import { FINANCE } from '../../business-config.js';
 import {
-  buyEquipment, checkEquipmentPurchase, checkHire, openBusiness, closeBusiness, upgradePremises, checkOpen,
+  buyEquipment, checkEquipmentPurchase, checkHire, openBusiness, closeBusiness, checkOpen,
 } from '../../ownership.js';
 import { equipmentList, checkService, serviceEquipment } from '../../equipment.js';
 import { lowCashWarning } from '../../payroll.js';
@@ -34,6 +34,8 @@ import { confirmSellEquipment, openSellStockDialog } from './resale-ui.js';
 import { confirmHire, confirmPurchase, wearLine } from './decision-ui.js';
 import { wearEstimate } from '../../decisions.js';
 import { checkSellEquipment } from '../../resale.js';
+import { confirmPremisesUpgrade, requirementText } from './growth.js';
+import { upgradeReady } from '../../milestones.js';
 
 const S = GAME_UI.strings.business;
 const B = GAME_UI.strings.businesses;
@@ -292,11 +294,7 @@ function build(view, entry) {
     r.premisesNext = card({ art: A.upgrade, title: '', sub: '', cls: 'mi-site' });
     r.premisesBtn = button('', {
       variant: 'green', small: true,
-      onClick: () => {
-        const res = upgradePremises(r.id);
-        if (res.ok) showToast(fill(S.premisesUpgraded, { title: res.premises.title }), { kind: 'success' });
-        else reportShortfall(res);
-      },
+      onClick: () => confirmPremisesUpgrade(r.id),
     });
     r.premisesNext.tail.append(r.premisesBtn);
     r.premisesWhy = el('div', 'mi-note');
@@ -513,9 +511,12 @@ function refreshPremises(p) {
   if (check.reason === 'max_level') why = S.premisesMax;
   else if (check.reason === 'not_opened') why = S.premisesNotOpened;
   else if (check.reason === 'locked') {
-    const req = check.requirements.items.find(i => !i.met && i.type === 'totalRevenue');
-    if (req) why = fill(S.premisesNeeds, { need: formatMoney(req.need), have: formatMoney(Math.floor(req.have)) });
+    const unmet = check.requirements.items.filter(i => !i.met).map(i => requirementText(i, p.entry));
+    if (unmet.length) why = fill(S.premisesNeedsAll, { list: unmet.join(' · ') });
   } else if (check.reason === 'cant_afford') why = fill(S.cantAfford, { short: formatMoney(check.shortfall) });
+  const ready = !!upgradeReady(r.id);
+  r.premisesNext.root.classList.toggle('mi-upgrade-ready', ready);
+  if (ready) why = why ? `${GAME_UI.strings.growth.available} ${why}` : GAME_UI.strings.growth.available;
   r.premisesWhy.hidden = !why;
   setText(r.premisesWhy, why);
 }

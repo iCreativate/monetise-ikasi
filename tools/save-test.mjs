@@ -8,6 +8,7 @@ import { createFoodLedger, buyIngredients, closeFoodDay } from '../src/kitchen.j
 import { OFFLINE } from '../src/save-config.js';
 import { emptyAutomation } from '../src/automation-rules.js';
 import { emptyProcurement } from '../src/procurement-rules.js';
+import { emptyMilestones } from '../src/milestone-rules.js';
 import {
   SAVE_FORMAT, SAVE_VERSION, checksum, encodeSave, decodeSave, normaliseBusiness, normaliseEmpire,
   normaliseFoodLedger,
@@ -191,6 +192,7 @@ test('v2 save gains an ownership record for its business', () => {
   assert.equal(d.migratedFrom, 2);
   assert.deepEqual(normaliseEmpire(d.save.data.empire), {
     businesses: { spaza_shop: spazaRecord() }, log: [], automation: emptyAutomation(), ...EMPIRE_EXTRAS, procurement: emptyProcurement(),
+    milestones: emptyMilestones(),
   });
   const none = { ...gameData({ business: null }) };
   delete none.empire;

@@ -86,6 +86,11 @@ export function placeRoom(typeKey, tx, ty, w, h, rot = 0, opts = {}) {
   return room;
 }
 
+// How long builders take to rebuild a room of this footprint, in ticks.
+export function rebuildTicks(w, h) {
+  return Math.round(80 + w * h * 3);
+}
+
 // Rebuilds a room in place with a new footprint and theme, keeping its id
 // (agents and visitors refer to rooms by id and by object). The old tiles
 // go back to empty land. renovate: the room is closed while it is rebuilt.
@@ -105,7 +110,7 @@ export function rebuildRoom(room, { x, y, w, h, rot = 0, theme, renovate = false
     type: typeDef, x, y, w, h, rotation: rot,
     furnitureList: [], workPositions: [], customerPositions: [], browsePositions: [], waitPositions: [], seatPositions: [],
   });
-  const buildTicks = Math.round(80 + w * h * 3);
+  const buildTicks = rebuildTicks(w, h);
   room.constructionTime = buildTicks;
   room.constructionTick = renovate ? 0 : buildTicks;
   room.constructionProgress = renovate ? 0 : 1;

@@ -225,7 +225,8 @@ const grow = await run(async () => {
   out.hire2 = O.hireStaff(id, 'barber').ok;
   out.hire3 = O.hireStaff(id, 'barber').reason;
   out.deskEarly = E.checkUpgrade(id, 'reception_desk').reason;
-  G.totalRevenue = 1e6;
+  const M = await import('/src/milestones.js');
+  M.recordMilestone(id, 2, { quiet: true });
   const before = Math.round(G.money * 100);
   const r = O.upgradePremises(id);
   out.level = { ok: r.ok, cost: Math.round((r.premises?.cost || 0) * 100), paid: before - Math.round(G.money * 100) };

@@ -111,7 +111,12 @@ export const BUSINESS_CATALOG = [
     //   access   counter (customers buy at the window and never go inside)
     //            or walk_in (customers browse the aisles and pay at a till)
     //   layout   key in world-config.js plan.premisesLayouts
-    //   requires same keys as `unlock` (checkRequirements)
+    //   requires the milestone for this level (checkRequirements in
+    //            business-registry.js): this business's own takings,
+    //            customers served, trading and profitable days, staff,
+    //            fittings owned and recent profit. Revenue alone is never
+    //            enough. Thresholds follow the measured trading in
+    //            docs/balance.md; see docs/GROWTH.md.
     //   effects  replace the previous level's (they do not stack):
     //            storeCapMult / shelfCapMult on every product, trafficMult on
     //            customers per day, maxInside and maxVisitors overrides,
@@ -125,22 +130,22 @@ export const BUSINESS_CATALOG = [
         text: 'A small township shop. Customers buy at the window.',
         effects: {}, art: 'ready' },
       { level: 2, stage: 'small_spaza', title: 'Improved spaza', access: 'counter', layout: 'kiosk', cost: 5000,
-        requires: { totalRevenue: 8000 },
+        requires: { businessRevenue: 5000, customersServed: 80, daysTrading: 7, profitableDays: 3 },
         text: 'Burglar-proofing, more shelving and a bigger storeroom. Still served at the window.',
         effects: { storeCapMult: 1.25, shelfCapMult: 1.25, trafficMult: 1.2, upkeepPerDay: 5 },
         art: 'blocked', artNote: 'Level 2 stocked art shows IWISA and Heart marks; the small spaza art is shown until a clean version is supplied.' },
       { level: 3, stage: 'mini_market', title: 'Mini supermarket', access: 'walk_in', layout: 'shop', cost: 20000,
-        requires: { totalRevenue: 25000 },
+        requires: { businessRevenue: 15000, customersServed: 250, daysTrading: 20, profitableDays: 10, staff: 2, fittings: ['storeroom_racks'], recentProfit: 5 },
         text: 'A walk-in shop: customers come inside, browse the aisles and pay at the till.',
         effects: { storeCapMult: 1.75, shelfCapMult: 1.75, trafficMult: 1.6, maxInside: 6, upkeepPerDay: 30 },
         art: 'blocked', artNote: 'Mini-market art shows JoJo, Coca-Cola-style and Heart marks; the walk-in shop floor is built from the prop art instead.' },
       { level: 4, stage: 'mini_market', title: 'Mini supermarket (improved)', access: 'walk_in', layout: 'shop', cost: 15000,
-        requires: { totalRevenue: 50000 },
+        requires: { businessRevenue: 35000, customersServed: 600, daysTrading: 35, profitableDays: 20, staff: 3, recentProfit: 5 },
         text: 'More fridges and display space, and room for more shoppers at once.',
         effects: { storeCapMult: 2.25, shelfCapMult: 2.25, trafficMult: 2, maxInside: 8, maxVisitors: 18, upkeepPerDay: 40 },
         art: 'blocked', artNote: 'As level 3.' },
       { level: 5, stage: 'supermarket', title: 'Supermarket', access: 'walk_in', layout: 'market', cost: 50000,
-        requires: { totalRevenue: 100000 },
+        requires: { businessRevenue: 70000, customersServed: 1200, daysTrading: 50, profitableDays: 30, staff: 3, fittings: ['second_fridge'], recentProfit: 7 },
         text: 'A large supermarket with more aisles, two tills and many shoppers at once.',
         effects: { storeCapMult: 3.5, shelfCapMult: 3.5, trafficMult: 3, maxInside: 12, maxVisitors: 24, upkeepPerDay: 90 },
         art: 'blocked', artNote: 'Supermarket art shows Coca-Cola and Heart marks; a larger shop floor is built from the prop art instead.' },
@@ -281,19 +286,19 @@ export const BUSINESS_CATALOG = [
       // staticShare: share of arrivals drawn from the stage's static cast
       // (customers who appear at the counter or window instead of walking in).
       { level: 2, stage: 'food_joint', title: 'Kota food joint', access: 'takeaway', layout: 'kota_2', cost: 18000,
-        requires: { totalRevenue: 60000 },
+        requires: { businessRevenue: 8000, customersServed: 200, daysTrading: 10, profitableDays: 5, fittings: ['second_fryer'] },
         text: 'A bigger takeaway with a kitchen behind the counter and a walk-up window: room for a cook, a prep assistant, a cashier and a kitchen assistant.',
         effects: { trafficMult: 1.8, maxVisitors: 12, staticShare: 0.4, upkeepPerDay: 30 }, art: 'ready' },
       { level: 3, stage: 'mini_restaurant', title: 'Mini Kota restaurant', access: 'dine_in', layout: 'kota_3', cost: 45000,
-        requires: { totalRevenue: 150000 },
+        requires: { businessRevenue: 30000, customersServed: 700, daysTrading: 25, profitableDays: 15, staff: 3, fittings: ['till_point', 'chip_warmer'], recentProfit: 5 },
         text: 'A proper restaurant with a self-service dining hall, two tills and a larger kitchen: room for a head cook, server, counter cashier and pass assistant.',
         effects: { trafficMult: 2.6, maxVisitors: 16, staticShare: 0.5, upkeepPerDay: 55 }, art: 'ready' },
       { level: 4, stage: 'full_restaurant', title: 'Full Kota restaurant', access: 'dine_in', layout: 'kota_4', cost: 90000,
-        requires: { totalRevenue: 350000 },
+        requires: { businessRevenue: 80000, customersServed: 1800, daysTrading: 45, profitableDays: 28, staff: 5, fittings: ['dining_area'], recentProfit: 7 },
         text: 'A flagship double-volume township restaurant with three tills, a host stand and a full kitchen: room for a manager, senior chef, host and senior server.',
         effects: { trafficMult: 3.6, maxVisitors: 20, staticShare: 0.55, upkeepPerDay: 95 }, art: 'ready' },
       { level: 5, stage: 'franchise', title: 'Kota franchise flagship', access: 'dine_in', layout: 'kota_4', cost: 180000,
-        requires: { totalRevenue: 750000 },
+        requires: { businessRevenue: 200000, customersServed: 4000, daysTrading: 70, profitableDays: 45, staff: 7, fittings: ['host_stand'], recentProfit: 7 },
         text: 'Franchise headquarters with delivery dispatch and branded operations: room for a branch manager, franchise chef and delivery rider.',
         effects: { trafficMult: 5.0, maxVisitors: 24, staticShare: 0.6, upkeepPerDay: 140 }, art: 'ready' },
     ],
@@ -395,11 +400,11 @@ export const BUSINESS_CATALOG = [
       { level: 1, stage: 'barber_shop', title: 'Barber shop', access: 'walk_in', layout: 'barber_1', cost: 0,
         text: 'A small barber shop: room for two chairs and a waiting bench.', effects: {} },
       { level: 2, stage: 'barber_reception', title: 'Barber shop with reception', access: 'walk_in', layout: 'barber_2', cost: 15000,
-        requires: { totalRevenue: 160000 },
+        requires: { businessRevenue: 8000, customersServed: 150, daysTrading: 14, profitableDays: 7, staff: 2, fittings: ['second_chair'] },
         text: 'A bigger shop: two more chairs, a third place to book in and space for a reception desk; hot towel shaves can be added.',
         effects: { trafficMult: 2.2, maxVisitors: 24, upkeepPerDay: 20 } },
       { level: 3, stage: 'barber_lounge', title: 'Barber lounge', access: 'walk_in', layout: 'barber_3', cost: 32000,
-        requires: { totalRevenue: 400000 },
+        requires: { businessRevenue: 30000, customersServed: 550, daysTrading: 35, profitableDays: 20, staff: 3, fittings: ['reception_desk', 'premium_clippers'], recentProfit: 5 },
         text: 'A full barber lounge: six chairs, a TV for the waiting customers, a senior barber and designer cuts and colour.',
         effects: { trafficMult: 3.2, maxVisitors: 30, budgetMult: 1.3, upkeepPerDay: 45 } },
     ],
@@ -438,7 +443,7 @@ export const BUSINESS_CATALOG = [
     ],
     // Two attendants wash each bay; the Second wash bay makes room for two more.
     workstations: {
-      bay: { name: 'Wash bay', from: { wash_bay: 2, second_bay: 2 } },
+      bay: { name: 'Wash bay', from: { wash_bay: 2, second_bay: 2 }, byLevel: { 2: 2, 3: 4 } },
       finishing: { name: 'Vacuum and drying point', from: { vacuum: 1, second_bay: 1 } },
       supervisor: { name: 'Supervisor', from: { second_bay: 1 } },
     },
@@ -469,6 +474,22 @@ export const BUSINESS_CATALOG = [
       vehicles: { status: 'blocked', note: 'No usable car or taxi art; vehicles are needed for the wash bay.' },
       interior: { status: 'missing' },
     },
+    // Growth stages (configuration only until the car wash is playable):
+    // it grows by adding bays, attendants and services on the same yard,
+    // not by moving into a bigger building. layout: null = no premises
+    // footprint yet. Effects follow the playable businesses' keys.
+    premises: [
+      { level: 1, stage: 'car_wash', title: 'Car wash', access: 'walk_in', layout: null, cost: 0,
+        text: 'One wash bay with a pressure washer and a water tank.', effects: {} },
+      { level: 2, stage: 'car_wash_two_bay', title: 'Two-bay car wash', access: 'walk_in', layout: null, cost: 12000,
+        requires: { businessRevenue: 12000, customersServed: 150, daysTrading: 14, profitableDays: 7, staff: 2, fittings: ['second_bay'] },
+        text: 'A third bay with drainage, a drying point and more cars queuing at once.',
+        effects: { trafficMult: 1.8, upkeepPerDay: 25 } },
+      { level: 3, stage: 'valet_centre', title: 'Car wash and valet centre', access: 'walk_in', layout: null, cost: 30000,
+        requires: { businessRevenue: 40000, customersServed: 500, daysTrading: 35, profitableDays: 20, staff: 4, fittings: ['shade_netting'], recentProfit: 5 },
+        text: 'Four bays, a valet team and taxi fleet washes.',
+        effects: { trafficMult: 2.6, budgetMult: 1.2, upkeepPerDay: 50 } },
+    ],
     missingSystems: ['service_queue', 'vehicles', 'car_wash_building_art'],
   },
 
@@ -507,7 +528,7 @@ export const BUSINESS_CATALOG = [
     ],
     // One stylist per styling station; the Second styling station adds one.
     workstations: {
-      station: { name: 'Styling station', from: { styling_chair: 1, second_station: 1 } },
+      station: { name: 'Styling station', from: { styling_chair: 1, second_station: 1 }, byLevel: { 2: 1, 3: 3 } },
       basin: { name: 'Wash basin', from: { wash_basin: 1 } },
       reception: { name: 'Reception and product shelf', from: { product_shelf: 1 } },
     },
@@ -536,6 +557,20 @@ export const BUSINESS_CATALOG = [
       icon: ICONS + 'happy_customer.png',
       interior: { status: 'missing', note: 'No salon chair, basin or dryer props; seated customer art is blocked.' },
     },
+    // Growth stages (configuration only until the salon is playable): more
+    // styling stations, stylists and services in the same building.
+    premises: [
+      { level: 1, stage: 'hair_salon', title: 'Hair salon', access: 'walk_in', layout: null, cost: 0,
+        text: 'One styling station, a wash basin and a hood dryer.', effects: {} },
+      { level: 2, stage: 'salon_more_stations', title: 'Salon with more stations', access: 'walk_in', layout: null, cost: 12000,
+        requires: { businessRevenue: 10000, customersServed: 80, daysTrading: 14, profitableDays: 7, staff: 2, fittings: ['second_station'] },
+        text: 'A third styling station and room for more clients waiting.',
+        effects: { trafficMult: 1.7, upkeepPerDay: 20 } },
+      { level: 3, stage: 'beauty_salon', title: 'Beauty salon', access: 'walk_in', layout: null, cost: 30000,
+        requires: { businessRevenue: 40000, customersServed: 300, daysTrading: 35, profitableDays: 20, staff: 4, fittings: ['product_shelf'], recentProfit: 5 },
+        text: 'Five stations, a reception and premium treatments.',
+        effects: { trafficMult: 2.5, budgetMult: 1.25, upkeepPerDay: 45 } },
+    ],
     missingSystems: ['service_queue', 'salon_building_art', 'seated_animation'],
   },
 ];

@@ -395,6 +395,19 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
   - Docs: `docs/PROCUREMENT.md`, `docs/AUTOMATION.md`, `docs/SAVE_SYSTEM.md`.
   - Service worker cache bumped to v0.51.
 
+### Building upgrades unlock by business milestones, with a notice
+- **Requirements:** each premises level now needs a milestone of that business: its own takings, customers served, days trading, profitable days, and for higher levels staff, particular fittings and recent profit. Total revenue alone no longer unlocks anything. The conditions per business are listed in `docs/GROWTH.md`. Levels already bought are kept; the rules apply to the next level.
+- **Car wash and hair salon:** levels 2 and 3 are configured (requirements, effects, workstation places) but not playable yet. Shisanyama is not added.
+- **Detection:** reaching a level is detected automatically, recorded once, and shown once as **BUILDING UPGRADE AVAILABLE!**. The notice gives the stage, what was achieved, the benefits, the cost and any cash still needed, with **View upgrade** and **Later**. An **Upgrade ready** chip appears on the business and in the Businesses list, and a badge appears over its plot.
+- **Confirmation:** buying a level now always asks first, including from the business panel, which used to buy straight away. It shows the investment, the downtime (none, or the builders' hours with the business closed), fittings bought separately, the real changes, running costs, what is kept, and the labelled estimate. Short of cash, it says how much more is needed.
+- **Saves:** `empire.milestones` and per-business `buildTicksLeft` are optional. Older saves keep every level and are notified once for a level they already meet; a rebuild in progress now carries on after a reload.
+- **Files and checks:**
+  - New: `src/milestone-rules.js`, `src/milestones.js`, `src/ui/game-panels/milestone-ui.js`, `tools/milestone-test.mjs`, `tools/milestone-check.mjs`.
+  - Changed: `src/business-catalog.js`, `src/business-registry.js`, `src/empire.js`, `src/map.js` (`rebuildTicks`), `src/world.js`, `src/save.js`, `src/save-format.js`, `src/main.js`, `src/simulation.js`, `src/ui-config.js`, `src/world-config.js`, `src/renderer/world.js`, `src/ui/game-ui.js`, `src/ui/game-panels/{growth,business,businesses,decision-ui}.js`, `styles/game-ui.css`.
+  - Checks that bought levels by setting total revenue now record the milestone instead (`growth-check`, `barber-check`, `workforce-check`, `township-measure`); `e2e-check` buys the fittings level 3 needs; `save-test`, `barber-test` and `ownership-test` updated.
+  - Docs: `docs/GROWTH.md`, `docs/SAVE_SYSTEM.md`, `AGENTS.md`.
+  - Service worker cache bumped to v0.53.
+
 ### Welcome briefing button alignment
 - Fixed the **Continue →** button clipping off the right edge of `#mission-modal` (`styles/brand.css`: `width: auto !important` on `#mission-modal > div > :not(#mission-icon)`).
 

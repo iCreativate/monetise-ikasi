@@ -14,6 +14,7 @@ import { cleanPrices } from './pricing.js';
 import { syncBatches } from './spoilage.js';
 import { emptyAutomation } from './automation-rules.js';
 import { normaliseProcurement } from './procurement-rules.js';
+import { normaliseMilestones } from './milestone-rules.js';
 
 const isObj = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
 const isNum = (x) => typeof x === 'number' && Number.isFinite(x);
@@ -342,6 +343,8 @@ export function normaliseEmpire(e) {
       closedFor: r.closedFor === 'arrears' && r.status === 'closed' ? 'arrears' : null,
       arrearsPaidToday: cleanArrears(r.arrearsPaidToday),
     };
+    // Builders still working on the premises when the game was saved.
+    if (count(r.buildTicksLeft) > 0) businesses[id].buildTicksLeft = count(r.buildTicksLeft);
   }
   const log = (Array.isArray(e?.log) ? e.log : [])
     .filter(t => isObj(t) && isNum(t.day) && typeof t.kind === 'string')
@@ -358,6 +361,8 @@ export function normaliseEmpire(e) {
     loan: cleanLoan(e?.loan),
     distress: { bankruptDays: count(e?.distress?.bankruptDays) },
     procurement: normaliseProcurement(e?.procurement, businesses),
+    milestones: normaliseMilestones(e?.milestones, businesses,
+      id => (BUSINESS_CATALOG.find(b => b.id === id)?.premises || []).map(p => p.level)),
   };
 }
 

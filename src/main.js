@@ -30,7 +30,7 @@ import { showToast } from './ui/toast.js';
 import { initHudPopovers } from './ui/hud-popover.js';
 import { aiCeoTick, toggleAiCeo, enableAiCeo } from './ai-ceo.js';
 import { TOWNSHIP_WORLD } from './world-config.js';
-import { isTownshipEnabled, getTownshipPlan, buildTownshipMap, startTownship, updateWorld, selectWorld, getStartCamera, syncAllPremisesLayouts, staffArrivalPoint, isHiddenAgent } from './world.js';
+import { isTownshipEnabled, getTownshipPlan, buildTownshipMap, startTownship, updateWorld, selectWorld, getStartCamera, syncAllPremisesLayouts, restorePremisesBuilds, staffArrivalPoint, isHiddenAgent } from './world.js';
 import { SPAZA_BUSINESS, restoreBusiness } from './business.js';
 import { KOTA_BUSINESS, BARBER_BUSINESS } from './business-config.js';
 import { foodDef } from './food.js';
@@ -613,7 +613,7 @@ loadCharacterLibrary().then(ok => {
 const saved = township ? readSavedGame() : null;
 const restored = saved?.save ? applySavedState(saved.save) : null;
 // The shop stands on the footprint of its saved premises level.
-if (restored) syncAllPremisesLayouts();
+if (restored) { syncAllPremisesLayouts(); restorePremisesBuilds(); }
 initBoot({
   hasSave: !!restored,
   onStart: () => {

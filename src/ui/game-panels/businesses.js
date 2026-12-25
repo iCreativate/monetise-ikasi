@@ -20,6 +20,7 @@ import { openPanel } from '../sheet.js';
 import { distressState } from '../../distress.js';
 import { arrearsLine, loanLine, confirmPayArrears, confirmRepayLoan, openLoanDialog, money, payLabel } from './distress-ui.js';
 import { openDayReport } from './day-report-ui.js';
+import { upgradeReady } from '../../milestones.js';
 
 const S = GAME_UI.strings.businesses;
 const D = GAME_UI.strings.distress;
@@ -116,11 +117,16 @@ function mount(view) {
 function ownedCard(row) {
   const c = card({ art: businessArt(row.entry), title: row.entry.name, cls: 'mi-site' });
   const tag = chip('', 'neutral');
-  c.tail.append(tag, button(S.manage, {
+  const ready = button(GAME_UI.strings.growth.readyChip, {
+    variant: 'green', small: true, iconSrc: A.upgrade,
+    onClick: () => openPanel('growth', row.id, { push: true }),
+  });
+  ready.hidden = true;
+  c.tail.append(ready, tag, button(S.manage, {
     variant: 'orange', small: true,
     onClick: () => openPanel('business', row.id, { push: true }),
   }));
-  return { c, tag };
+  return { c, tag, ready };
 }
 
 function refreshGuide() {
@@ -194,6 +200,9 @@ function refresh() {
   }
   for (const row of rows) {
     const o = r.owned.get(row.id);
+    const ready = !!upgradeReady(row.id);
+    o.ready.hidden = !ready;
+    o.c.root.classList.toggle('mi-upgrade-ready', ready);
     o.tag.setTone(STATUS_TONE[row.status]);
     setText(o.tag, S.status[row.record.closedFor === 'arrears' ? 'closed_arrears' : row.status]);
     const trading = row.status === 'operational' || row.status === 'closed';

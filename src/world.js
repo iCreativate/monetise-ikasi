@@ -178,6 +178,32 @@ export function syncAllPremisesLayouts() {
   for (const id of ownedBusinessIds()) ensurePremises(id);
 }
 
+// Build time left on each premises the builders are still working on
+// (businessId -> ticks), for the save.
+export function premisesBuildsLeft() {
+  const out = {};
+  for (const room of getRoomInstances()) {
+    if (!room.premisesOf || !(room.constructionProgress < 1)) continue;
+    out[room.premisesOf] = Math.max(1, Math.ceil(room.constructionTime - room.constructionTick));
+  }
+  return out;
+}
+
+// After a save is loaded and the premises are placed: builders who were
+// still working carry on for the time they had left. The saved figure is
+// used once.
+export function restorePremisesBuilds() {
+  for (const id of ownedBusinessIds()) {
+    const rec = G.empire.businesses[id];
+    const left = rec?.buildTicksLeft;
+    delete rec.buildTicksLeft;
+    const room = getPremisesRoom(id);
+    if (!room || !(left > 0)) continue;
+    room.constructionTick = Math.max(0, room.constructionTime - Math.min(left, room.constructionTime));
+    room.constructionProgress = room.constructionTick / room.constructionTime;
+  }
+}
+
 // After a rebuild: customers of the shop go home, and anyone now standing
 // on a wall or shelf steps to the nearest floor; staff walk back to their post.
 function rehomePeople(room) {

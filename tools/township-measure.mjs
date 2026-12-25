@@ -152,15 +152,14 @@ const setup = await run(async (which, level, staff, verbose) => {
       G.money += 60000;
       out.injected += 60000;
       E.buyUpgrade('barber_shop', 'second_chair');
-      const total = G.totalRevenue;
-      G.totalRevenue = 1e7;
+      const M = await import('/src/milestones.js');
       out.levels = [];
       for (let l = 2; l <= level; l++) {
+        M.recordMilestone('barber_shop', l, { quiet: true });
         const r = O.upgradePremises('barber_shop');
         out.levels.push(r.ok || r.reason);
         finishBuilders();
       }
-      G.totalRevenue = total;
       for (const u of ['reception_desk', 'hot_towel_cabinet', 'premium_clippers', 'colour_station']) E.buyUpgrade('barber_shop', u);
       F.restockLowIngredients('barber_shop');
     }

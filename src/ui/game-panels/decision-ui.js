@@ -88,9 +88,9 @@ export function wearLine(o) {
     : fill(D.wearWorn, { broken: o.daysToBroken, sales });
 }
 
-export async function confirmPurchase({ title, intro, costRands, upkeepPerDay = 0, confirmLabel, art = A.cashStack }) {
+export async function confirmPurchase({ title, intro, details = [], costRands, upkeepPerDay = 0, confirmLabel, art = A.cashStack }) {
   const ok = await confirmDialog({
-    title, body: lines([intro, ...purchaseLines(costRands, upkeepPerDay)]), confirmLabel, tone: 'green', art,
+    title, body: lines([intro, ...details, ...purchaseLines(costRands, upkeepPerDay)]), confirmLabel, tone: 'green', art,
   });
   return ok === true;
 }

@@ -144,7 +144,9 @@ const spaza = await run(async () => {
   out.kioskPosts = E.getWorkstations(id).find(s => s.key === 'staff_post');
   out.opened = O.openBusiness(id).ok;
   // Grow to the walk-in shop: a third place behind the counter.
-  G.totalRevenue = 1e7;
+  // Weeks of trading stood in for by recording the milestones.
+  const M = await import('/src/milestones.js');
+  for (let l = 2; l <= 5; l++) M.recordMilestone(id, l, { quiet: true });
   out.level2 = O.upgradePremises(id).ok;
   out.level3 = O.upgradePremises(id).ok;
   out.racks = E.buyUpgrade(id, 'storeroom_racks').ok;

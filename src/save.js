@@ -24,6 +24,7 @@ import { workingFittings, wearAllEquipment } from './equipment.js';
 import { spoilLedger } from './spoilage.js';
 import { resolveBusinessDef, isOperational, premisesLevelOf } from './empire.js';
 import { getPurchasedExpansionIds } from './floorplan.js';
+import { premisesBuildsLeft } from './world.js';
 import { restoreExpansions } from './expansion.js';
 import { isFoodBusiness, closeFoodDays, foodBusinessIds, foodDef, foodLedger, foodStaff, menuAvailability } from './food.js';
 import { getCatalogEntry } from './business-registry.js';
@@ -52,6 +53,16 @@ function storage() {
 
 // ─── Snapshot ──────────────────────────────────────────────
 
+// The empire record, plus the build time left on any premises the
+// builders are still working on (restored by restorePremisesBuilds).
+function empireSnapshot() {
+  const e = JSON.parse(JSON.stringify(G.empire));
+  for (const [id, left] of Object.entries(premisesBuildsLeft())) {
+    if (e.businesses?.[id]) e.businesses[id].buildTicksLeft = left;
+  }
+  return e;
+}
+
 export function buildSaveData() {
   return {
     companyType: G.companyType,
@@ -69,7 +80,7 @@ export function buildSaveData() {
     staff: staffSnapshot(),
     world: { plots: { ...G.world.plots }, expansions: getPurchasedExpansionIds() },
     progress: JSON.parse(JSON.stringify(G.progress)),
-    empire: JSON.parse(JSON.stringify(G.empire)),
+    empire: empireSnapshot(),
     notices: JSON.parse(JSON.stringify(G.notices)),
     firedEventIds: [...G.firedEventIds],
   };

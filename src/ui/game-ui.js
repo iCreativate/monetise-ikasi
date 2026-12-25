@@ -31,6 +31,7 @@ import { buildPanel } from './game-panels/build.js';
 import { missionsPanel } from './game-panels/missions.js';
 import { employeesPanel } from './game-panels/employees.js';
 import { growthPanel } from './game-panels/growth.js';
+import { initMilestoneNotices } from './game-panels/milestone-ui.js';
 import { morePanel, settingsPanel, notificationsPanel, helpPanel, aboutPanel } from './game-panels/more.js';
 import { savePanel } from './game-panels/save.js';
 import { achievementsPanel } from './game-panels/achievements.js';
@@ -202,6 +203,7 @@ export function startGameUi() {
     registerPanel(p);
   }
   buildNav();
+  initMilestoneNotices();
   document.body.classList.add('mi-started');
 
   window.addEventListener('keydown', (e) => {

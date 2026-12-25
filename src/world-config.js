@@ -268,6 +268,7 @@ export const TOWNSHIP_WORLD = {
   // Player-facing copy. {req} is replaced with the unlock progress.
   strings: {
     status: { owned: 'Owned', available: 'Available', locked: 'Locked' },
+    upgradeReady: 'Upgrade ready',
     plotKinds: {
       spaza:         { title: 'Spaza shop premises', text: 'A corner shop with a storeroom. Buy it from the Businesses marketplace, set it up and open for trade; buy the back yard to grow it.' },
       vacant:        { title: 'Vacant plot', text: 'Space for a future business. Plots go on sale when the business planned for them can be opened; that is not in the game yet.' },

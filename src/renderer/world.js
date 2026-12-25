@@ -17,6 +17,8 @@ import { trackLoad, trackImage } from '../loading.js';
 import { G } from '../game.js';
 import { isTownshipEnabled, isRoadTile, getPlotStatus, worldObjectAtTile, getWorldRect, getPremisesRoom } from '../world.js';
 import { isSceneRoom } from './scene.js';
+import { upgradeReadyPlots } from '../milestones.js';
+import { GAME_UI } from '../ui-config.js';
 
 const HW = TILE_W / 2, HH = TILE_H / 2;
 const STATUS_ICON_URL = {
@@ -24,6 +26,7 @@ const STATUS_ICON_URL = {
   available: 'assets/ui/controls/unlock.png',
   locked: 'assets/ui/controls/lock.png',
 };
+const UPGRADE_ICON_URL = GAME_UI.art.upgrade;
 const PLOT_STYLE = {
   owned:     { fill: null,                     stroke: 'rgba(110,210,130,0.75)', dash: [],     pill: 'rgba(30,70,40,0.88)' },
   available: { fill: 'rgba(240,180,80,0.10)',  stroke: 'rgba(240,180,80,0.85)',  dash: [7, 5], pill: 'rgba(80,55,20,0.88)' },
@@ -446,6 +449,7 @@ export function drawWorldBadges() {
   ctx.font = `600 ${font}px system-ui, sans-serif`;
   ctx.textBaseline = 'middle';
   ctx.textAlign = 'left';
+  const ready = upgradeReadyPlots();
   for (const p of T.plots) {
     const st = getPlotStatus(p.id);
     // Middle of the plot's front-left edge, just outside it.
@@ -469,8 +473,30 @@ export function drawWorldBadges() {
       ctx.fillStyle = '#f4ead8';
       ctx.fillText(label, x + pad + icon + 6, cy + 0.5);
     }
+    if (ready.has(p.id)) drawUpgradeBadge(ctx, cx, y - 4 * z, icon, pad, showText);
   }
   ctx.restore();
+}
+
+// A green "Upgrade ready" pill above a plot badge (milestones.js).
+function drawUpgradeBadge(ctx, cx, bottom, icon, pad, showText) {
+  const label = showText ? T.strings.upgradeReady : '';
+  const tw = label ? ctx.measureText(label).width + 8 : 0;
+  const h = icon + pad * 2, w = icon + pad * 2 + tw;
+  const x = cx - w / 2, y = bottom - h;
+  ctx.fillStyle = 'rgba(31,122,53,0.94)';
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, h / 2);
+  ctx.fill();
+  ctx.lineWidth = 1.5;
+  ctx.strokeStyle = 'rgba(200,255,210,0.9)';
+  ctx.stroke();
+  const img = getImage(UPGRADE_ICON_URL);
+  if (img) ctx.drawImage(img, x + pad, y + pad, icon, icon);
+  if (label) {
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(label, x + pad + icon + 6, y + h / 2 + 0.5);
+  }
 }
 
 // ─── Hit-testing ─────────────────────────────────────────────

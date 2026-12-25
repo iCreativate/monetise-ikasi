@@ -196,7 +196,7 @@ test('spaza premises: counter service at levels 1–2, walk-in from level 3', ()
   assert.deepEqual(LEVELS.map(p => p.level), [1, 2, 3, 4, 5]);
   assert.deepEqual(LEVELS.map(p => p.access), ['counter', 'counter', 'walk_in', 'walk_in', 'walk_in']);
   assert.equal(LEVELS[0].cost, 0, 'level 1 comes with the purchase');
-  for (const p of LEVELS.slice(1)) assert.ok(p.cost > 0 && p.requires?.totalRevenue > 0, `level ${p.level}`);
+  for (const p of LEVELS.slice(1)) assert.ok(p.cost > 0 && p.requires?.businessRevenue > 0 && p.requires?.daysTrading > 0, `level ${p.level}`);
 });
 
 test('every premises layout exists and its theme matches the access', () => {
@@ -231,16 +231,22 @@ test('premises effects replace, not stack, and never shrink the shop', () => {
 });
 
 test('premises upgrade: one level at a time, only once open, earned and paid for', () => {
-  const facts = (totalRevenue) => ({ totalRevenue, level: 1, owns: () => true });
+  // A business that has done everything a lot: every milestone is met.
+  const big = {
+    revenue: 1e9, served: 1e9, daysTrading: 1e9, profitableDays: 1e9, staff: 99,
+    fittings: [...SPAZA.upgrades, ...getCatalogEntry('kota_takeaway').upgrades, ...getCatalogEntry('barber_shop').upgrades].map(u => u.id),
+    recentNetCents: n => ({ days: n, avgCents: 10000 }),
+  };
+  const facts = (revenue = 1e9) => ({ totalRevenue: 0, level: 1, owns: () => true, business: { ...big, revenue } });
   const rec = { level: 1, openedDay: 2 };
   const next = LEVELS[1];
-  assert.equal(premisesUpgradeCheck(SPAZA, { record: null, money: 1e9, facts: facts(1e9) }).reason, 'not_owned_business');
-  assert.equal(premisesUpgradeCheck(SPAZA, { record: { ...rec, openedDay: null }, money: 1e9, facts: facts(1e9) }).reason, 'not_opened');
-  assert.equal(premisesUpgradeCheck(SPAZA, { record: rec, money: 1e9, facts: facts(next.requires.totalRevenue - 1) }).reason, 'locked');
-  const poor = premisesUpgradeCheck(SPAZA, { record: rec, money: next.cost - 1, facts: facts(1e9) });
+  assert.equal(premisesUpgradeCheck(SPAZA, { record: null, money: 1e9, facts: facts() }).reason, 'not_owned_business');
+  assert.equal(premisesUpgradeCheck(SPAZA, { record: { ...rec, openedDay: null }, money: 1e9, facts: facts() }).reason, 'not_opened');
+  assert.equal(premisesUpgradeCheck(SPAZA, { record: rec, money: 1e9, facts: facts(next.requires.businessRevenue - 1) }).reason, 'locked');
+  const poor = premisesUpgradeCheck(SPAZA, { record: rec, money: next.cost - 1, facts: facts() });
   assert.equal(poor.reason, 'cant_afford');
   assert.equal(poor.shortfall, 1);
-  const ok = premisesUpgradeCheck(SPAZA, { record: rec, money: next.cost, facts: facts(next.requires.totalRevenue) });
+  const ok = premisesUpgradeCheck(SPAZA, { record: rec, money: next.cost, facts: facts(next.requires.businessRevenue) });
   assert.equal(ok.ok, true);
   assert.equal(ok.next.level, 2);
   assert.equal(premisesUpgradeCheck(SPAZA, { record: { ...rec, level: 5 }, money: 1e9, facts: facts(1e9) }).reason, 'max_level');
@@ -254,7 +260,14 @@ test('premises upgrade: one level at a time, only once open, earned and paid for
   assert.equal(premisesUpgradeCheck(barber, { record: rec, money: 1e9, facts: facts(1e9) }).next.stage, 'barber_reception');
   assert.equal(premisesUpgradeCheck(barber, { record: { ...rec, level: 2 }, money: 1e9, facts: facts(1e9) }).next.stage, 'barber_lounge');
   assert.equal(premisesUpgradeCheck(barber, { record: { ...rec, level: 3 }, money: 1e9, facts: facts(1e9) }).reason, 'max_level');
-  assert.equal(premisesUpgradeCheck(getCatalogEntry('car_wash'), { record: rec, money: 1e9, facts: facts(1e9) }).reason, 'unknown');
+  // Car wash and salon growth stages are configuration only: not playable,
+  // so they can never be owned or upgraded in the current game.
+  for (const id of ['car_wash', 'hair_salon']) {
+    const entry = getCatalogEntry(id);
+    assert.ok(!isPlayable(entry), `${id} is not playable`);
+    assert.ok(premisesLevels(entry).length >= 3, `${id} has growth stages`);
+    assert.equal(premisesUpgradeCheck(entry, { record: null, money: 1e9, facts: facts() }).reason, 'not_owned_business');
+  }
 });
 
 console.log(results.join('\n'));

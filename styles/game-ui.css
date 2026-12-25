@@ -92,6 +92,37 @@ body.mi-ui .toast[data-kind="warning"] { border-left-color: #f0a018; }
 body.mi-ui .toast[data-kind="danger"] { border-left-color: #d43a3a; }
 body.mi-ui .toast[data-kind="info"] { border-left-color: #2f8fe0; }
 
+/* ── Building upgrade available (milestone-ui.js) ── */
+.mi-milestone {
+  position: fixed; z-index: 26;
+  top: calc(var(--mi-hud-h) + 8px);
+  right: calc(8px + var(--mi-safe-r));
+  width: min(calc(var(--mi-unit) * 21), calc(100vw - 24px));
+  max-height: calc(100vh - var(--mi-hud-h) - var(--mi-unit) * 5.4 - 24px);
+  overflow-y: auto;
+  display: flex; flex-direction: column; gap: 0.35em;
+  padding: 0.75em 0.85em;
+  background: var(--mi-cream);
+  border: 2px solid var(--mi-rim); border-top: 5px solid #2fa84a; border-radius: 14px;
+  box-shadow: 0 3px 0 var(--mi-rim-dark), 0 10px 24px rgba(0, 0, 0, 0.38);
+  animation: mi-milestone-in 0.28s ease-out;
+}
+body.mi-sheet-open .mi-milestone { right: calc(var(--mi-sheet-w) + 14px + var(--mi-safe-r)); }
+.mi-milestone-head { display: flex; align-items: center; gap: 0.5em; }
+.mi-milestone-art { width: 2.2em; height: 2.2em; object-fit: contain; flex: none; }
+.mi-milestone-title { font-weight: 900; font-size: 1.05em; letter-spacing: 0.02em; color: #1f7a35; }
+.mi-milestone-lead { font-weight: 700; font-size: 0.9em; }
+.mi-milestone-stage { font-weight: 900; font-size: 0.95em; color: var(--mi-ink); }
+.mi-milestone-list { margin: 0; padding-left: 1.2em; font-size: 0.82em; }
+.mi-milestone-cost { font-weight: 900; font-size: 0.95em; }
+.mi-milestone-actions { display: flex; gap: 0.4em; justify-content: flex-end; margin-top: 0.2em; }
+.mi-note-good { color: #1f7a35; font-weight: 800; }
+@keyframes mi-milestone-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .mi-milestone { animation: none; } }
+
+/* A business or premises level with an upgrade waiting to be bought. */
+.mi-card.mi-upgrade-ready { outline: 2px solid #2fa84a; outline-offset: -2px; }
+
 /* ═══ Top HUD ═══ */
 .mi-hud {
   position: fixed; top: 0; left: 0; right: 0; z-index: 22;

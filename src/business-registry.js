@@ -166,7 +166,9 @@ export function premisesUpkeepPerDay(entry, level) {
 // The next level and whether it can be bought now.
 // record: the business's ownership record (or null); facts as checkRequirements.
 // reason: unknown | not_owned_business | max_level | not_opened | locked | cant_afford
-export function premisesUpgradeCheck(entry, { record, money, facts }) {
+// reached: the next level's milestone was already achieved (milestones.js),
+// so it stays available even if a figure such as recent profit dips later.
+export function premisesUpgradeCheck(entry, { record, money, facts, reached = false }) {
   const levels = premisesLevels(entry);
   if (!levels.length) return { ok: false, reason: 'unknown' };
   if (!record) return { ok: false, reason: 'not_owned_business' };
@@ -174,14 +176,29 @@ export function premisesUpgradeCheck(entry, { record, money, facts }) {
   if (!next) return { ok: false, reason: 'max_level' };
   if (record.openedDay == null) return { ok: false, reason: 'not_opened', next };
   const requirements = checkRequirements(next.requires, facts);
-  if (!requirements.met) return { ok: false, reason: 'locked', next, requirements };
-  if (!(money >= next.cost)) return { ok: false, reason: 'cant_afford', next, requirements, shortfall: next.cost - (money || 0) };
-  return { ok: true, next, requirements };
+  if (!requirements.met && !reached) return { ok: false, reason: 'locked', next, requirements };
+  const earned = { ...requirements, met: true, reached };
+  if (!(money >= next.cost)) return { ok: false, reason: 'cant_afford', next, requirements: earned, shortfall: next.cost - (money || 0) };
+  return { ok: true, next, requirements: earned };
 }
 
 // ─── Unlock requirements ───────────────────────────────────
 
-// facts: { totalRevenue, level, owns(id) -> bool }
+// Requirement keys, in the order they are listed to the player.
+// Empire-wide (business unlocks): totalRevenue, level, owns.
+// One business (premises milestones; facts.business, see empire.js):
+//   businessRevenue  its lifetime takings (rands)
+//   customersServed  its lifetime paying customers
+//   daysTrading      trading days it has closed
+//   profitableDays   closed days with a net profit
+//   staff            people working there now
+//   fittings         equipment or upgrades it must own
+//   recentProfit     its last N closed days averaged a net profit (needs N days)
+const BUSINESS_REQUIREMENTS = ['businessRevenue', 'customersServed', 'daysTrading', 'profitableDays', 'staff'];
+
+// facts: { totalRevenue, level, owns(id) -> bool, business? }
+// business: { revenue, served, daysTrading, profitableDays, staff,
+//             fittings[], recentNetCents(n) -> { days, avgCents } }
 export function checkRequirements(unlock, facts) {
   const items = [];
   if (unlock?.totalRevenue) {
@@ -192,6 +209,27 @@ export function checkRequirements(unlock, facts) {
   }
   for (const id of unlock?.owns || []) {
     items.push({ type: 'owns', need: id, have: facts.owns(id), met: !!facts.owns(id) });
+  }
+  const b = facts.business || null;
+  const value = {
+    businessRevenue: b?.revenue, customersServed: b?.served, daysTrading: b?.daysTrading,
+    profitableDays: b?.profitableDays, staff: b?.staff,
+  };
+  for (const type of BUSINESS_REQUIREMENTS) {
+    if (!unlock?.[type]) continue;
+    const have = Number.isFinite(value[type]) ? value[type] : 0;
+    items.push({ type, need: unlock[type], have, met: have >= unlock[type] });
+  }
+  for (const id of unlock?.fittings || []) {
+    const have = !!b?.fittings?.includes(id);
+    items.push({ type: 'fitting', need: id, have, met: have });
+  }
+  if (unlock?.recentProfit) {
+    const r = b?.recentNetCents ? b.recentNetCents(unlock.recentProfit) : { days: 0, avgCents: 0 };
+    items.push({
+      type: 'recentProfit', need: unlock.recentProfit, have: r.avgCents, days: r.days,
+      met: r.days >= unlock.recentProfit && r.avgCents > 0,
+    });
   }
   return { met: items.every(i => i.met), items };
 }

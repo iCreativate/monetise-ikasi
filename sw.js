@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v0.52';
+const CACHE_VERSION = 'v0.53';
 
 const PRECACHE_URLS = [
   './',
@@ -50,6 +50,8 @@ const PRECACHE_URLS = [
   './src/procurement-config.js',
   './src/procurement-rules.js',
   './src/procurement.js',
+  './src/milestone-rules.js',
+  './src/milestones.js',
   './src/food-customer.js',
   './src/character-config.js',
   './src/world-config.js',
@@ -119,6 +121,7 @@ const PRECACHE_URLS = [
   './src/ui/game-panels/missions.js',
   './src/ui/game-panels/employees.js',
   './src/ui/game-panels/growth.js',
+  './src/ui/game-panels/milestone-ui.js',
   './src/ui/game-panels/more.js',
   './src/ui/game-panels/save.js',
   './src/ui/game-panels/achievements.js',

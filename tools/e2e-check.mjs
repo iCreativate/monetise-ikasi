@@ -302,6 +302,13 @@ const grow = await run(() => {
     const c = E.checkPremisesUpgrade('spaza_shop');
     if (c.reason === 'cant_afford') G.money += c.shortfall + 500;
     if (c.ok || c.reason === 'cant_afford') { O.upgradePremises('spaza_shop'); L.finishBuilders(); continue; }
+    // The milestone also asks for fittings: buy them as a player would.
+    for (const i of c.requirements?.items || []) {
+      if (i.type !== 'fitting' || i.met) continue;
+      const u = E.checkUpgrade('spaza_shop', i.need);
+      if (u.reason === 'cant_afford') G.money += u.upgrade.cost;
+      E.buyUpgrade('spaza_shop', i.need);
+    }
     L.tradeDays(1, { seedWith: 200 + days, eachDay: L.restockSpaza });
     days++;
   }

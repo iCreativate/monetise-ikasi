@@ -136,7 +136,8 @@ const spaza = await run(async () => {
   const out = { level1: B.getBusinessDef().products.map(p => p.id) };
   out.orderLocked = B.orderLimits('maize_meal').maxQty;
   out.posts1 = E.getWorkstations(id).find(s => s.key === 'staff_post').capacity;
-  G.totalRevenue = 1e6;
+  const M = await import('/src/milestones.js');
+  for (const l of [2, 3]) M.recordMilestone(id, l, { quiet: true });
   const charges = [];
   for (const level of [2, 3]) {
     const before = Math.round(G.money * 100);
@@ -184,6 +185,8 @@ const kota = await run(async () => {
   O.openBusiness(id);
   const out = { menu1: F.foodDef(id).menu.map(m => m.id) };
   out.cook1 = E.getWorkstations(id).find(s => s.key === 'cook_line').capacity;
+  const M = await import('/src/milestones.js');
+  for (const l of [2, 3]) M.recordMilestone(id, l, { quiet: true });
   const charges = [];
   for (const level of [2, 3]) {
     const before = Math.round(G.money * 100);

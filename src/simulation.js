@@ -44,6 +44,7 @@ import { emptyCosts, toCents, fromCents } from './inventory.js';
 import { lowCashWarning } from './payroll.js';
 import { runAutomation } from './automation.js';
 import { tickProcurement } from './procurement.js';
+import { tickMilestones } from './milestones.js';
 import { closeTownshipDay } from './distress.js';
 import { announceDayReport } from './day-report.js';
 import { GAME_UI } from './ui-config.js';
@@ -1501,6 +1502,7 @@ export function simulationTick(dt) {
   // Day/week cycle
   processDayCycle(dt);
   tickProcurement();
+  tickMilestones();
   updateTutorialHints();
 
   // Particles
