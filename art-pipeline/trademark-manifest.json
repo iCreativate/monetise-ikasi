@@ -57,6 +57,12 @@
    "replacement": "Generic fictional banknotes",
    "spec": "Notes with an invented pattern and no real-person portrait or SARB design elements. Lower risk than the brands above; legal review recommended.",
    "severity": "low"
+  },
+  "iwisa": {
+   "owner": "Premier FMCG (IWISA maize meal)",
+   "replacement": "Plain maize-meal bag",
+   "replacement_kind": "unbranded prop",
+   "spec": "Maize-meal bag with a generic maize pictogram and no IWISA wordmark or shield."
   }
  },
  "assets": [
@@ -74,7 +80,31 @@
     }
    ],
    "kind": "building",
-   "interim_fallback": "use building.spaza.l1 art until clean L2 is supplied",
+   "interim_fallback": "a copy with the marks painted out (p10-retouch.py, approved by the owner) is used for the level 2 closed exterior (scene spaza_improved)",
+   "note": ""
+  },
+  {
+   "source": "monetise-ikasi-artwork/buildings/spaza/level-2/Spaza_Shop_2.png_42887c6e.png",
+   "status": "blocked",
+   "excluded_from_build": true,
+   "marks": [
+    {
+     "brand": "ice-cream-heart",
+     "where": "ice-cream chest freezer, front of shop",
+     "evidence": "visual",
+     "confidence": "confirmed",
+     "replacement": "Kasi Cream"
+    },
+    {
+     "brand": "iwisa",
+     "where": "maize-meal bags, top shelf",
+     "evidence": "visual",
+     "confidence": "confirmed",
+     "replacement": "Plain maize-meal bag"
+    }
+   ],
+   "kind": "building",
+   "interim_fallback": "a copy with the marks painted out (p10-retouch.py, approved by the owner) is used for the level 2 stocked cut-away (scene spaza_improved)",
    "note": ""
   },
   {
@@ -361,7 +391,7 @@
     }
    ],
    "kind": "vehicles",
-   "interim_fallback": "none; vehicles stay out of the build",
+   "interim_fallback": "a copy with the marks painted out (p10-retouch.py, approved by the owner) is used for the delivery truck only (p11-vehicles-export.py); the minibus and hatchback stay out of the build",
    "note": ""
   },
   {

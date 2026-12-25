@@ -41,6 +41,17 @@ SCENES = {
             'stocked': 'interior stocked-up.png',
         },
     },
+    # Improved spaza (premises level 2), on the level 1 registration. The
+    # exterior and stocked masters carry trademarks, so their retouched
+    # copies are used (run p10-retouch.py first); the empty one is clean.
+    'spaza_improved': {
+        'dir': '',
+        'states': {
+            'exterior': 'art-pipeline/retouched/buildings/spaza/level-2/Spaza Shop 2.png',
+            'empty': 'monetise-ikasi-artwork/buildings/spaza/level-2/Spaza_Shop_2.png_25e0ed3a.png',
+            'stocked': 'art-pipeline/retouched/buildings/spaza/level-2/Spaza_Shop_2.png_42887c6e.png',
+        },
+    },
     # Kota stage 1. "2. Kota Shop 2.png" (open front) is excluded: its menu
     # board shows a cola bottle in a third-party trade dress (docs/KOTA_AUDIT.md).
     'kota_1': {

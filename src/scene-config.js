@@ -30,6 +30,9 @@ export const SCENE_BASE_URL = 'assets/world/scenes/';
 //               tiles, when it is not the room itself (the room may reach
 //               past it, e.g. a kitchen drawn behind the plot line).
 //   stateImages picture per state, when one picture serves several.
+//   byLevel     another scene drawn in the same room at a premises level
+//               (same footprint, so no rebuild); this scene is drawn until
+//               that one's pictures have loaded.
 // States: exterior (closed building: not owned yet, or closed for trading),
 // empty, stocked (shops); exterior, open (food businesses).
 export const SCENES = {
@@ -44,6 +47,25 @@ export const SCENES = {
       },
       // The low remains of the side wall, right of the front corner.
       { outer: [[1570, 1046], [1725, 975], [1762, 905], [1762, 1182], [1570, 1282]] },
+    ],
+    stockedShelfShare: 0.2,
+    byLevel: { 2: 'spaza_improved' },
+  },
+  // Spaza level 2, the improved spaza: the level 1 registration and floor;
+  // the front wall now reaches the corner and the side wall is broken low.
+  spaza_improved: {
+    tiles: { w: 3, h: 2 },
+    floor: { back: [1317, 742], right: [2042, 1040], left: [842, 977], front: [1567, 1275] },
+    foreground: [
+      // Security cage and shop front with the sign; the serving window is open.
+      {
+        outer: [[695, 615], [823, 340], [1570, 608], [1570, 1290], [695, 1290]],
+        holes: [[[1203, 698], [1440, 781], [1440, 990], [1203, 906]]],
+      },
+      // The broken side wall right of the front corner, up to its far end.
+      { outer: [[1570, 640], [1600, 640], [1600, 870], [1640, 950], [1700, 995], [1760, 980], [1830, 955], [1900, 925],
+        [1935, 895], [1950, 830], [1965, 780], [1980, 700], [1990, 600], [1985, 520], [1995, 455], [2055, 455],
+        [2055, 1030], [1570, 1290]] },
     ],
     stockedShelfShare: 0.2,
   },

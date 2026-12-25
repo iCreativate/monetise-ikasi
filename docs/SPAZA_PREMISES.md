@@ -7,7 +7,7 @@ The spaza grows in five premises levels. Each level is a real investment: it cos
 | Level | Title | Customers | Room on the lot | Cost | Needs total takings | Effects (replace the previous level's) | Picture |
 |---|---|---|---|---|---|---|---|
 | 1 | Small spaza | Buy at the window | 3×2 kiosk (`spaza_kiosk`) | comes with the purchase | – | – | Cut-away scene `spaza_small` |
-| 2 | Improved spaza | Buy at the window | 3×2 kiosk | R5,000 | R8,000 | storeroom and shelves ×1.25, traffic ×1.2, R5 a day | Small spaza scene (level 2 stocked art carries brand marks) |
+| 2 | Improved spaza | Buy at the window | 3×2 kiosk | R5,000 | R8,000 | storeroom and shelves ×1.25, traffic ×1.2, R5 a day | Cut-away scene `spaza_improved` (closed and stocked pictures retouched) |
 | 3 | Mini supermarket | Walk in | 7×5 shop (`spaza`) | R20,000 | R25,000 | ×1.75, ×1.75, traffic ×1.6, 6 inside, R30 a day | Procedural room with prop sprites (mini-market art carries brand marks) |
 | 4 | Mini supermarket (improved) | Walk in | 7×5 shop | R15,000 | R50,000 | ×2.25, ×2.25, traffic ×2, 8 inside, 18 on the map, R40 a day | As level 3 |
 | 5 | Supermarket | Walk in | 8×7 market (`spaza_market`) | R50,000 | R100,000 | ×3.5, ×3.5, traffic ×3, 12 inside, 24 on the map, R90 a day | Procedural room (supermarket stocked art carries brand marks) |
@@ -40,6 +40,6 @@ The kiosk has no aisles. Staff stand at the two work tiles behind the counter (r
 
 ## Limits
 
-- Levels 2–5 have clean art for some states only; a stage with a branded picture keeps the current art until a clean version is supplied (`docs/BUSINESS_ART_AUDIT.md`, `docs/TRADEMARK_REPLACEMENTS.md`).
+- Level 2 is drawn from the owner's level 2 art: the empty cut-away as supplied, and copies of the closed exterior and stocked cut-away with the Heart freezer logo, the cola script on the cold-drinks sign and the IWISA bags painted out (`tools/asset-audit/p10-retouch.py`, approved by the owner). Levels 3–5 have clean art for some states only; a stage with a branded picture keeps the current art until a clean version is supplied (`docs/BUSINESS_ART_AUDIT.md`, `docs/TRADEMARK_REPLACEMENTS.md`).
 - The level 1 empty cut-away already shows shelf frames and the counter (as supplied).
 - A larger room needs free land on the lot: the 7×5 and 8×7 footprints were chosen to fit the spaza plot.

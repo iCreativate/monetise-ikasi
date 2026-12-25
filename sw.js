@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v0.53';
+const CACHE_VERSION = 'v0.54';
 
 const PRECACHE_URLS = [
   './',

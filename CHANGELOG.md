@@ -395,6 +395,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
   - Docs: `docs/PROCUREMENT.md`, `docs/AUTOMATION.md`, `docs/SAVE_SYSTEM.md`.
   - Service worker cache bumped to v0.51.
 
+### Spaza level 2 shows the improved spaza
+- After upgrading to level 2 (Improved spaza), the spaza kept the level 1 picture, because two of its three level 2 pictures carried brand marks. It now shows the owner's level 2 art:
+  - the empty cut-away as supplied;
+  - copies of the closed exterior and the stocked cut-away with the Heart-style freezer logo, the cola script on the cold-drinks sign and the IWISA maize-meal bags painted out (`tools/asset-audit/p10-retouch.py`, approved by the owner).
+- The picture changes with no rebuild: a scene can name another scene per premises level (`byLevel` in `src/scene-config.js`; new scene `spaza_improved`, resolved in `src/renderer/scene.js`). Level 1 art shows until the new pictures load.
+- New images: `assets/world/scenes/spaza_improved_{exterior,empty,stocked}.png` (`p7-scenes-export.py`).
+- `tools/milestone-check.mjs` checks that level 2 is drawn with the new art.
+- Docs: `docs/SPAZA_PREMISES.md`, `docs/BUSINESS_ART_AUDIT.md`, `docs/TRADEMARK_REPLACEMENTS.md`, `src/business-catalog.js` notes.
+- Service worker cache bumped to v0.54.
+
 ### Building upgrades unlock by business milestones, with a notice
 - **Requirements:** each premises level now needs a milestone of that business: its own takings, customers served, days trading, profitable days, and for higher levels staff, particular fittings and recent profit. Total revenue alone no longer unlocks anything. The conditions per business are listed in `docs/GROWTH.md`. Levels already bought are kept; the rules apply to the next level.
 - **Car wash and hair salon:** levels 2 and 3 are configured (requirements, effects, workstation places) but not playable yet. Shisanyama is not added.

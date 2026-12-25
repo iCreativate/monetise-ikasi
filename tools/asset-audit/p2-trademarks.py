@@ -6,7 +6,9 @@
 # and writes the exclusion flags into the three source asset manifests. No pixel
 # is touched: marked art is excluded from the playable build and replaced by
 # a *reference* to a generic fictional alternative; the new art has to be supplied
-# by the owner. Masters are read-only.
+# by the owner. Masters are read-only. Where the owner approved it, the marks
+# are painted out of a copy by p10-retouch.py and the copy is used instead;
+# the master stays blocked.
 #
 # Evidence per finding: 'visual' = seen at full resolution in a crop, 'ocr' =
 # Apple Vision OCR (art-pipeline/ocr-scan*.jsonl). OCR misses small or tilted
@@ -34,6 +36,8 @@ BRANDS = {
                        spec='Minibus with a generic grille/rear panel and no three-oval emblem; fictional plate. Body shape is generic panel-van; avoid exact Quantum/Hiace trade dress where possible.'),
     'hyundai':    dict(owner='Hyundai Motor Company', replacement='Mzansi Haul (light truck)', replacement_kind='fictional vehicle make, badge-less', spec='Light truck with no H badge.'),
     'volkswagen': dict(owner='Volkswagen AG', replacement='Jozi Hatch (hatchback)', replacement_kind='fictional vehicle make, badge-less', spec='Hatchback with no VW roundel.'),
+    'iwisa':      dict(owner='Premier FMCG (IWISA maize meal)', replacement='Plain maize-meal bag', replacement_kind='unbranded prop',
+                       spec='Maize-meal bag with a generic maize pictogram and no IWISA wordmark or shield.'),
     'rand-banknote': dict(owner='South African Reserve Bank (note design and portrait of a real person)', replacement='Generic fictional banknotes',
                        spec='Notes with an invented pattern and no real-person portrait or SARB design elements. Lower risk than the brands above; legal review recommended.', severity='low'),
 }
@@ -46,7 +50,12 @@ def mk(brand, where, evidence, conf='confirmed'):
     return dict(brand=brand, where=where, evidence=evidence, confidence=conf, replacement=BRANDS[brand]['replacement'])
 
 # ── confirmed ───────────────────────────────────────────────────────────────
-add(B + 'spaza/level-2/Spaza Shop 2.png', 'blocked', [mk('ice-cream-heart', 'ice-cream chest freezer, front of shop', 'visual')], 'building', 'use building.spaza.l1 art until clean L2 is supplied')
+RETOUCHED = 'a copy with the marks painted out (p10-retouch.py, approved by the owner) is used for '
+add(B + 'spaza/level-2/Spaza Shop 2.png', 'blocked', [mk('ice-cream-heart', 'ice-cream chest freezer, front of shop', 'visual')], 'building',
+    RETOUCHED + 'the level 2 closed exterior (scene spaza_improved)')
+add(B + 'spaza/level-2/Spaza_Shop_2.png_42887c6e.png', 'blocked',
+    [mk('ice-cream-heart', 'ice-cream chest freezer, front of shop', 'visual'), mk('iwisa', 'maize-meal bags, top shelf', 'visual')], 'building',
+    RETOUCHED + 'the level 2 stocked cut-away (scene spaza_improved)')
 add(B + 'spaza/level-3/Spaza Shop 3.png', 'blocked', [mk('coca-cola', 'glass-door fridge, left front', 'visual'), mk('ice-cream-heart', 'ice-cream chest freezer', 'visual')], 'building', 'use building.spaza.l1 art')
 add(B + 'spaza/level-4/Spaza Shop 4.png', 'blocked', [mk('coca-cola', 'two banners either side of the sign (x 821,1418 / y 384-610), glass-door fridge', 'ocr+visual'), mk('ice-cream-heart', 'ice-cream chest freezer', 'visual')], 'building', 'use building.spaza.l1 art')
 for sub, f in [('', 'Car Wash.png'), ('night/', 'Create_building_night_state_fb6f6bc1_2K.png'), ('damaged/', 'Create_damaged_building_state_3d7594c8_2K.png'), ('construction/', 'Building_under_construction_1983a96e_2K.png')]:
@@ -61,7 +70,8 @@ for stem, marks in [('2D_illustrated_house_building_asset_55e6f567_2K.png', ['jo
     add(H + stem, 'blocked', [mk(m, 'tank' if m == 'jojo' else 'wall-mounted dish', 'ocr+visual' if m == 'jojo' else 'visual' if stem.startswith('Illustrated') else 'ocr+visual') for m in marks], 'building',
         'use one of the clear houses')
 add('monetise-ikasi-artwork/vehicles/Township_vehicle_sprite.png', 'blocked',
-    [mk('toyota', 'minibus badge', 'visual'), mk('hyundai', 'truck badge', 'visual'), mk('volkswagen', 'red hatchback badge', 'visual')], 'vehicles', 'none; vehicles stay out of the build')
+    [mk('toyota', 'minibus badge', 'visual'), mk('hyundai', 'truck badge', 'visual'), mk('volkswagen', 'red hatchback badge', 'visual')], 'vehicles',
+    RETOUCHED + 'the delivery truck only (p11-vehicles-export.py); the minibus and hatchback stay out of the build')
 add(B + 'taxi-rank/Create_modular_taxi_rank_asset_4604aab2_2K.png', 'blocked', [mk('toyota', 'three-oval emblem above the number plate on the rear of the white minibus; Quantum/Hiace body shape', 'visual', 'probable')],
     'building', 'none', 'legibility is low at this scale; treat as marked until the owner has checked at 100 %')
 add('monetise-ikasi-artwork/environment/township/Mobile_business_tycoon_game_art_023489ad.jpg', 'blocked', [mk('jojo', 'tank in the reference scene', 'ocr')], 'reference scene',

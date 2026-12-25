@@ -12,7 +12,7 @@ import { getCtx, getSize, getZoom, toScreen } from '../engine.js';
 import { getRoomInstances } from '../map.js';
 import { G } from '../game.js';
 import { SCENES, SCENE_BASE_URL, sceneScale } from '../scene-config.js';
-import { getBusinessRecord, getBusinessStatus } from '../empire.js';
+import { getBusinessRecord, getBusinessStatus, premisesLevelOf } from '../empire.js';
 import { getCatalogEntry, isOrderModel } from '../business-registry.js';
 import { getBusinessDef } from '../business.js';
 
@@ -45,8 +45,20 @@ export function isSceneRoom(room) {
   const id = room?.type?.scene;
   if (!id || !SCENES[id]) return false;
   if (!manifest) { load(); return false; }
-  const meta = manifest[id];
+  return sceneLoaded(id);
+}
+
+function sceneLoaded(id) {
+  const meta = manifest?.[id];
   return !!meta && Object.keys(meta.images || {}).every(state => images.has(`${id}:${state}`));
+}
+
+// The scene drawn for the room now: its premises level's own art when that
+// has loaded, otherwise the room's scene.
+function sceneIdFor(room) {
+  const base = room.type.scene;
+  const alt = room.premisesOf && SCENES[base].byLevel?.[premisesLevelOf(room.premisesOf)];
+  return alt && SCENES[alt] && sceneLoaded(alt) ? alt : base;
 }
 
 // From the business that owns the premises: exterior | empty | stocked for
@@ -74,10 +86,12 @@ export function collectScenes() {
   const out = [];
   for (const room of getRoomInstances()) {
     if (!isSceneRoom(room)) continue;
+    const id = sceneIdFor(room);
     out.push({
       room,
-      scene: SCENES[room.type.scene],
-      meta: manifest[room.type.scene],
+      id,
+      scene: SCENES[id],
+      meta: manifest[id],
       state: sceneState(room),
       people: [],
       // Between the tiles behind the building and the street in front of it.
@@ -120,8 +134,8 @@ function placement(room, scene, meta) {
 // drawPerson(entry) draws an agent ('a') or visitor ('v'); drawSpeech(entry)
 // repeats their speech bubble over the front walls.
 export function drawScene(item, drawPerson, drawSpeech) {
-  const { room, scene, meta, state, people } = item;
-  const img = images.get(`${room.type.scene}:${scene.stateImages?.[state] || state}`);
+  const { room, id, scene, meta, state, people } = item;
+  const img = images.get(`${id}:${scene.stateImages?.[state] || state}`);
   if (!img) return;
   const ctx = getCtx();
   const [cx, cy, cx2, cy2] = meta.crop;

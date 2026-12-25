@@ -221,6 +221,16 @@ check(spaza.early === 0 && spaza.earlyReason === 'locked', 'spaza: no upgrade be
 check(spaza.oneShort === 0 && !spaza.oneShortReady, 'spaza: one trading day short, still not available');
 check(spaza.reached?.notified === true && spaza.days === spaza.need, `spaza: reached when day ${spaza.need} of trading closes`, JSON.stringify(spaza.reached));
 await buyChecks('spaza_shop', { expectDowntime: false, nextLevel: await noticeChecks('spaza_shop') });
+const spazaScene = await run(async () => {
+  const S = await import('/src/renderer/scene.js');
+  for (let i = 0; i < 40; i++) {
+    const s = S.collectScenes().find(x => x.room.premisesOf === 'spaza_shop');
+    if (s?.id === 'spaza_improved') return s.id;
+    await window.__m.wait(100);
+  }
+  return S.collectScenes().find(x => x.room.premisesOf === 'spaza_shop')?.id || null;
+});
+check(spazaScene === 'spaza_improved', 'spaza level 2 is drawn with the improved spaza art', spazaScene);
 
 // ─── Kota: the last requirement is buying the second fryer ─────
 console.log('kota');
