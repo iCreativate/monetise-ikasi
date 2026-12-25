@@ -19,6 +19,7 @@ import {
   emptyProcurement, hourAt, clockText, tradingTime, windowDef, supplierDef, suppliersFor, deliveryFeeCents,
   scheduleDelivery, rollDelivery, landedCosts, fitSetting, autoOrderQty, fitToLimit, isPending, pendingUnits,
 } from './procurement-rules.js';
+import { onTheWayFrom } from './truck-rules.js';
 import { hasTier, coveredBusinesses } from './automation-rules.js';
 import { automationState } from './automation.js';
 import { getBusinessDef } from './business.js';
@@ -54,6 +55,29 @@ export function gameClockText() {
 
 function now() {
   return tradingTime(G.day, gameHour());
+}
+
+// Trading time now, in hours (procurement-rules.js tradingTime).
+export const tradingNow = now;
+
+// Booked and delivered orders as the trucks see them (truck-rules.js).
+export function truckDeliveries() {
+  const state = G.empire?.procurement;
+  if (!state) return [];
+  const out = [];
+  for (const o of state.orders) {
+    if (!isPending(o)) continue;
+    out.push({ id: o.id, businessId: o.businessId, stopT: tradingTime(o.day, o.hour), placedT: placedTime(o) });
+  }
+  for (const h of state.history) {
+    if (h.outcome !== 'delivered') continue;
+    out.push({ id: h.id, businessId: h.businessId, stopT: tradingTime(h.day, h.hour), placedT: null });
+  }
+  return out;
+}
+
+function placedTime(order) {
+  return order.placedDay != null && order.placedHour != null ? tradingTime(order.placedDay, order.placedHour) : null;
 }
 
 // When a delivery is due: "Today 08:30", "Tomorrow 12:00" or "Day 7 16:30".
@@ -289,7 +313,8 @@ export function processDeliveries() {
   for (const order of [...procurementState().orders]) {
     for (let i = 0; i <= PROCUREMENT.maxRolls + 1 && isPending(order); i++) {
       const w = windowDef(order.window);
-      if (order.status === 'scheduled' && w && t >= tradingTime(order.day, w.from)) {
+      if (order.status === 'scheduled' && w
+        && t >= onTheWayFrom(tradingTime(order.day, order.hour), placedTime(order), tradingTime(order.day, w.from), PROCUREMENT.trucks)) {
         order.status = 'on_the_way';
         G.uiDirty = true;
       }

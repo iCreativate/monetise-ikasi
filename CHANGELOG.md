@@ -395,6 +395,22 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
   - Docs: `docs/PROCUREMENT.md`, `docs/AUTOMATION.md`, `docs/SAVE_SYSTEM.md`.
   - Service worker cache bumped to v0.51.
 
+### Delivery trucks on the map
+- Every booked stock delivery now has a truck on the map:
+  - it drives in along the business's road;
+  - it parks in front of the shop exactly when the stock reaches the storeroom;
+  - it unloads for 2 game hours, then drives off.
+- Trucks run to the spaza on Main Road, and to the Kota and barber on School Street. Several trucks at one shop queue back along the road.
+- An order now shows as **On the way** (and can no longer be cancelled) from the moment its truck sets off, which can be before its window opens. A truck never sets off before its order was placed.
+- Trucks are worked out from the saved orders and the clock, so nothing new is saved and a reload shows them where their timetable puts them.
+- **Art:** the teal truck from the owner's vehicle sheet, from a copy with the maker's badge painted out, approved by the owner (`tools/asset-audit/p10-retouch.py`, exported by `p11-vehicles-export.py` to `assets/world/vehicles/`). It faces one way, so it is mirrored for the other side, and every route drives towards the camera side. The minibus and hatchback keep their badges and stay out.
+- Auto-ordering still needs Smart Operations Automation.
+- **Files and checks:**
+  - New: `src/truck-rules.js`, `src/renderer/trucks.js`, `tools/truck-test.mjs`, `tools/truck-check.mjs`.
+  - Changed: `src/procurement-config.js` (`trucks`), `src/procurement.js` (`truckDeliveries`, `tradingNow`, on-the-way timing), `src/renderer/index.js`.
+  - Docs: `docs/PROCUREMENT.md`, `docs/TRADEMARK_REPLACEMENTS.md` (with `p2-trademarks.py`, `p2-docs.py` and `art-pipeline/trademark-manifest.json`), `AGENTS.md`.
+  - Service worker cache bumped to v0.55.
+
 ### Spaza level 2 shows the improved spaza
 - After upgrading to level 2 (Improved spaza), the spaza kept the level 1 picture, because two of its three level 2 pictures carried brand marks. It now shows the owner's level 2 art:
   - the empty cut-away as supplied;

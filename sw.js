@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v0.54';
+const CACHE_VERSION = 'v0.55';
 
 const PRECACHE_URLS = [
   './',
@@ -50,6 +50,7 @@ const PRECACHE_URLS = [
   './src/procurement-config.js',
   './src/procurement-rules.js',
   './src/procurement.js',
+  './src/truck-rules.js',
   './src/milestone-rules.js',
   './src/milestones.js',
   './src/food-customer.js',
@@ -81,6 +82,7 @@ const PRECACHE_URLS = [
   './src/renderer/props.js',
   './src/renderer/world.js',
   './src/renderer/scene.js',
+  './src/renderer/trucks.js',
   './src/renderer/floor.js',
   './src/renderer/walls.js',
   './src/renderer/furniture.js',

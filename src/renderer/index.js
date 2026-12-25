@@ -22,6 +22,7 @@ import { drawRoomActivity, drawParticles, drawEntrance, drawConstruction } from 
 import { drawBuildGhost } from '../build-mode.js';
 import { drawWorldGround, drawWorldPlots, pushWorldRenderables, drawWorldItem, drawWorldBadges, worldHitTest } from './world.js';
 import { collectScenes, claimPerson, drawScene } from './scene.js';
+import { pushTruckRenderables, drawTruck } from './trucks.js';
 import { isHiddenRoom, isHiddenAgent } from '../world.js';
 
 let gameOverOverlayShown = false;
@@ -130,11 +131,13 @@ export function render() {
   }
   for (const sc of scenes) renderables.push({ type: 's', data: sc, depth: sc.depth, y: sc.room.y + sc.room.h });
   pushWorldRenderables(renderables);
+  pushTruckRenderables(renderables);
   renderables.sort((a, b) => a.depth - b.depth || a.y - b.y);
 
   for (const r of renderables) {
     if (r.type === 'f') drawFurniture(r.data);
     else if (r.type === 'w') drawWorldItem(r.data);
+    else if (r.type === 't') drawTruck(r.data);
     else if (r.type === 's') drawScene(r.data, drawPerson, p => drawSceneSpeech(p.type, p.data));
     else if (r.type === 'v') drawVisitor(r.data);
     else drawAgent(r.data);

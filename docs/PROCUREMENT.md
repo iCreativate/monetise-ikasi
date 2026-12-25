@@ -16,7 +16,7 @@ A game day (`ECONOMY.day_ticks`, 600 ticks) runs from **06:00 to 20:00** (`PROCU
 
 Within a window, a supplier's stops are 30 minutes apart (`stopMinutes`): 4 stops per window. A busy window spills into the supplier's next window, so deliveries spread across the day. An order is booked into the first free stop at least the supplier's **lead time** after it was placed. Bookings go up to 5 days ahead.
 
-**On the way:** an order shows as on the way once its window opens, and arrives at its stop time.
+**On the way:** an order shows as on the way once its delivery truck sets off (see below), or once its window opens if that is earlier, and arrives at its stop time. It can't be cancelled from then.
 
 **Missed:** a business that is closed when its delivery arrives misses it. The delivery moves to the supplier's next window and the player is told. After 3 misses the supplier cancels and refunds the order in full.
 
@@ -74,9 +74,32 @@ Opened from **Deliveries** in the spaza's Inventory or in a Kota's kitchen or ba
 - **Each item:** stock against its minimum and target, units on order, supplier and unit price, and a quote for the next order (quantity, goods, fee, arrival) with an **Order** button. **Settings** opens the item's auto-order settings.
 - **Order history:** the last 30 delivered or cancelled orders (with the reason), from the saved orders only.
 
-## Delivery trucks (Phase 4: not drawn yet)
+## Delivery trucks
 
-No truck is drawn on the map yet. The only delivery-truck art, `monetise-ikasi-artwork/vehicles/Township_vehicle_sprite.png`, is blocked (manufacturer badge, `docs/ASSET_ISSUES.md`) and has one facing only. The project rules don't allow placeholder art. Once unbranded art with several directions is supplied, a truck can follow each order: it leaves when the window opens (`on_the_way`), drives along the road tiles (`isRoadTile`) to the business, unloads at the stop time and leaves. The timing and state it needs already exist.
+Every booked delivery has a truck on the map (`src/truck-rules.js`, drawn by `src/renderer/trucks.js`):
+- **Driving in:** it drives in on the far lane of the business's road, at 4 tiles per game hour from 14 tiles back. It never sets off before the order was placed; an order placed late starts nearer and fades in. The order shows as on the way from the moment it sets off.
+- **Unloading:** it pulls into the lane by the shop and parks there **exactly at the stop time**, when the stock reaches the storeroom. It unloads for 2 game hours.
+- **Leaving:** it drives on and fades out.
+
+A game hour is under a second at normal speed, so these speeds are about a pedestrian's pace on screen. The numbers are in `PROCUREMENT.trucks` (`src/procurement-config.js`).
+
+| Business | Road | Parks at (tile) | Drives on |
+|---|---|---|---|
+| Spaza Shop | Main Road | x 29, y 34 | y 35 |
+| Kota Takeaway | School Street | x 28, y 13 | y 14 |
+| Barber Shop | School Street | x 38, y 13 | y 14 |
+
+Trucks parked at the same business at once queue 3 tiles apart back along the road. A truck's position is worked out every frame from the saved order (or, for the drive away, the delivered order in the history) and the clock. Nothing about trucks is saved, so a reload shows each truck where its timetable puts it.
+
+**Art:** the teal truck from `monetise-ikasi-artwork/vehicles/Township_vehicle_sprite.png`, from a copy with its maker's badge painted out (`tools/asset-audit/p10-retouch.py`, approved by the owner), exported by `p11-vehicles-export.py` to `assets/world/vehicles/delivery_truck.png`.
+- The art faces +x only and is mirrored for +y. It can't show a truck driving away from the camera (−x or −y), so every route drives in +x; all three businesses' roads run along x.
+- The minibus and hatchback on the same sheet still carry badges and aren't used.
+- Until the image loads (or if it fails), no truck is drawn and deliveries work the same.
+
+**Limits:**
+- A delivery missed because the business was closed moves to a later window. Its truck disappears when it reaches the shop and comes again for the new stop.
+- Deliveries due while the player was away have no truck.
+- Trucks don't steer around people or each other: walkers and trucks share the road, and each is drawn in depth order.
 
 ## Saves
 
@@ -104,6 +127,8 @@ No truck is drawn on the map yet. The only delivery-truck art, `monetise-ikasi-a
 | `src/procurement.js` | Runtime: `placeOrder`, `quoteOrder`, `cancelDelivery`, `processDeliveries`, `runAutoOrders`, `tickProcurement` (every frame, from `simulation.js`), settings, `getProcurementView` |
 | `src/inventory.js` `receiveStock`, `src/kitchen.js` `receiveIngredients` | Put paid-for stock into the storeroom (also the last step of an instant purchase) |
 | `src/ui/game-panels/deliveries.js` | Deliveries panel |
+| `src/truck-rules.js` | Pure: a truck's timetable (`truckTimes`), when an order is on the way (`onTheWayFrom`), parking slots, position at a moment (`truckPose`, `trucksAt`) |
+| `src/renderer/trucks.js` | Loads the truck art and adds each truck to the depth-sorted drawing; `truckDeliveries` and `tradingNow` in `procurement.js` feed it |
 
 ## Verification
 
@@ -115,3 +140,5 @@ No truck is drawn on the map yet. The only delivery-truck art, `monetise-ikasi-a
   - a cancelled order is refunded and unbooked;
   - a closed business misses its window and gets the delivery in the next one;
   - booked deliveries survive a save and reload.
+- `node tools/truck-test.mjs`: truck timetable, never before the order, on the way from departure, parking exactly at the stop, lanes and direction, parking slots.
+- `node tools/truck-check.mjs [--shot out.png]`: in the live game, an order from the Deliveries panel gets a truck that drives in, can no longer be cancelled, parks at the spaza as the stock arrives, drives off and leaves. It also covers a cancelled order having no truck, the Kota and barber trucks parking at their own shops, and a reload.

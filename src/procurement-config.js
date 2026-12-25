@@ -76,4 +76,35 @@ export const PROCUREMENT = {
   // Auto-ordering (Smart Operations automation). Per business, per day.
   defaultSpendLimitCents: 150000,
   priorities: ['high', 'normal', 'low'],
+
+  // Delivery trucks on the map (truck-rules.js, renderer/trucks.js). Drawn
+  // from the orders and the clock only, so they are not saved. A truck sets
+  // off approachTiles back along the road (never before the order was
+  // placed), parks at its stop exactly when the delivery is due, unloads for
+  // unloadHours and drives on. The clock runs fast (a game hour is under a
+  // second at 1x), so speeds are in tiles per game hour at about a
+  // pedestrian's pace on screen.
+  trucks: {
+    approachTiles: 14,
+    tilesPerHour: 4,
+    unloadHours: 2,
+    fadeHours: 0.5,
+    // Trucks parked at once at one business queue back along the road.
+    slotTiles: 3,
+    // Per business: where the truck parks (the lane by the shop) and the
+    // lane it drives on. Roads run along the map's x axis, the way the
+    // truck art faces, so trucks drive in +x.
+    stops: {
+      spaza_shop: { x: 29, y: 34, laneY: 35 },
+      kota_takeaway: { x: 28, y: 13, laneY: 14 },
+      barber_shop: { x: 38, y: 13, laneY: 14 },
+    },
+    // ground: the point under the middle of the truck (source px of the
+    // vehicle sheet); sideSpanPx: screen-x span of its side in source px,
+    // drawn as lengthTiles tiles along the road.
+    art: {
+      base: 'assets/world/vehicles/', manifest: 'vehicles.json', id: 'delivery_truck',
+      ground: [1152, 889], sideSpanPx: 410, lengthTiles: 1.6,
+    },
+  },
 };
